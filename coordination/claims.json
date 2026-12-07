@@ -1,5 +1,19 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claimed_at": "2026-12-07T11:51:34Z",
+      "expires_at": "2026-12-07T12:21:34Z",
+      "lease_id": "1a80301b-f770-4e16-8778-56b0b8601647",
+      "owner": "deepseek",
+      "resources": [
+        "docs:backlog"
+      ],
+      "tasks": [
+        18,
+        34
+      ]
+    }
+  ],
   "completed": {
     "1": {
       "at": "2026-12-07T11:26:02Z",
@@ -46,7 +60,7 @@
       ]
     }
   ],
-  "revision": 16,
+  "revision": 17,
   "schema": 1,
-  "updated_at": "2026-12-07T11:51:32Z"
+  "updated_at": "2026-12-07T11:51:34Z"
 }
