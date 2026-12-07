@@ -1,19 +1,5 @@
 {
-  "claims": [
-    {
-      "claimed_at": "2026-12-07T11:56:49Z",
-      "expires_at": "2026-12-07T12:26:49Z",
-      "lease_id": "70da5acc-da31-4662-9757-d79d65ac078b",
-      "owner": "deepseek",
-      "resources": [
-        "docs:backlog",
-        "file:docs/LINUX-PREFLIGHT-REPORT.md"
-      ],
-      "tasks": [
-        19
-      ]
-    }
-  ],
+  "claims": [],
   "completed": {
     "1": {
       "at": "2026-12-07T11:26:02Z",
@@ -29,6 +15,11 @@
     "18": {
       "at": "2026-12-07T11:52:01Z",
       "evidence": "commit af1710d ticks both tasks in docs/MASTER-BACKLOG.md with evidence. Task 18 implemented in fd42bcb: make-offline-bundle.sh + install-offline.sh + docs/RECOVERY.md, tests/test-offline-bundle.sh 18/18 (incl. tamper refusal and no-disk-tools checks). Task 34 implemented in a7bfc96: update-offline.sh + docs/UPDATES.md + tests/test-update-offline.sh 18/18 (backup/rollback cycle, dry-run safety, tamper refusal); that suite also found and fixed --verify-only always exiting 1. Caveat recorded in the backlog: neither has run on the C260 yet, and the physical recovery stick is a manual handover step.",
+      "owner": "deepseek"
+    },
+    "19": {
+      "at": "2026-12-07T11:57:07Z",
+      "evidence": "commit 08752d5. Real-Linux evidence in docs/LINUX-PREFLIGHT-REPORT.md: colima VM Ubuntu 24.04.4 kernel 6.8 x86_64 ext4, bash 5.2.21, python 3.12.3. bash -n 18/18; verify-linux.sh 5/5 PASS as non-root; test suites 16/16, 18/18, 18/18, 26/26; preflight-linux.sh PASS with Mint 22.3 identity; setup-linux.sh --dry-run exit 0 with /opt/jonos-beatbox, /home/jono, /var/lib/jonos-beatbox all absent. Fail-closed messages verified for non-Mint, overlayfs, missing tool, root, and missing sudo group. Stubs disclosed in the report.",
       "owner": "deepseek"
     },
     "20": {
@@ -70,7 +61,7 @@
       ]
     }
   ],
-  "revision": 19,
+  "revision": 20,
   "schema": 1,
-  "updated_at": "2026-12-07T11:56:49Z"
+  "updated_at": "2026-12-07T11:57:07Z"
 }
