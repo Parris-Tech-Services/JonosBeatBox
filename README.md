@@ -103,3 +103,8 @@ The bootstrap downloads a pinned revision, verifies the Git blob identities of i
 [First-boot disk identification guide](docs/FIRST-BOOT.md). A raw hybrid ISO is installation media, not a persistent installed Mint OS. Do not erase the source drive while trying to install onto the intended destination.
 
 This bootstrap and the hardened setup have been committed, but have not been run on a real Mint desktop or C260. The local inventory does not prove SMART health or actual microphone operation. Keep the separate administrator account accessible.
+
+
+## Multi-agent coordination
+
+Before doing any backlog work, ChatGPT and DeepSeek must follow [AGENTS.md](AGENTS.md) and read the [live task claim registry](coordination/claims.json). Agents with GitHub CLI access can run `python3 tools/claim.py status` and claim task IDs and shared resources before editing. No overlapping work, stale writes or automatic physical-disk takeover. This is a cooperative protocol, not enforced GitHub permissions.
