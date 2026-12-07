@@ -52,7 +52,7 @@ def change(state, a, t):
         if any(str(x) in s["completed"] for x in tasks):
             raise ValueError("Task already completed; review evidence first")
         for x in s["reservations"]:
-            if conflicts(x, tasks, resources):
+            if x["owner"] != a.owner and conflicts(x, tasks, resources):
                 raise ValueError("Reserved for " + x["owner"] + "; explicit handover required")
         for x in claims:
             if conflicts(x, tasks, resources):
@@ -128,6 +128,15 @@ def main():
                 raise RuntimeError("Lease not present after write; do not start work")
             print("CLAIMED",lease["lease_id"],"until",lease["expires_at"])
         else:
+            present = next((x for x in current["claims"] if x["lease_id"] == getattr(a,"lease",None)), None)
+            if a.action == "renew" and (not present or present["owner"] != a.owner or expired(present,now())):
+                raise RuntimeError("Renewal not verified; stop work")
+            if a.action in ("finish","release","reap") and present:
+                raise RuntimeError("Lease removal not verified")
+            if a.action == "finish" and any(current["completed"].get(k) != v for k,v in updated["completed"].items()):
+                raise RuntimeError("Completion evidence not verified")
+            if a.action == "handover" and any(x["owner"]==a.owner for x in current["reservations"]):
+                raise RuntimeError("Reservation release not verified")
             print("Updated registry revision",updated["revision"])
         return 0
     except (RuntimeError,ValueError,KeyError) as e:
