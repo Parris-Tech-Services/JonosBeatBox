@@ -12,8 +12,8 @@ while (($#)); do
   case "$1" in
     --autologin) AUTO=1; shift ;;
     --dry-run) DRY=1; shift ;;
-    --wallpaper) [[ $# -ge 2 && -n "$2" ]] || { usage >&2; exit 2; }; WALLPAPER="$(realpath -- "$2")"; shift 2 ;;
-    --source) [[ $# -ge 2 && -n "$2" ]] || { usage >&2; exit 2; }; SOURCE_DIR="$(realpath -- "$2")"; shift 2 ;;
+    --wallpaper) [[ $# -ge 2 && -n "$2" && "$2" != --* ]] || { usage >&2; exit 2; }; WALLPAPER="$(realpath -- "$2")"; shift 2 ;;
+    --source) [[ $# -ge 2 && -n "$2" && "$2" != --* ]] || { usage >&2; exit 2; }; SOURCE_DIR="$(realpath -- "$2")"; shift 2 ;;
     --help|-h) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
   esac
@@ -25,7 +25,28 @@ if [[ -n "$WALLPAPER" ]]; then
   case "${WALLPAPER,,}" in *.png|*.jpg|*.jpeg) ;; *) echo "Wallpaper must be PNG or JPEG"; exit 1;; esac
 fi
 if ((DRY)); then
-  printf "DRY RUN: install app and artwork in %s; create/reuse non-admin %s; configure Xfce launcher and hostname. Autologin: %s. No partition, bootloader or disk changes.\n" "$ROOT" "$TARGET" "$AUTO"
+  echo "=== Jono's BeatBox installation preview ==="
+  echo "Account: create or reuse standard user jono; keep current administrator."
+  echo "Application: /opt/jonos-beatbox (offline visualiser, launcher and artwork)."
+  echo "Desktop: Jono-only dark theme, wallpaper, fullscreen startup and shortcut."
+  if [[ -n "$WALLPAPER" ]]; then
+    echo "Wallpaper: use supplied local PNG/JPEG."
+  else
+    echo "Wallpaper: use existing custom artwork if installed, otherwise bundled SVG."
+  fi
+  echo "Hostname: jonos-beatbox; preserve original hostname and hosts backup."
+  if ((AUTO)); then
+    echo "Login: configure LightDM autologin for jono."
+  else
+    echo "Login: do not change existing autologin configuration."
+  fi
+  if command -v firefox >/dev/null; then
+    echo "Packages: Firefox available; no package installation planned."
+  else
+    echo "Packages: install Firefox via APT (internet required)."
+  fi
+  echo "Safety: no partition, bootloader, disk formatting or security-service changes."
+  echo "DRY RUN COMPLETE: no sudo, accounts, packages or system settings changed."
   exit 0
 fi
 sudo -v
