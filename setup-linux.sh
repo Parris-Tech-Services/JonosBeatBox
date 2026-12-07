@@ -18,16 +18,8 @@ while (($#)); do
     *) usage >&2; exit 2 ;;
   esac
 done
-[[ $EUID -ne 0 ]] || { echo "Run as the Mint administrator, without sudo."; exit 1; }
-[[ -r "$SOURCE_DIR/index.html" ]] || { echo "Download the complete repository first."; exit 1; }
-command -v sudo >/dev/null
-[[ -r /etc/os-release ]] && grep -qx "ID=linuxmint" /etc/os-release || { echo "This installer is intended for Linux Mint."; exit 1; }
-command -v xfconf-query >/dev/null || { echo "Xfce is required."; exit 1; }
-[[ $(uname -m) == x86_64 ]] || { echo "64-bit x86 Linux is required."; exit 1; }
-[[ $(id -un) != "$TARGET" ]] || { echo "Run from your separate administrator account."; exit 1; }
-if ! id -nG | tr " " "\n" | grep -qx sudo; then echo "Use the Mint administrator account."; exit 1; fi
-if [[ $(df -Pk / | awk 'END{print $4}') -lt 524288 ]]; then echo "Less than 512 MiB free; free disk space first."; exit 1; fi
-if ((AUTO)) && [[ ! -d /etc/lightdm ]]; then echo "LightDM not found; omit --autologin."; exit 1; fi
+[[ -r "$SOURCE_DIR/preflight-linux.sh" ]] || { echo "Download the complete repository first (preflight-linux.sh missing)."; exit 1; }
+bash "$SOURCE_DIR/preflight-linux.sh" "$AUTO" "$SOURCE_DIR"
 if [[ -n "$WALLPAPER" ]]; then
   [[ -r "$WALLPAPER" ]] || { echo "Wallpaper is not readable"; exit 1; }
   case "${WALLPAPER,,}" in *.png|*.jpg|*.jpeg) ;; *) echo "Wallpaper must be PNG or JPEG"; exit 1;; esac
