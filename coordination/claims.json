@@ -1,25 +1,16 @@
 {
-  "claims": [
-    {
-      "claimed_at": "2026-12-07T11:33:21Z",
-      "expires_at": "2026-12-07T12:18:21Z",
-      "lease_id": "9d61a756-dda4-4ada-95b8-5606164f7cd5",
-      "owner": "deepseek",
-      "resources": [
-        "docs:backlog",
-        "file:docs/ACCEPTANCE-REPORT.md"
-      ],
-      "tasks": [
-        20
-      ]
-    }
-  ],
+  "claims": [],
   "completed": {
     "1": {
       "at": "2026-12-07T11:26:02Z",
       "evidence": "Existing backlog marks task 1 done and reports 16/16 disk-identification fixture tests. Imported as contributor-reported, not independently verified; physical disk checks remain pending.",
       "owner": "deepseek",
       "verification": "contributor-reported"
+    },
+    "20": {
+      "at": "2026-12-07T11:34:02Z",
+      "evidence": "commit 77e1b56 (docs/ACCEPTANCE-REPORT.md + task 20 ticked in MASTER-BACKLOG.md); 12 sections, 41 explicit PASS/FAIL rows, redaction checklist; every row names its evidence command. Doc-only task: no runtime test applicable. Preflight still green on this machine: bash verify-linux.sh -> 5x PASS.",
+      "owner": "deepseek"
     }
   },
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
@@ -45,7 +36,7 @@
       ]
     }
   ],
-  "revision": 3,
+  "revision": 4,
   "schema": 1,
-  "updated_at": "2026-12-07T11:33:21Z"
+  "updated_at": "2026-12-07T11:34:02Z"
 }
