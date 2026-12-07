@@ -1,27 +1,16 @@
 {
-  "claims": [
-    {
-      "lease_id": "dec07-chatgpt-task4-113505",
-      "owner": "chatgpt",
-      "tasks": [
-        4
-      ],
-      "resources": [
-        "hardware:diagnostics",
-        "tests:shared",
-        "docs:backlog",
-        "installer:bootstrap"
-      ],
-      "claimed_at": "2026-12-07T11:35:05Z",
-      "expires_at": "2026-12-07T12:20:05Z"
-    }
-  ],
+  "claims": [],
   "completed": {
     "1": {
       "at": "2026-12-07T11:26:02Z",
       "evidence": "Existing backlog marks task 1 done and reports 16/16 disk-identification fixture tests. Imported as contributor-reported, not independently verified; physical disk checks remain pending.",
       "owner": "deepseek",
       "verification": "contributor-reported"
+    },
+    "4": {
+      "owner": "chatgpt",
+      "at": "2026-12-07T11:38:05Z",
+      "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate."
     },
     "20": {
       "at": "2026-12-07T11:34:02Z",
@@ -52,7 +41,7 @@
       ]
     }
   ],
-  "revision": 5,
+  "revision": 6,
   "schema": 1,
-  "updated_at": "2026-12-07T11:35:05Z"
+  "updated_at": "2026-12-07T11:38:05Z"
 }
