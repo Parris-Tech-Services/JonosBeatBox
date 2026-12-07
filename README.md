@@ -63,3 +63,8 @@ The C260 launcher selects lite mode (approximately 25 FPS cap, 0.75 pixel scale)
 After installation, reboot or log into Jono. Click Start microphone and allow access to the local origin; check each mode with clapping/drumming. Use Alt+F4 to close the kiosk. If microphone permission or kiosk fails, run `python3 /opt/jonos-beatbox/launch.py --windowed` in Jono's terminal. Disconnect the network and repeat the test. Test a cold reboot, settings persistence, and 30-minute stability; inspect drive health with Mint Disks SMART if available. Auto-login intentionally provides anyone physically present access to the standard account, not the administrator account.
 
 Recovery from the administrator account: remove `/etc/lightdm/lightdm.conf.d/90-jonos-beatbox.conf` (if present) to disable autologin, and remove `/home/jono/.config/autostart/jonos-beatbox.desktop` to disable the auto-launch. Original hostname and hosts file are backed up in `/var/lib/jonos-beatbox/`. Do not delete Jono's home folder if it contains work. Reboot after changing auto-login. Boot splash, login-screen artwork, automatic crash restart, SMART diagnostics, ZRAM and real device tests are still outstanding; do not claim a finished gift before testing.
+
+
+## Master improvement backlog
+
+[145 numbered tasks for the Lenovo C260 edition](docs/MASTER-BACKLOG.md), prioritised for parallel software work, real-hardware acceptance and optional future improvements. Track completion with evidence; protect the Christmas-ready release from optional scope creep.
