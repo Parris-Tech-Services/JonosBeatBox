@@ -195,6 +195,17 @@ Appended after a line-by-line review of `index.html`, `setup-linux.sh` and `veri
 154. [ ] [P0] **Enforce a hard flash-rate ceiling of fewer than 3 flashes per second** (WCAG 2.3.1) with an automated check, not merely a guideline. A loud drum kit driving full-screen flashing is the highest-risk combination in this project. (review finding 71)
 155. [ ] [P1] **Add an explicit parent-exit PIN flow** for leaving kiosk or changing settings, so Alt+F4 is not the only escape and Jono cannot wander into the administrator desktop. Extends task 29 rather than replacing it. (review findings 49, 75)
 
+## Implementation progress — 7 December 2026
+
+- Task 1: **procedure delivered; physical verification pending** — [first-boot guide](FIRST-BOOT.md).
+- Task 3: **inventory script delivered; actual C260 report pending**.
+- Task 4: **read-only diagnostics implemented; Linux execution pending** — [diagnose-linux.sh](../diagnose-linux.sh).
+- Tasks 11–12: **Mint/Xfce/architecture/admin/free-space checks and dry-run implemented; runtime tests pending**.
+- Task 15: **pinned bootstrap and Git blob integrity checks implemented; release SHA-256 publication and real installation pending**.
+- Tasks 21 and 23: **loopback HTTP security headers and bounded nonzero-exit retries implemented; real browser and crash tests pending**.
+- One-command setup: [install.sh](../install.sh), pinned payload revision `72d13d9`. Review the README before first installation.
+- All other checklist entries remain open; no hardware-dependent tasks are marked passed.
+
 ## Release gate
 
 A gift-ready release requires all P0 tasks and the core P1 real-device acceptance checks, not every optional feature. Record exceptions, actual results and unresolved issues. Do not delay the working gift for P2 additions. Keep a stable working release before adding experimental features.
