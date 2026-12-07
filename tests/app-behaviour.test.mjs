@@ -10,7 +10,8 @@
 import { readFileSync } from "node:fs";
 import vm from "node:vm";
 
-const html = readFileSync(new URL("../index.html", import.meta.url), "utf8");
+const target = process.env.BEATBOX_HTML || new URL("../index.html", import.meta.url);
+const html = readFileSync(target, "utf8");
 const script = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 
 // Defaults as they appear in the HTML controls.
