@@ -18,7 +18,7 @@ Updated 7 December 2026. Target: Lenovo C260 all-in-one with mechanical HDD, Lin
 8. [ ] Test native screen resolution, brightness, speakers, headphone output, built-in microphone, keyboard, mouse, USB and networking.
 9. [ ] Check cooling, fan noise, vents and sustained temperatures; do not disable thermal protections.
 10. [ ] Confirm installation under a separate administrator account and retain working recovery access.
-11. [ ] Make setup preflight validate Mint/Xfce version, required tools, architecture, free space and current user.
+11. [x] Make setup preflight validate Mint/Xfce version, required tools, architecture, free space and current user. — **done 2026-12-07 (chatgpt).** [`preflight-linux.sh`](../preflight-linux.sh) checks Mint 21/22 and Xfce 4.18/4.20/4.22, required commands, x86-64, persistent root, 1 GiB free on root/home/opt, administrator and existing Jono account safety; optional LightDM and Firefox/APT checks. Runs before sudo/account changes. [`tests/test-preflight.sh`](../tests/test-preflight.sh) passed 12/12 unprivileged fixture cases on Debian Linux; exact blobs verified and five-file bootstrap manifest verified. Actual Mint/C260 runtime acceptance remains open.
 12. [ ] Add a non-mutating installer dry-run with a clear change summary and optional switches.
 13. [ ] Make installer reruns idempotent and handle interrupted runs, missing arguments and conflicting existing files.
 14. [ ] Add structured local installation logs without passwords, serial numbers or personal paths in public reports.
