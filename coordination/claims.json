@@ -1,5 +1,23 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "lease_id": "dec07-chatgpt-task11-114111",
+      "owner": "chatgpt",
+      "tasks": [
+        11
+      ],
+      "resources": [
+        "installer:setup",
+        "installer:bootstrap",
+        "installer:verify",
+        "tests:shared",
+        "docs:backlog",
+        "file:preflight-linux.sh"
+      ],
+      "claimed_at": "2026-12-07T11:41:11Z",
+      "expires_at": "2026-12-07T12:26:11Z"
+    }
+  ],
   "completed": {
     "1": {
       "at": "2026-12-07T11:26:02Z",
@@ -41,7 +59,7 @@
       ]
     }
   ],
-  "revision": 6,
+  "revision": 7,
   "schema": 1,
-  "updated_at": "2026-12-07T11:38:05Z"
+  "updated_at": "2026-12-07T11:41:11Z"
 }
