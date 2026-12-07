@@ -24,18 +24,6 @@
       "tasks": [
         91
       ]
-    },
-    {
-      "claimed_at": "2026-12-07T12:13:54Z",
-      "expires_at": "2026-12-07T12:43:54Z",
-      "lease_id": "5ffe2330-cdfd-4dab-bdaa-25a22c4bb4d3",
-      "owner": "deepseek",
-      "resources": [
-        "docs:backlog"
-      ],
-      "tasks": [
-        162
-      ]
     }
   ],
   "completed": {
@@ -68,6 +56,11 @@
     "160": {
       "at": "2026-12-07T12:12:33Z",
       "evidence": "commit pushed this round. Task 154: allowFlash() rolling 1 s window, max 3 flashes; edge flash + combo milestones spend it, text celebrations do not, reduced motion spends none, particles continue. Task 160: mode change snapshots the previous frame and cross-fades out over 420 ms. Evidence: node tests/app-behaviour.test.mjs -> 38/38 (flash cap, particles survive budget exhaustion, reduced-motion spends zero, blend starts/activates/completes); bash verify-linux.sh passes. Both ticked in docs/MASTER-BACKLOG.md with the same evidence.",
+      "owner": "deepseek"
+    },
+    "162": {
+      "at": "2026-12-07T12:14:07Z",
+      "evidence": "commit just pushed. Task 162: diagnostics() exposes sampleRate/fftSize/smoothing/hopMs/mode/bpm/dpr/reducedMotion/analysis method, drawn on screen with the 'd' key; exposed to tests. Evidence: tests/app-behaviour.test.mjs 41/41 including the click-track measurement (11.6 ms: 8/8, worst 10.4 ms; 40 ms: 8/8, worst 20.0 ms; silence: 0 false onsets), verify-linux.sh passes. Task 163 deliberately not claimed (synthetic decision-stage test only, not the full capture path).",
       "owner": "deepseek"
     },
     "18": {
@@ -136,7 +129,7 @@
       ]
     }
   ],
-  "revision": 42,
+  "revision": 43,
   "schema": 1,
-  "updated_at": "2026-12-07T12:13:54Z"
+  "updated_at": "2026-12-07T12:14:07Z"
 }
