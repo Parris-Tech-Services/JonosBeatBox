@@ -178,6 +178,23 @@ Updated 7 December 2026. Target: Lenovo C260 all-in-one with mechanical HDD, Lin
 144. [ ] Consider a dedicated Linux remaster/custom ISO only after the normal Mint installer has been proven and if repeated deployment justifies it.
 145. [ ] Keep an ideas list for future creative coding, new effects and hardware modules without making them Christmas blockers.
 
+## Added 7 December 2026 — from the code review
+
+Appended after a line-by-line review of `index.html`, `setup-linux.sh` and `verify-linux.sh`
+(see [CODE-REVIEW-2026-12-07.md](CODE-REVIEW-2026-12-07.md)). These ten were not covered by tasks
+1–145. Existing IDs are unchanged; numbering continues.
+
+146. [ ] [P1] **Microphone feedback-loop guard.** The C260's built-in speakers are captured by its built-in microphone, so the visualiser can react to its own output and self-sustain. Detect the condition, default to low volume or headphones for audio-bearing modes, and explain it in the guide. (review finding 26)
+147. [ ] [P0] **Disable audio source suspend-on-idle** for the BeatBox capture path (PipeWire node property or PulseAudio module). Today the first drum hit after a period of silence is delayed or dropped entirely, which reads as a broken app. Verify by comparing a hit after 60 s of silence with one during continuous play. (review finding 35)
+148. [ ] [P1] **Disable OS-level echo cancellation, AGC and noise suppression** on the BeatBox capture path, not only in the `getUserMedia` constraints — the audio daemon can process the stream regardless of what the page requests. (review finding 37)
+149. [ ] [P1] **Lower the audio quantum for the BeatBox session** and record a measured capture-latency baseline (`arecord`, `pw-top`) in the diagnostic report so regressions are detectable. (review findings 38, 40)
+150. [ ] [P0] **Ship a pre-seeded Firefox profile (`user.js`)** that suppresses update, first-run and session-restore UI — an update prompt in kiosk mode is a realistic Christmas-morning failure — and decide *explicitly* whether to auto-grant microphone permission inside that profile only. This must be reconciled with the "never globally grant microphone access" rule in task 25: the proposal is a scoped, single-origin, localhost-only grant, because a child cannot click "Allow" if the profile is ever recreated. (review findings 43–45)
+151. [ ] [P0] **Install earlyoom or verify an equivalent OOM policy.** Without it a low-RAM C260 degrades into thrashing the mechanical disk and appearing frozen; it is better to let the browser be killed and restarted by task 23's supervisor. (review finding 52)
+152. [ ] [P1] **Cap journald growth** (`SystemMaxUse`) and evaluate `noatime` to reduce needless HDD writes. Measure first — consistent with the caution in task 63. (review findings 53, 54)
+153. [ ] [P1] **Hide the mouse cursor after inactivity in kiosk mode** (`unclutter`); a stray pointer sitting over the visualiser reads as a bug. (review finding 46)
+154. [ ] [P0] **Enforce a hard flash-rate ceiling of fewer than 3 flashes per second** (WCAG 2.3.1) with an automated check, not merely a guideline. A loud drum kit driving full-screen flashing is the highest-risk combination in this project. (review finding 71)
+155. [ ] [P1] **Add an explicit parent-exit PIN flow** for leaving kiosk or changing settings, so Alt+F4 is not the only escape and Jono cannot wander into the administrator desktop. Extends task 29 rather than replacing it. (review findings 49, 75)
+
 ## Release gate
 
 A gift-ready release requires all P0 tasks and the core P1 real-device acceptance checks, not every optional feature. Record exceptions, actual results and unresolved issues. Do not delay the working gift for P2 additions. Keep a stable working release before adding experimental features.

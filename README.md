@@ -67,4 +67,6 @@ Recovery from the administrator account: remove `/etc/lightdm/lightdm.conf.d/90-
 
 ## Master improvement backlog
 
-[145 numbered tasks for the Lenovo C260 edition](docs/MASTER-BACKLOG.md), prioritised for parallel software work, real-hardware acceptance and optional future improvements. Track completion with evidence; protect the Christmas-ready release from optional scope creep.
+[155 numbered tasks for the Lenovo C260 edition](docs/MASTER-BACKLOG.md), prioritised for parallel software work, real-hardware acceptance and optional future improvements. Track completion with evidence; protect the Christmas-ready release from optional scope creep.
+
+The evidence behind those tasks — a line-by-line review of `index.html` and the installer, with the specific defects identified and the comparable software worth learning from — is in the [code review and technical improvement findings](docs/CODE-REVIEW-2026-12-07.md).
