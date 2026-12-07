@@ -5,6 +5,8 @@ import base64
 import copy
 import datetime as dt
 import json
+import pathlib
+import re
 import subprocess
 import sys
 import uuid
@@ -13,6 +15,21 @@ REPO = "Parris-Tech-Services/JonosBeatBox"
 PATH = "coordination/claims.json"
 API = f"repos/{REPO}/contents/{PATH}"
 UTC = dt.timezone.utc
+
+BACKLOG = pathlib.Path(__file__).resolve().parent.parent / "docs" / "MASTER-BACKLOG.md"
+
+def max_task_id():
+    """Highest task number present in the backlog.
+
+    The backlog has grown past its original 145 tasks, so a hard-coded ceiling
+    silently made every appended task (146+) impossible to claim. Derive the
+    range from the backlog itself and fall back to a generous bound.
+    """
+    try:
+        ids = [int(m) for m in re.findall(r"^(\d+)\.\s", BACKLOG.read_text(), re.M)]
+    except OSError:
+        return 500
+    return max(ids) if ids else 500
 
 def now():
     return dt.datetime.now(UTC)
@@ -45,8 +62,9 @@ def change(state, a, t):
     if a.action == "claim":
         tasks = sorted(set(a.tasks))
         resources = sorted(set(a.resource))
-        if not tasks or not all(1 <= x <= 145 for x in tasks):
-            raise ValueError("Choose task IDs 1–145")
+        ceiling = max_task_id()
+        if not tasks or not all(1 <= x <= ceiling for x in tasks):
+            raise ValueError(f"Choose task IDs 1-{ceiling} (the highest number in the backlog)")
         if not resources:
             raise ValueError("Declare at least one resource")
         if any(str(x) in s["completed"] for x in tasks):
