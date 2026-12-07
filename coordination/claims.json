@@ -15,19 +15,16 @@
       ]
     },
     {
-      "lease_id": "f07e58c9-40fb-4d3c-b990-4c351a996788",
+      "lease_id": "b27b5f7e-c41c-4ca7-8a3b-21bd58f42c3d",
       "owner": "chatgpt",
       "tasks": [
-        67,
-        69
+        145
       ],
       "resources": [
-        "app:index",
-        "installer:bootstrap",
-        "file:tests/test-audio-calibration.js"
+        "file:docs/OPEN-SOURCE-PRIORITIES.md"
       ],
-      "claimed_at": "2026-12-07T12:01:43Z",
-      "expires_at": "2026-12-07T12:46:43Z"
+      "claimed_at": "2026-12-07T12:05:58.537Z",
+      "expires_at": "2026-12-07T12:50:58.537Z"
     }
   ],
   "completed": {
@@ -96,7 +93,14 @@
       ]
     }
   ],
-  "revision": 24,
+  "revision": 25,
   "schema": 1,
-  "updated_at": "2026-12-07T12:01:43Z"
+  "updated_at": "2026-12-07T12:05:58.537Z",
+  "handovers": [
+    {
+      "lease": "f07e58c9-40fb-4d3c-b990-4c351a996788",
+      "at": "2026-12-07T12:05:58.537Z",
+      "evidence": "User redirected to open-source feature research. No app edits committed; tasks 67/69 remain open."
+    }
+  ]
 }
