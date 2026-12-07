@@ -88,3 +88,18 @@ Recovery from the administrator account: remove `/etc/lightdm/lightdm.conf.d/90-
 [155 numbered tasks for the Lenovo C260 edition](docs/MASTER-BACKLOG.md), prioritised for parallel software work, real-hardware acceptance and optional future improvements. Track completion with evidence; protect the Christmas-ready release from optional scope creep.
 
 The evidence behind those tasks — a line-by-line review of `index.html` and the installer, with the specific defects identified and the comparable software worth learning from — is in the [code review and technical improvement findings](docs/CODE-REVIEW-2026-12-07.md).
+
+
+## One-command installation (C260)
+
+After Mint has been installed on the intended destination disk and booted without live media, log in as the separate administrator, connect to the internet, and paste:
+
+```bash
+wget -O ~/beatbox.sh https://raw.githubusercontent.com/Parris-Tech-Services/JonosBeatBox/main/install.sh && bash ~/beatbox.sh
+```
+
+The bootstrap downloads a pinned revision, verifies the Git blob identities of its four payload files, runs syntax/asset preflight and read-only hardware inventory, then applies the existing BeatBox installer with autologin. It prompts for your administrator sudo password and a new Jono account password (if the account does not exist). It does not format or partition any disks. The first microphone permission must still be granted in Firefox. To inspect without applying settings, add `--dry-run` after `bash ~/beatbox.sh`; use `--manual-login` to omit automatic login. Optional custom art: `--wallpaper /absolute/path/image.png`. Review the downloaded script before executing if desired.
+
+[First-boot disk identification guide](docs/FIRST-BOOT.md). A raw hybrid ISO is installation media, not a persistent installed Mint OS. Do not erase the source drive while trying to install onto the intended destination.
+
+This bootstrap and the hardened setup have been committed, but have not been run on a real Mint desktop or C260. The local inventory does not prove SMART health or actual microphone operation. Keep the separate administrator account accessible.
