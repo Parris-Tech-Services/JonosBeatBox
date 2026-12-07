@@ -4,14 +4,16 @@ set -euo pipefail
 ROOT=/opt/jonos-beatbox
 TARGET=jono
 AUTO=0
+DRY=0
 WALLPAPER=""
 SOURCE_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
-usage() { echo "Usage: bash setup-linux.sh [--autologin] [--source DIRECTORY] [--wallpaper PNG_OR_JPEG]"; }
+usage() { echo "Usage: bash setup-linux.sh [--autologin] [--dry-run] [--source DIRECTORY] [--wallpaper PNG_OR_JPEG]"; }
 while (($#)); do
   case "$1" in
     --autologin) AUTO=1; shift ;;
-    --wallpaper) WALLPAPER="$(realpath "$2")"; shift 2 ;;
-    --source) SOURCE_DIR="$(realpath "$2")"; shift 2 ;;
+    --dry-run) DRY=1; shift ;;
+    --wallpaper) [[ $# -ge 2 && -n "$2" ]] || { usage >&2; exit 2; }; WALLPAPER="$(realpath -- "$2")"; shift 2 ;;
+    --source) [[ $# -ge 2 && -n "$2" ]] || { usage >&2; exit 2; }; SOURCE_DIR="$(realpath -- "$2")"; shift 2 ;;
     --help|-h) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
   esac
@@ -19,12 +21,22 @@ done
 [[ $EUID -ne 0 ]] || { echo "Run as the Mint administrator, without sudo."; exit 1; }
 [[ -r "$SOURCE_DIR/index.html" ]] || { echo "Download the complete repository first."; exit 1; }
 command -v sudo >/dev/null
-sudo -v
+[[ -r /etc/os-release ]] && grep -qx "ID=linuxmint" /etc/os-release || { echo "This installer is intended for Linux Mint."; exit 1; }
+command -v xfconf-query >/dev/null || { echo "Xfce is required."; exit 1; }
+[[ $(uname -m) == x86_64 ]] || { echo "64-bit x86 Linux is required."; exit 1; }
+[[ $(id -un) != "$TARGET" ]] || { echo "Run from your separate administrator account."; exit 1; }
+if ! id -nG | tr " " "\n" | grep -qx sudo; then echo "Use the Mint administrator account."; exit 1; fi
+if [[ $(df -Pk / | awk 'END{print $4}') -lt 524288 ]]; then echo "Less than 512 MiB free; free disk space first."; exit 1; fi
 if ((AUTO)) && [[ ! -d /etc/lightdm ]]; then echo "LightDM not found; omit --autologin."; exit 1; fi
 if [[ -n "$WALLPAPER" ]]; then
   [[ -r "$WALLPAPER" ]] || { echo "Wallpaper is not readable"; exit 1; }
   case "${WALLPAPER,,}" in *.png|*.jpg|*.jpeg) ;; *) echo "Wallpaper must be PNG or JPEG"; exit 1;; esac
 fi
+if ((DRY)); then
+  printf "DRY RUN: install app and artwork in %s; create/reuse non-admin %s; configure Xfce launcher and hostname. Autologin: %s. No partition, bootloader or disk changes.\n" "$ROOT" "$TARGET" "$AUTO"
+  exit 0
+fi
+sudo -v
 if id "$TARGET" >/dev/null 2>&1; then
   if id -nG "$TARGET" | tr ' ' '\n' | grep -Eq '^(sudo|adm|root)$'; then
     echo "Existing jono account has administrative privileges; refusing to modify it." >&2; exit 1
@@ -64,6 +76,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.send_error(404)
             return
         super().do_HEAD()
+    def end_headers(self):
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        self.send_header("Content-Security-Policy", "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; frame-ancestors 'none'")
+        super().end_headers()
     def log_message(self, *args):
         pass
 def main():
@@ -81,7 +99,15 @@ def main():
         cmd += ["--kiosk"]
     cmd += ["http://127.0.0.1:8765/?lite=1"]
     try:
-        return subprocess.call(cmd)
+        # Retry a failed browser process, but never restart an intentional clean exit.
+        for attempt in range(3):
+            rc = subprocess.call(cmd)
+            if rc == 0 or rc < 0:
+                return rc
+            if attempt < 2:
+                import time
+                time.sleep(2 ** attempt)
+        return rc
     finally:
         server.shutdown()
         server.server_close()
@@ -164,9 +190,8 @@ if [[ ! -f /var/lib/jonos-beatbox/original-hosts ]]; then
   sudo cp -a /etc/hosts /var/lib/jonos-beatbox/original-hosts
 fi
 sudo hostnamectl set-hostname jonos-beatbox
-if grep -qE "^127\.0\.1\.1[[:space:]]" /etc/hosts; then
-  sudo sed -i -E "s/^127\.0\.1\.1[[:space:]].*/127.0.1.1\tjonos-beatbox/" /etc/hosts
-else
+# Preserve existing aliases and comments instead of rewriting the entire hosts line.
+if ! getent hosts jonos-beatbox >/dev/null; then
   printf "\n127.0.1.1\tjonos-beatbox\n" | sudo tee -a /etc/hosts >/dev/null
 fi
 if ((AUTO)); then
