@@ -27,7 +27,7 @@ Updated 7 December 2026. Target: Lenovo C260 all-in-one with mechanical HDD, Lin
 17. [ ] Test fresh install, reinstall, upgrade, rollback and failure recovery on a disposable Mint VM before hardware deployment.
 18. [ ] Create a recovery USB/checklist and offline installer bundle; never write a disk automatically.
 19. [ ] Run the existing installer preflight on real Linux, including shell syntax, embedded Python, SVG and permissions.
-20. [ ] Create an end-to-end first-boot acceptance report template with dates, versions, evidence and pass/fail/blocked fields.
+20. [x] Create an end-to-end first-boot acceptance report template with dates, versions, evidence and pass/fail/blocked fields. — **done 2026-12-07 (deepseek).** [`ACCEPTANCE-REPORT.md`](ACCEPTANCE-REPORT.md): 12 sections covering report metadata, hardware identity, storage health, memory/space, installation and boot, peripherals, thermals, accounts/recovery, app acceptance, performance, a PASS/FAIL/BLOCKED verdict, and a pre-publication redaction checklist. Every row names the command that produces its evidence; untestable rows must be marked BLOCKED rather than left blank.
 
 ## P0 — Offline launch and reliability
 
