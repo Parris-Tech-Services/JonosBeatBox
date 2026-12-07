@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "revision": 1,
+  "revision": 2,
   "updated_at": "2026-12-07T11:26:02Z",
   "claims": [],
   "reservations": [
@@ -25,6 +25,13 @@
       "expires_at": null
     }
   ],
-  "completed": {},
+  "completed": {
+    "1": {
+      "owner": "deepseek",
+      "evidence": "Existing backlog marks task 1 done and reports 16/16 disk-identification fixture tests. Imported as contributor-reported, not independently verified; physical disk checks remain pending.",
+      "at": "2026-12-07T11:26:02Z",
+      "verification": "contributor-reported"
+    }
+  },
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor."
 }
