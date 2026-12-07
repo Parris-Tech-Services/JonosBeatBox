@@ -26,18 +26,6 @@
       ]
     },
     {
-      "claimed_at": "2026-12-07T12:11:12Z",
-      "expires_at": "2026-12-07T12:31:12Z",
-      "lease_id": "3ee419c0-b8d6-442e-8a3b-07d91daacc48",
-      "owner": "deepseek",
-      "resources": [
-        "file:tools/claim.py"
-      ],
-      "tasks": [
-        95
-      ]
-    },
-    {
       "claimed_at": "2026-12-07T12:11:20Z",
       "expires_at": "2026-12-07T12:56:20Z",
       "lease_id": "19cda730-06e7-4afa-8ef1-828f3a1d3ddc",
@@ -140,7 +128,7 @@
       ]
     }
   ],
-  "revision": 35,
+  "revision": 36,
   "schema": 1,
-  "updated_at": "2026-12-07T12:11:20Z"
+  "updated_at": "2026-12-07T12:11:29Z"
 }
