@@ -206,6 +206,20 @@ Appended after a line-by-line review of `index.html`, `setup-linux.sh` and `veri
 - One-command setup: [install.sh](../install.sh), pinned payload revision `72d13d9`. Review the README before first installation.
 - All other checklist entries remain open; no hardware-dependent tasks are marked passed.
 
+## Added from comparable-app research (deepseek, 2026-12-07)
+
+Derived from actually reading comparable software, not from category labels. Sources and evidence:
+[COMPARABLE-APPS.md](COMPARABLE-APPS.md). Existing IDs unchanged; numbering continues.
+
+156. [ ] [P0] **Cut the audio analysis hop to ≤ 12 ms and decouple it from rendering.** aubio's `onset`/`tempo` classes default to `hop_size=512` — 11.6 ms at 44.1 kHz — whereas we analyse only once per rendered frame (32–40 ms in `index.html`), so hit timing is frame-quantised and a transient can fall between two samples. This is the root cause behind several separate symptoms. (evidence: aubio docs; extends task 56)
+157. [ ] [P1] **Make the onset detection method selectable, defaulting to spectral flux.** aubio exposes several onset methods through `specdesc`; ours is a single hand-tuned RMS-derivative. Exposing a choice lets us A/B it against real drumming instead of arguing from theory. (aubio; extends 68)
+158. [ ] [P1] **Show and score against an estimated tempo.** aubio provides beat tracking (`aubio.tempo`); we score against a slider the player never touches. Detect the tempo they are actually playing at, display it, and use it for scoring. (aubio; extends 23 and 88)
+159. [ ] [P2] **Evaluate Butterchurn as an optional second visual engine.** Its `createVisualizer(audioContext, canvas, {width,height})` + `connectAudio(audioNode)` API is the same shape as our input path, so it can be tried without restructuring the app. Gate inclusion on measured GPU cost on Bay Trail. (Butterchurn; extends 95)
+160. [ ] [P1] **Blend between visual modes instead of cutting.** Butterchurn's `loadPreset(preset, blendSeconds)` cross-fades over a duration; our mode switch is a hard cut, which is jarring on a drum-driven display. Applies to manual changes and idle auto-cycling. (Butterchurn; extends 78)
+161. [ ] [P2] **Trial a curated preset pack** (`butterchurn-presets`) as an optional mode, chosen for frame cost on the C260 before adoption. (Butterchurn; extends 95)
+162. [ ] [P1] **Record analysis parameters in diagnostics** — hop, fft size, method, sample rate — so any measurement taken on the C260 can be reproduced later. (extends 65)
+163. [ ] [P1] **Add a click-track calibration test** asserting that detected onsets land within ±12 ms across the whole capture path, using a synthetic reference signal rather than a live microphone. (extends 84 and 117)
+
 ## Release gate
 
 A gift-ready release requires all P0 tasks and the core P1 real-device acceptance checks, not every optional feature. Record exceptions, actual results and unresolved issues. Do not delay the working gift for P2 additions. Keep a stable working release before adding experimental features.
