@@ -35,7 +35,12 @@ say() { printf '\n\033[1;36m==> %s\033[0m\n' "$*"; }
 die() { printf '\n\033[1;31mERROR: %s\033[0m\n' "$*" >&2; exit 1; }
 
 WORK=""
-cleanup() { [ -n "$WORK" ] && rm -rf -- "$WORK"; }
+# An EXIT trap inherits this function's return status, so it must always
+# return 0 -- otherwise a successful run that skips the temp dir would exit 1.
+cleanup() {
+  if [ -n "$WORK" ] && [ -d "$WORK" ]; then rm -rf -- "$WORK"; fi
+  return 0
+}
 trap cleanup EXIT
 
 # --- locate the bundle -------------------------------------------------------
