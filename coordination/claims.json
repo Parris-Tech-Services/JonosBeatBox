@@ -1,11 +1,32 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "lease_id": "c2eecf09-14cd-4d34-a2c1-0eb3616f01dd",
+      "owner": "chatgpt",
+      "tasks": [
+        12
+      ],
+      "resources": [
+        "installer:setup",
+        "installer:bootstrap",
+        "tests:shared",
+        "docs:readme"
+      ],
+      "claimed_at": "2026-12-07T11:57:00Z",
+      "expires_at": "2026-12-07T12:42:00Z"
+    }
+  ],
   "completed": {
     "1": {
       "at": "2026-12-07T11:26:02Z",
       "evidence": "Existing backlog marks task 1 done and reports 16/16 disk-identification fixture tests. Imported as contributor-reported, not independently verified; physical disk checks remain pending.",
       "owner": "deepseek",
       "verification": "contributor-reported"
+    },
+    "4": {
+      "at": "2026-12-07T11:38:05Z",
+      "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate.",
+      "owner": "chatgpt"
     },
     "11": {
       "at": "2026-12-07T11:50:45Z",
@@ -31,11 +52,6 @@
       "at": "2026-12-07T11:52:01Z",
       "evidence": "commit af1710d ticks both tasks in docs/MASTER-BACKLOG.md with evidence. Task 18 implemented in fd42bcb: make-offline-bundle.sh + install-offline.sh + docs/RECOVERY.md, tests/test-offline-bundle.sh 18/18 (incl. tamper refusal and no-disk-tools checks). Task 34 implemented in a7bfc96: update-offline.sh + docs/UPDATES.md + tests/test-update-offline.sh 18/18 (backup/rollback cycle, dry-run safety, tamper refusal); that suite also found and fixed --verify-only always exiting 1. Caveat recorded in the backlog: neither has run on the C260 yet, and the physical recovery stick is a manual handover step.",
       "owner": "deepseek"
-    },
-    "4": {
-      "at": "2026-12-07T11:38:05Z",
-      "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate.",
-      "owner": "chatgpt"
     }
   },
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
@@ -61,7 +77,7 @@
       ]
     }
   ],
-  "revision": 20,
+  "revision": 21,
   "schema": 1,
-  "updated_at": "2026-12-07T11:57:07Z"
+  "updated_at": "2026-12-07T11:57:00Z"
 }
