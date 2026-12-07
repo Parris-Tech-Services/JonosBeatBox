@@ -4,11 +4,13 @@ set -euo pipefail
 ROOT=/opt/jonos-beatbox
 TARGET=jono
 AUTO=0
+WALLPAPER=""
 SOURCE_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
-usage() { echo "Usage: bash setup-linux.sh [--autologin] [--source DIRECTORY]"; }
+usage() { echo "Usage: bash setup-linux.sh [--autologin] [--source DIRECTORY] [--wallpaper PNG_OR_JPEG]"; }
 while (($#)); do
   case "$1" in
     --autologin) AUTO=1; shift ;;
+    --wallpaper) WALLPAPER="$(realpath "$2")"; shift 2 ;;
     --source) SOURCE_DIR="$(realpath "$2")"; shift 2 ;;
     --help|-h) usage; exit 0 ;;
     *) usage >&2; exit 2 ;;
@@ -18,6 +20,11 @@ done
 [[ -r "$SOURCE_DIR/index.html" ]] || { echo "Download the complete repository first."; exit 1; }
 command -v sudo >/dev/null
 sudo -v
+if ((AUTO)) && [[ ! -d /etc/lightdm ]]; then echo "LightDM not found; omit --autologin."; exit 1; fi
+if [[ -n "$WALLPAPER" ]]; then
+  [[ -r "$WALLPAPER" ]] || { echo "Wallpaper is not readable"; exit 1; }
+  case "${WALLPAPER,,}" in *.png|*.jpg|*.jpeg) ;; *) echo "Wallpaper must be PNG or JPEG"; exit 1;; esac
+fi
 if id "$TARGET" >/dev/null 2>&1; then
   if id -nG "$TARGET" | tr ' ' '\n' | grep -Eq '^(sudo|adm|root)$'; then
     echo "Existing jono account has administrative privileges; refusing to modify it." >&2; exit 1
@@ -73,7 +80,7 @@ def main():
     cmd = ["firefox", "--no-remote", "--profile", str(profile)]
     if "--windowed" not in sys.argv:
         cmd += ["--kiosk"]
-    cmd += ["http://127.0.0.1:8765/"]
+    cmd += ["http://127.0.0.1:8765/?lite=1"]
     try:
         return subprocess.call(cmd)
     finally:
@@ -86,12 +93,14 @@ cat > "$tmp/desktop-session.sh" <<'SH'
 #!/usr/bin/env bash
 set -u
 # First login can occur before xfdesktop has created its per-monitor properties.
+wall=/opt/jonos-beatbox/wallpaper.svg
+if [[ -L /opt/jonos-beatbox/custom-wallpaper ]]; then wall="$(readlink -f /opt/jonos-beatbox/custom-wallpaper)"; fi
 if command -v xfconf-query >/dev/null; then
   for attempt in $(seq 1 15); do
     mapfile -t keys < <(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep '/last-image$' || true)
     if ((${#keys[@]})); then
       for key in "${keys[@]}"; do
-        xfconf-query -c xfce4-desktop -p "$key" -s /opt/jonos-beatbox/wallpaper.svg || true
+        xfconf-query -c xfce4-desktop -p "$key" -s "$wall" || true
         style="${key%/last-image}/image-style"
         xfconf-query -c xfce4-desktop -p "$style" -s 5 || true
       done
@@ -115,6 +124,11 @@ cat > "$tmp/wallpaper.svg" <<'SVG'
 SVG
 # Original lightweight fallback artwork; replace locally with the personalised artwork if desired.
 sudo install -m 0644 "$tmp/wallpaper.svg" "$ROOT/wallpaper.svg"
+if [[ -n "$WALLPAPER" ]]; then
+  case "${WALLPAPER,,}" in *.png) extension=png;; *) extension=jpg;; esac
+  sudo install -m 0644 "$WALLPAPER" "$ROOT/wallpaper.$extension"
+  sudo ln -sfn "wallpaper.$extension" "$ROOT/custom-wallpaper"
+fi
 sudo install -m 0755 "$tmp/launch.py" "$tmp/desktop-session.sh" "$ROOT/"
 cat > "$tmp/beatbox.desktop" <<'DESKTOP'
 [Desktop Entry]
@@ -137,8 +151,13 @@ DESKTOP
 sudo install -d -m 0755 /usr/local/share/applications
 sudo install -m 0644 "$tmp/beatbox.desktop" /usr/local/share/applications/jonos-beatbox.desktop
 sudo -u "$TARGET" mkdir -p /home/jono/.config/autostart /home/jono/Desktop
-sudo install -o "$TARGET" -g "$(id -gn "$TARGET")" -m 0644 "$tmp/autostart.desktop" /home/jono/.config/autostart/jonos-beatbox.desktop
-sudo install -o "$TARGET" -g "$(id -gn "$TARGET")" -m 0755 "$tmp/beatbox.desktop" /home/jono/Desktop/jonos-beatbox.desktop
+sudo install -m 0644 "$tmp/autostart.desktop" "$ROOT/autostart.desktop"
+sudo -u "$TARGET" install -m 0644 "$ROOT/autostart.desktop" /home/jono/.config/autostart/jonos-beatbox.desktop
+sudo -u "$TARGET" install -m 0755 /usr/local/share/applications/jonos-beatbox.desktop /home/jono/Desktop/jonos-beatbox.desktop
+sudo install -d -m 0755 /var/lib/jonos-beatbox
+if [[ ! -f /var/lib/jonos-beatbox/original-hostname ]]; then
+  hostnamectl --static | sudo tee /var/lib/jonos-beatbox/original-hostname >/dev/null
+fi
 sudo hostnamectl set-hostname jonos-beatbox
 if ((AUTO)); then
   [[ -d /etc/lightdm ]] || { echo "LightDM not found; auto-login not configured."; exit 1; }
@@ -149,5 +168,6 @@ fi
 echo "Installed. Log out and choose Jono, or reboot if --autologin was selected."
 echo "Start microphone once in Firefox and allow access to 127.0.0.1 only."
 echo "Alt+F4 closes BeatBox; log out to return to your administrator."
+echo "If Firefox fails, use the desktop shortcut or run python3 /opt/jonos-beatbox/launch.py --windowed in Jono’s terminal."
 echo "To disable auto-start, remove /home/jono/.config/autostart/jonos-beatbox.desktop as admin."
 echo "To disable auto-login, remove /etc/lightdm/lightdm.conf.d/90-jonos-beatbox.conf as admin."
