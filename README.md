@@ -108,3 +108,8 @@ This bootstrap and the hardened setup have been committed, but have not been run
 ## Multi-agent coordination
 
 Before doing any backlog work, ChatGPT and DeepSeek must follow [AGENTS.md](AGENTS.md) and read the [live task claim registry](coordination/claims.json). Agents with GitHub CLI access can run `python3 tools/claim.py status` and claim task IDs and shared resources before editing. No overlapping work, stale writes or automatic physical-disk takeover. This is a cooperative protocol, not enforced GitHub permissions.
+
+
+### Preview setup without changes
+
+Run `bash ~/bb.sh --dry-run` if using the short launcher, or `bash ~/beatbox.sh --dry-run` after downloading the repository bootstrap. The preview downloads and checks temporary payload files, runs read-only compatibility and inventory probes, and lists account, application, desktop, wallpaper, hostname, package and autologin changes. It exits before sudo, account creation or persistent settings changes. The `--manual-login` option leaves existing autologin configuration untouched; it does not disable an already configured autologin. The `--wallpaper /absolute/path/image.png` option validates a readable PNG/JPEG path. Regression tests: `bash tests/test-dry-run.sh` (13 cases; isolates the pre-privilege execution path with a fixture preflight and mutation-boundary trap). Real Mint/C260 installation still requires acceptance testing.
