@@ -1,21 +1,6 @@
 {
   "claims": [
     {
-      "claimed_at": "2026-12-07T11:45:30Z",
-      "expires_at": "2026-12-07T12:34:00Z",
-      "lease_id": "afa544a6-27b2-485b-9db3-de22926a4e3b",
-      "owner": "deepseek",
-      "resources": [
-        "file:docs/RECOVERY.md",
-        "file:install-offline.sh",
-        "file:tests/test-offline-bundle.sh",
-        "file:tools/make-offline-bundle.sh"
-      ],
-      "tasks": [
-        18
-      ]
-    },
-    {
       "claimed_at": "2026-12-07T11:49:45Z",
       "expires_at": "2026-12-07T12:34:45Z",
       "lease_id": "1d09f157-4cbb-4145-9cce-48d98aa14f3b",
@@ -37,20 +22,20 @@
       "owner": "deepseek",
       "verification": "contributor-reported"
     },
-    "4": {
-      "at": "2026-12-07T11:38:05Z",
-      "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate.",
-      "owner": "chatgpt"
-    },
     "11": {
-      "owner": "chatgpt",
       "at": "2026-12-07T11:50:45Z",
-      "evidence": "12a82e1: compatibility gate; ae235b0: 12/12 unprivileged Debian fixture tests passed; 6841527 and bbd71b0 integrate checks before sudo; 967f4af: pinned bootstrap; df09597: backlog. Exact local test and preflight blobs verified; five payload SHAs verified. Physical Mint acceptance remains separate."
+      "evidence": "12a82e1: compatibility gate; ae235b0: 12/12 unprivileged Debian fixture tests passed; 6841527 and bbd71b0 integrate checks before sudo; 967f4af: pinned bootstrap; df09597: backlog. Exact local test and preflight blobs verified; five payload SHAs verified. Physical Mint acceptance remains separate.",
+      "owner": "chatgpt"
     },
     "20": {
       "at": "2026-12-07T11:34:02Z",
       "evidence": "commit 77e1b56 (docs/ACCEPTANCE-REPORT.md + task 20 ticked in MASTER-BACKLOG.md); 12 sections, 41 explicit PASS/FAIL rows, redaction checklist; every row names its evidence command. Doc-only task: no runtime test applicable. Preflight still green on this machine: bash verify-linux.sh -> 5x PASS.",
       "owner": "deepseek"
+    },
+    "4": {
+      "at": "2026-12-07T11:38:05Z",
+      "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate.",
+      "owner": "chatgpt"
     }
   },
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
@@ -76,7 +61,7 @@
       ]
     }
   ],
-  "revision": 14,
+  "revision": 15,
   "schema": 1,
-  "updated_at": "2026-12-07T11:50:45Z"
+  "updated_at": "2026-12-07T11:51:30Z"
 }
