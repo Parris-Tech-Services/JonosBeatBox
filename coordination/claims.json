@@ -31,19 +31,6 @@
       "tasks": [
         18
       ]
-    },
-    {
-      "claimed_at": "2026-12-07T11:47:49Z",
-      "expires_at": "2026-12-07T12:32:49Z",
-      "lease_id": "93e06673-1f47-4836-8ccc-8cf57a44fd64",
-      "owner": "deepseek",
-      "resources": [
-        "file:tests/test-uninstall-coverage.sh",
-        "file:uninstall-linux.sh"
-      ],
-      "tasks": [
-        16
-      ]
     }
   ],
   "completed": {
@@ -87,7 +74,7 @@
       ]
     }
   ],
-  "revision": 11,
+  "revision": 12,
   "schema": 1,
-  "updated_at": "2026-12-07T11:49:00Z"
+  "updated_at": "2026-12-07T11:49:08Z"
 }
