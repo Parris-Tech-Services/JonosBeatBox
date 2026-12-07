@@ -46,7 +46,6 @@ cat > "$tmp/launch.py" <<'PY'
 #!/usr/bin/env python3
 import functools
 import http.server
-import os
 import pathlib
 import subprocess
 import sys
@@ -108,6 +107,9 @@ if command -v xfconf-query >/dev/null; then
     fi
     sleep 1
   done
+  if [[ -d /usr/share/themes/Mint-Y-Dark ]]; then
+    xfconf-query -c xsettings -p /Net/ThemeName -n -t string -s Mint-Y-Dark 2>/dev/null || xfconf-query -c xsettings -p /Net/ThemeName -s Mint-Y-Dark || true
+  fi
   xfconf-query -c xfwm4 -p /general/use_compositing -n -t bool -s false 2>/dev/null || xfconf-query -c xfwm4 -p /general/use_compositing -s false || true
 fi
 exec python3 /opt/jonos-beatbox/launch.py
@@ -158,13 +160,24 @@ sudo install -d -m 0755 /var/lib/jonos-beatbox
 if [[ ! -f /var/lib/jonos-beatbox/original-hostname ]]; then
   hostnamectl --static | sudo tee /var/lib/jonos-beatbox/original-hostname >/dev/null
 fi
+if [[ ! -f /var/lib/jonos-beatbox/original-hosts ]]; then
+  sudo cp -a /etc/hosts /var/lib/jonos-beatbox/original-hosts
+fi
 sudo hostnamectl set-hostname jonos-beatbox
+if grep -qE "^127\.0\.1\.1[[:space:]]" /etc/hosts; then
+  sudo sed -i -E "s/^127\.0\.1\.1[[:space:]].*/127.0.1.1\tjonos-beatbox/" /etc/hosts
+else
+  printf "\n127.0.1.1\tjonos-beatbox\n" | sudo tee -a /etc/hosts >/dev/null
+fi
 if ((AUTO)); then
   [[ -d /etc/lightdm ]] || { echo "LightDM not found; auto-login not configured."; exit 1; }
   sudo install -d -m 0755 /etc/lightdm/lightdm.conf.d
   printf '[Seat:*]\nautologin-user=jono\nautologin-user-timeout=0\n' > "$tmp/lightdm.conf"
   sudo install -m 0644 "$tmp/lightdm.conf" /etc/lightdm/lightdm.conf.d/90-jonos-beatbox.conf
 fi
+echo "Drive and memory overview (read-only):"
+lsblk -o NAME,SIZE,ROTA,TYPE,MODEL || true
+free -h || true
 echo "Installed. Log out and choose Jono, or reboot if --autologin was selected."
 echo "Start microphone once in Firefox and allow access to 127.0.0.1 only."
 echo "Alt+F4 closes BeatBox; log out to return to your administrator."
