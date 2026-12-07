@@ -13,6 +13,21 @@
       "tasks": [
         17
       ]
+    },
+    {
+      "lease_id": "f07e58c9-40fb-4d3c-b990-4c351a996788",
+      "owner": "chatgpt",
+      "tasks": [
+        67,
+        69
+      ],
+      "resources": [
+        "app:index",
+        "installer:bootstrap",
+        "file:tests/test-audio-calibration.js"
+      ],
+      "claimed_at": "2026-12-07T12:01:43Z",
+      "expires_at": "2026-12-07T12:46:43Z"
     }
   ],
   "completed": {
@@ -81,7 +96,7 @@
       ]
     }
   ],
-  "revision": 23,
+  "revision": 24,
   "schema": 1,
-  "updated_at": "2026-12-07T12:01:19.700Z"
+  "updated_at": "2026-12-07T12:01:43Z"
 }
