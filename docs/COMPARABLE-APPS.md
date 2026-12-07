@@ -46,6 +46,40 @@ Two concrete consequences:
    never hand-write. The open question is purely cost on Bay Trail — which must be measured, not
    assumed.
 
+## Second sweep — verified sources
+
+| Project | What it is | What applies to us |
+| --- | --- | --- |
+| [Tone.js](https://github.com/Tonejs/Tone.js) | Web Audio framework with DAW-style features | A **global transport for synchronising and scheduling events** — the correct mechanism for a metronome and beat grid |
+| [hydra](https://github.com/hydra-synth/hydra) | WebGL live-coding visuals, modular-synth inspired | Multiple **framebuffers** for mixing/compositing cheap visual richness; explicitly **Chrome/Chromium with WebGL only** — a warning about GPU assumptions |
+| [p5.sound](https://github.com/processing/p5.js-sound) | Processing's Web Audio addon | **Archived and deprecated in December 2023** — a caution, not an adoption |
+
+### Tone.js — timing belongs on the audio clock, not the frame clock
+
+Tone.js advertises "a global transport for synchronizing and scheduling events" as a core
+feature. That is the industry answer to a problem we currently have: the metronome and the
+scoring use `performance.now()` inside `requestAnimationFrame`, so every beat carries frame
+jitter (32–40 ms in our own render loop) and drifts further under GC pauses.
+
+Audio events must be **scheduled ahead of time on the audio clock**, not fired from the render
+loop. This matters most for the rhythm game: the child hears a click and is scored against a
+timestamp derived from a different clock than the one that produced the sound.
+
+### hydra — cheap richness, and an honest warning
+
+hydra composes visuals from multiple framebuffers with chained transforms, producing rich
+feedback effects for little code. Worth evaluating as an optional mode.
+
+The more useful signal is its limitation: it "only works on Chrome or Chromium, on machines with
+WebGL". Bay Trail is a 2013-era GPU. Any WebGL-dependent design needs a **detected fallback**, not
+an assumption.
+
+### p5.sound — the cautionary one
+
+The repository announces that it was sunsetted, archived and deprecated in December 2023, with a
+new version built elsewhere. Adopting it would tie a Christmas gift to an abandoned library. The
+transferable lesson is a rule: prefer small, vendored, auditable code over heavy dependencies.
+
 ## General knowledge (not verified in this review — treat as hypotheses)
 
 These are patterns common to rhythm-training and music-toy apps. I have **not** fetched or
@@ -74,6 +108,18 @@ here: it is the root cause behind several separate symptoms.
 | 161 | Curated preset pack as an optional visual mode |
 | 162 | Record analysis parameters in diagnostics |
 | 163 | Click-track calibration test asserting onsets within ±12 ms |
+
+From the second sweep:
+
+| Task | Priority | Item |
+| --- | --- | --- |
+| 164 | **P0** | Metronome and beat grid scheduled on the audio clock with lookahead (Tone.js) |
+| 165 | P1 | One clock shared by sound, scoring and visuals |
+| 166 | P1 | Fixed buffer/hop overlap-add analysis (1024/512) — implements 156 |
+| 167 | P1 | WebGL detection with a Canvas2D fallback (hydra's limitation applied to us) |
+| 168 | P2 | Evaluate framebuffer-feedback visuals |
+| 169 | P1 | Never depend on archived libraries (p5.sound) |
+| 170 | P1 | Zero-network runtime enforced by a test |
 
 ## What this does not claim
 

@@ -220,6 +220,20 @@ Derived from actually reading comparable software, not from category labels. Sou
 162. [ ] [P1] **Record analysis parameters in diagnostics** — hop, fft size, method, sample rate — so any measurement taken on the C260 can be reproduced later. (extends 65)
 163. [ ] [P1] **Add a click-track calibration test** asserting that detected onsets land within ±12 ms across the whole capture path, using a synthetic reference signal rather than a live microphone. (extends 84 and 117)
 
+## Added from the second comparables sweep (deepseek, 2026-12-07)
+
+From reading Tone.js, hydra and p5.sound. Sources: [COMPARABLE-APPS.md](COMPARABLE-APPS.md).
+Priorities here reflect the fact that timing accuracy is what makes the gift feel like an
+instrument rather than a toy.
+
+164. [ ] [P0] **Schedule the metronome and beat grid on the Web Audio clock with lookahead**, not from `requestAnimationFrame`. Tone.js's headline feature is a global transport for synchronising and scheduling events; our beats are fired from the render loop with `performance.now()`, so every click carries 32–40 ms of frame jitter and drifts under GC pauses. (Tone.js)
+165. [ ] [P1] **Use one clock for sound, scoring and visuals.** Today the child hears a beat scheduled by one clock and is scored against another, so "nice timing" can be wrong even when the playing is right. Assert in tests that audible and scored timestamps agree within tolerance. (Tone.js; extends 89)
+166. [ ] [P1] **Adopt fixed buffer/hop overlap-add analysis** (1024/512, the aubio default ratio) instead of reading the analyser once per frame, keeping latency low while raising timing resolution. (aubio; implements 156)
+167. [ ] [P1] **Detect WebGL availability and fall back to Canvas2D**, logging which renderer is active. hydra is explicit that it needs Chrome/Chromium with WebGL, and Bay Trail is a 2013-era GPU — any WebGL design needs a detected fallback rather than an assumption. (hydra; extends 59)
+168. [ ] [P2] **Evaluate framebuffer-feedback visuals** (hydra's compositing model) as an optional mode, chosen for frame cost before adoption. (hydra; extends 95)
+169. [ ] [P1] **Do not adopt archived or unmaintained libraries.** p5.sound was sunsetted, archived and deprecated in December 2023; a Christmas gift must not depend on an abandoned library. Vendor small auditable helpers instead. (p5.sound)
+170. [ ] [P1] **Enforce a zero-network runtime with a test**: no CDN, no web fonts, no external requests when the app runs, so offline operation cannot silently regress. (extends 28 and 110)
+
 ## Release gate
 
 A gift-ready release requires all P0 tasks and the core P1 real-device acceptance checks, not every optional feature. Record exceptions, actual results and unresolved issues. Do not delay the working gift for P2 additions. Keep a stable working release before adding experimental features.
