@@ -1,0 +1,32 @@
+# Agent coordination — mandatory before work
+
+Both ChatGPT and DeepSeek must read this file and the live `coordination/claims.json` on main before selecting tasks. The canonical task IDs are in `docs/MASTER-BACKLOG.md` (1–145). Do not work from a stale local copy. This is a cooperative lock protocol, not a GitHub-enforced access policy.
+
+## Claim before editing
+
+1. Read current registry and backlog; skip completed tasks and physical reservations.
+2. Pick a small batch, declare all shared resources/files you will touch. Claim using the CLI below or the GitHub contents API. A successful atomic write and readback of your lease are required **before** starting.
+3. Use the same resource labels for overlapping files: `app:index` for index.html; `installer:setup` for setup-linux.sh; `installer:bootstrap` for install.sh; `installer:verify` for verify-linux.sh; `hardware:diagnostics` for identify/diagnose scripts; `docs:backlog` for MASTER-BACKLOG.md; `docs:readme` for README.md; `tests:shared` for shared tests; `physical:c260`, `disk:mint-media`, `disk:c260-target` for actual machine/disk operations. Other files use `file:<repo-relative-path>`. Declare multiple resources as needed; never use aliases for named resources.
+4. Renew active leases before expiry (default 45 minutes). Re-read registry and check lease ownership and expiry immediately before every commit/push. If expired, missing or changed, stop, do not push.
+5. Finish only after verified tests and provide commit/test evidence. Release if partial or blocked, with evidence recorded in the backlog or handover note. Keep claims narrow and release promptly. If a task is only partially done, do not mark complete.
+6. Expired leases are not automatically stolen. Confirm the other agent stopped and use explicit reap with evidence; physical leases/reservations require explicit owner/user handover. Never treat a lease as permission to erase a disk.
+
+## CLI (authenticated GitHub CLI)
+
+```bash
+python3 tools/claim.py status
+python3 tools/claim.py claim 53 54 --owner deepseek --resource app:index --minutes 45
+python3 tools/claim.py renew LEASE_ID --owner deepseek
+python3 tools/claim.py finish LEASE_ID --owner deepseek --evidence "commit SHA; test output"
+python3 tools/claim.py release LEASE_ID --owner deepseek
+```
+
+Use `--owner chatgpt` for ChatGPT. Only claim IDs you actually intend to finish; split leases if tasks may complete independently. The initial physical reservation for DeepSeek is a coordination hold based on the user's report, not confirmation that DeepSeek acknowledged it. Do not remove it until explicit handover from the user or DeepSeek.
+
+## Connector-only agents
+
+Use GitHub fetch_file to read claims.json and obtain its blob SHA; perform the same conflict checks and update the JSON via update_file with that SHA on main. Increment revision for each mutation, set UTC updated_at, use a unique lease UUID, verify exact owner/task/resource/expiry after writing. A 409/422 or stale SHA means stop and refetch; never force overwrite. The registry is the single source of truth for claims. Completion evidence must also be reflected in the backlog when its separate resource is available; no simultaneous edits to the backlog. Never overwrite other contributors' changes.
+
+## Physical safety and security
+
+Do not commit passwords, tokens, private serial numbers, personal files or addresses. No destructive operation is authorised by a claim. Use the disk-identification procedure and separately confirmed device and user permission. No agent may impersonate another owner's lease or release it without explicit handover. This system only works if every contributor follows the protocol; direct pushes outside it are not prevented.
