@@ -37,3 +37,11 @@ Fallback: a micro:bit V2 kit with a homemade case and original sound-reactive pr
 Research and planning only. Hardware choice, purchases, wiring, firmware, physical testing and delivery are not verified. No deployment or paid services required.
 
 The repository is public; keep private family details, addresses, Wi-Fi credentials and gift messages out of source control.
+
+## Laptop edition — working software prototype
+
+The laptop route uses the existing display and microphone instead of purchasing LEDs. No packages or cloud services are required. Open [index.html](index.html) in a recent Chrome, Edge or Firefox browser; for a reliable microphone origin, serve the repository locally with Python 3: `python -m http.server 8765 --bind 127.0.0.1`, then open http://localhost:8765. On Windows, use `py -3` if `python` is not recognised. The file can also be opened directly; microphone permission support varies by browser. Download the repository once, then use it offline. Press Start microphone and grant permission; demo is available without a microphone. F or F11 for full screen, H to hide controls, Space to simulate a hit, 1–7 to switch modes.
+
+Seven modes: spectrum, LED matrix, bass pulse, waveform, rainbow, custom pattern, rhythm challenge. Adjustable sensitivity, brightness, palettes, custom colours, pattern geometry, tempo and hit counter. Settings are stored locally when browser storage is available. No audio recording, network transmission or playback. Frequency response and hit counts are approximate; loud drums need real-world calibration. Display only, not external physical LEDs.
+
+Validation: JavaScript syntax and 13 mocked DOM/canvas/microphone smoke checks passed on 7 December 2026. Real browser, actual laptop microphone, performance, enclosure and automatic startup are not yet verified. Use a supported browser/OS; preserve ventilation and check battery condition before repurposing hardware.
