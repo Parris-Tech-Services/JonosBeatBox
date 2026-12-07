@@ -1,0 +1,191 @@
+# Jono’s BeatBox — master improvement backlog
+
+Updated 7 December 2026. Target: Lenovo C260 all-in-one with mechanical HDD, Linux Mint Xfce, offline browser visualiser. Christmas gift acceptance target: 22 December 2026. This supersedes the laptop selection and prioritises the existing computer over buying electronics.
+
+**Status:** open work only. Existing installer, fallback SVG wallpaper, seven visual modes, local launcher and lite rendering are already committed; mocked rendering passed 14 cases, not real hardware acceptance. A separate agent is preparing Mint installation media; the reported write succeeded, but physical boot and OS installation are not yet verified. No disk writes are authorised by this backlog.
+
+**Priority:** P0 = install and reliability blockers; P1 = core gift improvements; P2 = optional/future work. Execute software tasks independently while hardware installation runs; hardware-dependent tests require the C260. Preserve the admin account, offline operation, privacy, safe brightness and zero unnecessary spend. Do not mark a task complete without evidence (commit/test output or physical verification); mark blocked tasks honestly. Stable IDs below must not be renumbered when completed.
+
+## P0 — Installation, hardware and recovery
+
+1. [ ] Document the distinction between the external Mint installation-media HDD and the Lenovo’s intended OS destination; verify both by model, serial and size before any destructive action.
+2. [ ] Confirm Mint ISO release, architecture, trusted checksum and successful image verification; record actual results rather than inferring bootability from a hybrid partition table.
+3. [ ] Record C260 CPU, RAM, firmware mode, disk model/capacity and graphics/audio/network chipsets using read-only commands.
+4. [ ] Create a first-boot hardware diagnostic script with redacted output and no automatic upload.
+5. [ ] Check SMART health, reallocated/pending sectors and self-test history on the destination HDD; flag replacement if unhealthy.
+6. [ ] Check usable RAM, swap and storage space; determine whether an inexpensive SATA SSD or RAM upgrade is actually necessary.
+7. [ ] Verify physical boot and installation on the Lenovo, including internal disk selection and removal of installation media.
+8. [ ] Test native screen resolution, brightness, speakers, headphone output, built-in microphone, keyboard, mouse, USB and networking.
+9. [ ] Check cooling, fan noise, vents and sustained temperatures; do not disable thermal protections.
+10. [ ] Confirm installation under a separate administrator account and retain working recovery access.
+11. [ ] Make setup preflight validate Mint/Xfce version, required tools, architecture, free space and current user.
+12. [ ] Add a non-mutating installer dry-run with a clear change summary and optional switches.
+13. [ ] Make installer reruns idempotent and handle interrupted runs, missing arguments and conflicting existing files.
+14. [ ] Add structured local installation logs without passwords, serial numbers or personal paths in public reports.
+15. [ ] Pin release downloads and publish SHA-256 checksums; avoid executing unreviewed network scripts as root.
+16. [ ] Implement explicit uninstall/rollback for managed files, desktop settings, hostname and autologin; retain user data.
+17. [ ] Test fresh install, reinstall, upgrade, rollback and failure recovery on a disposable Mint VM before hardware deployment.
+18. [ ] Create a recovery USB/checklist and offline installer bundle; never write a disk automatically.
+19. [ ] Run the existing installer preflight on real Linux, including shell syntax, embedded Python, SVG and permissions.
+20. [ ] Create an end-to-end first-boot acceptance report template with dates, versions, evidence and pass/fail/blocked fields.
+
+## P0 — Offline launch and reliability
+
+21. [ ] Replace or harden the temporary HTTP server with explicit loopback binding, restricted routes, safe headers and port-conflict handling.
+22. [ ] Ensure the launcher does not start duplicate instances; add a readable error dialog and windowed fallback.
+23. [ ] Add a bounded crash-restart supervisor with backoff and a deliberate exit path that does not restart the app.
+24. [ ] Test Firefox kiosk launch and first-run prompts using an isolated profile; retain normal Firefox for the administrator.
+25. [ ] Implement a clear first-run microphone permission and calibration wizard; never globally grant microphone access.
+26. [ ] Test remembered permission and recovery after denial, revocation, device changes and reboot.
+27. [ ] Add a no-microphone mode with helpful troubleshooting and simulated demo.
+28. [ ] Verify fully offline operation including fonts, icons, visual modes, help and saved preferences.
+29. [ ] Provide a visible Exit to desktop / reopen BeatBox action; preserve keyboard shortcuts and admin recovery.
+30. [ ] Configure Jono-only display sleep and screensaver behaviour while practising; restore normal idle behaviour when closed.
+31. [ ] Verify LightDM autologin and logout-to-admin recovery, including existing configuration conflicts.
+32. [ ] Add local versioned settings backup/export/import and reset-to-defaults.
+33. [ ] Handle power loss and unexpected shutdown without losing preferences; test atomic storage and corrupt settings fallback.
+34. [ ] Add an offline update and rollback package with release notes and explicit administrator approval.
+35. [ ] Make browser/OS security updates remain enabled and schedule heavy updates away from practice.
+
+## P1 — Personalised Linux desktop and visual identity
+
+36. [ ] Prepare a consistent cyan/purple drum-themed design system (colours, typography, icons and spacing).
+37. [ ] Support the already-requested personalised wallpaper as a local PNG/JPEG without publishing private artwork.
+38. [ ] Generate lightweight wallpaper variants for the actual C260 resolution and fallback aspect ratios.
+39. [ ] Apply and verify Xfce wallpaper across monitors/workspaces, including first login.
+40. [ ] Create a dedicated application icon in SVG and PNG sizes, not just a wallpaper thumbnail.
+41. [ ] Create matching dark GTK/Xfce theme, window borders, accent colours and cursor settings where supported.
+42. [ ] Configure a clean, minimal panel with BeatBox, sound settings, power, clock and help shortcuts.
+43. [ ] Add a personalised welcome screen with a short first-use guide and configurable local greeting.
+44. [ ] Design a branded LightDM greeter background; test legibility and preserve login access.
+45. [ ] Design an optional Plymouth boot/shutdown theme; test in VM and back up defaults before touching initramfs.
+46. [ ] Provide a safe default boot theme fallback and documented restoration steps.
+47. [ ] Add a tasteful lock screen background and verify account switching.
+48. [ ] Offer a branded desktop splash/loading screen while the HDD and browser start.
+49. [ ] Create a consistent About screen including version, offline status and credits.
+50. [ ] Add a custom shutdown/restart menu or shortcut without granting unrestricted sudo.
+51. [ ] Create a clean desktop layout with no unnecessary icons or distracting startup apps.
+52. [ ] Add a local help centre and matching printable quick-start sheet.
+
+## P1 — C260 performance and resource optimisation
+
+53. [ ] Benchmark cold boot, login-to-app time, CPU, RAM, disk I/O, rendering frame time and temperatures before changes.
+54. [ ] Make lite mode selectable in the interface instead of only via URL; persist the choice.
+55. [ ] Implement adaptive resolution and 15/20/25/30 FPS presets based on measured frame time.
+56. [ ] Separate audio sampling and beat detection cadence from visual drawing cadence to retain responsiveness at low FPS.
+57. [ ] Reduce idle CPU by pausing or throttling rendering when hidden, minimised or microphone inactive.
+58. [ ] Profile all visual modes and remove unnecessary allocations, repeated DOM writes and redundant canvas redraws.
+59. [ ] Test software rendering versus hardware acceleration; do not force GPU settings without evidence.
+60. [ ] Optimise local assets, avoid heavyweight frameworks, external fonts and unnecessary browser tabs.
+61. [ ] Evaluate ZRAM on actual RAM and workload; make optional and reversible, avoid disabling disk swap blindly.
+62. [ ] Check startup services and background disk activity; disable only clearly unnecessary user-level items after measurement.
+63. [ ] Measure HDD read latency and boot bottlenecks; avoid unsafe cache or filesystem tuning.
+64. [ ] Test 30-minute and multi-hour soak performance, memory growth, disk writes and thermal throttling.
+65. [ ] Create a lightweight local performance diagnostics panel with FPS, audio level, memory/CPU if available and actionable warnings.
+
+## P1 — Sound analysis, calibration and visual effects
+
+66. [ ] Add a microphone device selector with default-device fallback and clear input status.
+67. [ ] Build a quiet-room noise floor calibration and a loud-drum clipping test with guidance on placement.
+68. [ ] Improve automatic threshold, transient detection, debounce and hysteresis against false hits and double counts.
+69. [ ] Show live RMS, peak, clipping indicator and input sensitivity meter.
+70. [ ] Improve bass/mid/treble bands using actual sample rate and FFT bin frequencies.
+71. [ ] Add configurable attack/release smoothing, peak hold and decay.
+72. [ ] Distinguish approximate low/mid/high percussion energy without promising individual drum identification.
+73. [ ] Add microphone disconnect/reconnect detection and user-visible recovery instructions.
+74. [ ] Add explicit mute/pause with microphone tracks released and a persistent live-input indicator.
+75. [ ] Create frequency spectrogram and waterfall modes with lightweight options.
+76. [ ] Add circular spectrum, radial pulse, particle sparks, tunnel, starfield and bouncing equaliser effects.
+77. [ ] Add drum-themed virtual kit animation driven by broad frequency bands, labelled approximate.
+78. [ ] Add ambient idle effects, smooth transitions and optional automatic mode cycling.
+79. [ ] Add customisable palettes, presets, gradient controls and preset previews.
+80. [ ] Expand pixel-art matrix patterns, custom geometry and brightness presets.
+81. [ ] Add an easy preset editor with save, rename, duplicate, delete and local export.
+82. [ ] Add safe brightness limits and reduced-motion mode; avoid rapid full-screen flashes or aggressive strobes.
+83. [ ] Test visual contrast, dark-room readability and controls at native resolution.
+84. [ ] Add a deterministic audio simulation and synthetic transient fixtures for regression tests.
+85. [ ] Add support for optional USB microphones if onboard audio proves unsuitable, without requiring purchases.
+
+## P1/P2 — Drum practice, musical tools and creative play
+
+86. [ ] Add a configurable metronome with visual beat and optional quiet audio click.
+87. [ ] Support common time signatures, subdivisions, accent beats and count-in.
+88. [ ] Implement tap tempo with a stable rolling estimate and reset.
+89. [ ] Improve rhythm challenge timing accuracy, adjustable difficulty, calibration and latency compensation.
+90. [ ] Add practice patterns such as single strokes, doubles, paradiddles and simple grooves with original exercises.
+91. [ ] Build a step sequencer and drum pattern editor with original or licensed synthetic sounds; no copyrighted tracks bundled.
+92. [ ] Add a visual beat grid with adjustable tempo and guided practice.
+93. [ ] Add a call-and-response rhythm game and short progressive challenges.
+94. [ ] Add local free-play hit totals, estimated tempo and session duration; clearly label estimates.
+95. [ ] Add optional session history, personal bests and progress charts stored only on the device.
+96. [ ] Add a practice timer, interval breaks and volume/hearing-safety reminders without pretending to measure calibrated dB.
+97. [ ] Add MIDI input as an optional future feature, detecting connected devices without network access.
+98. [ ] Add keyboard/touch controls and configurable shortcut hints for practice and visual modes.
+99. [ ] Allow exporting/importing original rhythm patterns and creative presets as local JSON.
+100. [ ] Add an interactive tutorial and a simple developer mode explaining how effects and audio bands work.
+101. [ ] Add a celebration screen for completing a practice goal, without ads, streak pressure or online leaderboards.
+
+## P1 — UI, accessibility and privacy
+
+102. [ ] Redesign controls into a simple Play / Practice / Create / Settings / Help home screen.
+103. [ ] Add large labelled buttons, responsive layouts, clear focus states and keyboard navigation.
+104. [ ] Separate essential controls from advanced settings and use understandable labels.
+105. [ ] Add low-motion, high-contrast and colour-vision-friendly palettes.
+106. [ ] Make warnings and rhythm feedback readable without relying only on colour or sound.
+107. [ ] Add accessible control names, meaningful status announcements and test screen-reader navigation.
+108. [ ] Ensure fullscreen controls can always be restored and the app is not a keyboard trap.
+109. [ ] Make microphone state, offline status and data handling clear in plain language.
+110. [ ] Audit all app assets and requests for third-party dependencies, telemetry, ads and accidental network transmission.
+111. [ ] Keep personal names beyond the project nickname, photos, messages, Wi-Fi details, device serials and logs out of the public repo.
+112. [ ] Use least privilege for the Jono account, disable remote access by default, and avoid unnecessary browser extensions.
+113. [ ] Add a local data reset and a privacy explanation; do not record microphone audio by default.
+114. [ ] Review and test loopback server access from another LAN device; confirm it is not exposed.
+
+## P1 — Testing, quality assurance and release engineering
+
+115. [ ] Add automated shell lint/syntax tests for installer, preflight and recovery scripts.
+116. [ ] Add automated Python server tests for allowed routes, blocked paths, port conflict and shutdown.
+117. [ ] Add a reproducible unit test harness for audio math, hit detection, tempo and settings validation.
+118. [ ] Commit the existing mocked rendering tests and extend them to all modes and normal/lite settings.
+119. [ ] Add real Firefox and Chromium browser tests for controls, storage, fullscreen and simulated microphone input.
+120. [ ] Add screenshot-based UI regression checks for C260-native resolution and smaller screens.
+121. [ ] Test keyboard-only, reduced-motion and high-contrast flows.
+122. [ ] Test denied microphone, absent device, unplug/reconnect, browser crash, server crash and occupied port.
+123. [ ] Test offline install bundle, offline launch, reboot, power loss and recovery.
+124. [ ] Test installer in supported Mint Xfce VM with no admin permissions granted to Jono; test optional autologin separately.
+125. [ ] Use existing available runners or inexpensive local tests; avoid unnecessary paid CI compute or large retained artifacts.
+126. [ ] Add GitHub CI for static checks and browser tests, document runner prerequisites and distinguish skipped from passed.
+127. [ ] Add version tags, changelog, reproducible release packaging and artifact checksums.
+128. [ ] Document architecture, config locations, startup flow and how to contribute custom effects.
+129. [ ] Run a security/dependency/licence review before each release and keep release assets public-safe.
+130. [ ] Perform final real C260 acceptance: cold boot, all effects, real claps/drums, offline, sound, display, controls, restart and temperature.
+
+## P2 — Physical presentation, handover and future expansion
+
+131. [ ] Clean the C260 exterior, screen, keyboard and vents using safe methods; check cables and power supply.
+132. [ ] Plan stable placement near drums with ventilation, cable strain relief and no trip hazards.
+133. [ ] Make a removable BeatBox badge or case label; avoid covering vents or permanent modifications.
+134. [ ] Prepare a printed personalised gift card and quick-start guide with no private content committed.
+135. [ ] Prepare a simple parent/admin maintenance guide covering updates, backup, recovery and microphone troubleshooting.
+136. [ ] Create a portable offline backup with installer, release checksums, presets and instructions.
+137. [ ] Record actual spend and reuse existing parts where possible; no purchases without approval.
+138. [ ] Do a final supervised play test with real percussion and tune input placement/gain at handover.
+139. [ ] Prepare a Christmas-ready demo preset and attractive first-launch experience.
+140. [ ] Wrap and label accessories; leave enough time for contingency before 22 December.
+141. [ ] Explore optional external RGB strips or matrix via ESP32/WLED only after the screen-based gift is reliable.
+142. [ ] Design optional local lighting integration with correct electrical power, current limits, isolation and enclosure; no mains modifications.
+143. [ ] Investigate optional individual drum triggers only if requested, recognising cross-talk, wiring and calibration challenges.
+144. [ ] Consider a dedicated Linux remaster/custom ISO only after the normal Mint installer has been proven and if repeated deployment justifies it.
+145. [ ] Keep an ideas list for future creative coding, new effects and hardware modules without making them Christmas blockers.
+
+## Release gate
+
+A gift-ready release requires all P0 tasks and the core P1 real-device acceptance checks, not every optional feature. Record exceptions, actual results and unresolved issues. Do not delay the working gift for P2 additions. Keep a stable working release before adding experimental features.
+
+## Sources
+
+- [Current implementation and limits](../README.md)
+- [Linux installer](../setup-linux.sh) and [preflight](../verify-linux.sh)
+- [Browser application](../index.html)
+- [Original build plan](BUILD-PLAN.md)
+- [Hardware research](HARDWARE-RESEARCH.md)
