@@ -24,19 +24,6 @@
       "tasks": [
         91
       ]
-    },
-    {
-      "claimed_at": "2026-12-07T12:12:16Z",
-      "expires_at": "2026-12-07T12:42:16Z",
-      "lease_id": "a16ff1ca-9aa8-4526-a88c-f242c1e494d5",
-      "owner": "deepseek",
-      "resources": [
-        "docs:backlog"
-      ],
-      "tasks": [
-        154,
-        160
-      ]
     }
   ],
   "completed": {
@@ -60,6 +47,16 @@
       "at": "2026-12-07T12:01:19.700Z",
       "evidence": "169055b: expanded dry-run plan; 2645b68: test fixture; 4ac0a96: refreshed bootstrap; d1c0e9c: README. 13/13 Linux pre-privilege fixture cases passed (mock compatibility gate and mutation-boundary trap); pushed test blob and tested installer prefix verified; all five pinned payloads verified. Real Mint acceptance separate. MASTER-BACKLOG checkbox not edited because DeepSeek holds docs:backlog; registry is authoritative, reconcile checkbox when free.",
       "owner": "chatgpt"
+    },
+    "154": {
+      "at": "2026-12-07T12:12:33Z",
+      "evidence": "commit pushed this round. Task 154: allowFlash() rolling 1 s window, max 3 flashes; edge flash + combo milestones spend it, text celebrations do not, reduced motion spends none, particles continue. Task 160: mode change snapshots the previous frame and cross-fades out over 420 ms. Evidence: node tests/app-behaviour.test.mjs -> 38/38 (flash cap, particles survive budget exhaustion, reduced-motion spends zero, blend starts/activates/completes); bash verify-linux.sh passes. Both ticked in docs/MASTER-BACKLOG.md with the same evidence.",
+      "owner": "deepseek"
+    },
+    "160": {
+      "at": "2026-12-07T12:12:33Z",
+      "evidence": "commit pushed this round. Task 154: allowFlash() rolling 1 s window, max 3 flashes; edge flash + combo milestones spend it, text celebrations do not, reduced motion spends none, particles continue. Task 160: mode change snapshots the previous frame and cross-fades out over 420 ms. Evidence: node tests/app-behaviour.test.mjs -> 38/38 (flash cap, particles survive budget exhaustion, reduced-motion spends zero, blend starts/activates/completes); bash verify-linux.sh passes. Both ticked in docs/MASTER-BACKLOG.md with the same evidence.",
+      "owner": "deepseek"
     },
     "18": {
       "at": "2026-12-07T11:52:01Z",
@@ -127,7 +124,7 @@
       ]
     }
   ],
-  "revision": 38,
+  "revision": 39,
   "schema": 1,
-  "updated_at": "2026-12-07T12:12:16Z"
+  "updated_at": "2026-12-07T12:12:33Z"
 }
