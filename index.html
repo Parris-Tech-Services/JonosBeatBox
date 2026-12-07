@@ -20,12 +20,58 @@ for(const id of ids)$(id).addEventListener("input",settings);settings();
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const bands=Array(32).fill(0), peaks=Array(32).fill(0);
 let audio=null,stream=null,analyser=null,frequency=null,wave=null,source="idle",request=0,lastHit=-1000,hitCount=0,pulse=0,level=0,baseline=.025,lastLevel=0,lastFrame=0,lastDemoBeat=-1,epoch=performance.now(),score=0,attempts=0,lastScored=-1,lastFlash=0,notice="",noticeUntil=0;
 function status(s){$("status").textContent=s}
-function reset(){hitCount=score=attempts=0;lastScored=-1;lastHit=-1000;epoch=performance.now();$("count").textContent="Hits: 0";$("rhythm").textContent=""}
+// --- juice: combo, drum zones, particles, personal best ---------------------
+// Grounded in Swink's "Game Feel" (polish: particles, squash/stretch, screen
+// emphasis) and kept gentle: no fail states, no streak shaming, and every
+// effect is disabled by prefers-reduced-motion.
+const reduceMotion=(()=>{try{return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)}catch(e){return false}})();
+let combo=0,bestCombo=0,bestHits=0,lastZone="",zoneFlash=0,celebrate=0,celebrateText="",celebrateDur=1500;
+let sessionStart=0,goalHits=100,goalDone=false;
+const tempoGaps=[],kitPulse={kick:0,snare:0,hats:0};
+const parts=[];
+const ZONES={kick:{c:"#ff5d6c",n:"Kick"},snare:{c:"#ffd166",n:"Snare"},hats:{c:"#5de2ff",n:"Hats"}};
+function loadBest(){try{const b=JSON.parse(localStorage.getItem("beatbox-best-v1")||"{}");bestCombo=Number(b.combo)||0;bestHits=Number(b.hits)||0}catch(e){}}
+function saveBest(){try{localStorage.setItem("beatbox-best-v1",JSON.stringify({combo:bestCombo,hits:bestHits}))}catch(e){}}
+loadBest();
+// Approximate, from three broad band groups -- labelled as such in the UI.
+function zoneOf(){let lo=0,mid=0,hi=0;for(let i=0;i<32;i++){const v=bands[i]||0;if(i<6)lo+=v;else if(i<18)mid+=v;else hi+=v}const m=Math.max(lo,mid,hi);if(m<.06)return "";return m===lo?"kick":m===mid?"snare":"hats"}
+function spawnBurst(zone,strength){if(reduceMotion||!W||!H)return;const n=Math.round(6+strength*14),c=(ZONES[zone]||{}).c||"#9fd6ff",cx=W/2,cy=H*.72;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=1.2+Math.random()*3.4*(.5+strength);parts.push({x:cx+(Math.random()-.5)*W*.34,y:cy,vx:Math.cos(a)*s*2.1,vy:Math.sin(a)*s*2.1-2.2,c:c,r:1.4+Math.random()*3,life:480+Math.random()*380})}if(parts.length>360)parts.splice(0,parts.length-360)}
+function drawJuice(dt,now){
+  if(!W||!H)return;
+  for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx*dt/16.67;p.y+=p.vy*dt/16.67;p.vy+=.24*dt/16.67;p.life-=dt;if(p.life<=0){parts.splice(i,1);continue}ctx.globalAlpha=Math.max(0,Math.min(1,p.life/520));ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}
+  ctx.globalAlpha=1;
+  if(zoneFlash>.01){zoneFlash*=Math.pow(.90,dt/16.67);const z=ZONES[lastZone];if(z){ctx.strokeStyle=z.c;ctx.globalAlpha=zoneFlash*.5;ctx.lineWidth=8+zoneFlash*16;ctx.strokeRect(4,4,W-8,H-8);ctx.globalAlpha=1}}
+  if(celebrate&&now-celebrate<celebrateDur){const k=1-(now-celebrate)/celebrateDur;ctx.globalAlpha=Math.min(1,k*2);ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="bold "+Math.round(Math.min(W,H)*.08)+"px system-ui";ctx.fillText(celebrateText,W/2,H*.28);ctx.globalAlpha=1}
+}
+function kitEnergy(){let lo=0,mid=0,hi=0;for(let i=0;i<32;i++){const v=bands[i]||0;if(i<6)lo+=v;else if(i<18)mid+=v;else hi+=v}return [lo/6,mid/12,hi/14]}
+// A small drum kit that lights up for the band group that fired. Approximate
+// by design: one microphone cannot truly separate a kick from a floor tom.
+function drawKit(dt){
+  if(!W||!H||reduceMotion)return;
+  const e=kitEnergy(),base=Math.min(W,H)*.05,gap=base*2.6,cx=W/2,y=base*2.9;
+  [["kick",0],["snare",1],["hats",2]].forEach(function(pair,k){
+    const name=pair[0],idx=pair[1];
+    kitPulse[name]*=Math.pow(.92,dt/16.67);
+    const v=Math.max(clamp(e[idx]*2.2),kitPulse[name]),x=cx+(k-1)*gap,r=base*(.75+.5*v);
+    ctx.globalAlpha=.22+.78*v;ctx.fillStyle=ZONES[name].c;ctx.beginPath();
+    if(name==="kick")ctx.arc(x,y,r,0,Math.PI*2);
+    else if(name==="snare")ctx.rect(x-r*.85,y-r*.85,r*1.7,r*1.7);
+    else{ctx.moveTo(x,y-r);ctx.lineTo(x+r,y+r*.8);ctx.lineTo(x-r,y+r*.8);ctx.closePath()}
+    ctx.fill();ctx.globalAlpha=1;
+  });
+  ctx.fillStyle="rgba(170,190,225,.55)";ctx.textAlign="center";ctx.font=Math.max(10,Math.round(base*.42))+"px system-ui";
+  ctx.fillText("approx. drum detection",cx,y+base*2.9);
+}
+function estimatedBpm(){if(tempoGaps.length<3)return 0;const a=tempoGaps.slice().sort(function(x,y){return x-y}),m=a[Math.floor(a.length/2)];if(!m)return 0;return Math.round(clamp(60000/m,40,240))}
+function fmtTime(ms){const t=Math.max(0,Math.floor(ms/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")}
+
+
+function reset(){hitCount=score=attempts=0;combo=0;parts.length=0;lastScored=-1;lastHit=-1000;epoch=performance.now();$("count").textContent="Hits: 0";$("rhythm").textContent=""}
 function release(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;analyser=null;frequency=wave=null;if(audio)audio.close().catch(()=>{});audio=null}
 function stop(){request++;release();source="idle";$("mic").disabled=false;$("source").textContent="Ready";status("Stopped. Microphone released.");}
 async function startMic(){stop();const token=request;$("mic").disabled=true;status("Allow microphone access in your browser…");let candidate=null,ac=null;try{if(!navigator.mediaDevices?.getUserMedia)throw Error("Microphone needs a supported browser and a secure page (HTTPS or localhost).");const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("Web Audio is not supported.");ac=new AC();await ac.resume();candidate=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});if(token!==request){candidate.getTracks().forEach(t=>t.stop());await ac.close();return}audio=ac;stream=candidate;analyser=audio.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.5;audio.createMediaStreamSource(stream).connect(analyser);frequency=new Uint8Array(analyser.frequencyBinCount);wave=new Uint8Array(analyser.fftSize);source="mic";baseline=.025;lastLevel=0;$("source").textContent="LIVE MICROPHONE";status("Listening locally. Adjust sensitivity or move away from loud drums if clipping.");for(const t of stream.getAudioTracks())t.onended=()=>{if(stream===candidate){stop();status("Microphone disconnected. Restart or use Demo.")}}}catch(e){if(candidate)candidate.getTracks().forEach(t=>t.stop());if(ac&&ac.state!=="closed")ac.close().catch(()=>{});if(token===request){stop();status("Microphone unavailable: "+e.message+" Try Demo or launch via localhost.")}}finally{if(token===request)$("mic").disabled=false}}
 function demo(){stop();source="demo";lastDemoBeat=-1;epoch=performance.now();$("source").textContent="DEMO · simulated sound";status("Demo is simulated. No microphone is active.")}
-function hit(now,manual=false){if(now-lastHit<45)return;lastHit=now;hitCount++;pulse=1;$("count").textContent="Hits: "+hitCount;if($("mode").value==="rhythm"&& (source!=="demo"||manual)){const period=60000/Number($("tempo").value),beat=Math.round((now-epoch)/period),error=Math.abs(now-epoch-beat*period);if(beat!==lastScored){lastScored=beat;attempts++;if(error<=160){score++;notice="Nice timing!"}else notice="Keep practising";noticeUntil=now+500}}}
+function hit(now,manual=false){const gap=now-lastHit;if(gap<45)return;lastHit=now;combo=(gap<900&&hitCount>0)?combo+1:1;hitCount++;pulse=1;if(combo>bestCombo){bestCombo=combo;saveBest()}if(hitCount>bestHits){bestHits=hitCount;saveBest()}if(combo===10||combo===20||combo===30||combo===50||combo===100){celebrate=now;celebrateText="COMBO x"+combo}if(!reduceMotion){lastZone=zoneOf();zoneFlash=1;spawnBurst(lastZone,clamp(level*2,0,1))}if(gap>60&&gap<2000){tempoGaps.push(gap);if(tempoGaps.length>8)tempoGaps.shift()}else{tempoGaps.length=0}if(!sessionStart)sessionStart=now;if(lastZone&&kitPulse[lastZone]!==undefined)kitPulse[lastZone]=1;if(!goalDone&&hitCount>=goalHits){goalDone=true;celebrate=now;celebrateText="100 HITS! NICE ONE";celebrateDur=2600}$("count").textContent="Hits: "+hitCount+(combo>1?"  \u00b7  x"+combo+" combo":"")+(bestCombo>1?"  \u00b7  best "+bestCombo:"");if($("mode").value==="rhythm"&& (source!=="demo"||manual)){const period=60000/Number($("tempo").value),beat=Math.round((now-epoch)/period),error=Math.abs(now-epoch-beat*period);if(beat!==lastScored){lastScored=beat;attempts++;if(error<=160){score++;notice="Nice timing!"}else notice="Keep practising";noticeUntil=now+500}}}
 $("mic").onclick=startMic;$("demo").onclick=demo;$("stop").onclick=stop;$("reset").onclick=reset;$("tap").onclick=()=>hit(performance.now(),true);
 function full(){if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});return}if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>status("Full screen unavailable; try the browser's F11 key."));else status("Use your browser's full screen option.")}
 function toggle(){document.body.classList.toggle("hide");resize()}$("full").onclick=full;$("hide").onclick=$("show").onclick=toggle;
@@ -47,7 +93,9 @@ else if(m==="matrix"||m==="custom"){const n=m==="matrix"?8:Number($("pixels").va
 else if(m==="wave"){ctx.beginPath();for(let x=0;x<W;x+=3){const v=source==="mic"&&wave?(wave[Math.floor(x/W*wave.length)]-128)/128:Math.sin(x*.045+now*.012)*Math.max(level,pulse*.25)*.5;const y=cy+clamp(v*Number($("gain").value),-1,1)*H*.36;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.strokeStyle=colour(.2);ctx.lineWidth=3;ctx.stroke()}
 else if(m==="pulse"){for(let i=0;i<5;i++)circle(cx,cy,rad*(.2+i*.17)*(1+pulse*.16),colour(i/5,.25+Math.max(level,pulse)*.75,.85),3+pulse*8);ctx.fillStyle=colour(.15,.4+pulse*.6);ctx.beginPath();ctx.arc(cx,cy,rad*(.14+pulse*.22),0,Math.PI*2);ctx.fill()}
 else if(m==="rhythm"){const period=60000/Number($("tempo").value),phase=((now-epoch)%period)/period;circle(cx,cy,rad*.65,"#647699",3);circle(cx,cy,rad*(.65+Math.sin(phase*Math.PI)*.45),colour(.4,.8),5);ctx.fillStyle=colour(.2,.5+pulse*.5);ctx.beginPath();ctx.arc(cx,cy,rad*.18,0,Math.PI*2);ctx.fill();ctx.fillStyle="#e2ecff";ctx.textAlign="center";ctx.font="bold "+Math.max(15,Math.min(32,W/22))+"px system-ui";ctx.fillText(now<noticeUntil?notice:"Hit as the ring crosses the target",cx,H-24)}
-$("rhythm").textContent=m==="rhythm"?"Timing: "+score+"/"+attempts:"";}
+drawJuice(dt,now);drawKit(dt);
+$("rhythm").textContent=[(m==="rhythm"?"Timing: "+score+"/"+attempts:""),(sessionStart?fmtTime(now-sessionStart):""),(estimatedBpm()?"~"+estimatedBpm()+" BPM":"")].filter(Boolean).join("  \u00b7  ");}
 requestAnimationFrame(render);
+try{window.__beatbox={bands:bands,hit:hit,zoneOf:zoneOf,parts:parts,get combo(){return combo},get bestCombo(){return bestCombo},get hitCount(){return hitCount},get lastZone(){return lastZone},get celebrate(){return celebrate},get goalDone(){return goalDone},estimatedBpm:estimatedBpm,fmtTime:fmtTime,kitEnergy:kitEnergy,kitPulse:kitPulse};}catch(e){}
 window.addEventListener("pagehide",()=>{request++;release();source="idle"});
 </script></body></html>

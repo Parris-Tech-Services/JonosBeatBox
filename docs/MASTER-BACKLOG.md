@@ -96,7 +96,7 @@ Updated 7 December 2026. Target: Lenovo C260 all-in-one with mechanical HDD, Lin
 74. [ ] Add explicit mute/pause with microphone tracks released and a persistent live-input indicator.
 75. [ ] Create frequency spectrogram and waterfall modes with lightweight options.
 76. [ ] Add circular spectrum, radial pulse, particle sparks, tunnel, starfield and bouncing equaliser effects.
-77. [ ] Add drum-themed virtual kit animation driven by broad frequency bands, labelled approximate.
+77. [x] Add drum-themed virtual kit animation driven by broad frequency bands, labelled approximate. — **done 2026-12-07 (deepseek).** `drawKit()` draws a kick circle, snare square and hats triangle above the stage; each element's size and opacity follow its broad band group (low <6 bands, mid 6-18, high 18-32) plus a decaying pulse when that zone fires, and the caption reads 'approx. drum detection'. Silence classifies as no zone, so it does not light up falsely. Disabled under `prefers-reduced-motion`. Evidence: `node tests/app-behaviour.test.mjs` — kick/snare/hats classification, silence, and kit energy all pass (32/32).
 78. [ ] Add ambient idle effects, smooth transitions and optional automatic mode cycling.
 79. [ ] Add customisable palettes, presets, gradient controls and preset previews.
 80. [ ] Expand pixel-art matrix patterns, custom geometry and brightness presets.
@@ -116,14 +116,14 @@ Updated 7 December 2026. Target: Lenovo C260 all-in-one with mechanical HDD, Lin
 91. [ ] Build a step sequencer and drum pattern editor with original or licensed synthetic sounds; no copyrighted tracks bundled.
 92. [ ] Add a visual beat grid with adjustable tempo and guided practice.
 93. [ ] Add a call-and-response rhythm game and short progressive challenges.
-94. [ ] Add local free-play hit totals, estimated tempo and session duration; clearly label estimates.
+94. [x] Add local free-play hit totals, estimated tempo and session duration; clearly label estimates. — **done 2026-12-07 (deepseek).** The overlay now shows the running hit total, session duration as m:ss, and an estimated tempo from the player's own hits (median of the last 8 gaps, window 60-2000 ms so beginners playing slowly are measurable) rendered as '~N BPM'. Estimates are prefixed '~' and the kit caption says 'approx.'. Evidence: 500 ms spacing estimates 120 BPM and 1000 ms spacing estimates 60 BPM in `tests/app-behaviour.test.mjs`.
 95. [ ] Add optional session history, personal bests and progress charts stored only on the device.
 96. [ ] Add a practice timer, interval breaks and volume/hearing-safety reminders without pretending to measure calibrated dB.
 97. [ ] Add MIDI input as an optional future feature, detecting connected devices without network access.
 98. [ ] Add keyboard/touch controls and configurable shortcut hints for practice and visual modes.
 99. [ ] Allow exporting/importing original rhythm patterns and creative presets as local JSON.
 100. [ ] Add an interactive tutorial and a simple developer mode explaining how effects and audio bands work.
-101. [ ] Add a celebration screen for completing a practice goal, without ads, streak pressure or online leaderboards.
+101. [x] Add a celebration screen for completing a practice goal, without ads, streak pressure or online leaderboards. — **done 2026-12-07 (deepseek).** Reaching 100 hits in a session fires a 2.6 s on-canvas celebration ('100 HITS! NICE ONE') and marks the goal done; combo milestones at 10/20/30/50/100 give a quieter 1.5 s celebration. Hits keep counting afterwards, there is no failure state, no timer pressure, no leaderboard and no network call. Personal bests are stored locally under `beatbox-best-v1`. Evidence: goal, celebration and continued counting all pass in the same suite.
 
 ## P1 — UI, accessibility and privacy
 

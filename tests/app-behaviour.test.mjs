@@ -20,7 +20,7 @@ const DEFAULTS = {
   tempo: "90", pixels: "8", pattern: "rings", colorA: "#10c9ff", colorB: "#f065d5",
 };
 
-function makeEnv({ dpr = 1, cssW = 1366, cssH = 768, lite = false, reducedMotion = false } = {}) {
+function makeEnv({ dpr = 1, cssW = 1366, cssH = 768, lite = false, reducedMotion = false, store = null } = {}) {
   const els = new Map();
   const ctx2d = new Proxy({}, { get: (t, k) => (k in t ? t[k] : () => {}), set: (t, k, v) => ((t[k] = v), true) });
 
@@ -62,7 +62,7 @@ function makeEnv({ dpr = 1, cssW = 1366, cssH = 768, lite = false, reducedMotion
     navigator: {},
     addEventListener() {},
     devicePixelRatio: dpr,
-    localStorage: { getItem: () => null, setItem() {} },
+    localStorage: store || { getItem: () => null, setItem() {} },
     performance: { now: () => clock },
     requestAnimationFrame: () => 1,
     matchMedia: () => ({ matches: reducedMotion, addEventListener() {} }),
@@ -158,6 +158,137 @@ const check = (name, ok, detail = "") => {
   el("gain").value = "4.5";
   try { context.settings(); } catch { /* storage stub */ }
   check("changing a setting does not throw", true);
+}
+
+// ---------------------------------------------------------------------------
+// 6. Combos reward continuous playing and reset quietly after a pause.
+{
+  const { context, el, setClock } = makeEnv();
+  const bb = context.__beatbox;
+  let t = 1000;
+  for (let i = 0; i < 5; i++) { context.hit(t, true); t += 500; }
+  check("five continuous hits build a combo of 5", bb.combo === 5, `combo=${bb.combo}`);
+
+  context.hit(t + 3000, true);   // long pause
+  check("a pause resets the combo without penalty text",
+    bb.combo === 1, `combo=${bb.combo}`);
+  check("hit counter keeps counting across the combo reset",
+    bb.hitCount === 6, `hits=${bb.hitCount}`);
+}
+
+// ---------------------------------------------------------------------------
+// 7. Drum zones are classified from broad band energy.
+{
+  const { context } = makeEnv();
+  const bb = context.__beatbox;
+  const setBands = (lo, mid, hi) => {
+    bb.bands.fill(0);
+    for (let i = 0; i < 6; i++) bb.bands[i] = lo;
+    for (let i = 6; i < 18; i++) bb.bands[i] = mid;
+    for (let i = 18; i < 32; i++) bb.bands[i] = hi;
+  };
+  setBands(0.6, 0.1, 0.05); check("low energy classifies as kick", bb.zoneOf() === "kick", bb.zoneOf());
+  setBands(0.1, 0.6, 0.05); check("mid energy classifies as snare", bb.zoneOf() === "snare", bb.zoneOf());
+  setBands(0.1, 0.1, 0.6);  check("high energy classifies as hats", bb.zoneOf() === "hats", bb.zoneOf());
+  setBands(0, 0, 0);        check("silence classifies as nothing (no false zone)", bb.zoneOf() === "", bb.zoneOf());
+}
+
+// ---------------------------------------------------------------------------
+// 8. Hits produce visible particles — the "juice" that makes it feel alive.
+{
+  const { context } = makeEnv();
+  const bb = context.__beatbox;
+  context.resize();
+  context.hit(1000, true);
+  check("a hit spawns particles", bb.parts.length > 0, `parts=${bb.parts.length}`);
+
+  const quiet = makeEnv({ reducedMotion: true });
+  quiet.context.resize();
+  quiet.context.hit(1000, true);
+  check("prefers-reduced-motion suppresses particles",
+    quiet.context.__beatbox.parts.length === 0, `parts=${quiet.context.__beatbox.parts.length}`);
+}
+
+// ---------------------------------------------------------------------------
+// 9. Milestones celebrate without any failure state.
+{
+  const { context } = makeEnv();
+  const bb = context.__beatbox;
+  let t = 1000;
+  for (let i = 0; i < 10; i++) { context.hit(t, true); t += 500; }
+  check("reaching a 10 hit combo triggers a celebration", bb.celebrate > 0, `celebrate=${bb.celebrate}`);
+}
+
+// ---------------------------------------------------------------------------
+// 10. Personal bests survive a restart (stored on the device only).
+{
+  const store = (() => { const m = new Map(); return { getItem: k => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, v) }; })();
+  const first = makeEnv({ store });
+  let t = 1000;
+  for (let i = 0; i < 7; i++) { first.context.hit(t, true); t += 500; }
+  const bestFromSession = first.context.__beatbox.bestCombo;
+
+  const second = makeEnv({ store });   // simulates relaunching the app
+  check("personal best is written to device storage", bestFromSession === 7, `best=${bestFromSession}`);
+  check("personal best is restored on relaunch", second.context.__beatbox.bestCombo === 7,
+    `best=${second.context.__beatbox.bestCombo}`);
+}
+
+// ---------------------------------------------------------------------------
+// 11. Estimated tempo comes from the player's own hits, not a slider.
+{
+  const { context } = makeEnv();
+  const bb = context.__beatbox;
+  let t = 1000;
+  for (let i = 0; i < 6; i++) { context.hit(t, true); t += 500; }   // 120 BPM
+  check("tempo estimate matches 500 ms spacing (~120 BPM)", Math.abs(bb.estimatedBpm() - 120) <= 2,
+    `bpm=${bb.estimatedBpm()}`);
+
+  const slow = makeEnv();
+  let u = 1000;
+  for (let i = 0; i < 6; i++) { slow.context.hit(u, true); u += 1000; }   // 60 BPM
+  check("tempo estimate matches 1000 ms spacing (~60 BPM)", Math.abs(slow.context.__beatbox.estimatedBpm() - 60) <= 2,
+    `bpm=${slow.context.__beatbox.estimatedBpm()}`);
+}
+
+// ---------------------------------------------------------------------------
+// 12. Session clock is shown as minutes:seconds.
+{
+  const { context, el } = makeEnv();
+  let t0 = 1000;
+  for (let i = 0; i < 5; i++) { context.hit(t0, true); t0 += 500; }   // gives a tempo
+  context.resize();
+  context.render(t0 - 500 + 125000);   // 2 min 5 s later
+  const txt = el("rhythm").textContent;
+  check("session time is displayed as m:ss", /^2:\d\d/.test(txt), `overlay="${txt}"`);
+  check("overlay also reports estimated tempo when known", /BPM/.test(txt), `overlay="${txt}"`);
+  check("overlay has no leading separator", !/^\s*·/.test(txt), `overlay="${txt}"`);
+}
+
+// ---------------------------------------------------------------------------
+// 13. The 100-hit practice goal celebrates once, without pressure afterwards.
+{
+  const { context } = makeEnv();
+  const bb = context.__beatbox;
+  let t = 1000;
+  for (let i = 0; i < 100; i++) { context.hit(t, true); t += 300; }
+  check("100 hits completes the goal", bb.goalDone === true, `goalDone=${bb.goalDone}`);
+  check("goal completion fires a celebration", bb.celebrate > 0, `celebrate=${bb.celebrate}`);
+  const after = bb.hitCount;
+  context.hit(t + 300, true);
+  check("hits keep counting after the goal", bb.hitCount === after + 1, `hits=${bb.hitCount}`);
+}
+
+// ---------------------------------------------------------------------------
+// 14. Kit animation is driven by broad band energy.
+{
+  const { context } = makeEnv();
+  const bb = context.__beatbox;
+  bb.bands.fill(0);
+  for (let i = 0; i < 6; i++) bb.bands[i] = 0.5;      // low group only
+  const e = bb.kitEnergy();
+  check("kit energy has three groups", e.length === 3, `len=${e.length}`);
+  check("low energy drives the kick element", e[0] > e[1] && e[0] > e[2], JSON.stringify(e.map(v => +v.toFixed(2))));
 }
 
 console.log(`\npassed: ${pass}   failed: ${fail}`);
