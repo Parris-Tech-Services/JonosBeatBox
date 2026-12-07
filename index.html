@@ -10,6 +10,7 @@
 <p class="help" id="status" role="status">Choose Start microphone or try Demo. Sound stays on this device.</p><p class="help">Space: simulate hit · F: full screen · H: hide controls · 1–7: effects. Rhythm mode: match the visual beat; it is a practice game, not precise musical assessment. No audio is recorded.</p></main><button id="show">Show controls (H)</button>
 <script>
 "use strict";
+const lite=new URLSearchParams(location.search).get("lite")==="1";
 const $=id=>document.getElementById(id), canvas=$("screen"), ctx=canvas.getContext("2d");
 const ids=["mode","gain","brightness","palette","colorA","colorB","tempo","pattern","pixels"];
 const defaults=Object.fromEntries(ids.map(id=>[id,$(id).value]));
@@ -30,7 +31,7 @@ function full(){if(document.fullscreenElement){document.exitFullscreen?.().catch
 function toggle(){document.body.classList.toggle("hide");resize()}$("full").onclick=full;$("hide").onclick=$("show").onclick=toggle;
 document.addEventListener("keydown",e=>{if(e.repeat||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();hit(performance.now(),true)}else if(e.key.toLowerCase()==="f")full();else if(e.key.toLowerCase()==="h")toggle();else if(/^[1-7]$/.test(e.key)){$("mode").selectedIndex=Number(e.key)-1;settings()}});
 let W=0,H=0;
-function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5);W=r.width;H=r.height;canvas.width=Math.max(1,Math.round(W*d));canvas.height=Math.max(1,Math.round(H*d));ctx.setTransform(d,0,0,d,0,0)}
+function resize(){const r=canvas.getBoundingClientRect(),d=(lite?Math.min(devicePixelRatio||1,.75):Math.min(devicePixelRatio||1,1.5));W=r.width;H=r.height;canvas.width=Math.max(1,Math.round(W*d));canvas.height=Math.max(1,Math.round(H*d));ctx.setTransform(d,0,0,d,0,0)}
 window.addEventListener("resize",resize);document.addEventListener("fullscreenchange",resize);if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas);resize();
 function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))}
 function colour(i,amount=1,alpha=1){const b=Number($("brightness").value)/100;let hue=(i*290+185)%360,p=$("palette").value; if(p==="custom"){const a=rgb($("colorA").value),z=rgb($("colorB").value);return "rgba("+a.map((v,j)=>Math.round((v+(z[j]-v)*clamp(i))*b*amount)).join(",")+","+alpha+")"}if(p==="ocean")hue=175+i*70;if(p==="fire")hue=5+i*50;return "hsla("+hue+",95%,"+(12+48*b*amount)+"%,"+alpha+")"}
@@ -40,7 +41,7 @@ if(source==="mic"&&analyser){analyser.getByteFrequencyData(frequency);analyser.g
 else{for(let i=0;i<32;i++)bands[i]*=.9;raw=pulse*.22}
 level=Math.max(level*Math.pow(.88,dt/16.67),clamp(raw*gain*2));pulse*=Math.pow(.90,dt/16.67);for(let i=0;i<32;i++)peaks[i]=Math.max(bands[i],peaks[i]-.012*dt/16.67)}
 function circle(x,y,r,c,width=3){ctx.strokeStyle=c;ctx.lineWidth=width;ctx.beginPath();ctx.arc(x,y,Math.max(1,r),0,Math.PI*2);ctx.stroke()}
-function render(now){requestAnimationFrame(render);if(now-lastFrame<32)return;const dt=clamp(now-lastFrame,16,100);lastFrame=now;if(!W||!H)return;sample(now,dt);ctx.fillStyle="#090e1c";ctx.fillRect(0,0,W,H);const m=$("mode").value,cx=W/2,cy=H/2,rad=Math.min(W,H)*.38;
+function render(now){requestAnimationFrame(render);if(now-lastFrame<(lite?40:32))return;const dt=clamp(now-lastFrame,16,100);lastFrame=now;if(!W||!H)return;sample(now,dt);ctx.fillStyle="#090e1c";ctx.fillRect(0,0,W,H);const m=$("mode").value,cx=W/2,cy=H/2,rad=Math.min(W,H)*.38;
 if(m==="spectrum"||m==="rainbow"){const gap=4,w=(W-48)/32;for(let i=0;i<32;i++){const v=Math.max(bands[i],pulse*.45*Math.abs(Math.sin(i*1.2)));const h=Math.max(3,v*(H-70));ctx.fillStyle=colour(m==="rainbow"?(i/32+now/8000)%1:i/32,.65+v*.35);ctx.fillRect(24+i*w,H-26-h,Math.max(1,w-gap),h);if(m==="spectrum"){ctx.fillStyle="#b6d6f0";ctx.fillRect(24+i*w,H-26-peaks[i]*(H-70),Math.max(1,w-gap),2)}}}
 else if(m==="matrix"||m==="custom"){const n=m==="matrix"?8:Number($("pixels").value),size=Math.min((W-44)/n,(H-54)/n),x0=cx-size*n/2,y0=cy-size*n/2,pattern=$("pattern").value;for(let y=0;y<n;y++)for(let x=0;x<n;x++){let v;if(m==="matrix")v=Math.max(bands[Math.floor(x*32/n)],pulse*.5)>(n-1-y)/n;else{const d=Math.hypot(x-(n-1)/2,y-(n-1)/2)/(n*.72);v=pattern==="rings"?Math.abs(d-(1-pulse))<.16&&pulse>.08:pattern==="checker"?(x+y+Math.floor(now/350))%2===0&&level>.035:pattern==="columns"?bands[Math.floor(x*32/n)]>(n-1-y)/n:(x+y)%n<Math.ceil(pulse*n)}ctx.fillStyle=v?colour((x+y)/(2*n),.85):"#1a2439";ctx.fillRect(x0+x*size+2,y0+y*size+2,Math.max(1,size-4),Math.max(1,size-4))}}
 else if(m==="wave"){ctx.beginPath();for(let x=0;x<W;x+=3){const v=source==="mic"&&wave?(wave[Math.floor(x/W*wave.length)]-128)/128:Math.sin(x*.045+now*.012)*Math.max(level,pulse*.25)*.5;const y=cy+clamp(v*Number($("gain").value),-1,1)*H*.36;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.strokeStyle=colour(.2);ctx.lineWidth=3;ctx.stroke()}
