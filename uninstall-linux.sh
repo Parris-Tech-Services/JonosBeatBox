@@ -39,6 +39,11 @@ while (($#)); do
 done
 
 say() { printf '%s\n' "$*"; }
+# A path may sit inside another user's home (mode 0750), which the invoking
+# administrator cannot traverse -- so existence must be tested with privilege.
+exists() {
+  if [ "${BEATBOX_TESTING:-0}" = "1" ]; then [ -e "$1" ]; else sudo -n test -e "$1" 2>/dev/null; fi
+}
 run() {
   if ((DRY)); then printf '  would run: %s\n' "$*"
   else "$@"; fi
@@ -66,7 +71,7 @@ fi
 
 say ""
 say "1. Application and launchers"
-if [ -d "$ROOT" ]; then run sudo rm -rf -- "$ROOT"; say "   removed $ROOT"
+if exists "$ROOT"; then run sudo rm -rf -- "$ROOT"; say "   removed $ROOT"
 else say "   $ROOT already absent"; fi
 for f in /usr/local/share/applications/jonos-beatbox.desktop; do
   if [ -e "$f" ]; then run sudo rm -f -- "$f"; say "   removed $f"; else say "   $f already absent"; fi
@@ -75,7 +80,7 @@ done
 HOME_DIR=$(getent passwd "$TARGET" 2>/dev/null | cut -d: -f6 || true)
 if [ -n "${HOME_DIR:-}" ] && [ -d "$HOME_DIR" ]; then
   for f in "$HOME_DIR/.config/autostart/jonos-beatbox.desktop" "$HOME_DIR/Desktop/jonos-beatbox.desktop"; do
-    if [ -e "$f" ]; then run sudo rm -f -- "$f"; say "   removed $f"; else say "   $f already absent"; fi
+    if exists "$f"; then run sudo rm -f -- "$f"; say "   removed $f"; else say "   $f already absent"; fi
   done
 else
   say "   account '$TARGET' not present; nothing to clean in its home"
@@ -83,7 +88,7 @@ fi
 
 say ""
 say "2. Auto-login"
-if [ -e "$AUTOLOGIN" ]; then run sudo rm -f -- "$AUTOLOGIN"; say "   removed $AUTOLOGIN"
+if exists "$AUTOLOGIN"; then run sudo rm -f -- "$AUTOLOGIN"; say "   removed $AUTOLOGIN"
 else say "   $AUTOLOGIN already absent"; fi
 
 say ""
