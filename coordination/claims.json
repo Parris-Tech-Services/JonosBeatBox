@@ -1,21 +1,6 @@
 {
   "claims": [
     {
-      "claimed_at": "2026-12-07T11:57:00Z",
-      "expires_at": "2026-12-07T12:42:00Z",
-      "lease_id": "c2eecf09-14cd-4d34-a2c1-0eb3616f01dd",
-      "owner": "chatgpt",
-      "resources": [
-        "installer:setup",
-        "installer:bootstrap",
-        "tests:shared",
-        "docs:readme"
-      ],
-      "tasks": [
-        12
-      ]
-    },
-    {
       "claimed_at": "2026-12-07T11:57:52Z",
       "expires_at": "2026-12-07T12:42:52Z",
       "lease_id": "5f90ef57-1351-429e-8706-9bf9a70dfb40",
@@ -37,10 +22,20 @@
       "owner": "deepseek",
       "verification": "contributor-reported"
     },
+    "4": {
+      "at": "2026-12-07T11:38:05Z",
+      "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate.",
+      "owner": "chatgpt"
+    },
     "11": {
       "at": "2026-12-07T11:50:45Z",
       "evidence": "12a82e1: compatibility gate; ae235b0: 12/12 unprivileged Debian fixture tests passed; 6841527 and bbd71b0 integrate checks before sudo; 967f4af: pinned bootstrap; df09597: backlog. Exact local test and preflight blobs verified; five payload SHAs verified. Physical Mint acceptance remains separate.",
       "owner": "chatgpt"
+    },
+    "12": {
+      "owner": "chatgpt",
+      "at": "2026-12-07T12:01:19.700Z",
+      "evidence": "169055b: expanded dry-run plan; 2645b68: test fixture; 4ac0a96: refreshed bootstrap; d1c0e9c: README. 13/13 Linux pre-privilege fixture cases passed (mock compatibility gate and mutation-boundary trap); pushed test blob and tested installer prefix verified; all five pinned payloads verified. Real Mint acceptance separate. MASTER-BACKLOG checkbox not edited because DeepSeek holds docs:backlog; registry is authoritative, reconcile checkbox when free."
     },
     "18": {
       "at": "2026-12-07T11:52:01Z",
@@ -61,11 +56,6 @@
       "at": "2026-12-07T11:52:01Z",
       "evidence": "commit af1710d ticks both tasks in docs/MASTER-BACKLOG.md with evidence. Task 18 implemented in fd42bcb: make-offline-bundle.sh + install-offline.sh + docs/RECOVERY.md, tests/test-offline-bundle.sh 18/18 (incl. tamper refusal and no-disk-tools checks). Task 34 implemented in a7bfc96: update-offline.sh + docs/UPDATES.md + tests/test-update-offline.sh 18/18 (backup/rollback cycle, dry-run safety, tamper refusal); that suite also found and fixed --verify-only always exiting 1. Caveat recorded in the backlog: neither has run on the C260 yet, and the physical recovery stick is a manual handover step.",
       "owner": "deepseek"
-    },
-    "4": {
-      "at": "2026-12-07T11:38:05Z",
-      "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate.",
-      "owner": "chatgpt"
     }
   },
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
@@ -91,7 +81,7 @@
       ]
     }
   ],
-  "revision": 22,
+  "revision": 23,
   "schema": 1,
-  "updated_at": "2026-12-07T11:57:52Z"
+  "updated_at": "2026-12-07T12:01:19.700Z"
 }
