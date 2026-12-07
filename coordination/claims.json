@@ -19,7 +19,7 @@
     },
     {
       "claimed_at": "2026-12-07T11:45:30Z",
-      "expires_at": "2026-12-07T12:30:30Z",
+      "expires_at": "2026-12-07T12:31:57Z",
       "lease_id": "afa544a6-27b2-485b-9db3-de22926a4e3b",
       "owner": "deepseek",
       "resources": [
@@ -74,7 +74,7 @@
       ]
     }
   ],
-  "revision": 8,
+  "revision": 9,
   "schema": 1,
-  "updated_at": "2026-12-07T11:45:30Z"
+  "updated_at": "2026-12-07T11:46:57Z"
 }
