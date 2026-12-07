@@ -3,6 +3,7 @@
 set -euo pipefail
 cd -- "$(dirname -- "$0")"
 bash -n setup-linux.sh
+bash -n preflight-linux.sh
 python3 - <<'PY'
 import pathlib, re, subprocess, tempfile, ast, xml.etree.ElementTree as ET
 s=pathlib.Path("setup-linux.sh").read_text()
