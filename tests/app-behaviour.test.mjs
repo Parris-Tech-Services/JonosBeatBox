@@ -330,5 +330,47 @@ const check = (name, ok, detail = "") => {
   check("the blend completes and does not linger", bb.blendStart === 1100, `blendStart=${bb.blendStart}`);
 }
 
+// ---------------------------------------------------------------------------
+// 17. Onset accuracy against a synthetic click track (evidence for task 156).
+//     The detector is sampled at 11.6 ms (aubio's 512/44100 hop) and, for
+//     comparison, at our current 40 ms frame interval.
+{
+  const { context } = makeEnv();
+  const isOnset = context.__beatbox.isOnset;
+
+  const run = (periodMs, clickTimes) => {
+    const out = [];
+    let baseline = 0.025, last = 0;
+    const end = (clickTimes.length ? clickTimes[clickTimes.length - 1] : 0) + 600;
+    for (let t = 0; t <= end; t += periodMs) {
+      let raw = 0;
+      for (const c of clickTimes) { const dt = t - c; if (dt >= 0 && dt < 120) raw = Math.max(raw, 0.6 * Math.exp(-dt / 28)); }
+      if (isOnset(raw, last, baseline, 2)) out.push(t);
+      baseline = baseline * 0.985 + Math.min(raw, baseline * 2 + 0.005) * 0.015;
+      last = raw;
+    }
+    return out;
+  };
+
+  // A 120 BPM click track (one every 500 ms), 8 beats.
+  const truth = Array.from({ length: 8 }, (_, i) => 500 + i * 500);
+
+  const quiet = run(11.6, []);
+  check("no false onsets in silence", quiet.length === 0, `onsets=${quiet.length}`);
+
+  const audioRate = run(11.6, truth);
+  check("every click detected when analysed at 11.6 ms", audioRate.length === truth.length,
+    `detected ${audioRate.length} of ${truth.length}`);
+
+  const errs = audioRate.map(t => Math.min(...truth.map(c => Math.abs(t - c))));
+  const worst = errs.length ? Math.max(...errs) : Infinity;
+  check("onsets land within ±12 ms at 11.6 ms sampling", worst <= 12, `worst error ${worst.toFixed(1)} ms`);
+
+  const frameRate = run(40, truth);   // what the app does today
+  const fErrs = frameRate.map(t => Math.min(...truth.map(c => Math.abs(t - c))));
+  const fWorst = fErrs.length ? Math.max(...fErrs) : Infinity;
+  console.log(`  measurement — at 11.6 ms: ${audioRate.length}/${truth.length} hits, worst ${worst.toFixed(1)} ms | at 40 ms: ${frameRate.length}/${truth.length} hits, worst ${fWorst.toFixed(1)} ms`);
+}
+
 console.log(`\npassed: ${pass}   failed: ${fail}`);
 process.exit(fail === 0 ? 0 : 1);

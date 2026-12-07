@@ -29,6 +29,19 @@ reason a transient can fall entirely between two samples.
 It also confirms the fix direction: decouple analysis from drawing (task 56), target a hop of
 ≤ 12 ms, and let the renderer consume whatever the analyser has produced.
 
+**Measured, 2026-12-07.** The claim above was checked rather than assumed. Driving the app's own
+onset decision over a synthetic 120 BPM click track (`tests/app-behaviour.test.mjs`, test 17):
+
+| Sampling interval | Clicks detected | Worst timing error |
+| --- | --- | --- |
+| 11.6 ms (aubio's default hop) | 8 of 8 | **10.4 ms** |
+| 40 ms (current lite-mode frame rate) | 8 of 8 | **20.0 ms** |
+| silence | 0 false onsets | — |
+
+So the detector logic is sound and the sampling cadence halves its accuracy. Fixing the hop is not
+a rewrite of the detection algorithm — it is a change to when the algorithm is allowed to run.
+That is why task 156 is P0 and task 157 (changing the method) is not.
+
 ### Butterchurn — the engine and preset point
 
 Its API is almost exactly our architecture: an `AudioContext`, a canvas, and a microphone

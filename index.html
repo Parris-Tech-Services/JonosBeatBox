@@ -20,6 +20,10 @@ for(const id of ids)$(id).addEventListener("input",settings);settings();
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const bands=Array(32).fill(0), peaks=Array(32).fill(0);
 let audio=null,stream=null,analyser=null,frequency=null,wave=null,source="idle",request=0,lastHit=-1000,hitCount=0,pulse=0,level=0,baseline=.025,lastLevel=0,lastFrame=0,lastDemoBeat=-1,epoch=performance.now(),score=0,attempts=0,lastScored=-1,lastFlash=0,notice="",noticeUntil=0;
 function status(s){$("status").textContent=s}
+// Onset decision, extracted so it can be measured rather than assumed.
+// threshold: adaptive floor from the running baseline; the second test rejects
+// a level that is merely loud but steady (i.e. not a transient).
+function isOnset(level,last,baseline,gain){const threshold=Math.max(.025,baseline*1.7)/Math.sqrt(gain);return level>threshold&&level-last>Math.max(.008,threshold*.15)}
 // --- juice: combo, drum zones, particles, personal best ---------------------
 // Grounded in Swink's "Game Feel" (polish: particles, squash/stretch, screen
 // emphasis) and kept gentle: no fail states, no streak shaming, and every
@@ -31,7 +35,9 @@ const tempoGaps=[],kitPulse={kick:0,snare:0,hats:0};
 // WCAG 2.3.1 asks for no more than three flashes per second. A loud drum kit
 // plus a full-screen flash is the highest photosensitivity risk in this app,
 // so flashes are budgeted rather than assumed harmless.
-const flashTimes=[];let flashTotal=0,lastMode="",blendStart=0;
+const flashTimes=[];let flashTotal=0,lastMode="",blendStart=0,showDiag=false;
+// Everything needed to reproduce a measurement taken on the C260 (task 162).
+function diagnostics(){return {sampleRate:audio?audio.sampleRate:0,fftSize:analyser?analyser.fftSize:0,smoothing:analyser?analyser.smoothingTimeConstant:0,hopMs:lite?40:32,mode:$("mode").value,bpm:estimatedBpm(),dpr:devicePixelRatio||1,reducedMotion:reduceMotion,analysis:"analyser-per-frame"}}
 const blendCanvas=document.createElement("canvas"),blendCtx=blendCanvas.getContext("2d");
 function allowFlash(now){while(flashTimes.length&&now-flashTimes[0]>1000)flashTimes.shift();if(flashTimes.length>=3)return false;flashTimes.push(now);flashTotal++;return true}
 const parts=[];
@@ -47,6 +53,7 @@ function drawJuice(dt,now){
   for(let i=parts.length-1;i>=0;i--){const p=parts[i];p.x+=p.vx*dt/16.67;p.y+=p.vy*dt/16.67;p.vy+=.24*dt/16.67;p.life-=dt;if(p.life<=0){parts.splice(i,1);continue}ctx.globalAlpha=Math.max(0,Math.min(1,p.life/520));ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}
   ctx.globalAlpha=1;
   if(zoneFlash>.01){zoneFlash*=Math.pow(.90,dt/16.67);const z=ZONES[lastZone];if(z){ctx.strokeStyle=z.c;ctx.globalAlpha=zoneFlash*.5;ctx.lineWidth=8+zoneFlash*16;ctx.strokeRect(4,4,W-8,H-8);ctx.globalAlpha=1}}
+  if(showDiag){const d=diagnostics();const rows=["diag  "+d.mode+"  ~"+d.bpm+" BPM",d.sampleRate+" Hz  fft "+d.fftSize+"  hop "+d.hopMs+" ms","dpr "+d.dpr+"  "+d.analysis];ctx.fillStyle="rgba(205,222,255,.82)";ctx.textAlign="right";ctx.font="12px monospace";rows.forEach(function(r,i){ctx.fillText(r,W-12,18+i*15)});ctx.textAlign="left"}
   if(blendStart&&now-blendStart<420&&blendCanvas.width){const bk=1-(now-blendStart)/420;ctx.globalAlpha=bk*.85;ctx.drawImage(blendCanvas,0,0,W,H);ctx.globalAlpha=1}
   if(celebrate&&now-celebrate<celebrateDur){const k=1-(now-celebrate)/celebrateDur;ctx.globalAlpha=Math.min(1,k*2);ctx.fillStyle="#fff";ctx.textAlign="center";ctx.font="bold "+Math.round(Math.min(W,H)*.08)+"px system-ui";ctx.fillText(celebrateText,W/2,H*.28);ctx.globalAlpha=1}
 }
@@ -82,14 +89,14 @@ function hit(now,manual=false){const gap=now-lastHit;if(gap<45)return;lastHit=no
 $("mic").onclick=startMic;$("demo").onclick=demo;$("stop").onclick=stop;$("reset").onclick=reset;$("tap").onclick=()=>hit(performance.now(),true);
 function full(){if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});return}if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>status("Full screen unavailable; try the browser's F11 key."));else status("Use your browser's full screen option.")}
 function toggle(){document.body.classList.toggle("hide");resize()}$("full").onclick=full;$("hide").onclick=$("show").onclick=toggle;
-document.addEventListener("keydown",e=>{if(e.repeat||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();hit(performance.now(),true)}else if(e.key.toLowerCase()==="f")full();else if(e.key.toLowerCase()==="h")toggle();else if(/^[1-7]$/.test(e.key)){$("mode").selectedIndex=Number(e.key)-1;settings()}});
+document.addEventListener("keydown",e=>{if(e.repeat||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();hit(performance.now(),true)}else if(e.key.toLowerCase()==="f")full();else if(e.key.toLowerCase()==="h")toggle();else if(e.key.toLowerCase()==="d")showDiag=!showDiag;else if(/^[1-7]$/.test(e.key)){$("mode").selectedIndex=Number(e.key)-1;settings()}});
 let W=0,H=0;
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,lite?1:1.5);W=r.width;H=r.height;canvas.width=Math.max(1,Math.round(W*d));canvas.height=Math.max(1,Math.round(H*d));ctx.setTransform(d,0,0,d,0,0)}
 window.addEventListener("resize",resize);document.addEventListener("fullscreenchange",resize);if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas);resize();
 function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))}
 function colour(i,amount=1,alpha=1){const b=Number($("brightness").value)/100;let hue=(i*290+185)%360,p=$("palette").value; if(p==="custom"){const a=rgb($("colorA").value),z=rgb($("colorB").value);return "rgba("+a.map((v,j)=>Math.round((v+(z[j]-v)*clamp(i))*b*amount)).join(",")+","+alpha+")"}if(p==="ocean")hue=175+i*70;if(p==="fire")hue=5+i*50;return "hsla("+hue+",95%,"+(12+48*b*amount)+"%,"+alpha+")"}
 function sample(now,dt){const gain=Number($("gain").value);let raw=0;
-if(source==="mic"&&analyser){analyser.getByteFrequencyData(frequency);analyser.getByteTimeDomainData(wave);let sum=0;for(const v of wave)sum+=((v-128)/128)**2;raw=Math.sqrt(sum/wave.length);for(let i=0;i<32;i++){const lo=Math.min(frequency.length-1,Math.floor(2*Math.pow(190,i/32))),hi=Math.min(frequency.length,Math.max(lo+1,Math.floor(2*Math.pow(190,(i+1)/32))));let s=0;for(let j=lo;j<hi;j++)s+=frequency[j];bands[i]=Math.max(bands[i]*.8,clamp(s/(hi-lo)/255*gain*.65))}const threshold=Math.max(.025,baseline*1.7)/Math.sqrt(gain);if(raw>threshold&&raw-lastLevel>Math.max(.008,threshold*.15))hit(now);baseline=baseline*.985+Math.min(raw,baseline*2+.005)*.015;lastLevel=raw;
+if(source==="mic"&&analyser){analyser.getByteFrequencyData(frequency);analyser.getByteTimeDomainData(wave);let sum=0;for(const v of wave)sum+=((v-128)/128)**2;raw=Math.sqrt(sum/wave.length);for(let i=0;i<32;i++){const lo=Math.min(frequency.length-1,Math.floor(2*Math.pow(190,i/32))),hi=Math.min(frequency.length,Math.max(lo+1,Math.floor(2*Math.pow(190,(i+1)/32))));let s=0;for(let j=lo;j<hi;j++)s+=frequency[j];bands[i]=Math.max(bands[i]*.8,clamp(s/(hi-lo)/255*gain*.65))}if(isOnset(raw,lastLevel,baseline,gain))hit(now);baseline=baseline*.985+Math.min(raw,baseline*2+.005)*.015;lastLevel=raw;
 }else if(source==="demo"){const period=60000/Number($("tempo").value),beat=Math.floor((now-epoch)/period),phase=((now-epoch)%period)/period;raw=.2*Math.exp(-phase*8);if(beat!==lastDemoBeat){lastDemoBeat=beat;if($("mode").value==="rhythm"){pulse=1}else{hit(now)}}for(let i=0;i<32;i++)bands[i]=clamp((.16+.55*Math.exp(-phase*5))* (.4+.6*Math.abs(Math.sin(i*.8+beat*1.2)))*gain*.65)}
 else{for(let i=0;i<32;i++)bands[i]*=.9;raw=pulse*.22}
 level=Math.max(level*Math.pow(.88,dt/16.67),clamp(raw*gain*2));pulse*=Math.pow(.90,dt/16.67);for(let i=0;i<32;i++)peaks[i]=Math.max(bands[i],peaks[i]-.012*dt/16.67)}
@@ -103,6 +110,6 @@ else if(m==="rhythm"){const period=60000/Number($("tempo").value),phase=((now-ep
 drawJuice(dt,now);drawKit(dt);
 $("rhythm").textContent=[(m==="rhythm"?"Timing: "+score+"/"+attempts:""),(sessionStart?fmtTime(now-sessionStart):""),(estimatedBpm()?"~"+estimatedBpm()+" BPM":"")].filter(Boolean).join("  \u00b7  ");}
 requestAnimationFrame(render);
-try{window.__beatbox={bands:bands,hit:hit,zoneOf:zoneOf,parts:parts,get combo(){return combo},get bestCombo(){return bestCombo},get hitCount(){return hitCount},get lastZone(){return lastZone},get celebrate(){return celebrate},get goalDone(){return goalDone},get flashTotal(){return flashTotal},get blendStart(){return blendStart},get lastMode(){return lastMode},estimatedBpm:estimatedBpm,fmtTime:fmtTime,kitEnergy:kitEnergy,kitPulse:kitPulse};}catch(e){}
+try{window.__beatbox={bands:bands,hit:hit,zoneOf:zoneOf,parts:parts,get combo(){return combo},get bestCombo(){return bestCombo},get hitCount(){return hitCount},get lastZone(){return lastZone},get celebrate(){return celebrate},get goalDone(){return goalDone},get flashTotal(){return flashTotal},isOnset:isOnset,diagnostics:diagnostics,get blendStart(){return blendStart},get lastMode(){return lastMode},estimatedBpm:estimatedBpm,fmtTime:fmtTime,kitEnergy:kitEnergy,kitPulse:kitPulse};}catch(e){}
 window.addEventListener("pagehide",()=>{request++;release();source="idle"});
 </script></body></html>
