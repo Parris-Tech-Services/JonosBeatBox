@@ -1,11 +1,38 @@
 {
-  "schema": 1,
-  "revision": 2,
-  "updated_at": "2026-12-07T11:26:02Z",
-  "claims": [],
+  "claims": [
+    {
+      "claimed_at": "2026-12-07T11:33:21Z",
+      "expires_at": "2026-12-07T12:18:21Z",
+      "lease_id": "9d61a756-dda4-4ada-95b8-5606164f7cd5",
+      "owner": "deepseek",
+      "resources": [
+        "docs:backlog",
+        "file:docs/ACCEPTANCE-REPORT.md"
+      ],
+      "tasks": [
+        20
+      ]
+    }
+  ],
+  "completed": {
+    "1": {
+      "at": "2026-12-07T11:26:02Z",
+      "evidence": "Existing backlog marks task 1 done and reports 16/16 disk-identification fixture tests. Imported as contributor-reported, not independently verified; physical disk checks remain pending.",
+      "owner": "deepseek",
+      "verification": "contributor-reported"
+    }
+  },
+  "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [
     {
+      "expires_at": null,
       "owner": "deepseek",
+      "reason": "User reports DeepSeek is preparing and installing Mint. Reservation is not an assertion of agent acknowledgement; release explicitly after handover.",
+      "resources": [
+        "physical:c260",
+        "disk:mint-media",
+        "disk:c260-target"
+      ],
       "tasks": [
         2,
         3,
@@ -15,23 +42,10 @@
         8,
         9,
         10
-      ],
-      "resources": [
-        "physical:c260",
-        "disk:mint-media",
-        "disk:c260-target"
-      ],
-      "reason": "User reports DeepSeek is preparing and installing Mint. Reservation is not an assertion of agent acknowledgement; release explicitly after handover.",
-      "expires_at": null
+      ]
     }
   ],
-  "completed": {
-    "1": {
-      "owner": "deepseek",
-      "evidence": "Existing backlog marks task 1 done and reports 16/16 disk-identification fixture tests. Imported as contributor-reported, not independently verified; physical disk checks remain pending.",
-      "at": "2026-12-07T11:26:02Z",
-      "verification": "contributor-reported"
-    }
-  },
-  "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor."
+  "revision": 3,
+  "schema": 1,
+  "updated_at": "2026-12-07T11:33:21Z"
 }
