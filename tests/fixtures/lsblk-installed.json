@@ -1,0 +1,8 @@
+{"blockdevices": [
+  {"name":"sda","size":500118192000,"type":"disk","rota":true,"tran":"sata","model":"WDC WD5000LPCX-24VHAT0","serial":"WX41A1234567",
+   "children":[
+     {"name":"sda1","size":537919488,"type":"part","rota":true,"tran":null,"model":null,"serial":null,"fstype":"vfat","mountpoint":"/boot/efi"},
+     {"name":"sda2","size":1932735283,"type":"part","rota":true,"tran":null,"model":null,"serial":null,"fstype":"ext4","mountpoint":"/boot"},
+     {"name":"sda3","size":497060237312,"type":"part","rota":true,"tran":null,"model":null,"serial":null,"fstype":"LVM2_member","mountpoint":null}
+   ]}
+]}

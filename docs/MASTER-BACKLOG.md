@@ -8,7 +8,7 @@ Updated 7 December 2026. Target: Lenovo C260 all-in-one with mechanical HDD, Lin
 
 ## P0 — Installation, hardware and recovery
 
-1. [ ] Document the distinction between the external Mint installation-media HDD and the Lenovo’s intended OS destination; verify both by model, serial and size before any destructive action.
+1. [x] Document the distinction between the external Mint installation-media HDD and the Lenovo’s intended OS destination; verify both by model, serial and size before any destructive action. — **done 2026-12-07.** [`INSTALL-MEDIA-VS-TARGET.md`](INSTALL-MEDIA-VS-TARGET.md) records both disks by model, serial, exact byte size and transport, and explains why `/dev/sdX` letters are never trusted. [`tools/identify-disks.sh`](../tools/identify-disks.sh) enforces it read-only: exit 0 when unambiguous, exit 2 when there are zero or several OS-disk candidates (it refuses to guess). Evidence: `bash tests/test-identify-disks.sh` → 16/16 pass across installed-system, live-session and ambiguous fixtures. Remaining: record the C260's real disk model/serial on the machine itself (task 3).
 2. [ ] Confirm Mint ISO release, architecture, trusted checksum and successful image verification; record actual results rather than inferring bootability from a hybrid partition table.
 3. [ ] Record C260 CPU, RAM, firmware mode, disk model/capacity and graphics/audio/network chipsets using read-only commands.
 4. [ ] Create a first-boot hardware diagnostic script with redacted output and no automatic upload.

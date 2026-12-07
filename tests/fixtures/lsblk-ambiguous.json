@@ -1,0 +1,4 @@
+{"blockdevices": [
+  {"name":"sda","size":500118192000,"type":"disk","rota":true,"tran":"sata","model":"WDC WD5000LPCX","serial":"AAA111","children":[]},
+  {"name":"sdb","size":256060514304,"type":"disk","rota":false,"tran":"sata","model":"CT256MX","serial":"BBB222","children":[]}
+]}

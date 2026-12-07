@@ -1,0 +1,11 @@
+{"blockdevices": [
+  {"name":"sda","size":120033041408,"type":"disk","rota":false,"tran":"usb","model":"Expansion","serial":"NA9K2ABCD",
+   "children":[
+     {"name":"sda2","size":5443584,"type":"part","rota":false,"tran":null,"model":null,"serial":null,"fstype":"vfat","mountpoint":null},
+     {"name":"sda3","size":3033710592,"type":"part","rota":false,"tran":null,"model":null,"serial":null,"fstype":"iso9660","mountpoint":"/cdrom"}
+   ]},
+  {"name":"sdb","size":500118192000,"type":"disk","rota":true,"tran":"sata","model":"WDC WD5000LPCX-24VHAT0","serial":"WX41A1234567",
+   "children":[
+     {"name":"sdb1","size":500101545984,"type":"part","rota":true,"tran":null,"model":null,"serial":null,"fstype":"ntfs","mountpoint":null}
+   ]}
+]}

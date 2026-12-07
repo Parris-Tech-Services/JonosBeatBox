@@ -4,6 +4,24 @@ A handmade, standalone programmable music-reactive LED display. A Christmas 2026
 
 **Target:** a working, safely enclosed gift by 22 December; Christmas Day is 25 December. Target cost AU$35–50 before any unexpected shipping; prefer cheaper if it preserves the handmade goal. No purchase has been made.
 
+## Quick start on the Lenovo C260
+
+With Linux Mint Xfce installed, logged in as an administrator, one command does the whole setup:
+
+```bash
+bash <(curl -fsSL https://raw.githubusercontent.com/Parris-Tech-Services/JonosBeatBox/main/go.sh)
+```
+
+It pins the download to a specific commit, identifies the disks read-only
+([installation media vs OS disk](docs/INSTALL-MEDIA-VS-TARGET.md)), runs the installer
+preflight, then installs the app, wallpaper, autostart and optional auto-login.
+Add `--verify-only` to run every check without changing anything, or `--no-autologin`
+to keep a normal login.
+
+> The hardware notes further down describe the original ESP32/LED-matrix concept. The
+> current plan is the C260 all-in-one running this browser app — see the
+> [master backlog](docs/MASTER-BACKLOG.md) for current status.
+
 ## What it does
 
 - Sits beside an acoustic drum kit (Pearl Roadshow Junior); no mounting, drilling or access to the kit is necessary to prototype.
