@@ -1,20 +1,6 @@
 {
   "claims": [
     {
-      "claimed_at": "2026-12-07T11:57:52Z",
-      "expires_at": "2026-12-07T12:42:52Z",
-      "lease_id": "5f90ef57-1351-429e-8706-9bf9a70dfb40",
-      "owner": "deepseek",
-      "resources": [
-        "docs:backlog",
-        "file:docs/VM-LIFECYCLE-REPORT.md",
-        "file:tests/test-vm-lifecycle.sh"
-      ],
-      "tasks": [
-        17
-      ]
-    },
-    {
       "claimed_at": "2026-12-07T12:05:58.537Z",
       "expires_at": "2026-12-07T12:50:58.537Z",
       "lease_id": "b27b5f7e-c41c-4ca7-8a3b-21bd58f42c3d",
@@ -113,7 +99,7 @@
       ]
     }
   ],
-  "revision": 30,
+  "revision": 31,
   "schema": 1,
-  "updated_at": "2026-12-07T12:10:18Z"
+  "updated_at": "2026-12-07T12:10:21Z"
 }
