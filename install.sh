@@ -6,7 +6,7 @@ grep -qx 'ID=linuxmint' /etc/os-release || { echo "Linux Mint required."; exit 1
 [[ "$(findmnt -n -o FSTYPE /)" != overlay ]] || { echo "Boot the installed Mint system, not the live installer."; exit 1; }
 command -v python3 >/dev/null
 command -v wget >/dev/null
-ref=72d13d93155989063363ee27293d09f9bd9697d9
+ref=bf9a0072a7b09e7e950bdde3070d92085c94d817
 base="https://raw.githubusercontent.com/Parris-Tech-Services/JonosBeatBox/$ref"
 work="$(mktemp -d)"
 trap 'rm -rf -- "$work"' EXIT
@@ -21,7 +21,7 @@ expected = {
     "setup-linux.sh": "d5b1e865ce65094ef550d6b5db4c32edccd11bcc",
     "verify-linux.sh": "21d87080a1b1dcee3f40770e500febb7bb4a2693",
     "index.html": "b9b3bb9ba02e9b962fa2eb5ef0f92e34fa2708ef",
-    "diagnose-linux.sh": "26b8a56da7c379d1397b9666d5f625feb13ad57f",
+    "diagnose-linux.sh": "dc9313e906cdc0819733a1d0d27ff918c18d3825",
 }
 for name, digest in expected.items():
     data = Path(name).read_bytes()
