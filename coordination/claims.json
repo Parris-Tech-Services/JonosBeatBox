@@ -31,6 +31,20 @@
       "tasks": [
         18
       ]
+    },
+    {
+      "claimed_at": "2026-12-07T11:49:45Z",
+      "expires_at": "2026-12-07T12:34:45Z",
+      "lease_id": "1d09f157-4cbb-4145-9cce-48d98aa14f3b",
+      "owner": "deepseek",
+      "resources": [
+        "file:docs/UPDATES.md",
+        "file:tests/test-update-offline.sh",
+        "file:update-offline.sh"
+      ],
+      "tasks": [
+        34
+      ]
     }
   ],
   "completed": {
@@ -74,7 +88,7 @@
       ]
     }
   ],
-  "revision": 12,
+  "revision": 13,
   "schema": 1,
-  "updated_at": "2026-12-07T11:49:08Z"
+  "updated_at": "2026-12-07T11:49:45Z"
 }
