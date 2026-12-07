@@ -1,11 +1,10 @@
 {
   "claims": [
     {
+      "claimed_at": "2026-12-07T11:41:11Z",
+      "expires_at": "2026-12-07T12:26:11Z",
       "lease_id": "dec07-chatgpt-task11-114111",
       "owner": "chatgpt",
-      "tasks": [
-        11
-      ],
       "resources": [
         "installer:setup",
         "installer:bootstrap",
@@ -14,8 +13,24 @@
         "docs:backlog",
         "file:preflight-linux.sh"
       ],
-      "claimed_at": "2026-12-07T11:41:11Z",
-      "expires_at": "2026-12-07T12:26:11Z"
+      "tasks": [
+        11
+      ]
+    },
+    {
+      "claimed_at": "2026-12-07T11:45:30Z",
+      "expires_at": "2026-12-07T12:30:30Z",
+      "lease_id": "afa544a6-27b2-485b-9db3-de22926a4e3b",
+      "owner": "deepseek",
+      "resources": [
+        "file:docs/RECOVERY.md",
+        "file:install-offline.sh",
+        "file:tests/test-offline-bundle.sh",
+        "file:tools/make-offline-bundle.sh"
+      ],
+      "tasks": [
+        18
+      ]
     }
   ],
   "completed": {
@@ -25,15 +40,15 @@
       "owner": "deepseek",
       "verification": "contributor-reported"
     },
-    "4": {
-      "owner": "chatgpt",
-      "at": "2026-12-07T11:38:05Z",
-      "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate."
-    },
     "20": {
       "at": "2026-12-07T11:34:02Z",
       "evidence": "commit 77e1b56 (docs/ACCEPTANCE-REPORT.md + task 20 ticked in MASTER-BACKLOG.md); 12 sections, 41 explicit PASS/FAIL rows, redaction checklist; every row names its evidence command. Doc-only task: no runtime test applicable. Preflight still green on this machine: bash verify-linux.sh -> 5x PASS.",
       "owner": "deepseek"
+    },
+    "4": {
+      "at": "2026-12-07T11:38:05Z",
+      "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate.",
+      "owner": "chatgpt"
     }
   },
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
@@ -59,7 +74,7 @@
       ]
     }
   ],
-  "revision": 7,
+  "revision": 8,
   "schema": 1,
-  "updated_at": "2026-12-07T11:41:11Z"
+  "updated_at": "2026-12-07T11:45:30Z"
 }
