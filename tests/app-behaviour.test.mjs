@@ -56,6 +56,7 @@ function makeEnv({ dpr = 1, cssW = 1366, cssH = 768, lite = false, reducedMotion
       addEventListener() {},
       body: { classList: { toggle() {}, add() {}, remove() {} } },
       documentElement: { requestFullscreen: () => Promise.resolve() },
+      createElement: () => ({ width: 0, height: 0, getContext: () => ctx2d }),
       fullscreenElement: null,
     },
     window: {},
@@ -289,6 +290,44 @@ const check = (name, ok, detail = "") => {
   const e = bb.kitEnergy();
   check("kit energy has three groups", e.length === 3, `len=${e.length}`);
   check("low energy drives the kick element", e[0] > e[1] && e[0] > e[2], JSON.stringify(e.map(v => +v.toFixed(2))));
+}
+
+// ---------------------------------------------------------------------------
+// 15. Flash budget: no more than three flashes per second (WCAG 2.3.1),
+//     while particles keep flowing so the app stays lively.
+{
+  const { context } = makeEnv();
+  const bb = context.__beatbox;
+  context.resize();
+  let t = 1000;
+  for (let i = 0; i < 10; i++) { context.hit(t, true); t += 100; }   // 10 hits in ~1 s
+  check("flash budget caps edge flashes at 3 per second", bb.flashTotal <= 3, `flashes=${bb.flashTotal}`);
+  check("particles still spawn when the flash budget is exhausted", bb.parts.length > 0, `parts=${bb.parts.length}`);
+
+  const quiet = makeEnv({ reducedMotion: true });
+  let u = 1000;
+  for (let i = 0; i < 10; i++) { quiet.context.hit(u, true); u += 100; }
+  check("reduced motion spends no flash budget at all", quiet.context.__beatbox.flashTotal === 0,
+    `flashes=${quiet.context.__beatbox.flashTotal}`);
+}
+
+// ---------------------------------------------------------------------------
+// 16. Changing the visual mode cross-fades instead of hard-cutting.
+{
+  const { context, el } = makeEnv();
+  const bb = context.__beatbox;
+  context.resize();
+  el("mode").value = "spectrum";
+  context.render(1000);
+  const before = bb.blendStart;
+
+  el("mode").value = "pulse";
+  context.render(1100);
+  check("switching mode starts a blend", bb.blendStart !== before && bb.blendStart > 0, `blendStart=${bb.blendStart}`);
+  check("the new mode is the active one", bb.lastMode === "pulse", `lastMode=${bb.lastMode}`);
+
+  context.render(1700);   // beyond the 420 ms blend window
+  check("the blend completes and does not linger", bb.blendStart === 1100, `blendStart=${bb.blendStart}`);
 }
 
 console.log(`\npassed: ${pass}   failed: ${fail}`);
