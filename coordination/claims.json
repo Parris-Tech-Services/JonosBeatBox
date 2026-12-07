@@ -24,20 +24,6 @@
       "tasks": [
         91
       ]
-    },
-    {
-      "claimed_at": "2026-12-07T12:10:24Z",
-      "expires_at": "2026-12-07T12:40:24Z",
-      "lease_id": "a1c18b1a-a40c-42b0-8b15-80b6a85b226b",
-      "owner": "deepseek",
-      "resources": [
-        "app:index"
-      ],
-      "tasks": [
-        77,
-        94,
-        101
-      ]
     }
   ],
   "completed": {
@@ -46,6 +32,11 @@
       "evidence": "Existing backlog marks task 1 done and reports 16/16 disk-identification fixture tests. Imported as contributor-reported, not independently verified; physical disk checks remain pending.",
       "owner": "deepseek",
       "verification": "contributor-reported"
+    },
+    "101": {
+      "at": "2026-12-07T12:10:32Z",
+      "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
+      "owner": "deepseek"
     },
     "11": {
       "at": "2026-12-07T11:50:45Z",
@@ -81,6 +72,16 @@
       "at": "2026-12-07T11:38:05Z",
       "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate.",
       "owner": "chatgpt"
+    },
+    "77": {
+      "at": "2026-12-07T12:10:32Z",
+      "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
+      "owner": "deepseek"
+    },
+    "94": {
+      "at": "2026-12-07T12:10:32Z",
+      "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
+      "owner": "deepseek"
     }
   },
   "handovers": [
@@ -113,7 +114,7 @@
       ]
     }
   ],
-  "revision": 32,
+  "revision": 33,
   "schema": 1,
-  "updated_at": "2026-12-07T12:10:24Z"
+  "updated_at": "2026-12-07T12:10:32Z"
 }
