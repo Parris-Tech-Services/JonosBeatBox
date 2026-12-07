@@ -1,0 +1,153 @@
+#!/usr/bin/env bash
+# Install the offline BeatBox on Linux Mint Xfce. Run from the administrator account.
+set -euo pipefail
+ROOT=/opt/jonos-beatbox
+TARGET=jono
+AUTO=0
+SOURCE_DIR="$(cd -- "$(dirname -- "$0")" && pwd)"
+usage() { echo "Usage: bash setup-linux.sh [--autologin] [--source DIRECTORY]"; }
+while (($#)); do
+  case "$1" in
+    --autologin) AUTO=1; shift ;;
+    --source) SOURCE_DIR="$(realpath "$2")"; shift 2 ;;
+    --help|-h) usage; exit 0 ;;
+    *) usage >&2; exit 2 ;;
+  esac
+done
+[[ $EUID -ne 0 ]] || { echo "Run as the Mint administrator, without sudo."; exit 1; }
+[[ -r "$SOURCE_DIR/index.html" ]] || { echo "Download the complete repository first."; exit 1; }
+command -v sudo >/dev/null
+sudo -v
+if id "$TARGET" >/dev/null 2>&1; then
+  if id -nG "$TARGET" | tr ' ' '\n' | grep -Eq '^(sudo|adm|root)$'; then
+    echo "Existing jono account has administrative privileges; refusing to modify it." >&2; exit 1
+  fi
+  [[ "$(getent passwd "$TARGET" | cut -d: -f6)" == /home/jono ]] || { echo "Unexpected home directory"; exit 1; }
+else
+  sudo adduser --gecos "Jono" "$TARGET"
+fi
+[[ -d /home/jono && ! -L /home/jono ]] || { echo "Unexpected home directory"; exit 1; }
+if ! command -v python3 >/dev/null || ! command -v firefox >/dev/null; then
+  sudo apt-get update
+  sudo apt-get install -y python3 firefox
+fi
+sudo install -d -m 0755 "$ROOT"
+sudo install -m 0644 "$SOURCE_DIR/index.html" "$ROOT/index.html"
+tmp="$(mktemp -d)"
+trap 'rm -rf -- "$tmp"' EXIT
+cat > "$tmp/launch.py" <<'PY'
+#!/usr/bin/env python3
+import functools
+import http.server
+import os
+import pathlib
+import subprocess
+import sys
+import threading
+
+ROOT = pathlib.Path("/opt/jonos-beatbox")
+PORT = 8765
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def do_GET(self):
+        if self.path.split("?", 1)[0] not in ("/", "/index.html"):
+            self.send_error(404)
+            return
+        super().do_GET()
+    def do_HEAD(self):
+        if self.path.split("?", 1)[0] not in ("/", "/index.html"):
+            self.send_error(404)
+            return
+        super().do_HEAD()
+    def log_message(self, *args):
+        pass
+def main():
+    profile = pathlib.Path.home() / ".local/share/jonos-beatbox/firefox"
+    profile.mkdir(parents=True, exist_ok=True, mode=0o700)
+    handler = functools.partial(Handler, directory=str(ROOT))
+    try:
+        server = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler)
+    except OSError:
+        sys.exit("BeatBox is already open or port 8765 is occupied. Close the other instance first.")
+    worker = threading.Thread(target=server.serve_forever, daemon=True)
+    worker.start()
+    cmd = ["firefox", "--no-remote", "--profile", str(profile)]
+    if "--windowed" not in sys.argv:
+        cmd += ["--kiosk"]
+    cmd += ["http://127.0.0.1:8765/"]
+    try:
+        return subprocess.call(cmd)
+    finally:
+        server.shutdown()
+        server.server_close()
+if __name__ == "__main__":
+    sys.exit(main())
+PY
+cat > "$tmp/desktop-session.sh" <<'SH'
+#!/usr/bin/env bash
+set -u
+# First login can occur before xfdesktop has created its per-monitor properties.
+if command -v xfconf-query >/dev/null; then
+  for attempt in $(seq 1 15); do
+    mapfile -t keys < <(xfconf-query -c xfce4-desktop -l 2>/dev/null | grep '/last-image$' || true)
+    if ((${#keys[@]})); then
+      for key in "${keys[@]}"; do
+        xfconf-query -c xfce4-desktop -p "$key" -s /opt/jonos-beatbox/wallpaper.svg || true
+        style="${key%/last-image}/image-style"
+        xfconf-query -c xfce4-desktop -p "$style" -s 5 || true
+      done
+      break
+    fi
+    sleep 1
+  done
+  xfconf-query -c xfwm4 -p /general/use_compositing -n -t bool -s false 2>/dev/null || xfconf-query -c xfwm4 -p /general/use_compositing -s false || true
+fi
+exec python3 /opt/jonos-beatbox/launch.py
+SH
+cat > "$tmp/wallpaper.svg" <<'SVG'
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#070b19"/><stop offset="1" stop-color="#211035"/></linearGradient><linearGradient id="neon"><stop stop-color="#15d7ff"/><stop offset="1" stop-color="#ed57db"/></linearGradient></defs>
+<rect width="1920" height="1080" fill="url(#bg)"/>
+<g fill="none" stroke="url(#neon)" stroke-width="7" opacity=".8"><circle cx="960" cy="490" r="210"/><circle cx="960" cy="490" r="180"/><circle cx="705" cy="382" r="105"/><circle cx="1215" cy="382" r="105"/><ellipse cx="545" cy="270" rx="145" ry="25"/><ellipse cx="1375" cy="270" rx="145" ry="25"/><path d="M545 295v365m830-365v365M610 690l95-203m605 203-95-203M730 770l80-125m380 125-80-125"/></g>
+<g fill="#15233e" stroke="#28cbef" stroke-width="2" opacity=".8"><rect x="185" y="475" width="35" height="185" rx="6"/><rect x="235" y="385" width="35" height="275" rx="6"/><rect x="285" y="530" width="35" height="130" rx="6"/><rect x="335" y="425" width="35" height="235" rx="6"/><rect x="1550" y="425" width="35" height="235" rx="6"/><rect x="1600" y="530" width="35" height="130" rx="6"/><rect x="1650" y="385" width="35" height="275" rx="6"/><rect x="1700" y="475" width="35" height="185" rx="6"/></g>
+<text x="960" y="865" text-anchor="middle" font-family="sans-serif" font-weight="bold" font-size="88" letter-spacing="9" fill="#f1f5ff">JONO'S BEATBOX</text>
+<text x="960" y="930" text-anchor="middle" font-family="sans-serif" font-size="26" letter-spacing="7" fill="#6edaff">MAKE SOME NOISE</text>
+</svg>
+SVG
+# Original lightweight fallback artwork; replace locally with the personalised artwork if desired.
+sudo install -m 0644 "$tmp/wallpaper.svg" "$ROOT/wallpaper.svg"
+sudo install -m 0755 "$tmp/launch.py" "$tmp/desktop-session.sh" "$ROOT/"
+cat > "$tmp/beatbox.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=Jono's BeatBox
+Comment=Offline drum visualiser
+Exec=python3 /opt/jonos-beatbox/launch.py
+Icon=/opt/jonos-beatbox/wallpaper.svg
+Terminal=false
+Categories=AudioVideo;Audio;
+DESKTOP
+cat > "$tmp/autostart.desktop" <<'DESKTOP'
+[Desktop Entry]
+Type=Application
+Name=Jono's BeatBox startup
+Exec=/opt/jonos-beatbox/desktop-session.sh
+Terminal=false
+OnlyShowIn=XFCE;
+DESKTOP
+sudo install -d -m 0755 /usr/local/share/applications
+sudo install -m 0644 "$tmp/beatbox.desktop" /usr/local/share/applications/jonos-beatbox.desktop
+sudo -u "$TARGET" mkdir -p /home/jono/.config/autostart /home/jono/Desktop
+sudo install -o "$TARGET" -g "$(id -gn "$TARGET")" -m 0644 "$tmp/autostart.desktop" /home/jono/.config/autostart/jonos-beatbox.desktop
+sudo install -o "$TARGET" -g "$(id -gn "$TARGET")" -m 0755 "$tmp/beatbox.desktop" /home/jono/Desktop/jonos-beatbox.desktop
+sudo hostnamectl set-hostname jonos-beatbox
+if ((AUTO)); then
+  [[ -d /etc/lightdm ]] || { echo "LightDM not found; auto-login not configured."; exit 1; }
+  sudo install -d -m 0755 /etc/lightdm/lightdm.conf.d
+  printf '[Seat:*]\nautologin-user=jono\nautologin-user-timeout=0\n' > "$tmp/lightdm.conf"
+  sudo install -m 0644 "$tmp/lightdm.conf" /etc/lightdm/lightdm.conf.d/90-jonos-beatbox.conf
+fi
+echo "Installed. Log out and choose Jono, or reboot if --autologin was selected."
+echo "Start microphone once in Firefox and allow access to 127.0.0.1 only."
+echo "Alt+F4 closes BeatBox; log out to return to your administrator."
+echo "To disable auto-start, remove /home/jono/.config/autostart/jonos-beatbox.desktop as admin."
+echo "To disable auto-login, remove /etc/lightdm/lightdm.conf.d/90-jonos-beatbox.conf as admin."
