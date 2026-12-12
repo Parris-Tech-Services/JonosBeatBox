@@ -77,20 +77,6 @@
       "tasks": [
         157
       ]
-    },
-    {
-      "claimed_at": "2026-12-12T12:13:55Z",
-      "expires_at": "2026-12-12T13:43:55Z",
-      "lease_id": "7aa8c49a-5db2-4160-bf46-b260c427ec96",
-      "owner": "chatgpt",
-      "resources": [
-        "file:docs/AUTO-UPDATE.md",
-        "file:tests/test-auto-update.py",
-        "file:tools/auto-update.py"
-      ],
-      "tasks": [
-        15
-      ]
     }
   ],
   "completed": {
@@ -236,7 +222,7 @@
       ]
     }
   ],
-  "revision": 71,
+  "revision": 72,
   "schema": 1,
-  "updated_at": "2026-12-12T12:13:55Z"
+  "updated_at": "2026-12-12T12:14:58Z"
 }
