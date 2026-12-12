@@ -48,7 +48,7 @@ function create({lite=true,reducedMotion=false}={}){
   }
   ctx.restore();
  }
- return {select,reset,update,render,stats:()=>({mode,pulse,rings:rings.length,sparks:sparks.length,phase,zones:zones.slice()})};
+ return {select,reset,update,render,stats:()=>({mode,pulse,rings:rings.length,sparks:sparks.length,phase:Math.abs(phase)<1e-9?0:phase,zones:zones.slice()})};
 }
 return Object.freeze({MODES,create});
 });
