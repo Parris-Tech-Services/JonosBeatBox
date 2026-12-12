@@ -1,3 +1,7 @@
+# Automatic application updates (owner directive, 12 December 2026)
+
+See [stable update channel](../updates/README.md) and [mandatory agent policy](../AGENTS.md). The new automatic app-only update path is being integrated separately; the manual offline bundle and OS-maintenance instructions below remain valid. Do not use the legacy unattended `--yes` bundle installer to execute newly downloaded privileged scripts. First stable release and physical deployment require verification.
+
 # Updating Jono's BeatBox offline — and rolling back
 
 **Task 34.** The C260 has no reliable internet path, so updates are shipped as a **bundle**
