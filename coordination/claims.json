@@ -1,20 +1,6 @@
 {
   "claims": [
     {
-      "claimed_at": "2026-12-12T11:46:49Z",
-      "expires_at": "2026-12-12T13:16:49Z",
-      "lease_id": "af831b3c-77cc-482e-921c-876f059dc22a",
-      "owner": "deepseek",
-      "resources": [
-        "file:plymouth/jonos-beatbox"
-      ],
-      "tasks": [
-        45,
-        46,
-        48
-      ]
-    },
-    {
       "claimed_at": "2026-12-12T11:46:55Z",
       "expires_at": "2026-12-12T13:16:55Z",
       "lease_id": "c5a1dbc9-ce86-4a02-a3be-5e2ffbca1bad",
@@ -175,7 +161,7 @@
       ]
     }
   ],
-  "revision": 83,
+  "revision": 84,
   "schema": 1,
-  "updated_at": "2026-12-12T12:34:47Z"
+  "updated_at": "2026-12-12T12:34:49Z"
 }
