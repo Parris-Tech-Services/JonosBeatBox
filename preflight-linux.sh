@@ -14,8 +14,15 @@ preflight() {
   [[ $release == linuxmint ]] || { fail 'Linux Mint required.'; return 1; }
   release=$(awk -F= '$1=="VERSION_ID" {gsub(/"/,"",$2); print $2}' /etc/os-release)
   [[ $release =~ ^(21|22)(\.[0-9]+)?$ ]] || { fail 'Supported Mint series: 21 and 22; other versions need review.'; return 1; }
-  desktop=$(xfce4-session --version 2>/dev/null) || { fail 'Cannot identify Xfce version.'; return 1; }
-  [[ $desktop =~ [Xx]fce[^0-9]*4\.(18|20|22)([^0-9]|$) ]] || { fail 'Supported Xfce versions: 4.18, 4.20 and 4.22.'; return 1; }
+  # xfce4-session --version needs a display, so it fails over SSH or from a text
+  # console even though Xfce is installed. Fall back to the package version.
+  desktop=$(xfce4-session --version 2>/dev/null || true)
+  if [[ -z $desktop ]] && command -v dpkg-query >/dev/null; then
+    desktop=$(dpkg-query -W -f='${Version}' xfce4-session 2>/dev/null || true)
+    [[ -n $desktop ]] && desktop="xfce4-session $desktop"
+  fi
+  [[ -n $desktop ]] || { fail 'Cannot identify Xfce version.'; return 1; }
+  [[ $desktop =~ 4\.(18|20|22)([^0-9]|$) ]] || { fail 'Supported Xfce versions: 4.18, 4.20 and 4.22.'; return 1; }
   [[ $(uname -m) == x86_64 ]] || { fail '64-bit x86 Linux required.'; return 1; }
   fs=$(findmnt -n -o FSTYPE /) || { fail 'Cannot identify root filesystem.'; return 1; }
   case $fs in ext4|btrfs|xfs|f2fs) ;; *) fail 'Boot installed Mint on a persistent filesystem, not live media.'; return 1;; esac
