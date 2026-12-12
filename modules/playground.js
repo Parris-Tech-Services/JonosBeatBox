@@ -2,12 +2,12 @@
 (function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.BeatBoxPlay=api})(typeof globalThis!=="undefined"?globalThis:this,function(){
 "use strict";
 const LANES=["low","mid","high"],GAMES=["echo","match","memory","reflex","boss"],GENRES=["Rock","Funk","Pop","Electronic","March"],ZONES=["Rhythm Forest","Neon City","Space Dome","Volcano Stage","Galaxy Arena"],STAGES=["Studio","Concert","Space Stage","Cyber Tunnel","Galaxy Arena"];
-const THEMES=[["#56f0df","#af91ff","#ffce76"],["#ff835b","#ff456e","#ffd28a"],["#81f59b","#62b5ff","#d0ff86"],["#ff80d5","#75cfff","#fff283"]];
+const THEMES=[["#56f0df","#af91ff","#ffce76"],["#ff835b","#ff456e","#ffd28a"],["#81f59b","#62b5ff","#d0ff86"],["#ff80d5","#75cfff","#fff283"],["#e2f4ff","#b9b5ff","#ffe6a0"]];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,Number.isFinite(n)?n:a));
 function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
 function challenge(game,level=1,seed=123){
  if(!GAMES.includes(game))throw Error("Unknown game");
- level=Math.round(clamp(level,1,5));const rand=rng(seed),n=game==="boss"?8+level:game==="memory"?3+level:game==="reflex"?4:game==="match"?4+level:4+Math.floor(level/2),out=[];let beat=0;
+ level=Math.round(clamp(level,1,5));const rand=rng(seed),n=game==="boss"?8+level*3:game==="memory"?3+level:game==="reflex"?4:game==="match"?4+level:4+Math.floor(level/2),out=[];let beat=0;
  for(let i=0;i<n;i++){const lane=game==="echo"?LANES[[0,1,0,2,1,0,2,1][i%8]]:LANES[Math.floor(rand()*3)];out.push({beat,lane});beat+=game==="reflex"?(1+Math.floor(rand()*3)):game==="boss"?.5:game==="memory"?1:level>=3&&i%3===1?.5:1}
  return {game,level,events:out,length:Math.ceil(beat+1),listen:game!=="reflex"&&game!=="match"};
 }
@@ -42,6 +42,8 @@ function createStage(){let energy=[0,0,0],rings=[],particles=[],phase=0,seed=rng
  for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(0,h*.7+i*i*h*.009);ctx.lineTo(w,h*.7+i*i*h*.009);ctx.stroke()}
  if(stage>=2){for(let i=0;i<48;i++){ctx.fillStyle=i%3===0?colors[2]:"#849dc2";ctx.globalAlpha=.38;ctx.fillRect(((i*197)%997)/997*w,((i*73)%401)/401*h*.47,2,2)}}if(stage===3||stage===4){for(let i=0;i<5;i++){ctx.globalAlpha=.15;ctx.strokeStyle=colors[i%3];ctx.strokeRect(w*(.09+i*.055),h*(.04+i*.06),w*(.82-i*.11),h*(.62-i*.08))}}
  ctx.globalAlpha=1;
+ // Stage-specific silhouette and floor glow. The lit areas are bounded, never full-screen flashes.
+ if(stage===0){ctx.fillStyle="#192338";ctx.fillRect(w*.08,h*.2,w*.12,h*.42);ctx.fillRect(w*.8,h*.2,w*.12,h*.42)}else if(stage===1||stage===4){for(let i=0;i<16;i++){const px=(i+.5)*w/16;ctx.fillStyle="#18243b";ctx.beginPath();ctx.arc(px,h*.83+((i*7)%3)*5,8,0,Math.PI*2);ctx.fill()}}else if(stage===2){ctx.globalAlpha=.28;ctx.strokeStyle=colors[2];ctx.beginPath();ctx.ellipse(w*.8,h*.18,w*.09,h*.06,-.3,0,Math.PI*2);ctx.stroke()}ctx.globalAlpha=.08+energy[0]*.17;ctx.fillStyle=colors[0];ctx.beginPath();ctx.ellipse(cx,h*.86,w*.25,h*.09,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
  // Hardware silhouettes, stands, drum shells and illuminated skins.
  const kit=[[-168,-86,55,15,2,"HI-HAT"],[165,-103,67,16,2,"CRASH"],[-65,-32,45,34,1,"TOM"],[61,-32,45,34,1,"TOM"],[-135,45,56,32,1,"SNARE"],[140,45,54,40,0,"FLOOR TOM"],[0,90,68,65,0,"KICK"]];
  for(const [px,py,rx,ry,i,label] of kit){const e=energy[i];ctx.globalAlpha=1;ctx.strokeStyle="#6f86a5";ctx.lineWidth=3*s;ctx.beginPath();ctx.moveTo(x(px),y(py));ctx.lineTo(x(px),y(py+ry+54));ctx.lineTo(x(px-22),y(py+ry+68));ctx.moveTo(x(px),y(py+ry+54));ctx.lineTo(x(px+22),y(py+ry+68));ctx.stroke();
