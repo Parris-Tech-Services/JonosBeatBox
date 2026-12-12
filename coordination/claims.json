@@ -92,28 +92,6 @@
       "tasks": [
         171
       ]
-    },
-    {
-      "lease_id": "f7643f28-a3db-469f-871f-f89b30d30acb",
-      "owner": "chatgpt",
-      "tasks": [
-        93,
-        139,
-        90,
-        92,
-        91,
-        76
-      ],
-      "resources": [
-        "file:beat-lab.html",
-        "file:drum-tutor.html",
-        "file:modules/music-core.js",
-        "file:modules/visual-worlds.js",
-        "file:tools/test-arcade-jam.cjs",
-        "file:docs/FUN-ARCADE-HANDOFF.md"
-      ],
-      "claimed_at": "2026-12-12T13:33:43.989Z",
-      "expires_at": "2026-12-12T14:18:43.989Z"
     }
   ],
   "completed": {
@@ -264,11 +242,16 @@
       "lease": "9cff8abf-e9a9-4a60-8819-b2fe180c0c65",
       "at": "2026-12-12T13:44:16.763Z",
       "evidence": "PARTIAL task 172: update UI a57a5f0/6cdc6bb, candidate generator 1a66491, 17 JS model/structural checks 99b8b49; unprivileged fixed-route status bridge db3f60f/aed291f, nine unexecuted Python fixtures 3204462; docs d41056b and issue #5 updated/verified. Existing app:index, installer and stable/physical claims preserved. Requires one-time launcher/CSP/service/path unit integration, real tests and stable deployment; not yet installed."
+    },
+    {
+      "lease": "f7643f28-a3db-469f-871f-f89b30d30acb",
+      "at": "2026-12-12T13:46:26.958Z",
+      "evidence": "Nightly checkpoint: signed-zero PCM fix fc0f9f9 verified; 30 lesson integration and release 3 reported live by DeepSeek on issue #5. No further Beat Lab edits or unfinished arcade source to save from this lease. Virtual band/copy-rhythm game and remaining UI work recorded in issue #5 for next session. Owner requested stop for tonight. Other sessions' leases preserved."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 111,
+  "revision": 112,
   "schema": 1,
-  "updated_at": "2026-12-12T13:44:16.763Z"
+  "updated_at": "2026-12-12T13:46:26.961Z"
 }
