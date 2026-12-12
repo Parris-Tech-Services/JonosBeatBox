@@ -51,6 +51,19 @@
       "tasks": [
         124
       ]
+    },
+    {
+      "claimed_at": "2026-12-12T11:15:53Z",
+      "expires_at": "2026-12-12T12:00:53Z",
+      "lease_id": "80dc0474-7f13-4572-8628-1a8c0f0d2d4b",
+      "owner": "chatgpt",
+      "resources": [
+        "file:audio-detector.js",
+        "tests:shared"
+      ],
+      "tasks": [
+        84
+      ]
     }
   ],
   "completed": {
@@ -171,7 +184,7 @@
       ]
     }
   ],
-  "revision": 51,
+  "revision": 52,
   "schema": 1,
-  "updated_at": "2026-12-12T11:15:42Z"
+  "updated_at": "2026-12-12T11:15:53Z"
 }
