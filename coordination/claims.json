@@ -1,5 +1,18 @@
 {
-  "claims": [],
+  "claims": [
+    {
+      "claimed_at": "2026-12-12T12:36:20Z",
+      "expires_at": "2026-12-12T13:21:20Z",
+      "lease_id": "c1a5d6d6-ced6-453b-95ae-74dbd5922d22",
+      "owner": "chatgpt",
+      "resources": [
+        "app:index"
+      ],
+      "tasks": [
+        49
+      ]
+    }
+  ],
   "completed": {
     "1": {
       "at": "2026-12-07T11:26:02Z",
@@ -148,7 +161,7 @@
       ]
     }
   ],
-  "revision": 85,
+  "revision": 86,
   "schema": 1,
-  "updated_at": "2026-12-12T12:34:52Z"
+  "updated_at": "2026-12-12T12:36:20Z"
 }
