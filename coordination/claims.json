@@ -92,6 +92,25 @@
       "tasks": [
         171
       ]
+    },
+    {
+      "lease_id": "bb724fad-8a8c-43d1-9a03-b199fae028c4",
+      "owner": "chatgpt",
+      "tasks": [
+        93,
+        95,
+        76,
+        78,
+        139
+      ],
+      "resources": [
+        "file:beat-lab.html",
+        "file:modules/playground.js",
+        "file:tools/test-playground.cjs",
+        "file:docs/PLAYGROUND.md"
+      ],
+      "claimed_at": "2026-12-12T22:23:27.616Z",
+      "expires_at": "2026-12-12T23:08:27.616Z"
     }
   ],
   "completed": {
@@ -251,7 +270,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 112,
+  "revision": 113,
   "schema": 1,
-  "updated_at": "2026-12-12T13:46:26.961Z"
+  "updated_at": "2026-12-12T22:23:27.616Z"
 }
