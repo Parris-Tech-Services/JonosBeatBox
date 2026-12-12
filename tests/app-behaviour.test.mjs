@@ -20,7 +20,7 @@ const DEFAULTS = {
   tempo: "90", pixels: "8", pattern: "rings", colorA: "#10c9ff", colorB: "#f065d5",
 };
 
-function makeEnv({ dpr = 1, cssW = 1366, cssH = 768, lite = false, reducedMotion = false, store = null } = {}) {
+function makeEnv({ dpr = 1, cssW = 1366, cssH = 768, lite = false, reducedMotion = false, store = null, automic = false } = {}) {
   const els = new Map();
   const ctx2d = new Proxy({}, { get: (t, k) => (k in t ? t[k] : () => {}), set: (t, k, v) => ((t[k] = v), true) });
 
@@ -47,10 +47,12 @@ function makeEnv({ dpr = 1, cssW = 1366, cssH = 768, lite = false, reducedMotion
   };
 
   let clock = 0;
+  const timers = [];
+  const search = [lite ? "lite=1" : "", automic === null ? "" : `automic=${automic ? "1" : "0"}`].filter(Boolean).join("&");
   const sandbox = {
     console,
     URLSearchParams,
-    location: { search: lite ? "?lite=1" : "" },
+    location: { search: search ? `?${search}` : "" },
     document: {
       getElementById: el,
       addEventListener() {},
@@ -69,14 +71,14 @@ function makeEnv({ dpr = 1, cssW = 1366, cssH = 768, lite = false, reducedMotion
     matchMedia: () => ({ matches: reducedMotion, addEventListener() {} }),
     AudioContext: undefined,
     ResizeObserver: undefined,
-    setTimeout, clearTimeout,
+    setTimeout: (fn, delay) => (timers.push({ fn, delay }), timers.length), clearTimeout() {},
   };
   sandbox.window = sandbox;
   sandbox.globalThis = sandbox;
 
   const context = vm.createContext(sandbox);
   vm.runInContext(script, context, { filename: "index.html<script>" });
-  return { context, el, setClock: (t) => { clock = t; }, ctx2d };
+  return { context, el, setClock: (t) => { clock = t; }, ctx2d, timers };
 }
 
 let pass = 0, fail = 0;
@@ -90,11 +92,24 @@ const check = (name, ok, detail = "") => {
 {
   const { context, el } = makeEnv();
   check("version badge displays the preview version",
-    el("app-version").textContent === "v0.1.0 · PREVIEW", el("app-version").textContent);
+    el("app-version").textContent === "v1.0.2 · PREVIEW", el("app-version").textContent);
   check("runtime diagnostics expose the same version",
-    context.window.__beatbox.version === "0.1.0-preview", context.window.__beatbox.version);
-  check("version badge identifies this as a preview",
-    /development preview/.test(el("app-version").title), el("app-version").title);
+    context.window.__beatbox.version === "1.0.2-preview", context.window.__beatbox.version);
+  check("about panel shows the matching version", el("about-version").textContent === "1.0.2-preview",
+    el("about-version").textContent);
+  check("about panel explains offline use and local audio",
+    html.includes("Offline ready") && html.includes("not recorded or uploaded"));
+}
+
+// Free Play should listen automatically by default; the explicit query opt-out
+// keeps deterministic harnesses from requesting a microphone.
+{
+  const normal = makeEnv({ automic: null });
+  const optOut = makeEnv();
+  const explicit = makeEnv({ automic: true });
+  check("Free Play auto-starts the microphone by default", normal.context.__beatbox.autoStartMic && normal.timers.some(t => t.delay === 900));
+  check("diagnostic opt-out disables microphone auto-start", !optOut.context.__beatbox.autoStartMic && !optOut.timers.some(t => t.delay === 900));
+  check("explicit appliance auto-start remains supported", explicit.context.__beatbox.autoStartMic && explicit.timers.some(t => t.delay === 900));
 }
 
 // ---------------------------------------------------------------------------
@@ -148,7 +163,7 @@ const check = (name, ok, detail = "") => {
 // ---------------------------------------------------------------------------
 // 4. All seven visual modes must render without throwing.
 {
-  const modes = ["spectrum", "matrix", "pulse", "wave", "rainbow", "custom", "rhythm", "galaxy", "tunnel", "starburst", "stage"];
+  const modes = ["spectrum", "matrix", "pulse", "wave", "rainbow", "custom", "rhythm", "galaxy", "tunnel", "starburst", "stage", "drum-id"];
   let allOk = true, detail = "";
   for (const m of modes) {
     try {
@@ -161,7 +176,7 @@ const check = (name, ok, detail = "") => {
       allOk = false; detail = `${m}: ${e.message}`;
     }
   }
-  check("all seven modes render without throwing", allOk, detail);
+  check("all visual modes render without throwing", allOk, detail);
 }
 
 // ---------------------------------------------------------------------------

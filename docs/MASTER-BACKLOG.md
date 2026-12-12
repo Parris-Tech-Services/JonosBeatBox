@@ -99,7 +99,7 @@ Updated 12 December 2026. Target delivery 22 December 2026. The Lenovo C260 runs
 46. [ ] Provide a safe default boot theme fallback and documented restoration steps.
 47. [ ] Add a tasteful lock screen background and verify account switching.
 48. [ ] Offer a branded desktop splash/loading screen while the HDD and browser start.
-49. [ ] Create a consistent About screen including version, offline status and credits.
+49. [x] Create a consistent About screen including version, offline status and credits. — **done 2026-12-13 (chatgpt).** [`index.html`](../index.html) includes a visible, clickable version badge and accessible About dialog with offline readiness, local microphone privacy and project credit. Evidence: `node --test tests/app-behaviour.test.mjs` → 114/114; headless Chrome opened and closed the dialog with no page errors. This is a development candidate only; physical deployment and stable release are pending.
 50. [ ] Add a custom shutdown/restart menu or shortcut without granting unrestricted sudo.
 51. [ ] Create a clean desktop layout with no unnecessary icons or distracting startup apps.
 52. [ ] Add a local help centre and matching printable quick-start sheet.
@@ -270,6 +270,7 @@ instrument rather than a toy.
 168. [ ] [P2] **Evaluate framebuffer-feedback visuals** (hydra's compositing model) as an optional mode, chosen for frame cost before adoption. (hydra; extends 95)
 169. [ ] [P1] **Do not adopt archived or unmaintained libraries.** p5.sound was sunsetted, archived and deprecated in December 2023; a Christmas gift must not depend on an abandoned library. Vendor small auditable helpers instead. (p5.sound)
 170. [ ] [P1] **Enforce a zero-network runtime with a test**: no CDN, no web fonts, no external requests when the app runs, so offline operation cannot silently regress. (extends 28 and 110)
+171. [ ] [P1] **Provide estimated drum-family recognition with clear visual feedback.** Use the existing low/mid/high mic analysis to label a hit as likely kick/low drum, snare/mid drum or cymbal/hat, visibly pulse the corresponding neon kit element, and clearly disclose that one room microphone cannot identify individual drums exactly. Verify each category with physical strikes; retain no audio.
 
 ## Release gate
 

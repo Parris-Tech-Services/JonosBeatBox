@@ -40,3 +40,12 @@ Owner request, 12 December 2026. Standalone prototype in `drum-tutor.html`, inde
 4. Add tests for theme contrast/persistence, scrolling tempo/loop accuracy, pause/resume, guide tone scheduling, calibration, early/late, offline assets, performance and physical acoustic acceptance. Guide tones played through speakers can trigger the microphone: default off during mic scoring; use headphones or measured isolation. Verify Lenovo at native resolution, light/dark, quiet room, real drums, 60-minute soak. Keep other agents' claims untouched.
 
 Canonical tasks 90 and 92 are PARTIAL; task 83 contrast and task 89 timing remain open. Do not mark completed on prototype evidence alone.
+
+
+## 13 December 2026 — live mic feedback and drum-family estimate (candidate)
+
+Free Play now starts its local microphone automatically by default, including after returning from Drum Studio. `?automic=0` is a diagnostics opt-out. Drum Studio has visible mic controls and status, a short quiet-room calibration, local transient detection, and live coach text for detected hits. Detected hits pulse the corresponding low/mid/high kit lane in neon colours and are fed into the existing timing coach while a lesson is playing. The new Free Play **Neon Drum ID · estimate** mode shows the virtual kit and pulses the likely kick/low, snare/mid, or cymbal/hat family. Audio is analysed in memory and is not recorded or uploaded.
+
+These are broad spectral estimates from one room microphone, not reliable identification of every individual drum. The categorical labels, sensitivity and false-hit behaviour still need physical checks against kick, snare, toms and cymbals at normal playing distance. Do not report exact-drum recognition or hardware acceptance as complete.
+
+Candidate evidence: `node --test tests/app-behaviour.test.mjs` → 114/114; Node syntax checks passed for both pages; headless Chrome smoke passed for Free Play version/About, default microphone configuration, Drum ID option, Studio mic controls, kick-family feedback and Studio mode switching. The existing Playwright Python emulator could not run in this Mac environment because its Python `playwright` module is absent. No acoustic playback was performed for this update. Lenovo deployment remains with the physical owner.

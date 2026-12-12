@@ -7,6 +7,12 @@ with sync_playwright() as pw:
  b=pw.chromium.launch(executable_path=os.environ.get('CHROMIUM_PATH','/usr/bin/chromium'),args=['--no-sandbox','--disable-dev-shm-usage'])
  page=b.new_page(viewport={'width':1366,'height':768}); errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
  page.set_content(p.read_text()); page.clock.install()
+ assert page.locator('#mic-listen').is_visible(), 'Drum Studio microphone control missing'
+ assert page.locator('#mic-status').inner_text() == 'Mic off'
+ labels=page.evaluate('[classifyDrumEnergy(.8,.2,.1),classifyDrumEnergy(.1,.8,.2),classifyDrumEnergy(.1,.2,.8)]')
+ assert labels == ['kick / low drum','snare / mid drum','cymbal / hi-hat'], labels
+ page.evaluate("tap('kick / low drum')")
+ assert 'Mic heard: likely kick' in page.locator('#feedback').inner_text()
  for tempo in (60,90,120,160):
   for name in ('First beat','Rock groove','Paradiddle'):
    page.locator('#pattern').select_option(label=name)
