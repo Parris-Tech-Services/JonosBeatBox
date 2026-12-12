@@ -51,6 +51,21 @@
       "tasks": [
         124
       ]
+    },
+    {
+      "lease_id": "4ac18b34-15d5-43bd-bddd-24638e541e3e",
+      "owner": "chatgpt",
+      "tasks": [
+        90,
+        91,
+        92
+      ],
+      "resources": [
+        "file:drum-tutor.html",
+        "file:docs/DRUM-TUTOR-HANDOFF.md"
+      ],
+      "claimed_at": "2026-12-12T11:24:00Z",
+      "expires_at": "2026-12-12T12:09:00Z"
     }
   ],
   "completed": {
@@ -181,7 +196,7 @@
       ]
     }
   ],
-  "revision": 55,
+  "revision": 56,
   "schema": 1,
-  "updated_at": "2026-12-12T11:22:00Z"
+  "updated_at": "2026-12-12T11:24:00Z"
 }
