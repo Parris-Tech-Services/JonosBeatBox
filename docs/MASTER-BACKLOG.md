@@ -272,6 +272,8 @@ instrument rather than a toy.
 170. [ ] [P1] **Enforce a zero-network runtime with a test**: no CDN, no web fonts, no external requests when the app runs, so offline operation cannot silently regress. (extends 28 and 110)
 171. [ ] [P1] **Provide estimated drum-family recognition with clear visual feedback.** Use the existing low/mid/high mic analysis to label a hit as likely kick/low drum, snare/mid drum or cymbal/hat, visibly pulse the corresponding neon kit element, and clearly disclose that one room microphone cannot identify individual drums exactly. Verify each category with physical strikes; retain no audio.
 
+172. [ ] [P1] **Add a Play Store-style Settings update panel.** Report locally verified installed release, last check, checking, update available/downloading, latest installed, offline/error and rollback states. Manual check triggers only the existing restricted app updater; safe user-controlled reload, no external browser requests. Verify on Lenovo.
+
 ## Release gate
 
 A gift-ready release requires all P0 tasks and the core P1 real-device acceptance checks, not every optional feature. Record exceptions, actual results and unresolved issues. Do not delay the working gift for P2 additions. Keep a stable working release before adding experimental features.
