@@ -79,20 +79,6 @@
         64,
         65
       ]
-    },
-    {
-      "claimed_at": "2026-12-12T13:20:42Z",
-      "expires_at": "2026-12-12T13:40:42Z",
-      "lease_id": "9099dff0-af43-47ff-a5bb-946f59ee3d34",
-      "owner": "chatgpt",
-      "resources": [
-        "app:index",
-        "docs:backlog",
-        "tests:shared"
-      ],
-      "tasks": [
-        49
-      ]
     }
   ],
   "completed": {
@@ -160,6 +146,11 @@
     "4": {
       "at": "2026-12-07T11:38:05Z",
       "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate.",
+      "owner": "chatgpt"
+    },
+    "49": {
+      "at": "2026-12-12T13:20:51Z",
+      "evidence": "Commit da1ee1e pushed on codex/version-label; PR #3. Task 49 About dialog/version candidate: node --test tests/app-behaviour.test.mjs 114/114; headless Chrome opened/closed dialog and verified matching version/offline/local-audio text; no browser errors. Physical deployment remains with DeepSeek.",
       "owner": "chatgpt"
     },
     "77": {
@@ -237,7 +228,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 106,
+  "revision": 107,
   "schema": 1,
-  "updated_at": "2026-12-12T13:20:42Z"
+  "updated_at": "2026-12-12T13:20:51Z"
 }
