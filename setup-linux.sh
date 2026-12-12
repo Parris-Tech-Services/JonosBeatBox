@@ -104,6 +104,28 @@ class Handler(http.server.SimpleHTTPRequestHandler):
 def main():
     profile = pathlib.Path.home() / ".local/share/jonos-beatbox/firefox"
     profile.mkdir(parents=True, exist_ok=True, mode=0o700)
+    (profile / "chrome").mkdir(exist_ok=True)
+    userjs = profile / "user.js"
+    existing = userjs.read_text() if userjs.exists() else ""
+    if "browser.display.background_color" not in existing:
+        userjs.write_text(existing + """
+user_pref(\"browser.display.background_color\", \"#070b19\");
+user_pref(\"browser.display.foreground_color\", \"#f3f6ff\");
+user_pref(\"browser.display.use_system_colors\", false);
+user_pref(\"browser.theme.toolbar-theme\", 0);
+user_pref(\"browser.theme.content-theme\", 0);
+user_pref(\"browser.startup.page\", 0);
+user_pref(\"browser.newtabpage.enabled\", false);
+user_pref(\"toolkit.legacyUserProfileCustomizations.stylesheets\", true);
+""")
+        userjs.chmod(0o600)
+    usercss = profile / "chrome" / "userContent.css"
+    if not usercss.exists():
+        usercss.write_text("""@-moz-document url(\"about:blank\"), url(\"about:newtab\"), url(\"about:home\"), url-prefix(\"about:\") {
+  html, body { background: #070b19 !important; color: #f3f6ff !important; }
+}
+""")
+        usercss.chmod(0o644)
     handler = functools.partial(Handler, directory=str(ROOT))
     try:
         server = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler)
@@ -217,7 +239,7 @@ for i in $(seq 1 20); do
   sleep 1
 done
 amixer -c 0 sset 'Internal Mic Boost' 0 >/dev/null 2>&1 || true
-amixer -c 0 sset 'Capture' 30 >/dev/null 2>&1 || true
+amixer -c 0 sset 'Capture' 18 >/dev/null 2>&1 || true
 SH
 cat > "$tmp/jonos-beatbox-audio.service" <<'UNIT'
 [Unit]
