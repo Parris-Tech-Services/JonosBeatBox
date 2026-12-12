@@ -51,19 +51,6 @@
       "tasks": [
         124
       ]
-    },
-    {
-      "claimed_at": "2026-12-12T11:15:53Z",
-      "expires_at": "2026-12-12T12:00:53Z",
-      "lease_id": "80dc0474-7f13-4572-8628-1a8c0f0d2d4b",
-      "owner": "chatgpt",
-      "resources": [
-        "file:audio-detector.js",
-        "tests:shared"
-      ],
-      "tasks": [
-        84
-      ]
     }
   ],
   "completed": {
@@ -138,6 +125,11 @@
       "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
       "owner": "deepseek"
     },
+    "84": {
+      "at": "2026-12-12T11:15:55Z",
+      "evidence": "9445bfc PR #1 node --test tests/audio-detector.test.cjs 15/15 simulated checks, physical acceptance pending",
+      "owner": "chatgpt"
+    },
     "94": {
       "at": "2026-12-07T12:10:32Z",
       "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
@@ -184,7 +176,7 @@
       ]
     }
   ],
-  "revision": 52,
+  "revision": 53,
   "schema": 1,
-  "updated_at": "2026-12-12T11:15:53Z"
+  "updated_at": "2026-12-12T11:15:55Z"
 }
