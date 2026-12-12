@@ -51,20 +51,6 @@
       "tasks": [
         124
       ]
-    },
-    {
-      "lease_id": "07c637f9-79a3-474b-8bb8-c85e27e4e232",
-      "owner": "chatgpt",
-      "tasks": [
-        163
-      ],
-      "resources": [
-        "file:tools/drum-kit-emulator.cjs",
-        "file:docs/DRUM-EMULATOR-REPORT.md",
-        "file:tests/test-drum-tutor-emulator.py"
-      ],
-      "claimed_at": "2026-12-12T11:34:00Z",
-      "expires_at": "2026-12-12T12:19:00Z"
     }
   ],
   "completed": {
@@ -175,6 +161,11 @@
       "lease": "4ac18b34-15d5-43bd-bddd-24638e541e3e",
       "at": "2026-12-12T11:29:00Z",
       "evidence": "PARTIAL 90/91/92: b58987f expanded Drum Studio (seven patterns, staff-style scrolling, lanes, 96-step creator, theme, audio guide, tap scoring). Exact GitHub blob matches tested Chromium HTML. Browser checks pass with localStorage fixture. 0126894 handoff details limitations and deployment. Main index claim and physical owner unchanged."
+    },
+    {
+      "lease": "07c637f9-79a3-474b-8bb8-c85e27e4e232",
+      "at": "2026-12-12T11:38:00Z",
+      "evidence": "PARTIAL 163: dfe3349 virtual drum-kit PCM/FFT benchmark (22 measurements), 803678c browser tutor test 80/80 ideal timed taps, c0716bb measured report. Detector misses 4/16 rock, 8/16 fast, 3/11 cymbal overlap; 40 ms hop misses timing target. Whole browser capture and physical validation outstanding. DeepSeek app and physical claims preserved."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
@@ -200,7 +191,7 @@
       ]
     }
   ],
-  "revision": 59,
+  "revision": 60,
   "schema": 1,
-  "updated_at": "2026-12-12T11:37:00Z"
+  "updated_at": "2026-12-12T11:38:00Z"
 }
