@@ -14,7 +14,7 @@ body{background:var(--page);color:var(--ink)}header{padding:12px 24px;border-col
 .desk-dialog{width:min(1540px,calc(100vw - 18px));height:min(850px,calc(100vh - 18px));padding:0;border:1px solid #35506a;border-radius:16px;background:#070d16;color:#e8f4ff;box-shadow:0 30px 120px #000d;overflow:hidden}
 .desk-dialog::backdrop{background:#02060ce8;backdrop-filter:blur(3px)}
 .desk-head{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:14px 20px;background:linear-gradient(180deg,#132235,#0a1421);border-bottom:1px solid #2c465d}
-.desk-head small{display:block;color:#66d9ef;font-size:10px;letter-spacing:.22em;font-weight:800}.desk-head h2{margin:2px 0 0;font-size:24px;letter-spacing:.12em;color:#f4fbff}.desk-head-right{display:flex;gap:12px;align-items:center;color:#8fb3c8;font:12px ui-monospace,monospace}.desk-head-right button{background:#17324a;border-color:#3a6a88;color:#dff6ff}
+.desk-head small{display:block;color:#66d9ef;font-size:10px;letter-spacing:.22em;font-weight:800}.desk-head h2{margin:2px 0 0;font-size:24px;letter-spacing:.12em;color:#f4fbff}.desk-head-right{display:flex;gap:12px;align-items:center;color:#8fb3c8;font:12px ui-monospace,monospace}.desk-head-right button{background:#17324a;border-color:#3a6a88;color:#dff6ff}.desk-head-right label{display:flex;align-items:center;gap:5px;font:800 9px ui-monospace,monospace;color:#8fb3c8}.desk-head-right select{max-width:260px;background:#08111c;color:#dff6ff;border:1px solid #3a6a88;border-radius:5px;padding:5px;font:11px ui-monospace,monospace}
 .desk-body{padding:12px 16px;overflow:auto;height:calc(100% - 112px);background:radial-gradient(ellipse at 50% 0%,#12243a 0,#070d16 58%)}
 .desk-strips{display:flex;gap:7px;align-items:stretch;min-width:1320px}.desk-strip{flex:1 1 0;min-width:200px;max-width:280px;background:linear-gradient(180deg,#172738,#0d1826);border:1px solid #2b445c;border-radius:9px;padding:8px;display:flex;flex-direction:column;gap:5px;box-shadow:inset 0 1px #ffffff12}
 .desk-strip.master{background:linear-gradient(180deg,#241b33,#100d1c);border-color:#6b4a8b}
@@ -30,7 +30,7 @@ body{background:var(--page);color:var(--ink)}header{padding:12px 24px;border-col
 <header><div><h1>JONO'S BEATBOX</h1><small>Music arcade · your kit, your pace <button type="button" class="version-badge" id="app-version" aria-label="About Jono's BeatBox">v1.0.2</button></small></div><nav class="ux-nav" aria-label="Studio"><a class="active" href="index.html" aria-current="page">Free Play</a><a href="drum-tutor.html">Drum Studio</a><a href="beat-lab.html">Beat Lab</a><button type="button" id="ux-theme" aria-pressed="false">Light mode</button></nav><div class="controls"><button id="mic" class="primary">Start microphone</button><button id="recal" title="Measure the quiet room again">Recalibrate</button><button id="demo">Demo</button><button id="stop">Stop</button><button id="full">Full screen</button><button id="hide">Hide controls</button></div></header>
 <dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title"><h2 id="about-title">About Jono's BeatBox</h2><p>Version <span class="about-version" id="about-version">1.0.2</span></p><p><strong>Offline ready.</strong> BeatBox runs on this computer without an internet connection. Microphone audio is processed locally and is not recorded or uploaded.</p><p>Made for Jono · Parris Tech Services project contributors</p><div class="about-close"><button type="button" id="close-about">Done</button></div></dialog>
 <dialog class="desk-dialog" id="sound-desk" aria-labelledby="desk-title">
-<header class="desk-head"><div><small>JONO'S BEATBOX · LIVE INPUT / VISUAL BUS</small><h2 id="desk-title">SOUND ENGINEER</h2></div><div class="desk-head-right"><span id="desk-rate">48 kHz · LOCAL DSP</span><button type="button" id="desk-close">Close console</button></div></header>
+<header class="desk-head"><div><small>JONO'S BEATBOX · LIVE INPUT / VISUAL BUS</small><h2 id="desk-title">SOUND ENGINEER</h2></div><div class="desk-head-right"><label>INPUT <select id="desk-input" aria-label="Microphone input"><option value="">System default</option></select></label><span id="desk-rate">48 kHz · LOCAL DSP</span><button type="button" id="desk-close">Close console</button></div></header>
 <div class="desk-body"><div class="desk-strips" id="desk-strips"></div></div>
 <footer class="desk-foot"><span>Virtual desk modelled on a live digital console: input gain, HPF, 4-band EQ, dynamics, gate, pan, channel faders, mute/solo, master. Audio never leaves this machine.</span><button type="button" id="desk-reset">Reset console</button></footer>
 </dialog>
@@ -232,7 +232,7 @@ async function startMic(){
     if(!navigator.mediaDevices?.getUserMedia)throw Error("Microphone needs a supported browser and a secure page (HTTPS or localhost).");
     const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("Web Audio is not supported.");
     ac=new AC();await ac.resume();
-    candidate=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1},video:false});
+    const inputConstraint={echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1};if(selectedInput)inputConstraint.deviceId={exact:selectedInput};candidate=await navigator.mediaDevices.getUserMedia({audio:inputConstraint,video:false});listInputs();
     if(token!==request){candidate.getTracks().forEach(t=>t.stop());await ac.close();return}
     audio=ac;stream=candidate;analyser=audio.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.3;
     micChain=buildMicChain(audio,stream);
@@ -323,6 +323,7 @@ try{window.__beatbox={version:APP_VERSION,bands:bands,hit:hit,zoneOf:zoneOf,zone
 const DESK_KEY="beatbox-desk-v1";
 const deskDefaults={mic:{gain:0,hpf:80,low:0,lowMid:0,highMid:0,high:0,comp:-24,ratio:3,attack:10,release:180,gate:-55,pan:0,fader:100,mute:false,solo:false,pad:false,phase:false,eq:true,dyn:true},kick:{fader:100,mute:false,solo:false},snare:{fader:100,mute:false,solo:false},hats:{fader:100,mute:false,solo:false},master:{fader:100,mute:false,limit:-3}};
 let desk=JSON.parse(JSON.stringify(deskDefaults));
+let selectedInput="";try{selectedInput=localStorage.getItem("beatbox-input-v1")||""}catch{}
 try{const d=JSON.parse(localStorage.getItem(DESK_KEY)||"null");if(d&&d.mic&&d.master)desk={...desk,...d,mic:{...desk.mic,...d.mic},master:{...desk.master,...d.master}}}catch{}
 function deskSave(){try{localStorage.setItem(DESK_KEY,JSON.stringify(desk))}catch{}}
 function dbToGain(db){return Math.pow(10,Number(db)/20)}
@@ -351,6 +352,17 @@ function applyDesk(){
 }
 function deskControl(label,key,min,max,step,value,unit=""){
   return `<label class="desk-ctl"><span>${label}<output>${value}${unit}</output></span><input type="range" data-desk="${key}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+}
+
+async function listInputs(){
+  const sel=$("desk-input");if(!sel||!navigator.mediaDevices?.enumerateDevices)return;
+  let devices=[];try{devices=await navigator.mediaDevices.enumerateDevices()}catch{return}
+  const inputs=devices.filter(d=>d.kind==="audioinput");
+  const current=selectedInput;
+  sel.innerHTML='<option value="">System default</option>';
+  inputs.forEach((d,i)=>{const o=document.createElement("option");o.value=d.deviceId;o.textContent=d.label||("Microphone "+(i+1));sel.append(o)});
+  if(current&&inputs.some(d=>d.deviceId===current))sel.value=current;else if(current){selectedInput="";try{localStorage.removeItem("beatbox-input-v1")}catch{}sel.value=""}
+  if(inputs.length<2)sel.title="Only one input is currently visible";
 }
 function buildDeskUI(){
   const host=$("desk-strips");if(!host||typeof host.insertAdjacentHTML!=="function")return;host.innerHTML="";
@@ -382,10 +394,13 @@ function updateDeskMeters(now){
 function syncDeskUI(){const host=$("desk-strips");if(!host)return;host.querySelectorAll('[data-desk]').forEach(el=>{const k=el.dataset.desk;el.value=desk.mic[k];const out=el.parentElement.querySelector('output');if(out)out.textContent=el.value+(k==='hpf'?' Hz':k==='pan'?'':k==='ratio'?':1':k==='attack'||k==='release'?' ms':k==='gain'||k==='low'||k==='lowMid'||k==='highMid'||k==='high'||k==='comp'||k==='gate'?' dB':'')});host.querySelectorAll('[data-fader]').forEach(el=>{const id=el.dataset.fader;el.value=desk[id].fader;const o=host.querySelector(`[data-fader-out="${id}"]`);if(o)o.textContent=desk[id].fader+'%'})}
 buildDeskUI();
 const deskDialog=$("sound-desk"),openDesk=$("open-desk");
-if(openDesk)openDesk.onclick=()=>{deskOpen=true;deskDialog.showModal();applyDesk()};
+if(openDesk)openDesk.onclick=()=>{deskOpen=true;deskDialog.showModal();applyDesk();listInputs()};
 if($("desk-close"))$("desk-close").onclick=()=>deskDialog.close();
 if($("desk-reset"))$("desk-reset").onclick=()=>{desk=JSON.parse(JSON.stringify(deskDefaults));deskSave();applyDesk();buildDeskUI()};
+if($("desk-input"))$("desk-input").onchange=()=>{selectedInput=$("desk-input").value;try{localStorage.setItem("beatbox-input-v1",selectedInput)}catch{}if(source==="mic")startMic()};
+if(navigator.mediaDevices?.addEventListener)navigator.mediaDevices.addEventListener("devicechange",async()=>{await listInputs();if(source==="mic"&&selectedInput&&!Array.from($("desk-input")?.options||[]).some(o=>o.value===selectedInput)){stop();status("Selected microphone disconnected. Choose another input or use Demo.")}});
 if(deskDialog)deskDialog.addEventListener("close",()=>{deskOpen=false});
+listInputs();
 
 window.addEventListener("pagehide",()=>{request++;release();source="idle"});
 </script>

@@ -24,7 +24,7 @@ The mic chain is real Web Audio processing:
 
 `source → trim → polarity → HPF → 4-band EQ → compressor → pan → channel fader → master fader → limiter → analyser`
 
-The KICK/SNARE/HI-HAT faders scale the corresponding visual bands after detection; they do not claim independent audio separation. Audio is processed locally and is not recorded or uploaded.
+The KICK/SNARE/HI-HAT faders scale the corresponding visual bands after detection; they do not claim independent audio separation. The console header also lists every `audioinput` device exposed by the browser, remembers the selected device, and stops cleanly with a visible message if it is unplugged. `navigator.mediaDevices.devicechange` refreshes the list automatically. Audio is processed locally and is not recorded or uploaded.
 
 ## Persistence and reset
 
