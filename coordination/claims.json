@@ -136,32 +136,16 @@
       "at": "2026-12-12T12:25:00Z",
       "evidence": "PARTIAL tasks 15/127. Owner mandatory agent push/release policy bc96304; publisher 6e2064d exact tested blob ea8a199 9/9 checks; app updater 98cd6f6 exact blob ec65863 12/12 fixture tests, test commit 32ddda2; restricted systemd installer 8c39318; inactive channel 662a172; deployment handoff 82c6fff. No physical changes, live HTTPS or systemd testing; physical owner must integrate main/tutor, install, publish first verified stable release, validate adoption and rollback. All other leases preserved.",
       "lease": "29d174e7-41de-4208-9933-492bf8c925d3"
+    },
+    {
+      "at": "2026-12-12T12:36:27Z",
+      "evidence": "Owner explicitly directed DeepSeek to release claims so Codex can work. DeepSeek integration commit 529f8b7 is pushed; physical C260 handover includes applied acpi=noirq, GRUB/Windows EFI fallback change and installed updater timer. No active DeepSeek leases. Codex owns further app edits, release publication and physical acceptance.",
+      "owner": "deepseek"
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
-  "reservations": [
-    {
-      "expires_at": null,
-      "owner": "deepseek",
-      "reason": "User reports DeepSeek is preparing and installing Mint. Reservation is not an assertion of agent acknowledgement; release explicitly after handover.",
-      "resources": [
-        "physical:c260",
-        "disk:mint-media",
-        "disk:c260-target"
-      ],
-      "tasks": [
-        2,
-        3,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10
-      ]
-    }
-  ],
-  "revision": 86,
+  "reservations": [],
+  "revision": 87,
   "schema": 1,
-  "updated_at": "2026-12-12T12:36:20Z"
+  "updated_at": "2026-12-12T12:36:27Z"
 }
