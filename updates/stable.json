@@ -1,20 +1,20 @@
 {
-  "commit": "529f8b71e3c3d792457584b2bd74bf0f42f3c3ea",
-  "evidence": "commit 529f8b7: app 107/107, detector 15/15, updater 12/12; installed pages match the commit; physical boot/shutdown acceptance pending",
+  "commit": "241cd7836bbe8d8f96be6a89ff918bea99f3ac2c",
+  "evidence": "241cd78: app 114/114, updater 12/12, local server 5/5, runtime audit clean; module unit suite has one -0 assertion failure and is not part of the three deployed pages; physical adoption pending",
   "files": {
     "beat-lab.html": {
       "sha256": "290ab5774d8bdc9ece1f73e496f7cca603022936f1af97ae2d542f994e56ff4f",
       "size": 12406
     },
     "drum-tutor.html": {
-      "sha256": "f6cb7590f290c139b2069648f3a235097eb7417466daf2f15b2eeffde292b0a0",
-      "size": 20893
+      "sha256": "06c02dfdd704a6992e02312c455e2a30413860412e9eb0c9dade3b3d0504c3be",
+      "size": 26067
     },
     "index.html": {
-      "sha256": "f96e40869925a85fe8f25fef61c85ebd1144c49c41fdcd401223a3f9672fe0b9",
-      "size": 39205
+      "sha256": "9a14c5ff666f848cec05c73127eebdc54c573cded730fc90195f6b6056e11ff5",
+      "size": 42761
     }
   },
   "schema": 1,
-  "sequence": 1
+  "sequence": 2
 }
