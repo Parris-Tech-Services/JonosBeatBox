@@ -1,6 +1,17 @@
+# Mandatory repository and deployment policy — owner directive, 12 December 2026
+
+Applies to **every AI agent** (ChatGPT, Codex, DeepSeek, Claude and future agents), as well as any automated contributor. This is the canonical project instruction; read it before starting every task.
+
+1. Every project improvement must be committed and pushed to this canonical repository, with reproducible tests, evidence and a clear handoff. Never leave completed work exclusively in a chat, local worktree, USB stick, or the Lenovo. No private information, credentials, logs or personal configuration in this public repository.
+2. Follow the existing task and resource lease protocol. Work in separate branches/worktrees when needed. Push tested changes, use PRs when another agent owns integration, and coordinate merge into main; never overwrite active work, bypass review or force-push.
+3. The update channel is separate from development. Every tested, integrated application improvement should be included in the next stable release, with an immutable source commit, exact file hashes and release notes, after the designated release owner verifies the release gate. Experimental, failing or partial code may be pushed to a development branch but must not be published to stable. No direct untested deployment to the Lenovo.
+4. The physical deployment owner (currently DeepSeek) must reconcile the existing automatic-update implementation, install and verify it once on the Lenovo, and maintain the stable channel. The app updater must only replace explicitly allowlisted application assets, never run downloaded privileged scripts, change boot configuration, alter accounts or expose remote access. OS and launcher updates require separately reviewed maintenance. Preserve user data, existing modes and rollback.
+5. Every release must be tested, published through the documented update section, and checked for actual device adoption. Record commit, version, tests, device version when independently available and outstanding acceptance. If the device is offline, leave it on the last known good version and report deployment pending. Do not confuse pushed, published, downloaded, installed and physically verified.
+6. No agent may report completion if the intended working changes have not been pushed, or claim a physical result that was not verified. If blocked, push safe partial work and evidence to an appropriate branch and record what remains. This rule is mandatory, not a suggestion.
+
 # Agent coordination — mandatory before work
 
-Both ChatGPT and DeepSeek must read this file and the live `coordination/claims.json` on main before selecting tasks. The canonical task IDs are in `docs/MASTER-BACKLOG.md` (1–145). Do not work from a stale local copy. This is a cooperative lock protocol, not a GitHub-enforced access policy.
+All agents must read this file and the live `coordination/claims.json` on main before selecting tasks. The canonical task IDs are in `docs/MASTER-BACKLOG.md`. Do not work from a stale local copy. This is a cooperative lock protocol, not a GitHub-enforced access policy.
 
 ## Claim before editing
 
