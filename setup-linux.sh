@@ -69,6 +69,7 @@ sudo install -m 0644 "$SOURCE_DIR/drum-tutor.html" "$ROOT/drum-tutor.html"
 sudo install -m 0644 "$SOURCE_DIR/beat-lab.html" "$ROOT/beat-lab.html"
 sudo install -m 0755 "$SOURCE_DIR/splash.py" "$ROOT/splash.py"
 sudo install -m 0755 "$SOURCE_DIR/audio-setup.sh" "$ROOT/audio-setup.sh"
+sudo install -m 0755 "$SOURCE_DIR/beatbox-x-bg.sh" /usr/local/sbin/beatbox-x-bg
 tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
 cat > "$tmp/launch.py" <<'PY'
@@ -124,7 +125,7 @@ user_pref(\"browser.startup.preXulSkeletonUI\", false);
     usercss = profile / "chrome" / "userContent.css"
     if not usercss.exists():
         usercss.write_text("""@-moz-document url(\"about:blank\"), url(\"about:newtab\"), url(\"about:home\"), url-prefix(\"about:\") {
-  html, body { background: #070b19 !important; color: #f3f6ff !important; }
+  html, body { background: #070b19 url(\"file:///opt/jonos-beatbox/wallpaper.png\") center center / cover no-repeat fixed !important; color: #f3f6ff !important; }
 }
 """)
         usercss.chmod(0o644)
@@ -200,6 +201,7 @@ for i in $(seq 1 90); do
   fi
   sleep 1
 done
+sleep 2
 kill $SPLASH 2>/dev/null || true
 wait $APP
 SH
@@ -287,7 +289,7 @@ fi
 if ((AUTO)); then
   [[ -d /etc/lightdm ]] || { echo "LightDM not found; auto-login not configured."; exit 1; }
   sudo install -d -m 0755 /etc/lightdm/lightdm.conf.d
-  printf '[Seat:*]\nautologin-user=jono\nautologin-user-timeout=0\n' > "$tmp/lightdm.conf"
+  printf '[Seat:*]\nautologin-user=jono\nautologin-user-timeout=0\ndisplay-setup-script=/usr/local/sbin/beatbox-x-bg\n' > "$tmp/lightdm.conf"
   sudo install -m 0644 "$tmp/lightdm.conf" /etc/lightdm/lightdm.conf.d/90-jonos-beatbox.conf
   sudo install -d -m 0755 /etc/lightdm/lightdm-gtk-greeter.conf.d
   cat > "$tmp/lightdm-greeter.conf" <<'CONF'
