@@ -1,6 +1,12 @@
 <!doctype html><html lang="en-AU"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Jono's Beat Lab</title><style>
 *{box-sizing:border-box}body{margin:0;background:#0b1020;color:#edf5ff;font:16px system-ui,sans-serif}main{max-width:1120px;margin:auto;padding:24px}h1{margin:0;font-size:clamp(28px,5vw,48px);letter-spacing:-1px}h1 span{color:#63d9ff}.tag{color:#b4c2df;margin:6px 0 22px}.panel{background:#121b32;border:1px solid #304360;border-radius:18px;padding:16px;margin:12px 0}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}button,select,input{font:inherit}button,select{background:#243552;color:#fff;border:1px solid #516685;border-radius:9px;padding:10px 14px;cursor:pointer}button:hover{border-color:#6ce1ff}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}.primary{background:#63d9ff;color:#092033;font-weight:800}.muted{color:#b4c2df;font-size:.85rem}label{display:flex;gap:8px;align-items:center}input[type=range]{width:110px;accent-color:#63d9ff}.grid{display:grid;grid-template-columns:100px repeat(16,minmax(24px,1fr));gap:5px;align-items:center;min-width:530px}.scroll{overflow-x:auto;padding:4px}.step{padding:0;height:clamp(35px,5vw,54px);border-radius:6px;background:#1a2844;position:relative;color:#0b1020}.step.group{border-left:2px solid #9eb3d1}.step[aria-pressed=true]{background:var(--tone);border-color:var(--tone)}.step.accent:after{content:'★';font-size:17px;color:#0b1020}.step.current{outline:2px solid white;outline-offset:1px}.number{text-align:center;font-size:12px;color:#b4c2df}.pad{flex:1;min-width:100px;min-height:62px;border-bottom:4px solid var(--tone)}.pad b{color:var(--tone)}.pad:active{background:#35496b}.status{min-height:24px;color:#a3e7ff;margin:10px 0 0}a{color:#8adfff}#volume{width:80px}@media(min-width:1000px) and (max-height:850px){main{padding:12px 20px}h1{font-size:36px}.tag{margin:4px 0 10px}.panel{padding:10px 14px;margin:8px 0}.panel h2{font-size:20px;margin-bottom:8px}.step{height:36px}.pad{min-height:46px}.status{margin:5px 0 0}.muted{margin:7px 0}button,select{padding:7px 11px}}@media(max-width:650px){main{padding:12px}.grid{grid-template-columns:80px repeat(16,minmax(26px,1fr))}}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><main><h1>JONO'S <span>BEAT LAB</span></h1><p class="tag">Make a beat. Change it. Play along. There is no wrong way to explore.</p><section class="panel"><div class="row"><button id="play" class="primary">▶ Play beat</button><button id="stop">■ Stop</button><button id="undo">Undo</button><button id="clear">Clear</button><button id="surprise">Surprise me</button><label>Groove <select id="preset"><option value="rock">Rock</option><option value="funk">Funk</option><option value="electro">Electro</option><option value="half">Half-time</option></select></label><button id="load">Load groove</button></div><p class="muted">Click a square once for a note, twice for an accent, three times to remove it. Start with a groove or invent your own.</p><div class="scroll"><div class="grid" id="grid" aria-label="Drum sequencer"></div></div><p id="status" class="status" role="status">Ready to make some noise!</p></section><section class="panel row"><label>Tempo <input id="tempo" type="range" min="50" max="180" value="100"><output id="bpm">100 BPM</output></label><button id="tap">Tap tempo</button><label>Swing <input id="swing" type="range" min="0" max="50" value="0"><output id="swingValue">0%</output></label><label>Volume <input id="volume" type="range" min="0" max="50" value="20"><output id="volValue">20%</output></label><button id="export">Save pattern</button><label><span>Open pattern</span><input type="file" id="import" accept=".json,application/json" style="max-width:180px"></label></section><section class="panel"><h2 style="margin-top:0">Play the pads</h2><div class="row" id="pads"></div><p class="muted">Keys 1–4 play the pads. Space starts or stops the loop. Use low speaker volume when playing beside acoustic drums. This lab does not access the microphone or internet.</p></section><p class="muted">All sounds are synthesised locally. Your current groove stays on this device. <a href="drum-tutor.html">Drum Studio</a> · <a href="index.html" id="back">Back to BeatBox</a></p></main><script>
+#pg-nav,.pg-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:10px 0}#pg-nav button[aria-pressed=true],#pg-sections button[aria-pressed=true]{background:#64e7d0;color:#10233b;font-weight:bold}#pg{padding:15px;background:#121b32;border:1px solid #304360;border-radius:18px}#pg[hidden],#pg-old[hidden],#pg [hidden]{display:none!important}.pg-head{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid #40526d}.pg-head h2{font-size:clamp(24px,4vw,36px);margin:4px 0 10px}.pg-head small{color:#64e7d0;letter-spacing:.15em}.pg-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,1fr);gap:15px}.pg-row label{flex-wrap:wrap}.pg-note{font-size:12px;color:#b9cce3;line-height:1.5}#pg-canvas{display:block;width:100%;height:auto;border-radius:15px;background:#080d21;border:1px solid #40526d}#pg-cue{padding:16px;text-align:center;background:#091225;border:1px solid #45617b;border-radius:12px;font-size:22px;font-weight:bold;color:#a3f3df}#pg-score,#pg-status{min-height:24px;color:#bfe8ff}#pg-pads{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#pg-pads button{min-height:60px;font-weight:bold;border-bottom:4px solid #56f0df}#pg-pads button:nth-child(2){border-color:#af91ff}#pg-pads button:nth-child(3){border-color:#ffce76}#pg-pads .lit{background:#455976}#pg-map{display:grid;grid-template-columns:repeat(auto-fit,minmax(124px,1fr));gap:7px}.pg-zone{padding:8px;border:1px solid #40526d;border-radius:10px;background:#192741}.pg-zone h4{margin:3px 0;color:#8ce6df}.pg-zone button{display:block;width:100%;margin:5px 0;text-align:left;font-size:12px;padding:6px}.pg-zone button:disabled{opacity:.48}#pg-badges{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}#pg-badges span{border:1px solid #40526d;border-radius:999px;font-size:12px;padding:4px 8px}#pg-badges .earned{color:#8ce6df;border-color:#8ce6df}@media(max-width:760px){.pg-grid{grid-template-columns:1fr}}</style></head><body><main><h1>JONO'S <span>BEAT LAB</span></h1><p class="tag">Make a beat. Change it. Play along. There is no wrong way to explore.</p><nav id="pg-nav" aria-label="Activities"><button data-tab="create">Beat Creator</button><button data-tab="arcade">Rhythm Arcade</button><button data-tab="jam">Jam Along</button><button data-tab="adventure">Adventure</button><button data-tab="stage">Neon Stage</button><a href="index.html">Free Play</a><a href="drum-tutor.html">Drum Studio</a></nav><div id="pg-old"><section class="panel"><div class="row"><button id="play" class="primary">▶ Play beat</button><button id="stop">■ Stop</button><button id="undo">Undo</button><button id="clear">Clear</button><button id="surprise">Surprise me</button><label>Groove <select id="preset"><option value="rock">Rock</option><option value="funk">Funk</option><option value="electro">Electro</option><option value="half">Half-time</option></select></label><button id="load">Load groove</button></div><p class="muted">Click a square once for a note, twice for an accent, three times to remove it. Start with a groove or invent your own.</p><div class="scroll"><div class="grid" id="grid" aria-label="Drum sequencer"></div></div><p id="status" class="status" role="status">Ready to make some noise!</p></section><section class="panel row"><label>Tempo <input id="tempo" type="range" min="50" max="180" value="100"><output id="bpm">100 BPM</output></label><button id="tap">Tap tempo</button><label>Swing <input id="swing" type="range" min="0" max="50" value="0"><output id="swingValue">0%</output></label><label>Volume <input id="volume" type="range" min="0" max="50" value="20"><output id="volValue">20%</output></label><button id="export">Save pattern</button><label><span>Open pattern</span><input type="file" id="import" accept=".json,application/json" style="max-width:180px"></label></section><section class="panel"><h2 style="margin-top:0">Play the pads</h2><div class="row" id="pads"></div><p class="muted">Keys 1–4 play the pads. Space starts or stops the loop. Use low speaker volume when playing beside acoustic drums. This lab does not access the microphone or internet.</p></section><p class="muted">All sounds are synthesised locally. Your current groove stays on this device. <a href="drum-tutor.html">Drum Studio</a> · <a href="index.html" id="back">Back to BeatBox</a></p></div><section id="pg" hidden><header class="pg-head"><div><small>BEATBOX PLAYGROUND</small><h2 id="pg-title">Rhythm Arcade</h2></div><button id="pg-stop">Stop session</button></header><div class="pg-grid"><div class="pg-left">
+<section id="pg-arcade"><div class="pg-row"><label>Game <select id="pg-game"><option value="echo">Echo Me</option><option value="match">Lane Match</option><option value="memory">Beat Memory</option><option value="reflex">Quick Reflex</option><option value="boss">Boss Groove</option></select></label><label>Level <select id="pg-level"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label><label><input type="checkbox" id="pg-strict"> Match estimated drum family</label></div><div class="pg-row"><button id="pg-start" class="primary">Start challenge</button><button id="pg-next">Next round</button><button id="pg-turn">Player 1</button></div><div id="pg-cue" role="status">Listen, then copy the rhythm</div><p id="pg-score" role="status">Choose a game to begin.</p></section>
+<section id="pg-jam" hidden><div class="pg-row"><label>Style <select id="pg-genre"><option>Rock</option><option>Funk</option><option>Pop</option><option>Electronic</option><option>March</option></select></label><label>Density <select id="pg-density"><option value="0">Easy</option><option value="1" selected>Medium</option><option value="2">Full</option></select></label><label>Mode <select id="pg-mode"><option value="jam">Jam Along</option><option value="follow">Follow the Beat</option><option value="fill">Fill Time</option><option value="leader">Band Leader</option></select></label></div><div class="pg-row"><button id="pg-band" class="primary">Start band</button><label><input type="checkbox" id="pg-loop"> Loop section</label></div><div id="pg-sections" class="pg-row"></div><div class="pg-row"><label><input type="checkbox" id="pg-bass"> Mute bass</label><label><input type="checkbox" id="pg-keys"> Mute keys</label><label><input type="checkbox" id="pg-lead"> Mute lead</label><label>Solo <select id="pg-solo"><option value="">None</option><option value="bass">Bass</option><option value="keys">Keys</option><option value="lead">Guitar / synth</option></select></label></div><p class="pg-note">Original drumless music. Play along on your kit. Mic scoring pauses during backing music to avoid speaker feedback; in silent fill breaks a drum or pad can cue the next section.</p></section>
+<section id="pg-adventure" hidden><h3>Explore five worlds</h3><p class="pg-note">Complete each challenge to open the next. Every stage is always available for free play.</p><div id="pg-map"></div><h3>Creative achievements</h3><div id="pg-badges"></div><button id="pg-reset-progress">Reset progress</button></section>
+<section id="pg-stage-only" hidden><h3>Your own concert stage</h3><p class="pg-note">Hit the pads or play your acoustic kit. Low, mid and high are approximate drum families.</p></section>
+<div class="pg-row"><label>Tempo <input id="pg-tempo" type="range" min="50" max="160" step="5" value="80"><output id="pg-bpm">80 BPM</output></label><button id="pg-tap-tempo">Tap tempo</button><label>Volume <input id="pg-volume" type="range" min="0" max="35" value="15"></label><label><input type="checkbox" id="pg-guide" checked> Guide sounds</label></div><div class="pg-row"><button id="pg-mic">Start mic</button><span id="pg-mic-state" role="status">Mic off · pads / keys 1–3</span></div><div id="pg-pads"><button data-lane="low">1 · LOW<br><small>Kick</small></button><button data-lane="mid">2 · MID<br><small>Snare</small></button><button data-lane="high">3 · HIGH<br><small>Cymbal</small></button></div><p id="pg-status" role="status">Ready</p>
+</div><div class="pg-right"><div class="pg-row"><label>Stage <select id="pg-stage"></select></label><label>Colours <select id="pg-theme"><option value="0">Aurora</option><option value="1">Fire</option><option value="2">Forest</option><option value="3">Party</option><option value="4" disabled>Starlight reward</option></select></label><label><input id="pg-reduce" type="checkbox"> Reduced motion</label></div><canvas id="pg-canvas" width="650" height="380" aria-label="Responsive neon drum kit"></canvas><p id="pg-now" class="pg-note">Your stage, your music.</p></div></div></section></main><script>
 'use strict';
 const $=x=>document.getElementById(x),names=['Kick','Snare','Hi-hat','Tom'],tones=['#65d9ff','#ff81bc','#ffdb82','#b1a0ff'],key='jono-beat-lab-v1';
 const presets={rock:[[0,8],[4,12],[0,2,4,6,8,10,12,14],[15]],funk:[[0,3,7,10],[4,12],[0,2,3,6,8,10,11,14],[13,15]],electro:[[0,4,8,12],[4,12],[2,6,10,14],[7,15]],half:[[0,6,11],[8],[0,2,4,6,8,10,12,14],[14,15]]};
@@ -11,4 +17,221 @@ async function audio(){if(!ctx){const AC=window.AudioContext||window.webkitAudio
 function voice(r,t,v){const vel=v===2?.8:.44,env=ctx.createGain();env.connect(master);let src,filter,decay;if(r===0||r===3){src=ctx.createOscillator();src.type='sine';src.frequency.setValueAtTime(r===0?145:230,t);src.frequency.exponentialRampToValueAtTime(r===0?45:100,t+.10);decay=.20;src.connect(env)}else{src=ctx.createBufferSource();src.buffer=noise;filter=ctx.createBiquadFilter();filter.type=r===2?'highpass':'bandpass';filter.frequency.value=r===2?6500:1800;src.connect(filter).connect(env);decay=r===2?.055:.15}env.gain.setValueAtTime(.0001,t);env.gain.linearRampToValueAtTime(vel*.45,t+.004);env.gain.exponentialRampToValueAtTime(.0001,t+decay);voices.add(src);src.onended=()=>{voices.delete(src);src.disconnect();env.disconnect();if(filter)filter.disconnect()};src.start(t);src.stop(t+decay+.01)}async function preview(r,v,announce=true){try{await audio();voice(r,ctx.currentTime+.008,v);if(announce)msg(names[r]+'!')}catch(e){msg('Audio unavailable: '+e.message)}}
 function duration(i){const base=60/+$('tempo').value/4,sw=+$('swing').value/100;return base*(i%2===0?1+sw:1-sw)}function tick(){if(!playing)return;if(next<ctx.currentTime-.1)next=ctx.currentTime+.02;while(next<ctx.currentTime+.10){pattern.forEach((row,r)=>{if(row[step])voice(r,next,row[step])});queue.push({step,t:next});next+=duration(step);step=(step+1)%16}}function paint(){if(!playing)return;while(queue.length&&queue[0].t<=ctx.currentTime){const s=queue.shift().step;cells.forEach(row=>row.forEach((b,i)=>b.classList.toggle('current',i===s)))}frame=requestAnimationFrame(paint)}async function start(){if(playing||starting)return;starting=true;$('play').disabled=true;try{await audio();if(!starting)return;playing=true;step=0;queue=[];next=ctx.currentTime+.05;tick();timer=setInterval(tick,25);paint();msg('Playing — change any square while the beat loops.')}catch(e){msg('Audio unavailable: '+e.message);$('play').disabled=false}finally{starting=false}}function stop(){starting=false;playing=false;clearInterval(timer);cancelAnimationFrame(frame);queue=[];for(const s of voices){try{s.stop()}catch{}}cells.forEach(row=>row.forEach(b=>b.classList.remove('current')));$('play').disabled=false;msg('Stopped. Your groove is saved.');save()}
 build();try{const old=JSON.parse(localStorage.getItem(key)||'null');if(old)restore(old)}catch{}draw();updateControls();$('undo').disabled=true;$('play').onclick=start;$('stop').onclick=stop;$('load').onclick=()=>{remember();pattern=groove($('preset').value);draw();save();msg('Groove loaded. Make it yours!')};$('clear').onclick=()=>{remember();pattern=empty();draw();save();msg('Blank canvas. Add your own rhythm.')};$('surprise').onclick=()=>{remember();pattern=groove(Object.keys(presets)[Math.floor(Math.random()*4)]);for(let i=0;i<4;i++){const r=Math.floor(Math.random()*4),s=Math.floor(Math.random()*16);pattern[r][s]=1+Math.floor(Math.random()*2)}draw();save();msg('A new groove! Remix it or undo.')};$('undo').onclick=()=>{if(history.length)restore(JSON.parse(history.pop()));$('undo').disabled=!history.length;msg('Undone.')};for(const id of ['tempo','swing','volume'])$(id).oninput=()=>{updateControls();save()};$('tap').onclick=()=>{const t=performance.now();if(taps.length&&t-taps.at(-1)>1500)taps=[];taps.push(t);taps=taps.slice(-5);if(taps.length>1){const intervals=taps.slice(1).map((x,i)=>x-taps[i]).sort((a,b)=>a-b),med=intervals[Math.floor(intervals.length/2)];$('tempo').value=Math.min(180,Math.max(50,Math.round(60000/med)));updateControls();save()}msg('Tap again to set your tempo.')};$('export').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(state(),null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='jono-groove.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);msg('Pattern exported.')};$('import').onchange=async()=>{try{const f=$('import').files[0];if(!f)return;if(f.size>32000)throw Error('Pattern file too large');const v=JSON.parse(await f.text());if(!v||v.version!==1||!valid(v.pattern)||!Number.isFinite(v.tempo)||v.tempo<50||v.tempo>180||!Number.isFinite(v.swing)||v.swing<0||v.swing>50)throw Error('Invalid Beat Lab pattern');remember();restore(v);msg('Pattern opened!')}catch(e){msg('Could not open pattern: '+e.message)}finally{$('import').value=''}};document.addEventListener('keydown',e=>{if(e.repeat||/INPUT|SELECT|BUTTON|TEXTAREA/.test(e.target.tagName))return;if(/^[1-4]$/.test(e.key))preview(+e.key-1,2);if(e.code==='Space'){e.preventDefault();playing?stop():start()}});window.addEventListener('pagehide',stop);
-</script></body></html>
+</script><script>/* Original BeatBox playground: deterministic games, music, progress and Canvas2D stage. */
+(function(root,factory){const api=factory();if(typeof module==="object"&&module.exports)module.exports=api;else root.BeatBoxPlay=api})(typeof globalThis!=="undefined"?globalThis:this,function(){
+"use strict";
+const LANES=["low","mid","high"],GAMES=["echo","match","memory","reflex","boss"],GENRES=["Rock","Funk","Pop","Electronic","March"],ZONES=["Rhythm Forest","Neon City","Space Dome","Volcano Stage","Galaxy Arena"],STAGES=["Studio","Concert","Space Stage","Cyber Tunnel","Galaxy Arena"];
+const THEMES=[["#56f0df","#af91ff","#ffce76"],["#ff835b","#ff456e","#ffd28a"],["#81f59b","#62b5ff","#d0ff86"],["#ff80d5","#75cfff","#fff283"]];
+const clamp=(n,a,b)=>Math.max(a,Math.min(b,Number.isFinite(n)?n:a));
+function rng(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}}
+function challenge(game,level=1,seed=123){
+ if(!GAMES.includes(game))throw Error("Unknown game");
+ level=Math.round(clamp(level,1,5));const rand=rng(seed),n=game==="boss"?8+level:game==="memory"?3+level:game==="reflex"?4:game==="match"?4+level:4+Math.floor(level/2),out=[];let beat=0;
+ for(let i=0;i<n;i++){const lane=game==="echo"?LANES[[0,1,0,2,1,0,2,1][i%8]]:LANES[Math.floor(rand()*3)];out.push({beat,lane});beat+=game==="reflex"?(1+Math.floor(rand()*3)):game==="boss"?.5:game==="memory"?1:level>=3&&i%3===1?.5:1}
+ return {game,level,events:out,length:Math.ceil(beat+1),listen:game!=="reflex"&&game!=="match"};
+}
+function judge(pattern,hits,bpm,strict=false,windowMs=160){
+ const targets=pattern.events.map(e=>({ms:e.beat*60000/bpm,lane:e.lane})),used=new Set(),errors=[];let combo=0,best=0,wrong=0;
+ for(const e of targets){let bestIndex=-1,delta=Infinity;hits.forEach((h,i)=>{if(used.has(i)||strict&&h.lane!==e.lane)return;const d=Math.abs(h.ms-e.ms);if(d<=windowMs&&d<delta){delta=d;bestIndex=i}});if(bestIndex>=0){used.add(bestIndex);errors.push(delta);best=Math.max(best,++combo)}else combo=0}
+ wrong=hits.length-used.size;const score=Math.max(0,Math.round(100*(used.size-.25*wrong)/targets.length));return {matched:used.size,total:targets.length,extras:wrong,combo:best,score,stars:score>=90?3:score>=70?2:score>=45?1:0,mean:errors.length?Math.round(errors.reduce((a,b)=>a+b,0)/errors.length):null};
+}
+const PROGRESS_KEY="beatbox-playground-v1";
+function cleanProgress(x){const best={};for(let i=0;i<15;i++){const n=x?.best?.[i];if(Number.isInteger(n)&&n>=1&&n<=3)best[i]=n}return {best,hits:Math.round(clamp(x?.hits,0,1000000)),rounds:Math.round(clamp(x?.rounds,0,100000)),bestCombo:Math.round(clamp(x?.bestCombo,0,1000)),jam:Math.round(clamp(x?.jam,0,100000)),stage:Math.round(clamp(x?.stage,0,100000)),echo:Math.round(clamp(x?.echo,0,100000)),tempo:Math.round(clamp(x?.tempo,0,100000))}}
+function unlocked(p,id){return Number.isInteger(id)&&id>=0&&id<15&&(id===0||!!p.best[id-1])}
+function record(p,result,id=null,game="echo"){p=cleanProgress(p);p.rounds++;p.hits+=result.matched;p.bestCombo=Math.max(p.bestCombo,result.combo);if(game==="echo"&&result.stars)p.echo++;if(id!==null&&unlocked(p,id)&&result.stars)p.best[id]=Math.max(p.best[id]||0,result.stars);return cleanProgress(p)}
+function badges(p){return [["First Beat",p.hits>=1],["10 Clean Hits",p.hits>=10],["20 Beat Combo",p.bestCombo>=20],["Rhythm Echo",p.echo>=1],["Groove Explorer",p.rounds>=5],["Stage Star",p.stage>=1],["Band Starter",p.jam>=1],["Tempo Tapper",p.tempo>=1],["Drum Hero",Object.keys(p.best).length===15]]}
+function mission(id){if(!Number.isInteger(id)||id<0||id>=15)throw Error("Invalid mission");return {zone:ZONES[Math.floor(id/3)],name:["Warm up","Groove challenge","Rhythm echo"][id%3],game:["match","boss","echo"][id%3],level:Math.floor(id/3)+1}}
+const CHORDS={Rock:[48,55,57,53],Funk:[45,45,50,52],Pop:[48,55,57,53],Electronic:[45,53,48,55],March:[48,53,55,48]};
+function bandBar(genre,section,bar,density=1){if(!GENRES.includes(genre)||!Number.isInteger(section)||section<0||section>3||!Number.isInteger(bar)||bar<0)throw Error("Invalid band bar");density=Math.round(clamp(density,0,2));const roots=CHORDS[genre],root=roots[(bar+section)%4],minor=genre==="Funk"||genre==="Electronic"||root===57,third=minor?3:4;const out=[],put=(track,beat,note,duration,velocity)=>out.push({track,beat,note,duration,velocity});
+ const bass=genre==="Funk"?[0,.75,1.5,2.5,3.5]:genre==="Electronic"?[0,1,2,3]:genre==="March"?[0,2]:[0,1.5,2,3];for(const [i,b] of bass.entries())if(density||i%2===0)put("bass",b,root-12+(i%3===2?7:0),.42,.7);
+ const keys=section===0?[0]:genre==="Funk"?[.5,1.5,2.5,3.5]:[0,2];for(const b of keys)for(const n of [0,third,7])put("keys",b,root+12+n,section===0?2:.7,.32);
+ const lead=genre==="March"?[0,1,2,3]:[.5,1.5,2.5,3.5];if(section!==0||density===2)for(const [i,b] of lead.entries())if(density===2||i%2===0)put("lead",b,root+12+[7,12,third,7][i],.24,.43);
+ return out.sort((a,b)=>a.beat-b.beat);
+}
+function audible(track,mutes,solo){return !mutes[track]&&(!solo||solo===track)}
+function createStage(){let energy=[0,0,0],rings=[],particles=[],phase=0,seed=rng(77);return {
+ hit(lane){const i=LANES.indexOf(lane);if(i<0)return;energy[i]=1;rings.push({i,age:0});if(rings.length>12)rings.shift();for(let n=0;n<8;n++){const a=seed()*Math.PI*2;particles.push({i,age:0,x:Math.cos(a),y:Math.sin(a)})}if(particles.length>64)particles.splice(0,particles.length-64)},
+ update(dt,reduced){dt=clamp(dt,0,100);energy=energy.map(e=>e*Math.exp(-dt/180));phase=(phase+(reduced?0:dt*.00012))%1;rings=rings.filter(r=>(r.age+=dt)<600);particles=particles.filter(r=>(r.age+=dt)<450);if(reduced){rings=[];particles=[]}},
+ stats(){return {rings:rings.length,particles:particles.length,energy:energy.slice()}},
+ draw(ctx,w,h,theme=0,stage=1,reduced=false){if(!(w>0&&h>0))return;const colors=THEMES[theme]||THEMES[0],s=Math.min(w/650,h/380),cx=w/2,cy=h*.52,x=v=>cx+v*s,y=v=>cy+v*s;const glow=(i,a)=>{ctx.strokeStyle=colors[i];ctx.globalAlpha=a};ctx.save();ctx.fillStyle="#080d21";ctx.fillRect(0,0,w,h);
+ const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,"#121532");g.addColorStop(1,"#080b17");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ // Stage backdrop, bounded light washes, no full-screen flashes.
+ for(let i=0;i<5;i++){const p=(i+1)/6,sw=reduced?0:Math.sin((phase+i*.23)*Math.PI*2)*w*.05;ctx.globalAlpha=.06+energy[i%3]*.045;ctx.fillStyle=colors[i%3];ctx.beginPath();ctx.moveTo(w*p,0);ctx.lineTo(w*p-w*.16+sw,h*.88);ctx.lineTo(w*p+w*.16+sw,h*.88);ctx.closePath();ctx.fill()}
+ ctx.globalAlpha=1;ctx.lineWidth=1;for(let i=0;i<9;i++){ctx.strokeStyle="#28344e";ctx.beginPath();ctx.moveTo(w/2+(i-4)*w*.055,h*.69);ctx.lineTo(w/2+(i-4)*w*.25,h);ctx.stroke()}
+ for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(0,h*.7+i*i*h*.009);ctx.lineTo(w,h*.7+i*i*h*.009);ctx.stroke()}
+ if(stage>=2){for(let i=0;i<48;i++){ctx.fillStyle=i%3===0?colors[2]:"#849dc2";ctx.globalAlpha=.38;ctx.fillRect(((i*197)%997)/997*w,((i*73)%401)/401*h*.47,2,2)}}if(stage===3||stage===4){for(let i=0;i<5;i++){ctx.globalAlpha=.15;ctx.strokeStyle=colors[i%3];ctx.strokeRect(w*(.09+i*.055),h*(.04+i*.06),w*(.82-i*.11),h*(.62-i*.08))}}
+ ctx.globalAlpha=1;
+ // Hardware silhouettes, stands, drum shells and illuminated skins.
+ const kit=[[-168,-86,55,15,2,"HI-HAT"],[165,-103,67,16,2,"CRASH"],[-65,-32,45,34,1,"TOM"],[61,-32,45,34,1,"TOM"],[-135,45,56,32,1,"SNARE"],[140,45,54,40,0,"FLOOR TOM"],[0,90,68,65,0,"KICK"]];
+ for(const [px,py,rx,ry,i,label] of kit){const e=energy[i];ctx.globalAlpha=1;ctx.strokeStyle="#6f86a5";ctx.lineWidth=3*s;ctx.beginPath();ctx.moveTo(x(px),y(py));ctx.lineTo(x(px),y(py+ry+54));ctx.lineTo(x(px-22),y(py+ry+68));ctx.moveTo(x(px),y(py+ry+54));ctx.lineTo(x(px+22),y(py+ry+68));ctx.stroke();
+ ctx.fillStyle="#142138";ctx.beginPath();ctx.ellipse(x(px),y(py+8),rx*s,ry*s,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle="#425a79";ctx.stroke();ctx.fillStyle="#23354d";ctx.beginPath();ctx.ellipse(x(px),y(py),rx*s,ry*s,0,0,Math.PI*2);ctx.fill();glow(i,.55+e*.45);ctx.lineWidth=(2+e*4)*s;ctx.stroke();ctx.globalAlpha=.08+e*.32;ctx.fillStyle=colors[i];ctx.fill();ctx.globalAlpha=1;ctx.fillStyle="#eaf6ff";ctx.textAlign="center";ctx.font=Math.max(9,11*s)+"px system-ui";ctx.fillText(label,x(px),y(py)+4)}
+ const spots=[[0,90],[-135,45],[165,-103]];if(!reduced){for(const r of rings){const a=1-r.age/600,spot=spots[r.i];ctx.beginPath();ctx.ellipse(x(spot[0]),y(spot[1]),(32+r.age*.15)*s,(17+r.age*.09)*s,0,0,Math.PI*2);glow(r.i,a*.75);ctx.lineWidth=2;ctx.stroke()}for(const p of particles){const spot=spots[p.i];ctx.globalAlpha=(1-p.age/450)*.8;ctx.fillStyle=colors[p.i];ctx.fillRect(x(spot[0]+p.x*p.age*.25),y(spot[1]+p.y*p.age*.18),3,3)}}
+ ctx.globalAlpha=1;ctx.fillStyle="#a8bedb";ctx.font="12px system-ui";ctx.textAlign="center";ctx.fillText(STAGES[stage]||STAGES[0],cx,18);ctx.restore();
+ }};
+}
+return {LANES,GAMES,GENRES,ZONES,STAGES,THEMES,challenge,judge,cleanProgress,unlocked,record,badges,mission,bandBar,audible,createStage,PROGRESS_KEY};
+});
+function createBeatDetector({ method = "flux", size = 32 } = {}) {
+  if (!["flux", "rms"].includes(method)) throw new RangeError("Unknown onset method");
+  const floor = new Float32Array(size);
+  const previous = new Float32Array(size);
+  const output = {
+    bands: new Float32Array(size), ready: false, hit: false, bpm: 0, clipped: false
+  };
+  const intervals = [];
+  let start, lastTime, lastHit = -Infinity, noise = 0, previousLevel = 0;
+  let open = false, armed = true, frames = 0;
+
+  function process(now, level, peak, bands, sensitivity = 1) {
+    if (bands.length !== size || now <= lastTime) throw new RangeError("Invalid audio frame");
+    start ??= now;
+    const elapsed = now - (lastTime ?? now);
+    lastTime = now;
+    output.clipped = peak >= 0.99;
+    output.hit = false;
+    const calibrating = now - start < 1500 || frames < 20;
+    const threshold = Math.max(0.03, noise * 3) / Math.sqrt(Math.min(4, Math.max(0.25, sensitivity)));
+    const excess = level - noise;
+    const rising = level - previousLevel > threshold * 0.6 && peak > 0.03;
+    previousLevel = level;
+    open = !calibrating && excess > threshold * (open ? 0.45 : 1);
+    if (!open) armed = true;
+    const adapt = calibrating ? 1 / ++frames :
+      !open && now - lastHit > 180 ? 1 - Math.exp(-elapsed / 3000) : 0;
+    noise += adapt * (level - noise);
+    let flux = 0;
+    for (let index = 0; index < size; index++) {
+      const value = bands[index];
+      floor[index] += adapt * (value - floor[index]);
+      const signal = Math.max(0, value - floor[index] * 1.5);
+      flux += Math.max(0, signal - previous[index]);
+      previous[index] = signal;
+      output.bands[index] = open ? Math.min(1, signal / (threshold * 4)) : 0;
+    }
+    output.ready = !calibrating;
+    const gap = now - lastHit;
+    if (gap > 2000) {
+      intervals.length = 0;
+      output.bpm = 0;
+    }
+    if (armed && open && rising && gap >= 140 && (method === "rms" || flux > threshold * 0.5)) {
+      armed = false;
+      lastHit = now;
+      output.hit = true;
+      if (gap <= 2000) {
+        intervals.push(gap);
+        if (intervals.length > 7) intervals.shift();
+        if (intervals.length >= 3) {
+          const sorted = intervals.slice().sort((left, right) => left - right);
+          output.bpm = Math.round(60000 / sorted[Math.floor(sorted.length / 2)]);
+        }
+      }
+    }
+    return output;
+  }
+  return process;
+}
+
+if (typeof module !== "undefined") module.exports = createBeatDetector;
+
+
+(function(){
+"use strict";
+const P=BeatBoxPlay, el=id=>document.getElementById(id), stage=P.createStage(), canvas=el("pg-canvas"), context=canvas.getContext("2d");
+let view="create", a=null, master=null, active=null, generation=0, raf=0, last=0, mic=null, micAC=null, micTimer=0, micGen=0, selectedMission=null, player=1, selectedSection=0, taps=[], voices=new Set(), p=P.cleanProgress(null);
+const sections=["Intro","Verse","Chorus","Bridge"];
+const clock=()=>a&&a.state==="running"?a.currentTime:performance.now()/1000;
+const bpm=()=>+el("pg-tempo").value;
+const msg=s=>{el("pg-status").textContent=s};
+try{p=P.cleanProgress(JSON.parse(localStorage.getItem(P.PROGRESS_KEY)||"null"))}catch{}
+function save(){try{localStorage.setItem(P.PROGRESS_KEY,JSON.stringify(p))}catch{}}
+function arrangement(){el("pg-sections").querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.section===selectedSection)))}
+function map(){
+ const parent=el("pg-map");parent.replaceChildren();
+ P.ZONES.forEach((zone,z)=>{const box=document.createElement("div"),h=document.createElement("h4");box.className="pg-zone";h.textContent=zone;box.append(h);
+  for(let i=0;i<3;i++){const id=z*3+i,m=P.mission(id),b=document.createElement("button");b.disabled=!P.unlocked(p,id);b.textContent=(b.disabled?"Locked · ":"")+m.name+(p.best[id]?" · "+p.best[id]+"★":"");b.onclick=()=>{show("arcade");selectedMission=id;el("pg-game").value=m.game;el("pg-level").value=String(m.level);startArcade()};box.append(b)}
+  const b=document.createElement("button");b.textContent="Free play stage";b.onclick=()=>{show("stage");el("pg-stage").value=String(z)};box.append(b);parent.append(box)
+ });
+ const badges=el("pg-badges");badges.replaceChildren();P.badges(p).forEach(([name,earned])=>{const b=document.createElement("span");b.textContent=(earned?"✓ ":"○ ")+name;b.className=earned?"earned":"";badges.append(b)});el("pg-theme").options[4].disabled=Object.keys(p.best).length<3;
+}
+async function audioReady(){if(!a){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("No Web Audio");a=new AC();master=a.createGain();master.gain.value=+el("pg-volume").value/100;const limit=a.createDynamicsCompressor();limit.threshold.value=-18;limit.ratio.value=8;master.connect(limit);limit.connect(a.destination)}await a.resume();if(a.state!=="running")throw Error("Audio unavailable")}
+function tone(note,t,dur,velocity,type="sine"){if(!a||a.state!=="running")return;const o=a.createOscillator(),g=a.createGain();t=Math.max(t,a.currentTime+.004);dur=Math.max(.04,dur);o.type=type;o.frequency.value=440*2**((note-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(velocity*.18,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);voices.add(o);o.onended=()=>{voices.delete(o);o.disconnect();g.disconnect()};o.start(t);o.stop(t+dur+.02)}
+function halt(){generation++;if(active?.timer)clearInterval(active.timer);active=null;for(const v of voices){try{v.stop()}catch{}}voices.clear();el("pg-start").disabled=false;el("pg-band").disabled=false;el("pg-cue").textContent="Ready to play";msg("Stopped. Choose your next activity.")}
+function stopMic(){micGen++;clearInterval(micTimer);micTimer=0;if(mic)mic.getTracks().forEach(t=>t.stop());mic=null;if(micAC)micAC.close().catch(()=>{});micAC=null;el("pg-mic").textContent="Start mic";el("pg-mic-state").textContent="Mic off · pads / keys 1–3"}
+async function startMic(){
+ stopMic();const token=micGen;let stream=null,ac=null;el("pg-mic-state").textContent="Requesting microphone…";
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});if(token!==micGen){stream.getTracks().forEach(t=>t.stop());return}
+ ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();if(token!==micGen){stream.getTracks().forEach(t=>t.stop());await ac.close();return}
+ mic=stream;micAC=ac;const analyser=ac.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=0;ac.createMediaStreamSource(stream).connect(analyser);
+ const wave=new Float32Array(1024),freq=new Float32Array(512),bands=new Float32Array(32),detect=createBeatDetector();let lastAudio=0;
+ el("pg-mic").textContent="Stop mic";
+ micTimer=setInterval(()=>{
+  if(!mic)return;const now=performance.now();if(now<=lastAudio)return;lastAudio=now;
+  const suppressed=active&&(active.kind==="band"&&(!active.wait||clock()<active.waitAt+.35)||active.kind==="arcade"&&clock()<active.response);
+  if(suppressed){el("pg-mic-state").textContent="Scoring paused during guide audio";return}
+  analyser.getFloatTimeDomainData(wave);analyser.getFloatFrequencyData(freq);let sum=0,peak=0;
+  for(const v of wave){sum+=v*v;peak=Math.max(peak,Math.abs(v))}
+  const energies=[0,0,0],counts=[0,0,0];
+  for(let j=0;j<32;j++){let n=0;for(let i=j*16;i<(j+1)*16;i++)n+=Number.isFinite(freq[i])?10**(freq[i]/20):0;bands[j]=n/16}
+  for(let i=1;i<freq.length;i++){const f=i*ac.sampleRate/1024,k=f<180?0:f<2600?1:f<12000?2:-1;if(k>=0){energies[k]+=Number.isFinite(freq[i])?10**(freq[i]/20):0;counts[k]++}}
+  for(let k=0;k<3;k++)energies[k]/=Math.max(1,counts[k]);
+  const out=detect(now,Math.sqrt(sum/wave.length),peak,bands,1);el("pg-mic-state").textContent=out.clipped?"Input clipping · reduce gain":out.ready?"Listening · estimated drum families":"Calibrating · keep quiet";
+  if(out.hit){const [lo,mid,hi]=energies;hit(lo>mid*1.12&&lo>hi*1.2?"low":hi>mid*1.12?"high":"mid",true)}
+ },25);
+ stream.getAudioTracks().forEach(t=>t.onended=()=>{if(token===micGen){stopMic();el("pg-mic-state").textContent="Mic disconnected"}});
+ }catch(e){if(stream)stream.getTracks().forEach(t=>t.stop());if(ac)ac.close().catch(()=>{});if(token===micGen){stopMic();el("pg-mic-state").textContent="Mic unavailable · use pads"}}
+}
+function show(name){halt();stopMic();if(typeof stop==="function")stop();view=name;selectedMission=null;document.querySelectorAll("#pg-nav [data-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===name)));el("pg-old").hidden=name!=="create";el("pg").hidden=name==="create";for(const id of ["arcade","jam","adventure"])el("pg-"+id).hidden=id!==name;el("pg-stage-only").hidden=name!=="stage";el("pg-title").textContent=({arcade:"Rhythm Arcade",jam:"Jam Along",adventure:"Musical Adventures",stage:"Neon Drum Stage"})[name]||"Beat Creator";if(name==="adventure")map();if(name==="create"){cancelAnimationFrame(raf);raf=0}else if(!raf)raf=requestAnimationFrame(paint)}
+async function startArcade(){
+ halt();const token=generation;el("pg-start").disabled=true;
+ try{await audioReady()}catch(e){if(token===generation){el("pg-start").disabled=false;msg("Audio unavailable. Try again.")}return}
+ if(token!==generation)return;
+ const pattern=P.challenge(el("pg-game").value,+el("pg-level").value,Date.now()>>>0),sec=60/bpm(),start=clock()+.3,response=start+(pattern.listen?pattern.length*sec:0)+2*sec;
+ active={kind:"arcade",pattern,sec,start,response,end:response+pattern.length*sec+.2,hits:[],shown:-1,mission:selectedMission,bpm:bpm(),strict:el("pg-strict").checked};selectedMission=null;
+ if(el("pg-guide").checked){if(pattern.listen)for(const e of pattern.events)tone({low:36,mid:55,high:86}[e.lane],start+e.beat*sec,.09,.7);for(let i=2;i>0;i--)tone(72,response-i*sec,.06,.5)}
+ msg("Player "+player+" · listen, then copy");
+}
+function finish(s){const result=P.judge(s.pattern,s.hits,s.bpm,s.strict,Math.min(220,Math.max(100,s.sec*330)));p=P.record(p,result,s.mission,s.pattern.game);save();map();halt();el("pg-cue").textContent="Round complete";el("pg-score").textContent="Player "+player+" · "+result.matched+"/"+result.total+" matched · "+result.score+"% · "+result.stars+"★ · combo "+result.combo+(result.mean===null?"":" · "+result.mean+" ms mean error");msg(result.stars?"Great playing! Try another round whenever you like.":"Keep exploring — try a slower tempo.")}
+function scheduleBand(){
+ const s=active;if(!s||s.kind!=="band"||s.wait)return;const now=clock();
+ if(s.next<now-.3){s.next=now+.04;s.notes=null;s.index=0}
+ for(let safety=0;s.next<=now+.11&&safety<128;safety++){
+  if(s.count>0){if(el("pg-guide").checked)tone(72,s.next,.06,.5);s.next+=s.sec;s.count--;continue}
+  if(!s.notes){s.notes=P.bandBar(el("pg-genre").value,s.section,s.bar,+el("pg-density").value);s.barStart=s.next;s.index=0}
+  const e=s.notes[s.index];
+  if(e){const t=s.barStart+e.beat*s.sec;if(t>now+.11){s.next=t;break}const m={bass:el("pg-bass").checked,keys:el("pg-keys").checked,lead:el("pg-lead").checked};if(P.audible(e.track,m,el("pg-solo").value))tone(e.note,t,e.duration*s.sec,e.velocity,e.track==="keys"?"sine":"triangle");s.index++;s.next=s.barStart+(s.notes[s.index]?.beat??4)*s.sec}
+  else{s.next=s.barStart+4*s.sec;s.notes=null;s.bar++;if(s.bar%4===0){if(s.mode==="fill"||s.mode==="leader"){s.wait=true;s.waitAt=s.next;break}if(!el("pg-loop").checked)s.section=(s.section+1)%4;selectedSection=s.section;arrangement()}}
+ }
+}
+async function startBand(){
+ halt();const token=generation;el("pg-band").disabled=true;
+ try{await audioReady()}catch(e){if(token===generation){el("pg-band").disabled=false;msg("Audio unavailable.")}return}
+ if(token!==generation)return;const t=clock()+.15,mode=el("pg-mode").value;
+ active={kind:"band",mode,sec:60/bpm(),section:selectedSection,bar:0,count:4,next:t,start:t+4*60/bpm(),notes:null,wait:mode==="leader",waitAt:t-.4,first:mode==="leader"};
+ active.timer=setInterval(scheduleBand,25);scheduleBand();msg(mode==="leader"?"Hit a pad or drum to lead the band.":"Four-beat count-in, then jam!");p.jam++;save();map();
+}
+function hit(lane,fromMic=false){if(view==="create"||!P.LANES.includes(lane))return;stage.hit(lane);el("pg-now").textContent=(fromMic?"Likely ":"Pad · ")+lane.toUpperCase();const s=active,t=clock();
+ if(s?.kind==="arcade"&&t>=s.response&&t<=s.end){if(s.hits.length<256)s.hits.push({ms:(t-s.response)*1000,lane});el("pg-score").textContent=s.hits.length+" hits this round"}
+ else if(s?.kind==="band"&&s.wait&&t>=s.waitAt+.35){s.wait=false;if(!s.first&&!el("pg-loop").checked)s.section=(s.section+1)%4;s.first=false;selectedSection=s.section;arrangement();s.next=t+.1;s.start=s.next+s.count*s.sec;s.notes=null;msg("Here comes the band!");scheduleBand()}
+ else if(view==="stage"&&!p.stage){p.stage=1;save();map()}
+}
+function paint(t){
+ raf=0;if(view==="create"||document.hidden)return;
+ if(t-last>=40){stage.update(t-last,el("pg-reduce").checked);last=t;const s=active,now=clock();
+  if(s?.kind==="arcade"){if(now>=s.end)finish(s);else if(now<s.response){const b=(now-s.start)/s.sec;let i=-1;for(let j=0;j<s.pattern.events.length;j++)if(s.pattern.events[j].beat<=b)i=j;
+   if(s.pattern.listen&&i>=0&&i!==s.shown){s.shown=i;stage.hit(s.pattern.events[i].lane);el("pg-cue").textContent="LISTEN · "+s.pattern.events[i].lane.toUpperCase()}
+   if(now>s.response-2*s.sec)el("pg-cue").textContent="GET READY · "+Math.max(1,Math.ceil((s.response-now)/s.sec))
+  }else{const b=(now-s.response)/s.sec,i=s.pattern.events.findIndex(e=>Math.abs(e.beat-b)<.24);el("pg-cue").textContent=s.pattern.game==="memory"?"YOUR TURN · remember the rhythm":i>=0?s.pattern.events[i].lane.toUpperCase()+" · HIT":"YOUR TURN · beat "+(Math.floor(b)+1);if(i>=0&&s.shown!==100+i&&s.pattern.game!=="memory"){s.shown=100+i;stage.hit(s.pattern.events[i].lane)}}}
+  else if(s?.kind==="band"){if(s.wait&&now>=s.waitAt+.35)el("pg-now").textContent="Your turn · play a drum to continue";else if(s.mode==="follow")el("pg-now").textContent=sections[s.section]+" · beat "+(1+Math.max(0,Math.floor((now-s.start)/s.sec))%4)}
+  stage.draw(context,canvas.width,canvas.height,+el("pg-theme").value,+el("pg-stage").value,el("pg-reduce").checked);const energy=stage.stats().energy;document.querySelectorAll("#pg-pads button").forEach(b=>b.classList.toggle("lit",energy[P.LANES.indexOf(b.dataset.lane)]>.3))
+ }
+ raf=requestAnimationFrame(paint);
+}
+P.STAGES.forEach((s,i)=>el("pg-stage").add(new Option(s,i)));el("pg-stage").value="1";el("pg-reduce").checked=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+sections.forEach((s,i)=>{const b=document.createElement("button");b.textContent=s;b.dataset.section=i;b.onclick=()=>{if(active)halt();selectedSection=i;arrangement()};el("pg-sections").append(b)});arrangement();map();
+document.querySelectorAll("#pg-nav [data-tab]").forEach(b=>b.onclick=()=>show(b.dataset.tab));document.querySelectorAll("#pg-pads button").forEach(b=>b.onclick=()=>hit(b.dataset.lane));el("pg-stop").onclick=halt;el("pg-start").onclick=()=>{selectedMission=null;startArcade()};el("pg-next").onclick=()=>{selectedMission=null;el("pg-level").value=String(Math.min(5,+el("pg-level").value+1));startArcade()};el("pg-turn").onclick=()=>{halt();player=3-player;el("pg-turn").textContent="Player "+player};el("pg-band").onclick=startBand;el("pg-mic").onclick=()=>mic?stopMic():startMic();el("pg-tempo").oninput=()=>{el("pg-bpm").textContent=bpm()+" BPM";if(active)halt()};el("pg-volume").oninput=()=>{if(master)master.gain.setTargetAtTime(+el("pg-volume").value/100,a.currentTime,.02)};el("pg-tap-tempo").onclick=()=>{const t=performance.now();if(taps.length&&t-taps.at(-1)>2000)taps=[];taps.push(t);taps=taps.slice(-5);if(taps.length>=3){const d=taps.slice(1).map((x,i)=>x-taps[i]).sort((a,b)=>a-b);el("pg-tempo").value=String(Math.max(50,Math.min(160,Math.round(60000/d[Math.floor(d.length/2)]/5)*5)));el("pg-tempo").oninput();p.tempo++;save()}msg("Tap in time with your beat.")};el("pg-reset-progress").onclick=()=>{if(confirm("Reset only Playground achievements?")){p=P.cleanProgress(null);save();map()}};
+document.addEventListener("keydown",e=>{if(view==="create"||e.repeat||/INPUT|SELECT|BUTTON|TEXTAREA|A/.test(e.target.tagName))return;if(/^[1-3]$/.test(e.key)||e.code==="Space"){e.stopImmediatePropagation();e.preventDefault();hit(e.code==="Space"?"mid":P.LANES[+e.key-1])}},true);
+document.addEventListener("visibilitychange",()=>{if(document.hidden){halt();stopMic();cancelAnimationFrame(raf);raf=0}else if(view!=="create"&&!raf)raf=requestAnimationFrame(paint)});
+window.addEventListener("pagehide",()=>{halt();stopMic();if(a)a.close().catch(()=>{})});
+window.__beatboxPlayground={show,hit,halt,progress:()=>P.cleanProgress(p),state:()=>({view,kind:active?.kind??null,wait:!!active?.wait}),stage};
+})();</script></body></html>
