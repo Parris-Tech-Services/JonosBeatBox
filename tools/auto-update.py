@@ -105,7 +105,10 @@ def activate(root, dest):
 
 def check_release(root, download=fetch):
     seen = highest(root)
-    m = validate(json.loads(download(CHANNEL, 65536)))
+    raw = json.loads(download(CHANNEL, 65536))
+    if raw == {"schema": 1, "sequence": 0, "status": "awaiting-first-verified-release"}:
+        return "No stable release published yet"
+    m = validate(raw)
     if m["sequence"] <= seen:
         return "No new stable release"
     releases = root / "releases"
