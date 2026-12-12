@@ -1,0 +1,46 @@
+[Plymouth Theme]
+Name=Jono's BeatBox
+Description=Neon drum kit boot splash for Jono's BeatBox
+ModuleName=two-step
+
+[two-step]
+ImageDir=/usr/share/plymouth/themes/jonos-beatbox
+Font=DejaVu Sans 12
+TitleFont=DejaVu Sans Bold 28
+HorizontalAlignment=.5
+VerticalAlignment=.40
+WatermarkHorizontalAlignment=.5
+WatermarkVerticalAlignment=.96
+BackgroundStartColor=0x070b19
+BackgroundEndColor=0x120a24
+ProgressBarBackgroundColor=0x1d2742
+ProgressBarForegroundColor=0x19d7ff
+ProgressBarWidth=520
+ProgressBarHeight=8
+ProgressBarVerticalAlignment=.90
+Transition=none
+TransitionDuration=0
+MessageBelowAnimation=true
+
+[boot-up]
+UseEndAnimation=false
+
+[shutdown]
+UseEndAnimation=false
+
+[reboot]
+UseEndAnimation=false
+
+[updates]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Updating Jono's BeatBox...
+SubTitle=Please leave the computer on
+
+[system-upgrade]
+SuppressMessages=true
+ProgressBarShowPercentComplete=true
+UseProgressBar=true
+Title=Upgrading Jono's BeatBox...
+SubTitle=Please leave the computer on

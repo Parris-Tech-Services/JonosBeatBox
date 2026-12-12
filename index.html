@@ -3,9 +3,9 @@
 <style>
 :root{color-scheme:dark;font-family:system-ui,sans-serif;background:#080a13;color:#f3f6ff}*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column}header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 22px;border-bottom:1px solid #29304c;flex-wrap:wrap}h1{font-size:clamp(1.3rem,3vw,2rem);margin:0;letter-spacing:.06em}small,#status{color:#adb9d2}button,select,input{font:inherit}button,select{background:#19233d;border:1px solid #425477;color:#fff;border-radius:10px;padding:10px 14px;cursor:pointer}button:hover,button:focus-visible{background:#30446a}button.primary{background:#1959b3}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #66c8ff;outline-offset:3px}main{flex:1;display:flex;flex-direction:column;padding:14px 22px;gap:12px;min-height:0}.stage{flex:1;min-height:240px;position:relative;border:1px solid #303954;border-radius:18px;overflow:hidden;background:#0b1021}canvas{display:block;width:100%;height:100%;position:absolute;inset:0}.overlay{position:absolute;top:15px;left:16px;pointer-events:none;color:#c2d2ed;font-size:.9rem;display:flex;gap:18px;flex-wrap:wrap}.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.controls label{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#c9d3e8}input[type=range]{width:110px;accent-color:#71c9ff}input[type=color]{width:36px;height:32px;background:none;border:0}.help{font-size:.85rem;color:#aebbd5;margin:0}.hide header,.hide .controls,.hide .help{display:none}.hide main{padding:0}.hide .stage{border:0;border-radius:0}.hide .overlay{opacity:.65}#show{display:none;position:fixed;right:12px;bottom:12px;z-index:5}.hide #show{display:block}#status{min-height:1.2em;font-size:.85rem}#rhythm{font-weight:bold} @media(max-width:650px){header,main{padding:12px}.stage{min-height:340px}}
 </style></head><body>
-<header><div><h1>JONO'S BEATBOX</h1><small>Made for the love of drums · Christmas edition</small></div><div class="controls"><button id="mic" class="primary">Start microphone</button><button id="demo">Demo</button><button id="stop">Stop</button><button id="full">Full screen</button><button id="hide">Hide controls</button></div></header>
-<main><section class="stage" aria-label="Music visualiser"><canvas id="screen" aria-label="Animated music visualisation"></canvas><div class="overlay"><span id="source">Ready</span><span id="count">Hits: 0</span><span id="rhythm"></span></div></section>
-<div class="controls"><label>Effect <select id="mode"><option value="spectrum">Spectrum</option><option value="matrix">LED matrix</option><option value="pulse">Bass pulse</option><option value="wave">Waveform</option><option value="rainbow">Rainbow</option><option value="custom">Custom pattern</option><option value="rhythm">Rhythm challenge</option></select></label><label>Sensitivity <input id="gain" type="range" min="0.5" max="6" step="0.1" value="2"><output id="gainValue"></output></label><label>Brightness <input id="brightness" type="range" min="10" max="100" value="65"><output id="brightnessValue"></output></label><label>Colour <select id="palette"><option value="rainbow">Rainbow</option><option value="ocean">Ocean</option><option value="fire">Fire</option><option value="custom">My colours</option></select></label><label>Colours <input type="color" id="colorA" value="#10c9ff"><input type="color" id="colorB" value="#f065d5"></label><label>Tempo <input id="tempo" type="range" min="50" max="160" value="90"><output id="tempoValue"></output></label><button id="tap">Tap / hit</button><button id="reset">Reset score</button></div>
+<header><div><h1>JONO'S BEATBOX</h1><small>Made for the love of drums · Christmas edition</small></div><div class="controls"><button id="mic" class="primary">Start microphone</button><button id="recal" title="Measure the quiet room again">Recalibrate</button><button id="demo">Demo</button><button id="stop">Stop</button><button id="full">Full screen</button><button id="hide">Hide controls</button></div></header>
+<main><section class="stage" aria-label="Music visualiser"><canvas id="screen" aria-label="Animated music visualisation"></canvas><div class="overlay"><span id="source">Ready</span><span id="count">Hits: 0</span><span id="micState"></span><span id="rhythm"></span></div></section>
+<div class="controls"><label>Effect <select id="mode"><option value="spectrum">Spectrum</option><option value="matrix">LED matrix</option><option value="pulse">Bass pulse</option><option value="wave">Waveform</option><option value="rainbow">Rainbow</option><option value="custom">Custom pattern</option><option value="rhythm">Rhythm challenge</option></select></label><label>Sensitivity <input id="gain" type="range" min="0.5" max="4" step="0.1" value="1"><output id="gainValue"></output></label><label>Brightness <input id="brightness" type="range" min="10" max="100" value="65"><output id="brightnessValue"></output></label><label>Colour <select id="palette"><option value="rainbow">Rainbow</option><option value="ocean">Ocean</option><option value="fire">Fire</option><option value="custom">My colours</option></select></label><label>Colours <input type="color" id="colorA" value="#10c9ff"><input type="color" id="colorB" value="#f065d5"></label><label>Tempo <input id="tempo" type="range" min="50" max="160" value="90"><output id="tempoValue"></output></label><button id="tap">Tap / hit</button><button id="reset">Reset score</button></div>
 <div class="controls" id="patternRow" hidden><label>Pattern <select id="pattern"><option value="rings">Expanding rings</option><option value="checker">Checkerboard</option><option value="columns">Columns</option><option value="diagonal">Diagonal</option></select></label><label>Pixels <input id="pixels" type="range" min="4" max="16" value="8"><output id="pixelsValue"></output></label></div>
 <p class="help" id="status" role="status">Choose Start microphone or try Demo. Sound stays on this device.</p><p class="help">Space: simulate hit · F: full screen · H: hide controls · 1–7: effects. Rhythm mode: match the visual beat; it is a practice game, not precise musical assessment. No audio is recorded.</p></main><button id="show">Show controls (H)</button>
 <script>
@@ -19,11 +19,77 @@ function settings(){const o=Object.fromEntries(ids.map(id=>[id,$(id).value]));tr
 for(const id of ids)$(id).addEventListener("input",settings);settings();
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const bands=Array(32).fill(0), peaks=Array(32).fill(0);
 let audio=null,stream=null,analyser=null,frequency=null,wave=null,source="idle",request=0,lastHit=-1000,hitCount=0,pulse=0,level=0,baseline=.025,lastLevel=0,lastFrame=0,lastDemoBeat=-1,epoch=performance.now(),score=0,attempts=0,lastScored=-1,lastFlash=0,notice="",noticeUntil=0;
+let micDetector=null,linearBands=null,bandRanges=[],lastAudioHop=-1,micReady=false,micWasReady=false,clipUntil=0,micError="";let clipState=false;
 function status(s){$("status").textContent=s}
 // Onset decision, extracted so it can be measured rather than assumed.
 // threshold: adaptive floor from the running baseline; the second test rejects
 // a level that is merely loud but steady (i.e. not a transient).
 function isOnset(level,last,baseline,gain){const threshold=Math.max(.025,baseline*1.7)/Math.sqrt(gain);return level>threshold&&level-last>Math.max(.008,threshold*.15)}
+// Adaptive onset detector from the Codex audio branch. It measures a per-band
+// noise floor, gates with hysteresis, and only counts a rising transient once.
+// Calibration deliberately ignores the first 1.5 s / 20 frames so the room is
+// learned before any hit is allowed.
+function createBeatDetector({ method = "flux", size = 32 } = {}) {
+  if (!["flux", "rms"].includes(method)) throw new RangeError("Unknown onset method");
+  const floor = new Float32Array(size);
+  const previous = new Float32Array(size);
+  const output = { bands: new Float32Array(size), ready: false, hit: false, bpm: 0, clipped: false };
+  const intervals = [];
+  let start, lastTime, lastHit = -Infinity, noise = 0, previousLevel = 0;
+  let open = false, armed = true, frames = 0;
+  function process(now, level, peak, input, sensitivity = 1) {
+    if (input.length !== size || now <= lastTime) throw new RangeError("Invalid audio frame");
+    start ??= now;
+    const elapsed = now - (lastTime ?? now);
+    lastTime = now;
+    output.clipped = peak >= 0.99;
+    output.hit = false;
+    const calibrating = now - start < 1500 || frames < 20;
+    const threshold = Math.max(0.03, noise * 3) / Math.sqrt(Math.min(4, Math.max(0.25, sensitivity)));
+    const excess = level - noise;
+    const rising = level - previousLevel > threshold * 0.6 && peak > 0.03;
+    previousLevel = level;
+    open = !calibrating && excess > threshold * (open ? 0.45 : 1);
+    if (!open) armed = true;
+    const adapt = calibrating ? 1 / ++frames : (!open && now - lastHit > 180 ? 1 - Math.exp(-elapsed / 3000) : 0);
+    noise += adapt * (level - noise);
+    let flux = 0;
+    for (let index = 0; index < size; index++) {
+      const value = input[index];
+      floor[index] += adapt * (value - floor[index]);
+      const signal = Math.max(0, value - floor[index] * 1.5);
+      flux += Math.max(0, signal - previous[index]);
+      previous[index] = signal;
+      output.bands[index] = open ? Math.min(1, signal / (threshold * 4)) : 0;
+    }
+    output.ready = !calibrating;
+    const gap = now - lastHit;
+    if (gap > 2000) { intervals.length = 0; output.bpm = 0; }
+    if (armed && open && rising && gap >= 140 && (method === "rms" || flux > threshold * 0.5)) {
+      armed = false; lastHit = now; output.hit = true;
+      if (gap <= 2000) {
+        intervals.push(gap);
+        if (intervals.length > 7) intervals.shift();
+        if (intervals.length >= 3) {
+          const sorted = intervals.slice().sort((a, b) => a - b);
+          output.bpm = Math.round(60000 / sorted[Math.floor(sorted.length / 2)]);
+        }
+      }
+    }
+    return output;
+  }
+  return process;
+}
+function makeBandRanges(analyser, sampleRate) {
+  const bins = analyser.frequencyBinCount, ranges = [];
+  for (let i = 0; i < 32; i++) {
+    const loHz = 40 * Math.pow(400, i / 32), hiHz = 40 * Math.pow(400, (i + 1) / 32);
+    const lo = Math.max(1, Math.min(bins - 1, Math.floor(loHz / (sampleRate / 2) * bins)));
+    const hi = Math.max(lo + 1, Math.min(bins, Math.ceil(hiHz / (sampleRate / 2) * bins)));
+    ranges.push([lo, hi]);
+  }
+  return ranges;
+}
 // --- juice: combo, drum zones, particles, personal best ---------------------
 // Grounded in Swink's "Game Feel" (polish: particles, squash/stretch, screen
 // emphasis) and kept gentle: no fail states, no streak shaming, and every
@@ -37,7 +103,7 @@ const tempoGaps=[],kitPulse={kick:0,snare:0,hats:0};
 // so flashes are budgeted rather than assumed harmless.
 const flashTimes=[];let flashTotal=0,lastMode="",blendStart=0,showDiag=false;
 // Everything needed to reproduce a measurement taken on the C260 (task 162).
-function diagnostics(){return {sampleRate:audio?audio.sampleRate:0,fftSize:analyser?analyser.fftSize:0,smoothing:analyser?analyser.smoothingTimeConstant:0,hopMs:lite?40:32,mode:$("mode").value,bpm:estimatedBpm(),dpr:devicePixelRatio||1,reducedMotion:reduceMotion,analysis:"analyser-per-frame"}}
+function diagnostics(){return {sampleRate:audio?audio.sampleRate:0,fftSize:analyser?analyser.fftSize:0,smoothing:analyser?analyser.smoothingTimeConstant:0,hopMs:lite?40:32,mode:$("mode").value,bpm:estimatedBpm(),dpr:devicePixelRatio||1,reducedMotion:reduceMotion,analysis:"detector-per-audio-hop",detector:"rms",ready:micReady,clipping:performance.now()<clipUntil,error:micError}}
 const blendCanvas=document.createElement("canvas"),blendCtx=blendCanvas.getContext("2d");
 function allowFlash(now){while(flashTimes.length&&now-flashTimes[0]>1000)flashTimes.shift();if(flashTimes.length>=3)return false;flashTimes.push(now);flashTotal++;return true}
 const parts=[];
@@ -76,17 +142,39 @@ function drawKit(dt){
   ctx.fillStyle="rgba(170,190,225,.55)";ctx.textAlign="center";ctx.font=Math.max(10,Math.round(base*.42))+"px system-ui";
   ctx.fillText("approx. drum detection",cx,y+base*2.9);
 }
-function estimatedBpm(){if(tempoGaps.length<3)return 0;const a=tempoGaps.slice().sort(function(x,y){return x-y}),m=a[Math.floor(a.length/2)];if(!m)return 0;return Math.round(clamp(60000/m,40,240))}
+function estimatedBpm(){if(tempoGaps.length<3)return 0;const bpm=tempoGaps.map(function(g){let b=60000/g;while(b>180)b/=2;while(b<60)b*=2;return b}).sort(function(x,y){return x-y}),m=bpm[Math.floor(bpm.length/2)];if(!m)return 0;return Math.round(clamp(m,40,180))}
 function fmtTime(ms){const t=Math.max(0,Math.floor(ms/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")}
 
 
 function reset(){hitCount=score=attempts=0;combo=0;parts.length=0;lastScored=-1;lastHit=-1000;epoch=performance.now();$("count").textContent="Hits: 0";$("rhythm").textContent=""}
-function release(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;analyser=null;frequency=wave=null;if(audio)audio.close().catch(()=>{});audio=null}
+function release(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;analyser=null;frequency=wave=linearBands=null;bandRanges=[];micDetector=null;lastAudioHop=-1;micReady=micWasReady=false;clipUntil=0;if(audio)audio.close().catch(()=>{});audio=null}
 function stop(){request++;release();source="idle";$("mic").disabled=false;$("source").textContent="Ready";status("Stopped. Microphone released.");}
-async function startMic(){stop();const token=request;$("mic").disabled=true;status("Allow microphone access in your browser…");let candidate=null,ac=null;try{if(!navigator.mediaDevices?.getUserMedia)throw Error("Microphone needs a supported browser and a secure page (HTTPS or localhost).");const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("Web Audio is not supported.");ac=new AC();await ac.resume();candidate=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});if(token!==request){candidate.getTracks().forEach(t=>t.stop());await ac.close();return}audio=ac;stream=candidate;analyser=audio.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=.5;audio.createMediaStreamSource(stream).connect(analyser);frequency=new Uint8Array(analyser.frequencyBinCount);wave=new Uint8Array(analyser.fftSize);source="mic";baseline=.025;lastLevel=0;$("source").textContent="LIVE MICROPHONE";status("Listening locally. Adjust sensitivity or move away from loud drums if clipping.");for(const t of stream.getAudioTracks())t.onended=()=>{if(stream===candidate){stop();status("Microphone disconnected. Restart or use Demo.")}}}catch(e){if(candidate)candidate.getTracks().forEach(t=>t.stop());if(ac&&ac.state!=="closed")ac.close().catch(()=>{});if(token===request){stop();status("Microphone unavailable: "+e.message+" Try Demo or launch via localhost.")}}finally{if(token===request)$("mic").disabled=false}}
+async function startMic(){
+  stop();const token=request;$("mic").disabled=true;$("micState").textContent="";status("Allow microphone access in your browser…");
+  let candidate=null,ac=null;
+  try{
+    if(!navigator.mediaDevices?.getUserMedia)throw Error("Microphone needs a supported browser and a secure page (HTTPS or localhost).");
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("Web Audio is not supported.");
+    ac=new AC();await ac.resume();
+    candidate=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1},video:false});
+    if(token!==request){candidate.getTracks().forEach(t=>t.stop());await ac.close();return}
+    audio=ac;stream=candidate;analyser=audio.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.3;
+    audio.createMediaStreamSource(stream).connect(analyser);
+    frequency=new Float32Array(analyser.frequencyBinCount);wave=new Float32Array(analyser.fftSize);linearBands=new Float32Array(32);
+    bandRanges=makeBandRanges(analyser,audio.sampleRate);micDetector=createBeatDetector({method:"rms"});
+    lastAudioHop=-1;micReady=micWasReady=false;clipUntil=0;clipState=false;micError="";bands.fill(0);peaks.fill(0);level=0;pulse=0;
+    source="mic";$("source").textContent="CALIBRATING · quiet please";
+    status("Stay quiet for 2 seconds while the room noise is measured…");
+    for(const t of stream.getAudioTracks())t.onended=()=>{if(stream===candidate){stop();status("Microphone disconnected. Restart or use Demo.")}};
+  }catch(e){
+    if(candidate)candidate.getTracks().forEach(t=>t.stop());
+    if(ac&&ac.state!=="closed")ac.close().catch(()=>{});
+    if(token===request){micError=e.message;stop();status("Microphone unavailable: "+e.message+" Try Demo or launch via localhost.")}
+  }finally{if(token===request)$("mic").disabled=false}
+}
 function demo(){stop();source="demo";lastDemoBeat=-1;epoch=performance.now();$("source").textContent="DEMO · simulated sound";status("Demo is simulated. No microphone is active.")}
 function hit(now,manual=false){const gap=now-lastHit;if(gap<45)return;lastHit=now;combo=(gap<900&&hitCount>0)?combo+1:1;hitCount++;pulse=1;if(combo>bestCombo){bestCombo=combo;saveBest()}if(hitCount>bestHits){bestHits=hitCount;saveBest()}if((combo===10||combo===20||combo===30||combo===50||combo===100)&&(reduceMotion||allowFlash(now))){celebrate=now;celebrateText="COMBO x"+combo}if(!reduceMotion){lastZone=zoneOf();if(allowFlash(now))zoneFlash=1;spawnBurst(lastZone,clamp(level*2,0,1))}if(gap>60&&gap<2000){tempoGaps.push(gap);if(tempoGaps.length>8)tempoGaps.shift()}else{tempoGaps.length=0}if(!sessionStart)sessionStart=now;if(lastZone&&kitPulse[lastZone]!==undefined)kitPulse[lastZone]=1;if(!goalDone&&hitCount>=goalHits){goalDone=true;celebrate=now;celebrateText="100 HITS! NICE ONE";celebrateDur=2600}$("count").textContent="Hits: "+hitCount+(combo>1?"  \u00b7  x"+combo+" combo":"")+(bestCombo>1?"  \u00b7  best "+bestCombo:"");if($("mode").value==="rhythm"&& (source!=="demo"||manual)){const period=60000/Number($("tempo").value),beat=Math.round((now-epoch)/period),error=Math.abs(now-epoch-beat*period);if(beat!==lastScored){lastScored=beat;attempts++;if(error<=160){score++;notice="Nice timing!"}else notice="Keep practising";noticeUntil=now+500}}}
-$("mic").onclick=startMic;$("demo").onclick=demo;$("stop").onclick=stop;$("reset").onclick=reset;$("tap").onclick=()=>hit(performance.now(),true);
+$("mic").onclick=startMic;$("recal").onclick=startMic;$("demo").onclick=demo;$("stop").onclick=stop;$("reset").onclick=reset;$("tap").onclick=()=>hit(performance.now(),true);
 function full(){if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});return}if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>status("Full screen unavailable; try the browser's F11 key."));else status("Use your browser's full screen option.")}
 function toggle(){document.body.classList.toggle("hide");resize()}$("full").onclick=full;$("hide").onclick=$("show").onclick=toggle;
 document.addEventListener("keydown",e=>{if(e.repeat||/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();hit(performance.now(),true)}else if(e.key.toLowerCase()==="f")full();else if(e.key.toLowerCase()==="h")toggle();else if(e.key.toLowerCase()==="d")showDiag=!showDiag;else if(/^[1-7]$/.test(e.key)){$("mode").selectedIndex=Number(e.key)-1;settings()}});
@@ -96,7 +184,36 @@ window.addEventListener("resize",resize);document.addEventListener("fullscreench
 function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))}
 function colour(i,amount=1,alpha=1){const b=Number($("brightness").value)/100;let hue=(i*290+185)%360,p=$("palette").value; if(p==="custom"){const a=rgb($("colorA").value),z=rgb($("colorB").value);return "rgba("+a.map((v,j)=>Math.round((v+(z[j]-v)*clamp(i))*b*amount)).join(",")+","+alpha+")"}if(p==="ocean")hue=175+i*70;if(p==="fire")hue=5+i*50;return "hsla("+hue+",95%,"+(12+48*b*amount)+"%,"+alpha+")"}
 function sample(now,dt){const gain=Number($("gain").value);let raw=0;
-if(source==="mic"&&analyser){analyser.getByteFrequencyData(frequency);analyser.getByteTimeDomainData(wave);let sum=0;for(const v of wave)sum+=((v-128)/128)**2;raw=Math.sqrt(sum/wave.length);for(let i=0;i<32;i++){const lo=Math.min(frequency.length-1,Math.floor(2*Math.pow(190,i/32))),hi=Math.min(frequency.length,Math.max(lo+1,Math.floor(2*Math.pow(190,(i+1)/32))));let s=0;for(let j=lo;j<hi;j++)s+=frequency[j];bands[i]=Math.max(bands[i]*.8,clamp(s/(hi-lo)/255*gain*.65))}if(isOnset(raw,lastLevel,baseline,gain))hit(now);baseline=baseline*.985+Math.min(raw,baseline*2+.005)*.015;lastLevel=raw;
+if(source==="mic"&&analyser&&micDetector){
+  const audioNow=audio.currentTime*1000;
+  if(audioNow-lastAudioHop>=18){
+    lastAudioHop=audioNow;
+    analyser.getFloatFrequencyData(frequency);
+    analyser.getFloatTimeDomainData(wave);
+    let sum=0,peak=0;
+    for(let i=0;i<wave.length;i++){const v=wave[i];sum+=v*v;const a=Math.abs(v);if(a>peak)peak=a}
+    const rms=Math.sqrt(sum/wave.length);
+    for(let i=0;i<32;i++){
+      const range=bandRanges[i];let total=0;
+      for(let j=range[0];j<range[1];j++)total+=Math.pow(10,frequency[j]/20);
+      linearBands[i]=total/(range[1]-range[0]);
+    }
+    const result=micDetector(audioNow,rms,peak,linearBands,gain);
+    micReady=result.ready;
+    if(result.clipped)clipUntil=now+1800;
+    if(!result.ready){
+      for(let i=0;i<32;i++)bands[i]*=.8;
+      $("source").textContent="CALIBRATING · quiet please";
+      raw=0;
+    }else{
+      if(!micWasReady){micWasReady=true;status("Listening. Tap a drum or clap — recalibrate if the room changes.");$("source").textContent="LIVE MICROPHONE"}
+      if(now<clipUntil){clipState=true;$("micState").textContent="CLIPPING — too loud";status("Clipping: lower the microphone boost or move back.")}
+      else{if(clipState){clipState=false;status("Listening. Tap a drum or clap — recalibrate if the room changes.")}$("micState").textContent=""}
+      if(result.hit)hit(now);
+      for(let i=0;i<32;i++)bands[i]=Math.max(result.bands[i],bands[i]*.86);
+      raw=clamp(rms*6,0,1);
+    }
+  }
 }else if(source==="demo"){const period=60000/Number($("tempo").value),beat=Math.floor((now-epoch)/period),phase=((now-epoch)%period)/period;raw=.2*Math.exp(-phase*8);if(beat!==lastDemoBeat){lastDemoBeat=beat;if($("mode").value==="rhythm"){pulse=1}else{hit(now)}}for(let i=0;i<32;i++)bands[i]=clamp((.16+.55*Math.exp(-phase*5))* (.4+.6*Math.abs(Math.sin(i*.8+beat*1.2)))*gain*.65)}
 else{for(let i=0;i<32;i++)bands[i]*=.9;raw=pulse*.22}
 level=Math.max(level*Math.pow(.88,dt/16.67),clamp(raw*gain*2));pulse*=Math.pow(.90,dt/16.67);for(let i=0;i<32;i++)peaks[i]=Math.max(bands[i],peaks[i]-.012*dt/16.67)}
@@ -110,6 +227,9 @@ else if(m==="rhythm"){const period=60000/Number($("tempo").value),phase=((now-ep
 drawJuice(dt,now);drawKit(dt);
 $("rhythm").textContent=[(m==="rhythm"?"Timing: "+score+"/"+attempts:""),(sessionStart?fmtTime(now-sessionStart):""),(estimatedBpm()?"~"+estimatedBpm()+" BPM":"")].filter(Boolean).join("  \u00b7  ");}
 requestAnimationFrame(render);
-try{window.__beatbox={bands:bands,hit:hit,zoneOf:zoneOf,parts:parts,get combo(){return combo},get bestCombo(){return bestCombo},get hitCount(){return hitCount},get lastZone(){return lastZone},get celebrate(){return celebrate},get goalDone(){return goalDone},get flashTotal(){return flashTotal},isOnset:isOnset,diagnostics:diagnostics,get blendStart(){return blendStart},get lastMode(){return lastMode},estimatedBpm:estimatedBpm,fmtTime:fmtTime,kitEnergy:kitEnergy,kitPulse:kitPulse};}catch(e){}
+// Appliance mode: the launcher passes automic=1 so the microphone comes up
+// without a keyboard. The browser still shows its own permission prompt once.
+if(new URLSearchParams(location.search).get("automic")==="1")setTimeout(function(){if(source==="idle")startMic()},900);
+try{window.__beatbox={bands:bands,hit:hit,zoneOf:zoneOf,parts:parts,get combo(){return combo},get bestCombo(){return bestCombo},get hitCount(){return hitCount},get lastZone(){return lastZone},get celebrate(){return celebrate},get goalDone(){return goalDone},get flashTotal(){return flashTotal},isOnset:isOnset,diagnostics:diagnostics,get blendStart(){return blendStart},get lastMode(){return lastMode},estimatedBpm:estimatedBpm,fmtTime:fmtTime,kitEnergy:kitEnergy,kitPulse:kitPulse,get micReady(){return micReady},get clipUntil(){return clipUntil},get micError(){return micError}};}catch(e){}
 window.addEventListener("pagehide",()=>{request++;release();source="idle"});
 </script></body></html>

@@ -17,9 +17,9 @@ function createBeatDetector({ method = "flux", size = 32 } = {}) {
     output.clipped = peak >= 0.99;
     output.hit = false;
     const calibrating = now - start < 1500 || frames < 20;
-    const threshold = Math.max(0.002, noise * 1.3) / Math.sqrt(Math.min(4, Math.max(0.25, sensitivity)));
+    const threshold = Math.max(0.03, noise * 3) / Math.sqrt(Math.min(4, Math.max(0.25, sensitivity)));
     const excess = level - noise;
-    const rising = level - previousLevel > threshold * 0.65;
+    const rising = level - previousLevel > threshold * 0.6 && peak > 0.03;
     previousLevel = level;
     open = !calibrating && excess > threshold * (open ? 0.45 : 1);
     if (!open) armed = true;
@@ -41,7 +41,7 @@ function createBeatDetector({ method = "flux", size = 32 } = {}) {
       intervals.length = 0;
       output.bpm = 0;
     }
-    if (armed && open && rising && gap >= 90 && (method === "rms" || flux > threshold * 0.4)) {
+    if (armed && open && rising && gap >= 140 && (method === "rms" || flux > threshold * 0.5)) {
       armed = false;
       lastHit = now;
       output.hit = true;

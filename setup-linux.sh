@@ -110,7 +110,7 @@ def main():
     cmd = ["firefox", "--no-remote", "--profile", str(profile)]
     if "--windowed" not in sys.argv:
         cmd += ["--kiosk"]
-    cmd += ["http://127.0.0.1:8765/?lite=1"]
+    cmd += ["http://127.0.0.1:8765/?lite=1&automic=1"]
     try:
         # Retry a failed browser process, but never restart an intentional clean exit.
         for attempt in range(3):
