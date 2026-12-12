@@ -103,7 +103,7 @@ Updated 7 December 2026. Target: Lenovo C260 all-in-one with mechanical HDD, Lin
 81. [ ] Add an easy preset editor with save, rename, duplicate, delete and local export.
 82. [ ] Add safe brightness limits and reduced-motion mode; avoid rapid full-screen flashes or aggressive strobes.
 83. [ ] Test visual contrast, dark-room readability and controls at native resolution.
-84. [ ] Add a deterministic audio simulation and synthetic transient fixtures for regression tests.
+84. [x] Add a deterministic audio simulation and synthetic transient fixtures for regression tests. — 9445bfc, 15/15 simulated checks. [Audio handoff and limitations](AUDIO-HANDOFF.md). Task 157 remains partial pending app integration.
 85. [ ] Add support for optional USB microphones if onboard audio proves unsuitable, without requiring purchases.
 
 ## P1/P2 — Drum practice, musical tools and creative play
