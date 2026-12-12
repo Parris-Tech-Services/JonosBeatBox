@@ -103,7 +103,7 @@ Updated 7 December 2026. Target: Lenovo C260 all-in-one with mechanical HDD, Lin
 81. [ ] Add an easy preset editor with save, rename, duplicate, delete and local export.
 82. [ ] Add safe brightness limits and reduced-motion mode; avoid rapid full-screen flashes or aggressive strobes.
 83. [ ] Test visual contrast, dark-room readability and controls at native resolution.
-84. [ ] Add a deterministic audio simulation and synthetic transient fixtures for regression tests.
+84. [x] Add a deterministic audio simulation and synthetic transient fixtures for regression tests. — 9445bfc, 15/15 simulated checks. [Audio handoff and limitations](AUDIO-HANDOFF.md). Task 157 remains partial pending app integration.
 85. [ ] Add support for optional USB microphones if onboard audio proves unsuitable, without requiring purchases.
 
 ## P1/P2 — Drum practice, musical tools and creative play
@@ -146,7 +146,7 @@ Updated 7 December 2026. Target: Lenovo C260 all-in-one with mechanical HDD, Lin
 115. [ ] Add automated shell lint/syntax tests for installer, preflight and recovery scripts.
 116. [ ] Add automated Python server tests for allowed routes, blocked paths, port conflict and shutdown.
 117. [ ] Add a reproducible unit test harness for audio math, hit detection, tempo and settings validation.
-118. [ ] Commit the existing mocked rendering tests and extend them to all modes and normal/lite settings.
+118. [x] Commit the existing mocked rendering tests and extend them to all modes and normal/lite settings. — 2026-12-12, `node tests/app-behaviour.test.mjs` passed 83/83 including 42 mocked frame checks. Browser and hardware checks remain separate.
 119. [ ] Add real Firefox and Chromium browser tests for controls, storage, fullscreen and simulated microphone input.
 120. [ ] Add screenshot-based UI regression checks for C260-native resolution and smaller screens.
 121. [ ] Test keyboard-only, reduced-motion and high-contrast flows.
