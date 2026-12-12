@@ -95,32 +95,6 @@
         49,
         109
       ]
-    },
-    {
-      "lease_id": "2696b813-c0f1-468f-9775-5bf8262778fa",
-      "owner": "chatgpt",
-      "tasks": [
-        40,
-        110,
-        129,
-        134,
-        135,
-        136,
-        170,
-        116
-      ],
-      "resources": [
-        "file:assets/beatbox-icon.svg",
-        "file:tools/recovery-kit.py",
-        "file:tools/audit-runtime.py",
-        "file:docs/PARENT-QUICK-START.md",
-        "file:docs/RELEASE-AUDIT.md",
-        "file:tools/audit-runtime.cjs",
-        "file:tools/test-local-server.py",
-        "file:docs/RECOVERY.md"
-      ],
-      "claimed_at": "2026-12-12T13:09:23.237Z",
-      "expires_at": "2026-12-12T13:54:23.237Z"
     }
   ],
   "completed": {
@@ -256,11 +230,16 @@
       "lease": "c76b1a21-345d-4ce4-a668-1e56aa539ec0",
       "at": "2026-12-12T13:09:23.237Z",
       "evidence": "PARTIAL 76/78/86/87/88/90/91/92/93/95/96/99/100: 99ba59d music core, 6156419 visual worlds, 81e3440 tests, f19c50c handoff. 30 core checks in JS runtime, exact source readback. UI/browser/physical integration remains."
+    },
+    {
+      "lease": "2696b813-c0f1-468f-9775-5bf8262778fa",
+      "at": "2026-12-12T13:16:50.268Z",
+      "evidence": "PARTIAL 40/110/116/129/134/135/136/170: b9274e9 static runtime audit 10/10 fixture checks, zero matches across six app files; e59b844 SVG icon; fe69a9a quick-start/parent guide; 4179999 recovery builder 7/7 fixture checks exact tested blob; 798943c loopback server tests 5/5 using copied actual handler fixture; ce699d0 safer recovery instructions; a2b6394 QA/release audit. No real archive, PNG variants, full browser/runtime or physical acceptance. 15/127,52 and index/shared tests owned by other agents; preserved."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 101,
+  "revision": 102,
   "schema": 1,
-  "updated_at": "2026-12-12T13:10:00.417Z"
+  "updated_at": "2026-12-12T13:16:50.268Z"
 }
