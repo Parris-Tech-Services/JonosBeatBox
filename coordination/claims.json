@@ -60,7 +60,8 @@
       ],
       "resources": [
         "file:tools/drum-kit-emulator.cjs",
-        "file:docs/DRUM-EMULATOR-REPORT.md"
+        "file:docs/DRUM-EMULATOR-REPORT.md",
+        "file:tests/test-drum-tutor-emulator.py"
       ],
       "claimed_at": "2026-12-12T11:34:00Z",
       "expires_at": "2026-12-12T12:19:00Z"
@@ -199,7 +200,7 @@
       ]
     }
   ],
-  "revision": 58,
+  "revision": 59,
   "schema": 1,
-  "updated_at": "2026-12-12T11:34:00Z"
+  "updated_at": "2026-12-12T11:37:00Z"
 }
