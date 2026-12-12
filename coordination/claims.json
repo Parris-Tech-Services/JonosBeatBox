@@ -114,24 +114,6 @@
       ],
       "claimed_at": "2026-12-12T13:33:43.989Z",
       "expires_at": "2026-12-12T14:18:43.989Z"
-    },
-    {
-      "lease_id": "9cff8abf-e9a9-4a60-8819-b2fe180c0c65",
-      "owner": "chatgpt",
-      "tasks": [
-        172
-      ],
-      "resources": [
-        "docs:backlog",
-        "file:modules/update-panel.js",
-        "file:tools/update-status.py",
-        "file:tools/integrate-update-panel.cjs",
-        "file:tools/test-update-panel.cjs",
-        "file:docs/UPDATE-PANEL.md",
-        "file:tools/test-update-status.py"
-      ],
-      "claimed_at": "2026-12-12T13:39:28.067Z",
-      "expires_at": "2026-12-12T14:24:28.067Z"
     }
   ],
   "completed": {
@@ -277,11 +259,16 @@
       "at": "2026-12-12T13:16:50.268Z",
       "evidence": "PARTIAL 40/110/116/129/134/135/136/170: b9274e9 static runtime audit 10/10 fixture checks, zero matches across six app files; e59b844 SVG icon; fe69a9a quick-start/parent guide; 4179999 recovery builder 7/7 fixture checks exact tested blob; 798943c loopback server tests 5/5 using copied actual handler fixture; ce699d0 safer recovery instructions; a2b6394 QA/release audit. No real archive, PNG variants, full browser/runtime or physical acceptance. 15/127,52 and index/shared tests owned by other agents; preserved.",
       "lease": "2696b813-c0f1-468f-9775-5bf8262778fa"
+    },
+    {
+      "lease": "9cff8abf-e9a9-4a60-8819-b2fe180c0c65",
+      "at": "2026-12-12T13:44:16.763Z",
+      "evidence": "PARTIAL task 172: update UI a57a5f0/6cdc6bb, candidate generator 1a66491, 17 JS model/structural checks 99b8b49; unprivileged fixed-route status bridge db3f60f/aed291f, nine unexecuted Python fixtures 3204462; docs d41056b and issue #5 updated/verified. Existing app:index, installer and stable/physical claims preserved. Requires one-time launcher/CSP/service/path unit integration, real tests and stable deployment; not yet installed."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 110,
+  "revision": 111,
   "schema": 1,
-  "updated_at": "2026-12-12T13:39:28.067Z"
+  "updated_at": "2026-12-12T13:44:16.763Z"
 }
