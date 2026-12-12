@@ -51,20 +51,6 @@
       "tasks": [
         124
       ]
-    },
-    {
-      "lease_id": "4e06e345-9db5-4e4d-9af5-2d805ebbb212",
-      "owner": "chatgpt",
-      "tasks": [
-        90,
-        92
-      ],
-      "resources": [
-        "file:drum-tutor.html",
-        "file:docs/DRUM-TUTOR-HANDOFF.md"
-      ],
-      "claimed_at": "2026-12-12T11:20:00Z",
-      "expires_at": "2026-12-12T12:05:00Z"
     }
   ],
   "completed": {
@@ -165,6 +151,11 @@
       "at": "2026-12-07T12:16:02.313Z",
       "evidence": "Overnight stop requested. Prototype saved at 697f2cf; fun-first priorities at 9357d9e. No completion claimed: task 91 needs integration and reproducible tests; priority overlay not yet linked to locked master backlog. Resume after claiming fresh resources.",
       "lease": "25fc87bb-b513-4f88-b2a2-2046489ac87b"
+    },
+    {
+      "lease": "4e06e345-9db5-4e4d-9af5-2d805ebbb212",
+      "at": "2026-12-12T11:22:00Z",
+      "evidence": "PARTIAL tasks 90/92: 906a1b5 standalone drum-tutor.html with theme, scrolling symbols/lanes, tempo, loop, guide tones and tap timing; 14/14 pure model checks, exact GitHub readback. 5a775bd docs/DRUM-TUTOR-HANDOFF.md documents piano sources and required main app/installer integration, full notation, microphone and physical tests. No browser or Lenovo acceptance. DeepSeek app:index claim preserved."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
@@ -190,7 +181,7 @@
       ]
     }
   ],
-  "revision": 54,
+  "revision": 55,
   "schema": 1,
-  "updated_at": "2026-12-12T11:20:00Z"
+  "updated_at": "2026-12-12T11:22:00Z"
 }
