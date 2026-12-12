@@ -39,6 +39,18 @@
         70,
         73
       ]
+    },
+    {
+      "claimed_at": "2026-12-12T11:03:21Z",
+      "expires_at": "2026-12-12T12:03:21Z",
+      "lease_id": "ca7550b5-b077-4f07-b565-15656320d4e7",
+      "owner": "deepseek",
+      "resources": [
+        "file:preflight-linux.sh"
+      ],
+      "tasks": [
+        124
+      ]
     }
   ],
   "completed": {
@@ -154,7 +166,7 @@
       ]
     }
   ],
-  "revision": 46,
+  "revision": 47,
   "schema": 1,
-  "updated_at": "2026-12-12T11:03:13Z"
+  "updated_at": "2026-12-12T11:03:21Z"
 }
