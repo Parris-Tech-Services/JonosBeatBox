@@ -67,6 +67,8 @@ sudo install -d -m 0755 "$ROOT"
 sudo install -m 0644 "$SOURCE_DIR/index.html" "$ROOT/index.html"
 sudo install -m 0644 "$SOURCE_DIR/drum-tutor.html" "$ROOT/drum-tutor.html"
 sudo install -m 0644 "$SOURCE_DIR/beat-lab.html" "$ROOT/beat-lab.html"
+sudo install -m 0755 "$SOURCE_DIR/splash.py" "$ROOT/splash.py"
+sudo install -m 0755 "$SOURCE_DIR/audio-setup.sh" "$ROOT/audio-setup.sh"
 tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
 cat > "$tmp/launch.py" <<'PY'
@@ -132,6 +134,10 @@ PY
 cat > "$tmp/desktop-session.sh" <<'SH'
 #!/usr/bin/env bash
 set -u
+/opt/jonos-beatbox/audio-setup.sh 2>/dev/null || true
+/opt/jonos-beatbox/splash.py &
+SPLASH=$!
+trap 'kill $SPLASH 2>/dev/null || true' EXIT
 # First login can occur before xfdesktop has created its per-monitor properties.
 wall=/opt/jonos-beatbox/wallpaper.svg
 if [[ -L /opt/jonos-beatbox/custom-wallpaper ]]; then wall="$(readlink -f /opt/jonos-beatbox/custom-wallpaper)"; fi
@@ -153,7 +159,14 @@ if command -v xfconf-query >/dev/null; then
   fi
   xfconf-query -c xfwm4 -p /general/use_compositing -n -t bool -s false 2>/dev/null || xfconf-query -c xfwm4 -p /general/use_compositing -s false || true
 fi
-exec python3 /opt/jonos-beatbox/launch.py
+python3 /opt/jonos-beatbox/launch.py &
+APP=$!
+for i in $(seq 1 90); do
+  if command -v wmctrl >/dev/null 2>&1 && wmctrl -a "Jono's BeatBox" 2>/dev/null; then break; fi
+  sleep 1
+done
+kill $SPLASH 2>/dev/null || true
+wait $APP
 SH
 cat > "$tmp/wallpaper.svg" <<'SVG'
 <svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
@@ -197,6 +210,33 @@ sudo -u "$TARGET" mkdir -p /home/jono/.config/autostart /home/jono/Desktop
 sudo install -m 0644 "$tmp/autostart.desktop" "$ROOT/autostart.desktop"
 sudo -u "$TARGET" install -m 0644 "$ROOT/autostart.desktop" /home/jono/.config/autostart/jonos-beatbox.desktop
 sudo -u "$TARGET" install -m 0755 /usr/local/share/applications/jonos-beatbox.desktop /home/jono/Desktop/jonos-beatbox.desktop
+cat > "$tmp/beatbox-mic-setup" <<'SH'
+#!/bin/sh
+for i in $(seq 1 20); do
+  amixer -c 0 sget Capture >/dev/null 2>&1 && break
+  sleep 1
+done
+amixer -c 0 sset 'Internal Mic Boost' 0 >/dev/null 2>&1 || true
+amixer -c 0 sset 'Capture' 30 >/dev/null 2>&1 || true
+SH
+cat > "$tmp/jonos-beatbox-audio.service" <<'UNIT'
+[Unit]
+Description=Jono's BeatBox microphone gain
+After=alsa-restore.service sound.target
+Wants=alsa-restore.service
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/beatbox-mic-setup
+RemainAfterExit=yes
+[Install]
+WantedBy=multi-user.target
+UNIT
+sudo install -m 0755 "$tmp/beatbox-mic-setup" /usr/local/sbin/beatbox-mic-setup
+sudo install -m 0644 "$tmp/jonos-beatbox-audio.service" /etc/systemd/system/jonos-beatbox-audio.service
+sudo systemctl daemon-reload
+sudo systemctl enable jonos-beatbox-audio.service
+sudo /usr/local/sbin/beatbox-mic-setup
+sudo alsactl store
 sudo install -d -m 0755 /var/lib/jonos-beatbox
 if [[ ! -f /var/lib/jonos-beatbox/original-hostname ]]; then
   hostnamectl --static | sudo tee /var/lib/jonos-beatbox/original-hostname >/dev/null
