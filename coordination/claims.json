@@ -92,25 +92,6 @@
       "tasks": [
         171
       ]
-    },
-    {
-      "lease_id": "bb724fad-8a8c-43d1-9a03-b199fae028c4",
-      "owner": "chatgpt",
-      "tasks": [
-        93,
-        95,
-        76,
-        78,
-        139
-      ],
-      "resources": [
-        "file:beat-lab.html",
-        "file:modules/playground.js",
-        "file:tools/test-playground.cjs",
-        "file:docs/PLAYGROUND.md"
-      ],
-      "claimed_at": "2026-12-12T22:23:27.616Z",
-      "expires_at": "2026-12-12T23:08:27.616Z"
     }
   ],
   "completed": {
@@ -266,11 +247,16 @@
       "lease": "f7643f28-a3db-469f-871f-f89b30d30acb",
       "at": "2026-12-12T13:46:26.958Z",
       "evidence": "Nightly checkpoint: signed-zero PCM fix fc0f9f9 verified; 30 lesson integration and release 3 reported live by DeepSeek on issue #5. No further Beat Lab edits or unfinished arcade source to save from this lease. Virtual band/copy-rhythm game and remaining UI work recorded in issue #5 for next session. Owner requested stop for tonight. Other sessions' leases preserved."
+    },
+    {
+      "lease": "bb724fad-8a8c-43d1-9a03-b199fae028c4",
+      "at": "2026-12-12T22:35:40.382Z",
+      "evidence": "PARTIAL 93/95/76/78/139: integrated five arcade games, five original band styles, 15 adventure missions, nine local badges and five neon stage environments into existing beat-lab.html (c6e59a8,2f93c02); original sequencer preserved; core fbf7126/748d95b, 78 deterministic simulated DOM/Audio/Canvas/mic checks 16beb6f, report 77e08ed. Native browser/audio/hardware and stable release verification outstanding. No index/installer/updater/physical edits."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 113,
+  "revision": 114,
   "schema": 1,
-  "updated_at": "2026-12-12T22:23:27.616Z"
+  "updated_at": "2026-12-12T22:35:40.382Z"
 }
