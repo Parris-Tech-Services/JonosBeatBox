@@ -86,6 +86,18 @@ const check = (name, ok, detail = "") => {
 };
 
 // ---------------------------------------------------------------------------
+// The visible release label must agree with the version exposed to diagnostics.
+{
+  const { context, el } = makeEnv();
+  check("version badge displays the preview version",
+    el("app-version").textContent === "v0.1.0 · PREVIEW", el("app-version").textContent);
+  check("runtime diagnostics expose the same version",
+    context.window.__beatbox.version === "0.1.0-preview", context.window.__beatbox.version);
+  check("version badge identifies this as a preview",
+    /development preview/.test(el("app-version").title), el("app-version").title);
+}
+
+// ---------------------------------------------------------------------------
 // 1. Fast playing must register. A drummer playing 16th notes at 160 BPM hits
 //    one every 94 ms; rolls and ghost notes come faster still. The registration
 //    window must be well below that or hits are silently dropped.
