@@ -12,6 +12,10 @@ partitions, formats or writes a block device automatically.**
 2. **The Mint installation media** — the 120 GB drive written on 2026-12-07. Keep it
    as-is (it is read-only ISO9660) until the gift is handed over.
 
+## Safer tracked-source recovery kit
+
+From a reviewed checkout, run `python3 tools/recovery-kit.py build FULL_COMMIT_SHA /path/to/beatbox-recovery.tar.gz`. Record the printed SHA-256 separately. The archive contains only allowlisted tracked regular files from the immutable commit, not untracked files or local browser data. Review the selected commit for secrets first. Verify the archive before extracting: `python3 tools/recovery-kit.py verify /path/to/beatbox-recovery.tar.gz`. This is a source recovery package, not a full OS backup. Keep a private backup of the actual device settings/profile separately. If the managed automatic updater is installed, use its documented rollback first; do not overwrite the managed application symlinks by rerunning the older installer without reconciliation.
+
 ## Level 1 — BeatBox won't start, but Mint boots
 
 Symptoms: black screen after login, BeatBox closes immediately, or the desktop appears
@@ -43,8 +47,8 @@ from a damaged copy.
 
 | Symptom | Fix |
 | --- | --- |
-| Preferences reset | They live in the browser profile at `~jono/.local/share/jonos-beatbox/`; delete it to start clean |
-| Jono's account broken | As administrator: `sudo deluser --remove-home jono`, then re-run the installer to recreate it |
+| Preferences reset | Close BeatBox, privately back up the dedicated browser profile, then use the app's reset or temporarily rename the profile; keep the original for recovery. |
+| Jono's account broken | Retain the existing account and home directory. Diagnose from the separate administrator account; back up personal data before attempting repairs. Never delete a home directory as routine troubleshooting. |
 | Microphone prompt keeps returning | The prompt is remembered per browser profile; if the profile was deleted, open BeatBox and click **Start microphone** once |
 | Auto-login stuck on Jono | As administrator: `sudo rm /etc/lightdm/lightdm.conf.d/90-jonos-beatbox.conf`, then reboot |
 
