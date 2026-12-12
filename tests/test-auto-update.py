@@ -1,7 +1,6 @@
-import hashlib
 import importlib.util
-import json
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
 
@@ -12,39 +11,39 @@ spec.loader.exec_module(updater)
 
 class UpdateTests(unittest.TestCase):
     def setUp(self):
-        self.commit = "a" * 40
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.repo = self.root / "repository"
+        self.repo.mkdir()
+        self.run_git("init", "-b", "main", "--quiet")
+        self.run_git("config", "user.name", "Test")
+        self.run_git("config", "user.email", "test@example.invalid")
         self.body = b"<html><body>BeatBox</body></html>"
-        self.blob = hashlib.sha1(b"blob " + str(len(self.body)).encode() + b"\0" + self.body).hexdigest()
+        (self.repo / "index.html").write_bytes(self.body)
+        self.run_git("add", "index.html")
+        self.run_git("commit", "--quiet", "-m", "fixture")
+        self.commit = self.run_git("rev-parse", "HEAD").decode().strip()
 
-    def source(self, url):
-        if url.endswith("/commits/main"):
-            return json.dumps({"sha": self.commit}).encode()
-        if "/contents/" in url:
-            self.assertIn(self.commit, url)
-            return json.dumps({"sha": self.blob, "type": "file"}).encode()
-        self.assertIn(self.commit, url)
-        return self.body
+    def run_git(self, *args):
+        return subprocess.run(["git", "-C", str(self.repo), *args], check=True, stdout=subprocess.PIPE).stdout
 
     def test_stages_exact_revision(self):
-        with tempfile.TemporaryDirectory() as directory:
-            path = updater.stage(directory, self.source)
-            self.assertEqual(path.name, self.commit + ".html")
-            self.assertEqual(path.read_bytes(), self.body)
+        path = updater.stage(self.root / "stage", str(self.repo))
+        self.assertEqual(path.name, self.commit + ".html")
+        self.assertEqual(path.read_bytes(), self.body)
 
-    def test_tampered_response_does_not_change_existing_file(self):
-        with tempfile.TemporaryDirectory() as directory:
-            original = Path(directory) / (self.commit + ".html")
-            original.write_bytes(b"existing")
-            self.blob = "b" * 40
-            with self.assertRaises(ValueError):
-                updater.stage(directory, self.source)
-            self.assertEqual(original.read_bytes(), b"existing")
+    def test_incomplete_html_does_not_publish(self):
+        (self.repo / "index.html").write_bytes(b"broken")
+        self.run_git("commit", "--quiet", "-am", "broken fixture")
+        with self.assertRaises(ValueError):
+            updater.stage(self.root / "stage", str(self.repo))
+        self.assertFalse((self.root / "stage").exists())
 
-    def test_network_failure_does_not_publish(self):
-        with tempfile.TemporaryDirectory() as directory:
-            with self.assertRaises(OSError):
-                updater.stage(directory, lambda url: (_ for _ in ()).throw(OSError("offline")))
-            self.assertEqual(list(Path(directory).iterdir()), [])
+    def test_unreachable_repository_does_not_publish(self):
+        with self.assertRaises(subprocess.CalledProcessError):
+            updater.stage(self.root / "stage", str(self.root / "missing"))
+        self.assertFalse((self.root / "stage").exists())
 
 
 if __name__ == "__main__":
