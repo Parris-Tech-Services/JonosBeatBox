@@ -88,10 +88,15 @@
         "file:docs/UPDATES.md",
         "file:updates/stable.json",
         "file:tools/publish-update.py",
-        "file:updates/README.md"
+        "file:updates/README.md",
+        "file:tools/auto-update.py",
+        "file:tests/test-auto-update.py",
+        "file:docs/AUTO-UPDATE.md",
+        "file:tools/install-auto-update.sh"
       ],
       "tasks": [
-        127
+        127,
+        15
       ]
     }
   ],
@@ -238,7 +243,7 @@
       ]
     }
   ],
-  "revision": 76,
+  "revision": 77,
   "schema": 1,
-  "updated_at": "2026-12-12T12:19:00Z"
+  "updated_at": "2026-12-12T12:20:00Z"
 }
