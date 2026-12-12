@@ -65,6 +65,8 @@ if ! command -v python3 >/dev/null || ! command -v firefox >/dev/null; then
 fi
 sudo install -d -m 0755 "$ROOT"
 sudo install -m 0644 "$SOURCE_DIR/index.html" "$ROOT/index.html"
+sudo install -m 0644 "$SOURCE_DIR/drum-tutor.html" "$ROOT/drum-tutor.html"
+sudo install -m 0644 "$SOURCE_DIR/beat-lab.html" "$ROOT/beat-lab.html"
 tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
 cat > "$tmp/launch.py" <<'PY'
@@ -80,12 +82,12 @@ ROOT = pathlib.Path("/opt/jonos-beatbox")
 PORT = 8765
 class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
-        if self.path.split("?", 1)[0] not in ("/", "/index.html"):
+        if self.path.split("?", 1)[0] not in ("/", "/index.html", "/drum-tutor.html", "/beat-lab.html"):
             self.send_error(404)
             return
         super().do_GET()
     def do_HEAD(self):
-        if self.path.split("?", 1)[0] not in ("/", "/index.html"):
+        if self.path.split("?", 1)[0] not in ("/", "/index.html", "/drum-tutor.html", "/beat-lab.html"):
             self.send_error(404)
             return
         super().do_HEAD()

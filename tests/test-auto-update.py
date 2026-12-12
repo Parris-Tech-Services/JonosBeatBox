@@ -60,7 +60,7 @@ class UpdateTests(unittest.TestCase):
         u.check_release(self.root, self.downloader(m, f))
         self.active(1, f)
         self.assertEqual(u.highest(self.root), 1)
-        self.assertEqual(len(self.calls), 3)
+        self.assertEqual(len(self.calls), len(u.ASSETS) + 1)
 
     def test_inactive_channel(self):
         m = {'schema': 1, 'sequence': 0, 'status': 'awaiting-first-verified-release'}

@@ -136,7 +136,7 @@ const check = (name, ok, detail = "") => {
 // ---------------------------------------------------------------------------
 // 4. All seven visual modes must render without throwing.
 {
-  const modes = ["spectrum", "matrix", "pulse", "wave", "rainbow", "custom", "rhythm"];
+  const modes = ["spectrum", "matrix", "pulse", "wave", "rainbow", "custom", "rhythm", "galaxy", "tunnel", "starburst", "stage"];
   let allOk = true, detail = "";
   for (const m of modes) {
     try {
@@ -373,9 +373,10 @@ const check = (name, ok, detail = "") => {
 }
 
 const drawing = {
-  spectrum: ["fillRect", 64], rainbow: ["fillRect", 32],
+  spectrum: ["roundRect", 32], rainbow: ["roundRect", 32],
   matrix: ["fillRect", 64], custom: ["fillRect", 64],
-  wave: ["lineTo", 400], pulse: ["arc", 5], rhythm: ["arc", 2]
+  wave: ["lineTo", 400], pulse: ["arc", 5], rhythm: ["arc", 2],
+  galaxy: ["arc", 6], tunnel: ["arc", 18], starburst: ["lineTo", 40], stage: ["ellipse", 4]
 };
 for (const lite of [false, true]) {
   for (const [mode, [operation, minimum]] of Object.entries(drawing)) {

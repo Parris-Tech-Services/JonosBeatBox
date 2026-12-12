@@ -12,7 +12,8 @@ fail(){ echo "ERROR: $*" >&2; exit 1; }
 [[ -d $root && ! -L $root && -f $root/launch.py ]] || fail "Install and verify BeatBox first."
 # The physical deployment owner must integrate the Studio before enabling updates.
 grep -qF '"/drum-tutor.html"' "$root/launch.py" || grep -qF "'/drum-tutor.html'" "$root/launch.py" || fail "Local launcher must explicitly allow /drum-tutor.html first."
-[[ -f $root/index.html && -f $root/drum-tutor.html ]] || fail "Install both verified app pages first."
+grep -qF '"/beat-lab.html"' "$root/launch.py" || grep -qF "'/beat-lab.html'" "$root/launch.py" || fail "Local launcher must explicitly allow /beat-lab.html first."
+[[ -f $root/index.html && -f $root/drum-tutor.html && -f $root/beat-lab.html ]] || fail "Install all three verified app pages first."
 [[ -f $source_dir/auto-update.py && ! -L $source_dir/auto-update.py ]] || fail "Missing reviewed updater source."
 command -v systemctl >/dev/null
 command -v python3 >/dev/null
@@ -23,10 +24,10 @@ else
   useradd --system --user-group --no-create-home --home-dir /nonexistent --shell /usr/sbin/nologin "$account"
 fi
 if [[ ! -e $managed ]]; then
-  [[ ! -L $root/index.html && ! -L $root/drum-tutor.html ]] || fail "Unexpected app symlinks."
+  [[ ! -L $root/index.html && ! -L $root/drum-tutor.html && ! -L $root/beat-lab.html ]] || fail "Unexpected app symlinks."
   # Create baseline with the exact installed bytes, before changing the served paths.
   install -d -m 0755 "$managed/releases/0-local-baseline"
-  for f in index.html drum-tutor.html; do
+  for f in index.html drum-tutor.html beat-lab.html; do
     install -m 0644 "$root/$f" "$managed/releases/0-local-baseline/$f"
   done
   python3 - "$managed/releases/0-local-baseline" <<'PY'
@@ -34,7 +35,7 @@ import hashlib, json, sys
 from pathlib import Path
 p = Path(sys.argv[1])
 files = {}
-for name in ("index.html", "drum-tutor.html"):
+for name in ("index.html", "drum-tutor.html", "beat-lab.html"):
     b = (p / name).read_bytes()
     if not b or not b.lstrip().lower().startswith(b"<!doctype html>"):
         raise SystemExit("Invalid installed HTML: " + name)
@@ -49,7 +50,7 @@ else
 fi
 # The app files are read-only to Jono. Both resolve through one atomic release pointer.
 # A stopped browser is recommended for this one-time migration.
-for f in index.html drum-tutor.html; do
+for f in index.html drum-tutor.html beat-lab.html; do
   [[ -f $managed/current/$f ]] || fail "Incomplete current release."
   if [[ -L $root/$f ]]; then
     [[ $(readlink "$root/$f") == "managed/current/$f" ]] || fail "Unexpected app link."

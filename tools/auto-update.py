@@ -14,7 +14,7 @@ from pathlib import Path
 
 BASE = "https://raw.githubusercontent.com/Parris-Tech-Services/JonosBeatBox/"
 CHANNEL = BASE + "main/updates/stable.json"
-ASSETS = ("index.html", "drum-tutor.html")
+ASSETS = ("index.html", "drum-tutor.html", "beat-lab.html")
 LIMIT = 2 * 1024 * 1024
 DEFAULT_ROOT = Path("/opt/jonos-beatbox/managed")
 

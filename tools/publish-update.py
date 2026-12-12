@@ -9,7 +9,7 @@ import re
 import subprocess
 from pathlib import Path
 
-ASSETS = ("index.html", "drum-tutor.html")
+ASSETS = ("index.html", "drum-tutor.html", "beat-lab.html")
 MAX_ASSET = 2 * 1024 * 1024
 CHANNEL = Path("updates/stable.json")
 
