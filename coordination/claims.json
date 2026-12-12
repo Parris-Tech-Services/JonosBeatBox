@@ -53,23 +53,6 @@
       ]
     },
     {
-      "claimed_at": "2026-12-12T11:46:05Z",
-      "expires_at": "2026-12-12T12:31:05Z",
-      "lease_id": "7b9203cf-61d3-4bd1-8753-46025ed98ef1",
-      "owner": "chatgpt",
-      "resources": [
-        "file:docs/STUDIO.md",
-        "file:tests/studio.cjs",
-        "file:tools/build-studio.py"
-      ],
-      "tasks": [
-        36,
-        41,
-        42,
-        90
-      ]
-    },
-    {
       "claimed_at": "2026-12-12T11:46:49Z",
       "expires_at": "2026-12-12T13:16:49Z",
       "lease_id": "af831b3c-77cc-482e-921c-876f059dc22a",
@@ -234,7 +217,7 @@
       ]
     }
   ],
-  "revision": 63,
+  "revision": 64,
   "schema": 1,
-  "updated_at": "2026-12-12T11:46:55Z"
+  "updated_at": "2026-12-12T11:51:02Z"
 }
