@@ -106,14 +106,18 @@
         134,
         135,
         136,
-        170
+        170,
+        116
       ],
       "resources": [
         "file:assets/beatbox-icon.svg",
         "file:tools/recovery-kit.py",
         "file:tools/audit-runtime.py",
         "file:docs/PARENT-QUICK-START.md",
-        "file:docs/RELEASE-AUDIT.md"
+        "file:docs/RELEASE-AUDIT.md",
+        "file:tools/audit-runtime.cjs",
+        "file:tools/test-local-server.py",
+        "file:docs/RECOVERY.md"
       ],
       "claimed_at": "2026-12-12T13:09:23.237Z",
       "expires_at": "2026-12-12T13:54:23.237Z"
@@ -256,7 +260,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 100,
+  "revision": 101,
   "schema": 1,
-  "updated_at": "2026-12-12T13:09:23.237Z"
+  "updated_at": "2026-12-12T13:10:00.417Z"
 }
