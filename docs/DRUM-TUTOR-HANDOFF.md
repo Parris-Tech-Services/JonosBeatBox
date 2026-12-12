@@ -1,3 +1,27 @@
+# Drum Studio — implementation and integration handoff
+
+## 12 December 2026 — updated implementation
+
+Commit b58987fc6c8ef6b058638a83edbc7a13ae1d349b replaces the standalone prototype with a browser-tested studio. The installed main app is untouched. The exact tested local Git blob 6aafe67eb89aa9573aa7a761b166d3a82ef3ff72 matches the GitHub readback; SHA-256 9a9782680cb833a225073a477f75f88678f72bad85bf7ac8f43ab4a95b2ef1a5.
+
+Features: Free Play link (requires main app), Drum Tutor, Beat Creator, persistent theme and one custom beat, seven original exercises including singles/doubles/paradiddle with R/L labels, scrolling five-line staff-style symbols or colour lanes, 40–160 BPM, four-beat count-in, pause/restart/loop, 6×16 step editor, optional synthetic guide sounds, keyboard/tap timing feedback and fullscreen control. Canvas rendering capped at 25 FPS. No microphone recording, network requests or copyrighted song assets. Simplified notation is not fully engraved percussion sheet music; flag/duration representation is approximate, rests and multi-voice notation remain open.
+
+### Browser evidence
+
+Headless Chromium + Playwright ran the exact local HTML bytes using page.set_content (normal file:// and localhost navigation blocked by environment policy). localStorage was a fixture restored into fresh pages; actual persistent storage in Firefox/kiosk must still be verified. Assertions passed for: seven patterns, canvas and lane view, both themes and theme restoration from fixture, paradiddle hand sequence, loop bounds, advancing and paused clock, 96 editor buttons, creation/toggling, saving/restoring custom pattern with fixture, clearing, mode switching, tap timing, one-bar end, audio context running and scheduled-node cleanup, 390px width without document overflow, no external requests and no page JS exceptions. Screenshots visually checked at 1366×768. Audible acoustic response, fullscreen actual presentation, real Firefox storage, long-run CPU/memory, and Lenovo acceptance are not claimed.
+
+Tasks 90/91/92 remain PARTIAL until integration/physical acceptance. Main app theme, mic timing, correct notation and learning-mode wait remain outstanding. Do not duplicate the prototype.
+
+### Integration order (DeepSeek, owner of app:index)
+
+1. Reconcile current audio detector and PR #1; preserve all existing visualiser modes.
+2. Package drum-tutor.html alongside index.html in each offline installer, update and rollback path. Explicitly permit /drum-tutor.html in local server allowlist. Retain restrictive CSP (inline script/style permitted as currently required; no external requests). Add Free Play / Drum Tutor / Beat Creator navigation and main visualiser theme toggle. Use beatbox-theme-v1 for theme preference; check both modes in Firefox kiosk. Maintain exact-file manifest.
+3. Reuse calibrated detector for timing-only microphone scoring, with measured capture latency. Disable guide sounds during microphone scoring unless verified isolated; do not infer individual drum identity. Add actual musical durations, rests, beams, barlines, proper percussion clef, graded exercises and optional wait mode; use original/authorised music only.
+4. Verify physical Lenovo: play/pause, staff/lanes, editor playback, storage across cold boot, offline navigation, theme contrast, fullscreen recovery, latency and 60-minute soak. Check bounded long-session timing history, avoid unnecessary DOM updates and confirm render cost. Run acceptance report and verify deployed bytes.
+5. Record test evidence and update original stable task IDs; do not mark tasks complete based on the browser fixture alone.
+
+## Piano sources and previous handoff
+
 # Drum Tutor and appearance handoff
 
 Owner request, 12 December 2026. Standalone prototype in `drum-tutor.html`, independent of the active app:index lease. Implements persistent light/dark toggle, horizontal scrolling simplified percussion notation and colour lanes, original four practice patterns, tempo 40–160 BPM, count-in, loop, pause/restart, optional synthetic guide tones and keyboard/tap timing feedback. No network or microphone capture. Rendering capped at 25 FPS and pauses when hidden. Formal percussion staff engraving, microphone scoring and main app integration remain open. 14 deterministic checks ran against the same four model functions embedded in the page (not browser/physical tests).
