@@ -372,5 +372,29 @@ const check = (name, ok, detail = "") => {
   console.log(`  measurement — at 11.6 ms: ${audioRate.length}/${truth.length} hits, worst ${worst.toFixed(1)} ms | at 40 ms: ${frameRate.length}/${truth.length} hits, worst ${fWorst.toFixed(1)} ms`);
 }
 
+const drawing = {
+  spectrum: ["fillRect", 64], rainbow: ["fillRect", 32],
+  matrix: ["fillRect", 64], custom: ["fillRect", 64],
+  wave: ["lineTo", 400], pulse: ["arc", 5], rhythm: ["arc", 2]
+};
+for (const lite of [false, true]) {
+  for (const [mode, [operation, minimum]] of Object.entries(drawing)) {
+    const { context, el, setClock, ctx2d } = makeEnv({ lite });
+    el("mode").value = mode;
+    let calls = 0;
+    ctx2d[operation] = (...args) => {
+      if (!args.every(Number.isFinite)) throw Error(mode + " invalid canvas coordinates");
+      calls++;
+    };
+    context.demo();
+    for (const time of [1000, 1100, 1800]) {
+      calls = 0;
+      setClock(time);
+      context.render(time);
+      check(`${mode} lite=${lite} at ${time}ms draws ${operation}`, calls >= minimum);
+    }
+  }
+}
+
 console.log(`\npassed: ${pass}   failed: ${fail}`);
 process.exit(fail === 0 ? 0 : 1);
