@@ -94,18 +94,6 @@
         103,
         104
       ]
-    },
-    {
-      "claimed_at": "2026-12-12T12:03:53Z",
-      "expires_at": "2026-12-12T12:48:53Z",
-      "lease_id": "4202d418-2efb-43a4-92e2-33e16f991da0",
-      "owner": "chatgpt",
-      "resources": [
-        "tests:shared"
-      ],
-      "tasks": [
-        115
-      ]
     }
   ],
   "completed": {
@@ -246,7 +234,7 @@
       ]
     }
   ],
-  "revision": 68,
+  "revision": 69,
   "schema": 1,
-  "updated_at": "2026-12-12T12:03:53Z"
+  "updated_at": "2026-12-12T12:04:17Z"
 }
