@@ -51,6 +51,22 @@
       "tasks": [
         124
       ]
+    },
+    {
+      "claimed_at": "2026-12-12T11:13:14Z",
+      "expires_at": "2026-12-12T11:58:14Z",
+      "lease_id": "3a172e3d-beb2-443a-a9a2-8e2cc1a28bb5",
+      "owner": "chatgpt",
+      "resources": [
+        "docs:backlog",
+        "file:audio-detector.js",
+        "file:docs/AUDIO-HANDOFF.md",
+        "tests:shared"
+      ],
+      "tasks": [
+        84,
+        157
+      ]
     }
   ],
   "completed": {
@@ -166,7 +182,7 @@
       ]
     }
   ],
-  "revision": 47,
+  "revision": 48,
   "schema": 1,
-  "updated_at": "2026-12-12T11:03:21Z"
+  "updated_at": "2026-12-12T11:13:14Z"
 }
