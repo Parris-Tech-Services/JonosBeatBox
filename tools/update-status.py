@@ -68,22 +68,30 @@ def public_status(root=ROOT, request=REQUEST):
 def request_check(path=REQUEST, now=None):
     """Touch one pre-provisioned regular file; no arbitrary paths from HTTP."""
     now = time.time() if now is None else now
-    fd = os.open(path, os.O_WRONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
     try:
-        with os.fdopen(fd, "wb", buffering=0, closefd=False) as f:
-            fcntl.flock(fd, fcntl.LOCK_EX)
-            st = os.fstat(fd)
-            if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
-                raise ValueError("Invalid request marker")
-            if now - st.st_mtime < 30:
-                return False
-            f.seek(0)
-            f.write(b"1")
-            f.truncate(1)
-            os.utime(fd, (now, now))
-            return True
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        st = os.fstat(fd)
+        if not stat.S_ISREG(st.st_mode) or st.st_nlink != 1:
+            raise ValueError("Invalid request marker")
+        if now - st.st_mtime < 30:
+            return False
+        # Open for writing only after the cooldown. A write-close notification
+        # alone can trigger a systemd path unit, even without changed contents.
+        out = os.open(path, os.O_WRONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+        try:
+            other = os.fstat(out)
+            if (other.st_dev, other.st_ino) != (st.st_dev, st.st_ino):
+                raise ValueError("Request marker changed")
+            os.write(out, b"1")
+            os.ftruncate(out, 1)
+            os.utime(out, (now, now))
+        finally:
+            os.close(out)
+        return True
     finally:
         os.close(fd)
+
 
 def allowed_post(host, origin, marker, length):
     return host == "127.0.0.1:8765" and origin == ORIGIN and marker == "1" and length in (None, "0")
