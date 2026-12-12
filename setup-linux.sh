@@ -193,8 +193,8 @@ if command -v xfconf-query >/dev/null; then
 fi
 python3 /opt/jonos-beatbox/launch.py &
 APP=$!
-for i in $(seq 1 90); do
-  if command -v wmctrl >/dev/null 2>&1 && wmctrl -a "Jono's BeatBox" 2>/dev/null; then break; fi
+for i in $(seq 1 45); do
+  if command -v wmctrl >/dev/null 2>&1 && { wmctrl -a "Mozilla Firefox" 2>/dev/null || wmctrl -a "Jono's BeatBox" 2>/dev/null; }; then break; fi
   sleep 1
 done
 kill $SPLASH 2>/dev/null || true
