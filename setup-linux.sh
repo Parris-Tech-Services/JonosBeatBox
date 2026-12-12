@@ -193,8 +193,11 @@ if command -v xfconf-query >/dev/null; then
 fi
 python3 /opt/jonos-beatbox/launch.py &
 APP=$!
-for i in $(seq 1 45); do
-  if command -v wmctrl >/dev/null 2>&1 && { wmctrl -a "Mozilla Firefox" 2>/dev/null || wmctrl -a "Jono's BeatBox" 2>/dev/null; }; then break; fi
+for i in $(seq 1 90); do
+  if wmctrl -l 2>/dev/null | grep -q "Jono's BeatBox — Mozilla Firefox"; then
+    wmctrl -a "Jono's BeatBox" 2>/dev/null || true
+    break
+  fi
   sleep 1
 done
 kill $SPLASH 2>/dev/null || true
@@ -286,6 +289,14 @@ if ((AUTO)); then
   sudo install -d -m 0755 /etc/lightdm/lightdm.conf.d
   printf '[Seat:*]\nautologin-user=jono\nautologin-user-timeout=0\n' > "$tmp/lightdm.conf"
   sudo install -m 0644 "$tmp/lightdm.conf" /etc/lightdm/lightdm.conf.d/90-jonos-beatbox.conf
+  sudo install -d -m 0755 /etc/lightdm/lightdm-gtk-greeter.conf.d
+  cat > "$tmp/lightdm-greeter.conf" <<'CONF'
+[greeter]
+background=/opt/jonos-beatbox/wallpaper.png
+user-background=false
+theme-name=Mint-Y-Dark
+CONF
+  sudo install -m 0644 "$tmp/lightdm-greeter.conf" /etc/lightdm/lightdm-gtk-greeter.conf.d/90-jonos-beatbox.conf
 fi
 echo "Drive and memory overview (read-only):"
 lsblk -o NAME,SIZE,ROTA,TYPE,MODEL || true
