@@ -82,6 +82,18 @@
         46,
         48
       ]
+    },
+    {
+      "claimed_at": "2026-12-12T11:46:55Z",
+      "expires_at": "2026-12-12T13:16:55Z",
+      "lease_id": "c5a1dbc9-ce86-4a02-a3be-5e2ffbca1bad",
+      "owner": "deepseek",
+      "resources": [
+        "file:audio-detector.js"
+      ],
+      "tasks": [
+        157
+      ]
     }
   ],
   "completed": {
@@ -222,7 +234,7 @@
       ]
     }
   ],
-  "revision": 62,
+  "revision": 63,
   "schema": 1,
-  "updated_at": "2026-12-12T11:46:49Z"
+  "updated_at": "2026-12-12T11:46:55Z"
 }
