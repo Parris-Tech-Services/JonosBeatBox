@@ -117,6 +117,8 @@ user_pref(\"browser.theme.content-theme\", 0);
 user_pref(\"browser.startup.page\", 0);
 user_pref(\"browser.newtabpage.enabled\", false);
 user_pref(\"toolkit.legacyUserProfileCustomizations.stylesheets\", true);
+user_pref(\"browser.startup.blankWindow\", false);
+user_pref(\"browser.startup.preXulSkeletonUI\", false);
 """)
         userjs.chmod(0o600)
     usercss = profile / "chrome" / "userContent.css"
@@ -126,6 +128,14 @@ user_pref(\"toolkit.legacyUserProfileCustomizations.stylesheets\", true);
 }
 """)
         usercss.chmod(0o644)
+    userchrome = profile / "chrome" / "userChrome.css"
+    if not userchrome.exists():
+        userchrome.write_text("""#main-window, #browser, #appcontent, #tabbrowser-tabpanels,
+#tabbrowser-tabbox, browser[type=\"content\"] {
+  background-color: #070b19 !important;
+}
+""")
+        userchrome.chmod(0o644)
     handler = functools.partial(Handler, directory=str(ROOT))
     try:
         server = http.server.ThreadingHTTPServer(("127.0.0.1", PORT), handler)
