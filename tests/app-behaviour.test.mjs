@@ -91,11 +91,11 @@ const check = (name, ok, detail = "") => {
 // The visible release label must agree with the version exposed to diagnostics.
 {
   const { context, el } = makeEnv();
-  check("version badge displays the preview version",
-    el("app-version").textContent === "v1.0.2 · PREVIEW", el("app-version").textContent);
+  check("version badge displays the stable version",
+    el("app-version").textContent === "v1.0.2", el("app-version").textContent);
   check("runtime diagnostics expose the same version",
-    context.window.__beatbox.version === "1.0.2-preview", context.window.__beatbox.version);
-  check("about panel shows the matching version", el("about-version").textContent === "1.0.2-preview",
+    context.window.__beatbox.version === "1.0.2", context.window.__beatbox.version);
+  check("about panel shows the matching version", el("about-version").textContent === "1.0.2",
     el("about-version").textContent);
   check("about panel explains offline use and local audio",
     html.includes("Offline ready") && html.includes("not recorded or uploaded"));
