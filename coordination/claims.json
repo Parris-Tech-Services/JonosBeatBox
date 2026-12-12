@@ -51,6 +51,19 @@
       "tasks": [
         124
       ]
+    },
+    {
+      "claimed_at": "2026-12-12T11:15:06Z",
+      "expires_at": "2026-12-12T12:00:06Z",
+      "lease_id": "209c0768-6d88-42ea-a3da-2ca31ee3066d",
+      "owner": "chatgpt",
+      "resources": [
+        "docs:backlog",
+        "tests:shared"
+      ],
+      "tasks": [
+        118
+      ]
     }
   ],
   "completed": {
@@ -166,7 +179,7 @@
       ]
     }
   ],
-  "revision": 49,
+  "revision": 50,
   "schema": 1,
-  "updated_at": "2026-12-12T11:15:03Z"
+  "updated_at": "2026-12-12T11:15:06Z"
 }
