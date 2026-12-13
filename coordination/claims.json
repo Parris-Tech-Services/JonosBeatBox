@@ -91,18 +91,6 @@
         258,
         260
       ]
-    },
-    {
-      "claimed_at": "2026-12-13T07:20:57Z",
-      "expires_at": "2026-12-13T07:40:57Z",
-      "lease_id": "74178aae-ee00-44bc-848d-a8721b594295",
-      "owner": "deepseek",
-      "resources": [
-        "file:updates/stable.json"
-      ],
-      "tasks": [
-        218
-      ]
     }
   ],
   "completed": {
@@ -295,6 +283,11 @@
     "217": {
       "at": "2026-12-13T05:50:54Z",
       "evidence": "commit 2ca439d: Flow merge 201-224, production home/kit layers, Rhythm Forest, drum toggle, transparent canvas; app 114/114, Flow 1769, Playground 78. Physical art/flow acceptance pending.",
+      "owner": "deepseek"
+    },
+    "218": {
+      "at": "2026-12-13T07:21:08Z",
+      "evidence": "stable sequence 34 published from 445d358; CI 49081105385 green",
       "owner": "deepseek"
     },
     "219": {
@@ -730,7 +723,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 316,
+  "revision": 317,
   "schema": 1,
-  "updated_at": "2026-12-13T07:20:57Z"
+  "updated_at": "2026-12-13T07:21:08Z"
 }
