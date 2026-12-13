@@ -35,19 +35,6 @@
       ]
     },
     {
-      "claimed_at": "2026-12-12T12:40:08Z",
-      "expires_at": "2026-12-12T14:40:08Z",
-      "lease_id": "3c97cbde-4c97-4958-bd89-f0589b3b0fec",
-      "owner": "deepseek",
-      "resources": [
-        "file:updates/stable.json"
-      ],
-      "tasks": [
-        15,
-        127
-      ]
-    },
-    {
       "claimed_at": "2026-12-12T12:56:51Z",
       "expires_at": "2026-12-12T14:26:51Z",
       "lease_id": "69db906a-1348-49dc-b64f-3b42f5ce2467",
@@ -498,11 +485,16 @@
       "at": "2026-12-13T04:41:00Z",
       "evidence": "PARTIAL task 183: 0d711e5 main, 9/9 optimized WebP blobs exact hash matches, 59 numbered tracker rows verified. Designs 1\u20136 prepared; high tom aligned with master original pixel coordinates, transparent normal/hit overlay. Runtime integration, full kit layers 7\u201311, remaining art and visual/device acceptance pending. Other claims unchanged.",
       "lease": "ac03a967-2129-4386-8c96-ef20e46796c1"
+    },
+    {
+      "at": "2026-12-13T04:50:14Z",
+      "evidence": "expired DeepSeek stable-channel lease; resuming release duty",
+      "lease": "3c97cbde-4c97-4958-bd89-f0589b3b0fec"
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 225,
+  "revision": 226,
   "schema": 1,
-  "updated_at": "2026-12-13T04:49:57Z"
+  "updated_at": "2026-12-13T04:50:14Z"
 }
