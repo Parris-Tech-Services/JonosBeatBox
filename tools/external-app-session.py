@@ -141,7 +141,7 @@ def run(app):
         # broker's group keeps its session uncertain; require device review.
         if proc and proc.poll() is None:proc.terminate()
 
-def make_kiosk_handler(base,broker_module,marker):
+def make_kiosk_handler(base,broker_module,marker,legacy_marker=Path("/tmp/jonos-external-session.pid")):
     """Wrap the reviewed installed launcher handler, not the legacy installer.
     Caller must preserve existing routes and connect-src 'self'. Never mount on LAN.
     """
@@ -154,7 +154,7 @@ def make_kiosk_handler(base,broker_module,marker):
     if os.geteuid()==0:raise PermissionError("Unprivileged kiosk required")
     broker=broker_module.Broker(marker)
     # Old unauthenticated launcher sessions require owner reconciliation.
-    legacy=Path("/tmp/jonos-external-session.pid")
+    legacy=Path(legacy_marker)
     if legacy.exists() or legacy.is_symlink():broker.blocked=True
     token=secrets.token_urlsafe(32)
     class KioskHandler(broker_module.ExternalRoutes,base):
@@ -245,6 +245,72 @@ def self_test():
             self.assertIn("wrap_installed_handler(Handler)",out)
             self.assertRaises(ValueError,prepare_launcher,out)
             self.assertRaises(ValueError,prepare_launcher,"unknown")
+        def test_secure_kiosk_routes(self):
+            import functools
+            from types import SimpleNamespace
+            path=Path(__file__).with_name("external-app-broker.py")
+            spec=importlib.util.spec_from_file_location("broker_test",path)
+            mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+            class Proc:
+                def __init__(self,id):self.running=True
+                def alive(self):return self.running
+                def close(self):self.running=False
+            class Base(http.server.SimpleHTTPRequestHandler):
+                def log_message(self,*args):pass
+                def do_GET(self):
+                    if self.path.startswith("/external-apps/"):
+                        self.send_response(200);self.end_headers();self.wfile.write(b"LEGACY")
+                    else:super().do_GET()
+                def end_headers(self):
+                    self.send_header("Content-Security-Policy","default-src 'none'; connect-src 'self'")
+                    super().end_headers()
+            with tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp)
+                body=b'<!doctype html><html><head></head><body><!-- beatbox-external-apps-candidate --></body></html>'
+                (root/"index.html").write_bytes(body);(root/"beat-lab.html").write_bytes(b"Playground")
+                with patch.object(os,"geteuid",return_value=1000):
+                    handler=make_kiosk_handler(Base,mod,root/"private"/"session",root/"legacy")
+                broker=handler.external_broker
+                self.assertFalse(broker.blocked)
+                broker.inventory=lambda:{"beatsense":"fixture"}
+                broker.spawn=Proc
+                with http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(handler,directory=str(root))) as server:
+                    worker=threading.Thread(target=server.serve_forever,daemon=True);worker.start()
+                    def call(method,path,payload=None,token=None,origin=mod.ORIGIN,site=None):
+                        conn=http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=4)
+                        headers={"Host":mod.HOST}
+                        if site:headers["Sec-Fetch-Site"]=site
+                        if payload is not None:
+                            headers.update({"Origin":origin,"Content-Type":"application/json"})
+                            if token:headers["X-BeatBox-External"]=token
+                        try:
+                            conn.request(method,path,json.dumps(payload) if payload is not None else None,headers)
+                            res=conn.getresponse();return res.status,res.read(),res.getheader("Content-Security-Policy")
+                        finally:conn.close()
+                    try:
+                        code,data,csp=call("GET","/")
+                        self.assertEqual(code,200)
+                        self.assertIn(handler.external_token.encode(),data)
+                        self.assertEqual((root/"index.html").read_bytes(),body)
+                        self.assertIn("connect-src 'self'",csp)
+                        self.assertEqual(call("GET","/",site="cross-site")[0],403)
+                        for method in ("GET","HEAD"):
+                            self.assertEqual(call(method,"/external-apps/open/beatsense")[0],405)
+                            self.assertEqual(call(method,"/external-apps/close")[0],405)
+                            self.assertEqual(call(method,"/external-app/open")[0],405)
+                        self.assertEqual(call("POST","/external-apps/close",{})[0],405)
+                        request={"id":"beatsense","operation":"launch-001"}
+                        self.assertEqual(call("POST","/external-app/open",request)[0],403)
+                        self.assertEqual(call("POST","/external-app/open",request,handler.external_token,origin="http://127.0.0.1:8772")[0],403)
+                        self.assertFalse(broker.marker.exists())
+                        code,data,_=call("POST","/external-app/open",request,handler.external_token)
+                        self.assertEqual(code,200);self.assertEqual(json.loads(data)["state"],"running")
+                        self.assertEqual(call("GET","/beat-lab.html")[0],409)
+                        code,data,_=call("POST","/external-app/close",{"id":"beatsense","operation":"close-001"},handler.external_token)
+                        self.assertEqual(json.loads(data)["state"],"idle")
+                        self.assertFalse(broker.marker.exists())
+                        self.assertEqual(call("GET","/beat-lab.html")[0],200)
+                    finally:server.shutdown();worker.join()
         def test_isolated_profiles(self):
             with tempfile.TemporaryDirectory() as tmp:
                 one=profile_for("sticklab",tmp);two=profile_for("beatsense",tmp)
