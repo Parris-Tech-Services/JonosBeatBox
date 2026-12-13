@@ -1,20 +1,20 @@
 {
-  "commit": "469c66ad3572192a0e5f47af7b313b741497a037",
-  "evidence": "469c66a: v1.0.7 full-height Playground layout, sound desk, 30 lessons; app 114/114",
+  "commit": "5284eb3b143f986d81ab2175f7c0d189a73d170f",
+  "evidence": "5284eb3: v1.0.8 Rhythm Arcade pad flash, keyboard focus fix, auto mic; app 114/114",
   "files": {
     "beat-lab.html": {
-      "sha256": "64259d6b06daa0cad2ba803e57e3d20d9ea98763b8c57672fbcc29f6cfe8668f",
-      "size": 73916
+      "sha256": "ae31bfd1b207778ef160ebb0e99f46d88cd3087038425b088210b1118a6654c2",
+      "size": 74293
     },
     "drum-tutor.html": {
-      "sha256": "df7f3dad0d822d75360ac3ab9192cce5721817f64ee27180b74d605bf3ce22ae",
-      "size": 35871
+      "sha256": "6ff05760a9e52d5ac05895f936cde4880c599a5b6d9fd54e64e0dc278f045ae2",
+      "size": 38520
     },
     "index.html": {
-      "sha256": "2cc70d0d56ae9fe61d2d5721c1c561e62e4284a83eab34308976add0f8c5183a",
+      "sha256": "cce6686b354329b41b649d0e450a13196ae0972a172d31887cd63f966e8215f0",
       "size": 74328
     }
   },
   "schema": 1,
-  "sequence": 8
+  "sequence": 9
 }
