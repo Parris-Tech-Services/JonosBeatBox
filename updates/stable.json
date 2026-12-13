@@ -1,20 +1,20 @@
 {
-  "commit": "d710f1eca5a9eed439e627e2ea3c51a84b2c6a70",
-  "evidence": "d710f1e: v1.0.13 RMS-normalized Teach Kit fingerprints; kick/tom recognised across 100/60; app 114/114",
+  "commit": "56fb186170242a705ea441c8181f4c9b041512b9",
+  "evidence": "56fb186: v1.0.14 three prototypes per drum and two-frame fingerprints; Musicca kick/tom/snare/hat correct at Mac volumes 80 and 60; app 114/114",
   "files": {
     "beat-lab.html": {
-      "sha256": "93594138b82b2fdc904dff52dec719d7f09d090023cc9d7e76a1d926d606b1f2",
-      "size": 316934
+      "sha256": "e11a35262139221431f42edc453a79436c04c56f2fe0ca3d45ac15295b39baa6",
+      "size": 317093
     },
     "drum-tutor.html": {
       "sha256": "4f34c0d8682fd0f55a7d890f002884729a939f0a881611be0791fd032da33a8e",
       "size": 235450
     },
     "index.html": {
-      "sha256": "a952f8b120c54160d1122fa0bf25b9b2862378d882fd0046bb15eebaf134cd5c",
+      "sha256": "d5874932c1a81dfde21c19b3c8db684d5b5b341371523f9699576d9705a6446f",
       "size": 74331
     }
   },
   "schema": 1,
-  "sequence": 14
+  "sequence": 15
 }
