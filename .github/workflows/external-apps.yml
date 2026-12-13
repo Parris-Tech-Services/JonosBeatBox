@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'tools/external-app-*.py'
+      - 'external-apps/drumcraft/package-lock.json'
       - 'tools/external-app-browser.cjs'
       - 'tools/integrate-external-apps.cjs'
       - 'tools/test-external-apps.py'
@@ -11,6 +12,7 @@ on:
   pull_request:
     paths:
       - 'tools/external-app-*.py'
+      - 'external-apps/drumcraft/package-lock.json'
       - 'tools/external-app-browser.cjs'
       - 'tools/integrate-external-apps.cjs'
       - 'tools/test-external-apps.py'
@@ -46,26 +48,24 @@ jobs:
             python3 tools/external-app-install.py "$app" --stage "$stage/$app"
           done
           echo "MUSIC_STAGE=$stage" >> "$GITHUB_ENV"
-      - name: Build DrumCraft using locked dependencies
+      - name: Build DrumCraft from the exact reviewed lockfile
         run: |
           cd "$MUSIC_STAGE/drumcraft"
           node --version
-          npm ci --ignore-scripts --no-audit --no-fund
-          npm audit --json > "$RUNNER_TEMP/drumcraft-original-audit.json" || true
-          npm audit --omit=dev --json > "$RUNNER_TEMP/drumcraft-original-runtime-audit.json" || true
-          # Non-forced semver-compatible remediation in this disposable checkout only.
-          npm audit fix --package-lock-only --ignore-scripts --no-fund || true
+          echo "4262fc69e4b541e5f8072f20a56a7a262858878cf959836cafeef16fc0935d03  $GITHUB_WORKSPACE/external-apps/drumcraft/package-lock.json" | sha256sum -c
+          cp "$GITHUB_WORKSPACE/external-apps/drumcraft/package-lock.json" package-lock.json
           npm ci --ignore-scripts --no-audit --no-fund
           npm audit --json > "$RUNNER_TEMP/drumcraft-audit.json" || true
           npm audit --omit=dev --json > "$RUNNER_TEMP/drumcraft-runtime-audit.json" || true
           cp package-lock.json "$RUNNER_TEMP/drumcraft-reviewed-candidate-lock.json"
           node -e 'const a=require(process.argv[1]); const v=a.metadata?.vulnerabilities; console.log("Runtime audit:",JSON.stringify(v??a.error)); if(!v||v.high||v.critical)process.exit(1)' "$RUNNER_TEMP/drumcraft-runtime-audit.json"
-          node -e 'const a=require(process.argv[1]); console.log("DrumCraft dependency audit:", JSON.stringify(a.metadata?.vulnerabilities??{error:a.error??"missing metadata"}))' "$RUNNER_TEMP/drumcraft-audit.json"
+          node -e 'const a=require(process.argv[1]); const v=a.metadata?.vulnerabilities; console.log("DrumCraft dependency audit:", JSON.stringify(v??a.error)); if(!v||v.high||v.critical)process.exit(1)' "$RUNNER_TEMP/drumcraft-audit.json"
           node node_modules/vite/bin/vite.js build
           cp LICENSE dist/LICENSE
           cp beatbox-stage.json dist/upstream-stage.json
           (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/drumcraft-sha256.txt"
           cat "$RUNNER_TEMP/drumcraft-sha256.txt"
+          echo "81febf3231e9687cf888e3fe376e88f70b11becc4c8baa5c5d77cdb8a797f22f  dist/assets/index-DZDMU0W6.js" | sha256sum -c
       - name: Retain production build and dependency audit (candidate only)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
@@ -74,8 +74,6 @@ jobs:
             ${{ runner.temp }}/music-apps/drumcraft/dist
             ${{ runner.temp }}/drumcraft-sha256.txt
             ${{ runner.temp }}/drumcraft-audit.json
-            ${{ runner.temp }}/drumcraft-original-audit.json
-            ${{ runner.temp }}/drumcraft-original-runtime-audit.json
             ${{ runner.temp }}/drumcraft-runtime-audit.json
             ${{ runner.temp }}/drumcraft-reviewed-candidate-lock.json
           retention-days: 7
