@@ -1,6 +1,6 @@
 # BeatBox production artwork — 59-asset tracker
 
-Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **22/59 artwork designs prepared; 30 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
+Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **23/59 artwork designs prepared; 31 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
 
 1. [x] Welcome splash hero — artwork prepared, repository asset only
 2. [x] Home / Play-now hero — artwork prepared, repository asset only
@@ -24,7 +24,7 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 20. [x] Quick Reflex artwork — artwork prepared, repository asset only
 21. [x] Boss Groove artwork — artwork prepared, repository asset only
 22. [x] Rock band artwork — artwork prepared, repository asset only
-23. [ ] Funk band artwork
+23. [x] Funk band artwork — artwork prepared, repository asset only
 24. [ ] Pop band artwork
 25. [ ] Electronic band artwork
 26. [ ] March band artwork
@@ -117,7 +117,9 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 
 | 22-rock-band.webp | 122348 | `33eaca89ad928a2b4d6b9e28ae4fe8c0522e7224` |
 
-The thirty numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
+| 23-funk-band.webp | 129372 | `5389ed8fd0aedac9f360567039d1546434e6f19a` |
+
+The thirty-one numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
 
 ### Playable stage backgrounds
 
@@ -147,6 +149,8 @@ The thirty numbered Git blob SHAs returned by the repository API match the local
 
 22: Rock Band, 960×540 WebP; original cartoon rock ensemble concert illustration with decorative title lettering. Mode-card artwork only; use actual accessible UI labels and do not infer supported instruments from the illustration. Runtime integration pending.
 
+23: Funk Band, 960×540 WebP; retro concert illustration with drummer, bass, vocals and saxophone. Decorative band artwork only; runtime integration remains pending.
+
 ### Integration candidate
 
-An isolated [production art integration tool and handoff](PRODUCTION-ART-INTEGRATION.md) has been prepared and source-transformation tested. The 22 designs remain asset-only in the shipped pages until the active application lease is handed over and browser/device acceptance completed.
+An isolated [production art integration tool and handoff](PRODUCTION-ART-INTEGRATION.md) has been prepared and source-transformation tested. The 23 designs remain asset-only in the shipped pages until the active application lease is handed over and browser/device acceptance completed.
