@@ -24,3 +24,13 @@ The capture source is explicitly kept out of idle suspend by a user systemd time
 - Switching the retained version selector to release 26 succeeded (`version-result` state `done`, `managed/current` pointed at release 26).
 - Requesting `resume` also returned `done` and cleared the pin, but the updater logged **“No new stable release”** and stayed on release 26. The version catalog also stopped listing releases newer than the installed one.
 - The active symlink was restored manually to release 31 and the app reloaded. This resume path is a real defect and must be fixed before handover; it must not strand the kiosk on an old release.
+
+## Version rollback and resume retest, 13 December 2026 (clean release 32)
+
+With a clean, hash-verified release 32 installed:
+
+1. Selecting release 26 returned `done` and `managed/current` pointed at release 26.
+2. After the cooldown, `resume` returned `done` and `managed/current` returned to **release 32**.
+3. The app reloaded on stable 32 with the standard Free Play stage and **Mic on · listening**.
+
+The earlier resume failure was caused by release 31 having been modified outside the manifest; it is not reproducible with clean release 32. Rollback and resume now pass.
