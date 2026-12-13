@@ -15,6 +15,7 @@ function describe(s,initial){
  case "rollback":title="Previous version restored";detail="The rejected release will not be reinstalled automatically.";reload=true;break;
  case "error":title="Could not check or install update";detail="Your current version is safe. Check your internet connection and try again.";break;
  case "unavailable":title="Update service unavailable";detail="BeatBox still works offline. Ask an adult if this persists.";break;
+ case "pinned":title="Selected version retained";detail="Automatic updates are paused. Choose Follow latest release to resume.";break;
  case "inactive":title="No stable update published yet";detail="Keep using the installed version.";break;
  }
  return {title,detail,info,time,busy,reload};
