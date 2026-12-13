@@ -1,20 +1,20 @@
 {
-  "commit": "95f9ee55cf554652129f9adfd2dff2505d31cb2c",
-  "evidence": "95f9ee5: Drum Tutor 30/30 lessons, metronome/tap/progress; module suite 30/30; app 114/114; updater 12/12; server 5/5; physical adoption pending",
+  "commit": "621603d242d2590714b76645a5064eae991f4245",
+  "evidence": "621603d: v1.0.3; sound desk, input hotplug, 30 lessons, app 114/114, desk/structural and module tests 30/30",
   "files": {
     "beat-lab.html": {
-      "sha256": "290ab5774d8bdc9ece1f73e496f7cca603022936f1af97ae2d542f994e56ff4f",
-      "size": 12406
+      "sha256": "e8a6459a44ad566b147fa63c1a05da8d6031961c0312af620e20b4b8810e1e6a",
+      "size": 57555
     },
     "drum-tutor.html": {
       "sha256": "447638792b8c8db77464085edfbf15a987192b31587fde7ab797ba4413e19708",
       "size": 35799
     },
     "index.html": {
-      "sha256": "9a14c5ff666f848cec05c73127eebdc54c573cded730fc90195f6b6056e11ff5",
-      "size": 42761
+      "sha256": "f4ac45317496ba4d13c1f1b653e507060ad043af72e03edc63b58189a18f5b6c",
+      "size": 58099
     }
   },
   "schema": 1,
-  "sequence": 3
+  "sequence": 4
 }
