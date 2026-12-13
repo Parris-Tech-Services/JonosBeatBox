@@ -45,12 +45,26 @@ function compareExperimental(kit,baseline,candidate){
  return {rows,summary,gate:summary[1].matched===summary[1].expected&&summary[1].within12===summary[1].expected&&summary[1].extras===0};
 }
 
+
+function phaseStress(kit,baseline,candidate){
+ const results=[];
+ for(const rate of [44100,48000])for(const phase of [0,3,7])for(const bpm of [60,90,120,160]){
+  const c={name:"phase-"+phase+"-"+bpm,duration:2500+10*60000/bpm,noise:.012,events:Array.from({length:10},(_,i)=>({ms:2000+phase+i*60000/bpm,drum:["kick","snare","high-tom","floor-tom"][i%4],velocity:[.18,.35,.6,.8][i%4]}))};
+  const pcm=kit.renderKit(c,rate),states=[["existing",baseline],["experimental",candidate]].map(([profile,make])=>({profile,detect:make({method:"rms"}),hits:[]}));
+  const step=Math.round(rate*.01);
+  for(let end=1024;end<=pcm.length;end+=step){const ms=end*1000/rate,f=kit.spectrum(pcm,end,1024);for(const x of states)if(x.detect(ms,f.rms,f.peak,f.bands,2).hit)x.hits.push(ms)}
+  for(const x of states){const remaining=x.hits.slice(),errors=[];for(const e of c.events){let best=-1;for(let i=0;i<remaining.length;i++)if(Math.abs(remaining[i]-e.ms)<=100&&(best<0||Math.abs(remaining[i]-e.ms)<Math.abs(remaining[best]-e.ms)))best=i;if(best>=0)errors.push(remaining.splice(best,1)[0]-e.ms)}results.push({profile:x.profile,rate,phase,bpm,expected:c.events.length,matched:errors.length,extras:remaining.length,within12:errors.filter(x=>Math.abs(x)<=12).length,maxError:errors.length?Math.max(...errors.map(Math.abs)):null})}
+ }
+ return {rows:results,summary:["existing","experimental"].map(profile=>{const r=results.filter(x=>x.profile===profile),sum=k=>r.reduce((a,x)=>a+x[k],0);return {profile,expected:sum("expected"),matched:sum("matched"),extras:sum("extras"),within12:sum("within12"),maxError:Math.round(Math.max(...r.map(x=>x.maxError||0))*10)/10}})};
+}
+
 if(require.main===module){
  const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"..");
  const result=compare(require("./drum-kit-emulator.cjs"),{module:require("../audio-detector.js"),index:extract(fs.readFileSync(path.join(root,"index.html"),"utf8")),lab:extract(fs.readFileSync(path.join(root,"beat-lab.html"),"utf8"))});
  const experimental=compareExperimental(require("./drum-kit-emulator.cjs"),require("../audio-detector.js"),require("../modules/onset-experimental.js"));
- console.log(JSON.stringify({current:result,experimental},null,2));
+ const stress=process.argv.includes("--phase-stress")?phaseStress(require("./drum-kit-emulator.cjs"),require("../audio-detector.js"),require("../modules/onset-experimental.js")):null;
+ console.log(JSON.stringify({current:result,experimental,stress},null,2));
  if(process.argv.includes("--candidate-strict")&&!experimental.gate)process.exitCode=1;
  if(process.argv.includes("--strict")&&!result.gate)process.exitCode=1;
 }
-module.exports={extract,compare,compareExperimental};
+module.exports={extract,compare,compareExperimental,phaseStress};
