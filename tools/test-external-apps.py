@@ -129,7 +129,9 @@ class BrokerTests(unittest.TestCase):
 class StageTests(unittest.TestCase):
     def test_dry_run(self):
         self.assertEqual(i.plan("sticklab")["state"],"staged-not-verified")
-        self.assertEqual(i.plan("beatsense")["files"],10)
+        self.assertEqual(i.plan("beatsense")["files"],11)
+        self.assertTrue(i.plan("drumcraft")["build_required"])
+        self.assertFalse(i.plan("sticklab")["build_required"])
     def test_manifest_ids(self):
         for _,rev,_,files in i.APPS.values():
             self.assertRegex(rev,r"^[0-9a-f]{40}$")
