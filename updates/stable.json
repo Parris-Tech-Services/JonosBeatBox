@@ -1,6 +1,6 @@
 {
-  "commit": "c8eef262560472c758c3ca7336a4b5d5de1c619c",
-  "evidence": "c8eef26: Free Play classic default, AudioParam hardening; app 114, Flow 1769; Lenovo physical verification",
+  "commit": "8f5d135c7525a787a77f364a0a67c83d0a9855f9",
+  "evidence": "8f5d135: Free Play classic default, Flow test alignment, AudioParam guard, reduced-motion kit fix; full GitHub BeatBox checks 49079832812 passed Chromium+Firefox, P0 and stable payload",
   "files": {
     "beat-lab.html": {
       "sha256": "caf3e185c452a6c9bb996444cee3e0674bd1a33f2520cfd6f4f1b0e19f714f72",
@@ -11,10 +11,10 @@
       "size": 282751
     },
     "index.html": {
-      "sha256": "f13a3b2d0e44e96e3596983ab066badc1961fa017c6ce8fa635bb29ffcd5823f",
-      "size": 1868412
+      "sha256": "34132100b40584222ee24a32eec6ab7fb998c3abafc5e852b31817fc44b1ae80",
+      "size": 1868635
     }
   },
   "schema": 1,
-  "sequence": 32
+  "sequence": 33
 }
