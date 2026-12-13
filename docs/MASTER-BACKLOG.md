@@ -398,21 +398,21 @@ Owner-approved direction, 13 December 2026. The better the drummer plays, the mo
 
 Owner-requested 13 December 2026. Separate optional offline mode, using appropriately licensed Tuxemon artwork; independent project, no official Pokémon assets or endorsement. Start small, reuse validated BeatBox progression and input, and never delay the working gift for optional content.
 
-225. [ ] [P1] **Creature Quest scope and naming.** Independent BeatBox creature section; no Pokémon logos, official characters, endorsement, or paid mechanics. Keep gift-ready core priorities.
+225. [ ] [P1] **Creature Quest scope and naming.** Independent BeatBox creature section; no Pokémon logos, official characters, endorsement, or paid mechanics. Keep gift-ready core priorities. — **Name and independent scope established in the native candidate.**
 
 226. [ ] [P1] **Licensed Tuxemon import.** Audit each creature's creator, source, exact licence, immutable revision and modification notes. Import original sheets, hash verification, CC BY-SA notices and accessible credits. Starter six imported in this slice; audit remaining forms individually.
 
-227. [ ] [P1] **Offline creature collection.** Accessible standalone collection grid, locked/unlocked requirements, selected companion, source credits, keyboard/touch and responsive design. Starter six implemented in candidate; native browser acceptance pending.
+227. [ ] [P1] **Offline creature collection.** Accessible standalone collection grid, locked/unlocked requirements, selected companion, source credits, keyboard/touch and responsive design. Starter six implemented in candidate; native browser acceptance pending. — **Native collection and selection passed Chromium/Firefox acceptance.**
 
-228. [ ] [P1] **Starter rhythm practice.** Eight-beat guided timing with count-in, forgiving window, score and positive feedback; keyboard/touch candidate first, live mic integration separate.
+228. [ ] [P1] **Starter rhythm practice.** Eight-beat guided timing with count-in, forgiving window, score and positive feedback; keyboard/touch candidate first, live mic integration separate. — **Native eight-beat timing, count-in, score and feedback passed both browsers.**
 
-229. [ ] [P1] **Real drum input adapter.** Connect actual accepted drum-hit events to shared timing matcher, distinguish demo, count-in, noise and calibration. No additional mic capture.
+229. [ ] [P1] **Real drum input adapter.** Connect actual accepted drum-hit events to shared timing matcher, distinguish demo, count-in, noise and calibration. No additional mic capture. — **Native hit path reuses accepted existing mic detector events; simulated accepted boundary and fake mic lifecycle passed both browsers. Real acoustic kit still required.**
 
-230. [ ] [P1] **Shared Flow XP and save migration.** Integrate idempotent accepted hit rewards with Flow progression; migrate isolated preview without double counting, preserve existing records and beats.
+230. [ ] [P1] **Shared Flow XP and save migration.** Integrate idempotent accepted hit rewards with Flow progression; migrate isolated preview without double counting, preserve existing records and beats. — **Shared Flow 5 XP per accepted match; legacy discovery floor without double-credit, persisted XP and reload passed both browsers.**
 
-231. [ ] [P1] **Creature discovery rules.** Deterministic achievements and lesson completion unlock creatures, not random loot. All core worlds remain available; clear preview of requirements.
+231. [ ] [P1] **Creature discovery rules.** Deterministic achievements and lesson completion unlock creatures, not random loot. All core worlds remain available; clear preview of requirements. — **Deterministic XP discovery works for six forms; lesson/achievement rules remain.**
 
-232. [ ] [P1] **Evolution families.** Use real Tuxemon family relationships; show evolution progress, retain past forms, avoid invented canonical levels. Rockitten/Rockat/Jemuar first, other audited families later.
+232. [ ] [P1] **Evolution families.** Use real Tuxemon family relationships; show evolution progress, retain past forms, avoid invented canonical levels. Rockitten/Rockat/Jemuar first, other audited families later. — **Rockitten → Rockat → Jemuar implemented with explicit evolution and earlier forms retained; browser tested. Remaining families pending.**
 
 233. [ ] [P1] **15 starter families / 45 forms target.** Curate three suitable families per world where available; use real two/three-stage families rather than inventing upstream evolutions. Audit credits before importing.
 
@@ -426,17 +426,17 @@ Owner-requested 13 December 2026. Separate optional offline mode, using appropri
 
 238. [ ] [P1] **Galaxy Arena collection.** Cosmic and special milestone companions; no artificial scarcity or daily pressure.
 
-239. [ ] [P1] **Companion stage rendering.** Equip one unlocked creature on the existing stage; non-obstructive pixel art and bounded movement with static reduced-motion equivalent.
+239. [ ] [P1] **Companion stage rendering.** Equip one unlocked creature on the existing stage; non-obstructive pixel art and bounded movement with static reduced-motion equivalent. — **Native static companion rendering on Creature Quest and optional other Playground stages; browser tested, physical visual review pending.**
 
 240. [ ] [P1] **Creature encyclopaedia.** Name, element, world, evolution relationship, credits, discovery requirements and accessible filtering; author original BeatBox descriptions.
 
 241. [ ] [P1] **Optional musical encounters.** Nonviolent call-and-response, lane match and rhythm challenges; friendly success/retry without losing progress.
 
-242. [ ] [P1] **Navigation and release payload integration.** Add real accessible entry to home/Playground only after app lease handover; explicitly review updater allowlist, existing offline packaging and rollback before deployment.
+242. [ ] [P1] **Navigation and release payload integration.** Add real accessible entry to home/Playground only after app lease handover; explicitly review updater allowlist, existing offline packaging and rollback before deployment. — **Native Home and Playground entry, inlined assets and existing three-file updater contract; browser navigation passed. Stable publication pending.**
 
-243. [ ] [P1] **Creature mode regression and privacy.** Chromium/Firefox, actual timing, duplicate/invalid events, storage failure, migration, reset/export, no external requests or recordings, reduced motion and compact layouts.
+243. [ ] [P1] **Creature mode regression and privacy.** Chromium/Firefox, actual timing, duplicate/invalid events, storage failure, migration, reset/export, no external requests or recordings, reduced motion and compact layouts. — **33 new deterministic and 56 native browser checks passed. Broader CI and physical/regression acceptance remain.**
 
-244. [ ] [P1] **Lenovo acceptance and stable release.** Actual microphone and family testing, latency/performance, 60-minute soak, owner design approval, exact version and hashes, stable publication and device adoption.
+244. [ ] [P1] **Lenovo acceptance and stable release.** Actual microphone and family testing, latency/performance, 60-minute soak, owner design approval, exact version and hashes, stable publication and device adoption. — **Hand off candidate to DeepSeek after full CI; no deployment yet.**
 
 245. [ ] [P2] **Expand to all suitable Tuxemon Set 1 creatures.** Audit the complete published pack with per-monster attribution and exact licence; add only age-appropriate, useful assets. Keep payload bounded and independent of core release.
 
