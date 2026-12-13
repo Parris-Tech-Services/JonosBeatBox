@@ -107,7 +107,8 @@
         "file:tools/test-creature-expansion.cjs",
         "file:docs/CREATURE-EXPANSION.md",
         "docs:backlog",
-        "file:.github/workflows/creature-expansion.yml"
+        "file:.github/workflows/creature-expansion.yml",
+        "file:tests/browser-creature-expansion.cjs"
       ],
       "claimed_at": "2026-12-13T06:06:41.552Z",
       "expires_at": "2026-12-13T06:51:41.552Z"
@@ -676,7 +677,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 290,
+  "revision": 291,
   "schema": 1,
-  "updated_at": "2026-12-13T06:06:41.552Z"
+  "updated_at": "2026-12-13T06:14:29.221Z"
 }
