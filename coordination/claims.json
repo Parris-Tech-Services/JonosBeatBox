@@ -120,6 +120,23 @@
       "tasks": [
         156
       ]
+    },
+    {
+      "lease_id": "26eb374e-2f75-49ba-9fde-18feae2bb4c8",
+      "owner": "chatgpt",
+      "tasks": [
+        40
+      ],
+      "resources": [
+        "file:assets/beatbox-icon.svg",
+        "file:assets/beatbox-icon-32.png",
+        "file:assets/beatbox-icon-64.png",
+        "file:assets/beatbox-icon-128.png",
+        "file:docs/ICON-ASSETS.md",
+        "docs:backlog"
+      ],
+      "claimed_at": "2026-12-13T02:13:00Z",
+      "expires_at": "2026-12-13T02:58:00Z"
     }
   ],
   "completed": {
@@ -341,7 +358,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 156,
+  "revision": 157,
   "schema": 1,
-  "updated_at": "2026-12-13T02:12:57.952Z"
+  "updated_at": "2026-12-13T02:13:00Z"
 }
