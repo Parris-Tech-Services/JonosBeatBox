@@ -68,7 +68,8 @@
         "file:tests/browser-privacy.cjs",
         "file:tools/test-musical-polish.cjs",
         "tests:shared",
-        "file:tests/browser-p0.cjs"
+        "file:tests/browser-p0.cjs",
+        "file:tools/test-settings-contract.cjs"
       ],
       "claimed_at": "2026-12-13T05:53:03.320Z",
       "expires_at": "2026-12-13T06:38:03.320Z"
@@ -627,7 +628,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 284,
+  "revision": 285,
   "schema": 1,
-  "updated_at": "2026-12-13T06:00:05.537Z"
+  "updated_at": "2026-12-13T06:01:12.826Z"
 }
