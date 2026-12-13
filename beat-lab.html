@@ -241,7 +241,7 @@ const KIT_KEY="beatbox-drum-kit-v1",KIT_LANES=["low","tom","floor","mid","high"]
 let kitTemplates=null,cal=null,lastHitAt=0;
 try{kitTemplates=JSON.parse(localStorage.getItem(KIT_KEY)||"null")}catch{}
 function drumFeatures(wave,sr,zcr){const fs=[60,90,120,160,220,300,600,1200,2500,5000,8000];const s0=Math.sqrt(wave.reduce((a,v)=>a+v*v,0)/wave.length)||1;const x=wave.map(v=>v/s0*.1);const raw=fs.map(f=>Math.log10(1+goertzel(x,sr,f)));raw.push(Math.log10(1+zcr));const mean=raw.reduce((a,b)=>a+b,0)/raw.length;const v=raw.map(x=>x-mean);const n=Math.hypot(...v)||1;return v.map(x=>x/n)}
-function kitMatch(f){if(!kitTemplates)return null;let best=null,bd=1e9;for(const lane of KIT_LANES){const t=kitTemplates[lane];if(!t)continue;const list=Array.isArray(t[0])?t:[t];for(const proto of list){if(!proto||proto.length!==f.length)continue;const d=Math.hypot(...f.map((v,i)=>v-proto[i]));if(d<bd){bd=d;best=lane}}}return bd<1.35?best:null}
+function kitMatch(f){if(!kitTemplates)return null;let best=null,bd=1e9;for(const lane of KIT_LANES){const t=kitTemplates[lane];if(!t)continue;const list=Array.isArray(t[0])?t:[t];for(const proto of list){if(!Array.isArray(proto)||proto.length!==f.length||!proto.every(Number.isFinite))continue;const d=Math.hypot(...f.map((v,i)=>v-proto[i]));if(d<bd){bd=d;best=lane}}}return bd<1.35?best:null}
 function kitTeachPrompt(){if(!cal)return;const lane=cal.order[cal.i],need=cal.need||3;msg("Teach kit · hit "+KIT_LABELS[lane]+" "+(need-cal.hits.length)+" more time"+(need-cal.hits.length===1?"":"s")+({tom:" — use both rack toms",mid:" — normal and cross-stick",high:" — closed and open"}[lane]||""));el("pg-now").textContent="TEACH · "+KIT_LABELS[lane]+" · "+(cal.hits.length+1)+" of "+need}
 
 function cue(phase,label,lane=null){const ph=el("pg-phase"),target=el("pg-cue");if(ph.textContent!==phase)ph.textContent=phase;if(target.textContent!==label)target.textContent=label;if(lastCueLane!==lane){lastCueLane=lane;document.querySelectorAll(".arcade-lanes [data-cue-lane]").forEach(e=>e.setAttribute("data-active",String(e.dataset.cueLane===lane)))}}
@@ -267,12 +267,45 @@ async function audioReady(){if(!a){const AC=window.AudioContext||window.webkitAu
 function tone(note,t,dur,velocity,type="sine"){if(!a||a.state!=="running")return;const o=a.createOscillator(),g=a.createGain();t=Math.max(t,a.currentTime+.004);dur=Math.max(.04,dur);o.type=type;o.frequency.value=440*2**((note-69)/12);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(velocity*.18,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(master);voices.add(o);o.onended=()=>{voices.delete(o);o.disconnect();g.disconnect()};o.start(t);o.stop(t+dur+.02)}
 function halt(){generation++;if(active?.timer)clearInterval(active.timer);active=null;bandDisplay();for(const v of voices){try{v.stop()}catch{}}voices.clear();el("pg-start").disabled=false;el("pg-band").disabled=false;cue("READY","Ready to play");el("pg-hit-count").textContent=" ";msg("Stopped. Choose your next activity.")}
 function stopMic(){micGen++;clearInterval(micTimer);micTimer=0;if(mic)mic.getTracks().forEach(t=>t.stop());mic=null;if(micAC)micAC.close().catch(()=>{});micAC=null;el("pg-mic").textContent="Start mic";el("pg-mic-state").textContent="Mic off · pads / keys 1–5"}
+// Estimate a family from a short attack. Brightness is relative to total
+// energy, so changing input gain alone cannot change the label.
+function drumFamily(x,sr){
+  let power=0,difference=0,peak=0;
+  for(let i=0;i<x.length;i++){
+    power+=x[i]*x[i];
+    if(i)difference+=(x[i]-x[i-1])**2;
+    peak=Math.max(peak,Math.abs(x[i]));
+  }
+  if(!power)return null;
+  const brightness=difference/power;
+  if(brightness>2.3)return "high";
+  if(brightness>.16)return "mid";
+  // Compare the resonant body with the initial attack. A kick often
+  // sweeps down through the range occupied by the floor tom.
+  let start=0;
+  while(start<x.length&&Math.abs(x[start])<peak*.2)start++;
+  function pitch(frame){
+    let best=0,hz=0;
+    for(let f=45;f<=345;f+=5){
+      const energy=goertzel(frame,sr,f);
+      if(energy>best){best=energy;hz=f}
+    }
+    return hz;
+  }
+  const body=x.subarray(start);
+  const hz=pitch(body);
+  if(hz<85)return "low";
+  if(hz>=145)return "tom";
+  const split=Math.floor(body.length/2);
+  return pitch(body.subarray(0,split))-pitch(body.subarray(split))>18?"low":"floor";
+}
 function goertzel(x,sr,f){const k=2*Math.cos(2*Math.PI*f/sr);let s1=0,s2=0;for(const v of x){const s0=v+k*s1-s2;s2=s1;s1=s0}return Math.max(0,s1*s1+s2*s2-k*s1*s2)}
 async function startMic(){
  stopMic();const token=micGen;let stream=null,ac=null;el("pg-mic-state").textContent="Requesting microphone…";
  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false},video:false});if(token!==micGen){stream.getTracks().forEach(t=>t.stop());return}
  ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();if(token!==micGen){stream.getTracks().forEach(t=>t.stop());await ac.close();return}
  mic=stream;micAC=ac;const analyser=ac.createAnalyser();analyser.fftSize=1024;analyser.smoothingTimeConstant=0;const inputGain=ac.createGain();inputGain.gain.value=2.2;ac.createMediaStreamSource(stream).connect(inputGain);inputGain.connect(analyser);
+ const attack=ac.createAnalyser();attack.fftSize=2048;inputGain.connect(attack);
  const wave=new Float32Array(1024),prevWave=new Float32Array(1024),freq=new Float32Array(512),bands=new Float32Array(32),detect=createBeatDetector({method:"rms"});let lastAudio=0,lastE=[0,0,0,0];
  el("pg-mic").textContent="Stop mic";
  micTimer=setInterval(()=>{
@@ -288,7 +321,15 @@ async function startMic(){
   const frame=new Float32Array(2048);frame.set(prevWave);frame.set(wave,1024);let zc=0;for(let i=1;i<frame.length;i++){if((frame[i-1]<0)!==(frame[i]<0))zc++}const zcr=zc*ac.sampleRate/(2*frame.length);const out=detect(now,Math.sqrt(sum/wave.length),peak,bands,4);el("pg-mic-state").textContent=out.clipped?"Input clipping · reduce gain":out.ready?"Listening · estimated drum families":"Calibrating · keep quiet";
   if(out.hit){const feat=drumFeatures(frame,ac.sampleRate,zcr);
    if(cal){cal.hits.push(feat);if(cal.hits.length>=(cal.need||3)){kitTemplates=kitTemplates||{};kitTemplates[cal.order[cal.i]]=cal.hits.slice();cal.i++;cal.hits=[];cal.need=["tom","mid","high"].includes(cal.order[cal.i])?6:3;if(cal.i>=5){try{localStorage.setItem(KIT_KEY,JSON.stringify(kitTemplates))}catch{}cal=null;el("pg-teach").textContent="Teach kit";const t2c=document.getElementById("pg-teach2");if(t2c)t2c.textContent="Teach again";msg("Kit taught. Play your drums — the stage will follow.");el("pg-now").textContent="KIT READY"}else kitTeachPrompt()}else kitTeachPrompt()}
-   else{const lane=kitMatch(feat)||(()=>{const g60=goertzel(wave,ac.sampleRate,60),g160=goertzel(wave,ac.sampleRate,160),g1k=goertzel(wave,ac.sampleRate,1000),g8k=goertzel(wave,ac.sampleRate,8000);return g8k>Math.max(g1k,g160)*1.4?"high":g1k>Math.max(g60,g160)*.5?"mid":g60>g160*.85?"low":"tom"})();hit(lane,true)}}
+   else{
+     const taught=kitMatch(feat),at=clock(),round=active;
+     if(taught)hit(taught,true);
+     else setTimeout(()=>{
+       if(token!==micGen||mic!==stream||active!==round)return;
+       attack.getFloatTimeDomainData(frame);
+       hit(drumFamily(frame,ac.sampleRate)||"mid",true,at);
+     },24);
+   }}
 
  },25);
  stream.getAudioTracks().forEach(t=>t.onended=()=>{if(token===micGen){stopMic();el("pg-mic-state").textContent="Mic disconnected"}});
@@ -332,13 +373,13 @@ async function startBand(){
 }
 const padByLane=new Map(Array.from(document.querySelectorAll("#pg-pads button"),pad=>[pad.dataset.lane,pad]));
 const flashTimers=new Map();
-function hit(lane,fromMic=false){if(view==="create"||!P.LANES.includes(lane))return;stage.hit(lane);const pad=padByLane.get(lane);
+function hit(lane,fromMic=false,at=clock()){if(view==="create"||!P.LANES.includes(lane))return;stage.hit(lane);const pad=padByLane.get(lane);
  if(pad){
   clearTimeout(flashTimers.get(lane));
   pad.classList.toggle("hit",true);
   flashTimers.set(lane,setTimeout(()=>pad.classList.toggle("hit",false),900));
  }
- el("pg-now").textContent=(fromMic?"Likely ":"Pad · ")+lane.toUpperCase();const s=active,t=clock();
+ el("pg-now").textContent=(fromMic?"Likely ":"Pad · ")+(fromMic?KIT_LABELS[lane]:lane.toUpperCase());const s=active,t=at;
  if(s?.kind==="arcade"&&t>=s.acceptFrom&&t<=s.end){if(s.hits.length<256)s.hits.push({ms:(t-s.response)*1000,lane});el("pg-hit-count").textContent=s.hits.length+" hits this round"}
  else if(s?.kind==="band"&&s.wait&&t>=s.waitAt+.35){s.wait=false;if(!s.first&&!el("pg-loop").checked)s.section=(s.section+1)%4;s.first=false;selectedSection=s.section;arrangement();s.next=t+.1;s.start=s.next+s.count*s.sec;s.notes=null;s.visualChanges=[];s.visualSection=s.section;msg("Here comes the band!");scheduleBand()}
  else if(view==="stage"&&!p.stage){p.stage=1;save();map()}
