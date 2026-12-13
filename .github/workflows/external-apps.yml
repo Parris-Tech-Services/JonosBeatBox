@@ -62,6 +62,12 @@ jobs:
           node -e 'const a=require(process.argv[1]); const v=a.metadata?.vulnerabilities; console.log("DrumCraft dependency audit:", JSON.stringify(v??a.error)); if(!v||v.high||v.critical)process.exit(1)' "$RUNNER_TEMP/drumcraft-audit.json"
           node node_modules/vite/bin/vite.js build
           cp LICENSE dist/LICENSE
+          mkdir dist/third-party-notices
+          for dependency in react react-dom scheduler; do
+            node -e 'const p=require("./node_modules/"+process.argv[1]+"/package.json"); if(p.license!=="MIT")throw Error("Unexpected licence "+p.license); console.log(p.name,p.version,p.license)' "$dependency"
+            cp "node_modules/$dependency/LICENSE" "dist/third-party-notices/$dependency-LICENSE.txt"
+          done
+          npm ls --omit=dev --all --json > "$RUNNER_TEMP/drumcraft-runtime-tree.json"
           cp beatbox-stage.json dist/upstream-stage.json
           (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/drumcraft-sha256.txt"
           cat "$RUNNER_TEMP/drumcraft-sha256.txt"
@@ -75,6 +81,7 @@ jobs:
             ${{ runner.temp }}/drumcraft-sha256.txt
             ${{ runner.temp }}/drumcraft-audit.json
             ${{ runner.temp }}/drumcraft-runtime-audit.json
+            ${{ runner.temp }}/drumcraft-runtime-tree.json
             ${{ runner.temp }}/drumcraft-reviewed-candidate-lock.json
           retention-days: 7
       - name: Install isolated native browser test tools
@@ -90,3 +97,20 @@ jobs:
           pactl set-default-sink beatbox
       - name: Native microphone lifecycle and offline browser acceptance
         run: node tools/external-app-browser.cjs "$MUSIC_STAGE"
+      - name: Assemble offline candidate packages after browser acceptance
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/offline-app-candidates"
+          cp -a "$MUSIC_STAGE/beatsense" "$RUNNER_TEMP/offline-app-candidates/beatsense"
+          cp -a "$MUSIC_STAGE/drumcraft/dist" "$RUNNER_TEMP/offline-app-candidates/drumcraft"
+          cd "$RUNNER_TEMP/offline-app-candidates"
+          printf '%s\n' 'CANDIDATE ONLY. Physical device review required. No readiness markers. StickLab excluded pending full licence notice.' > README.txt
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          sha256sum -c SHA256SUMS
+      - name: Retain offline candidate packages
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: offline-music-app-candidates
+          path: ${{ runner.temp }}/offline-app-candidates
+          retention-days: 30
+          if-no-files-found: error
