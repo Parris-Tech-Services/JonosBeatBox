@@ -25,34 +25,6 @@
       ]
     },
     {
-      "claimed_at": "2026-12-13T08:29:56.104Z",
-      "expires_at": "2026-12-13T09:14:56.104Z",
-      "lease_id": "36de71b5-030b-40d8-8738-2570678a0690",
-      "owner": "chatgpt",
-      "resources": [
-        "app:index",
-        "installer:setup",
-        "file:tools/external-app-session.py",
-        "file:tools/external-app-broker.py",
-        "file:tools/integrate-external-apps.cjs",
-        "file:.github/workflows/external-apps.yml",
-        "file:tools/external-app-browser.cjs",
-        "file:tools/test-external-apps.py",
-        "docs:backlog",
-        "file:docs/EXTERNAL-APP-DEPLOYMENT.md",
-        "file:tools/audit-runtime.cjs",
-        "file:tools/test-mic-startup.cjs",
-        "tests:shared",
-        "file:.github/workflows/secure-release-candidate.yml"
-      ],
-      "tasks": [
-        259,
-        260,
-        261,
-        262
-      ]
-    },
-    {
       "claimed_at": "2026-12-13T08:42:52Z",
       "expires_at": "2026-12-13T09:27:52Z",
       "lease_id": "01113adb-4aff-44d9-9989-34da1e8356e3",
@@ -737,11 +709,17 @@
       "evidence": "Explicit stopped-work handover b21b025; expired shared test resource released for secure launcher core regression testing; original task remains open.",
       "lease": "4ddd8d6d-8aac-4865-96b3-38b626cd5ed2",
       "owner": "deepseek"
+    },
+    {
+      "lease": "36de71b5-030b-40d8-8738-2570678a0690",
+      "owner": "chatgpt",
+      "at": "2026-12-13T08:48:05.614Z",
+      "evidence": "PARTIAL 259/260/261/262: merged PR28 8dc6529 removes legacy unauthenticated image-beacon controls, installs fixed token broker via setup, protects managed releases, confirmed audio handover; core PR CI 49088356914 pass, merged optional CI 49088614891 pass (17 Python,47 JS,4 session/HTTP,8 browser combinations), creature CI 49088614871 pass. Exact merged core run 49088614848 cancelled. Immutable candidate sequence37 CI 49088725177 pass, artifact16665950402 verified all 3 hashes and ZIP digest. Stable unchanged 36; physical lease held separately; device launcher maintenance/physical acceptance/publication pending. StickLab README MIT but full notice absent. Docs 497e078, backlog bab9575. No machine changes."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 346,
+  "revision": 347,
   "schema": 1,
-  "updated_at": "2026-12-13T08:44:08.063Z"
+  "updated_at": "2026-12-13T08:48:05.614Z"
 }
