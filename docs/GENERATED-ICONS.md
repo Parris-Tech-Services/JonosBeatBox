@@ -46,3 +46,5 @@ python3 tools/test-generated-icons-browser.py --engine firefox
 ```
 
 Requires Python Playwright and installed supported browsers. Review generated screenshots manually; the automated checks do not prove aesthetic quality or full WCAG compliance. No stable manifest or physical installation changed by this follow-up.
+
+**Stable publication confirmed:** sequence 14 (v1.0.13), immutable source `d710f1eca5a9eed439e627e2ea3c51a84b2c6a70`, contains all seven Studio and eight Playground image instances; its index still contains none. This release was published by the separate release owner, not by the artwork QA task. Device adoption is not independently confirmed. Both art-bearing HTML assets are below the 2 MiB per-file limit.
