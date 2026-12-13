@@ -1,0 +1,14 @@
+"use strict";
+const assert=require("node:assert/strict"),fs=require("node:fs"),path=require("node:path"),F=require("../modules/flow.js");
+const html=fs.readFileSync(path.join(__dirname,"../drum-tutor.html"),"utf8"),start=html.indexOf("function createTutorFlowCursor()"),end=html.indexOf("let tutorFlowStorage",start);
+const create=Function(html.slice(start,end)+";return createTutorFlowCursor")();
+let n=0;const check=(v,m)=>{assert.ok(v,m);n++};
+const c=create(),matched=new Set([0,1,3,4,7]),out=[],emit=v=>out.push(v),step=through=>c.advance({targets:[0,1,1,2,3],length:4,loop:true,matched,through,emit});
+step(-1);check(out.length===0,"no count-in");
+step(1.5);step(2.5);step(4);step(4);check(JSON.stringify(out)==="[true,true,false,true]","unique notes, miss and no replay");
+step(8);check(JSON.stringify(out)==="[true,true,false,true,true,false,false,true]","next bar");
+step(7);check(out.length===8,"backward clock rejected");c.reset();out.length=0;step(1);check(out.length===1,"restart");
+const rests=create(),values=[];rests.advance({targets:[0,3],length:4,loop:false,matched:new Set([0,3]),through:4,emit:x=>values.push(x)});check(JSON.stringify(values)==="[true,true]","intentional rests are not misses");
+const f=F.create();f.prefs("gentle",0,0);let id=0;const q=create();q.advance({targets:[0,1,2,3],length:4,loop:false,matched:new Set([0,1,3]),through:4,emit:ok=>ok?f.hit({at:++id*100,id,guided:true}):f.breakAt(++id*100)});check(f.snapshot().xp===15&&f.snapshot().streak===1,"accepted hits, miss breaks, XP stays");
+f.pause(500);f.resume(5000);check(f.snapshot().streak===1,"pause retains streak");f.reset(5001);check(f.snapshot().xp===15&&f.snapshot().streak===0,"restart retains XP");
+console.log(n+" Tutor Flow cursor assertions passed");
