@@ -91,37 +91,6 @@
       "tasks": [
         156
       ]
-    },
-    {
-      "lease_id": "b29d138b-8c9f-4eca-8c2c-dc8d5c702714",
-      "owner": "chatgpt",
-      "tasks": [
-        183
-      ],
-      "resources": [
-        "file:assets/generated-icons",
-        "file:docs/GENERATED-ICONS.md",
-        "file:assets/generated-icons/app.webp",
-        "file:assets/generated-icons/originals/app.png",
-        "file:assets/generated-icons/free-play.webp",
-        "file:assets/generated-icons/originals/free-play.png",
-        "file:assets/generated-icons/practice.webp",
-        "file:assets/generated-icons/originals/practice.png",
-        "file:assets/generated-icons/create.webp",
-        "file:assets/generated-icons/originals/create.png",
-        "file:assets/generated-icons/arcade.webp",
-        "file:assets/generated-icons/originals/arcade.png",
-        "file:assets/generated-icons/jam-along.webp",
-        "file:assets/generated-icons/originals/jam-along.png",
-        "file:assets/generated-icons/adventure.webp",
-        "file:assets/generated-icons/originals/adventure.png",
-        "file:assets/generated-icons/settings.webp",
-        "file:assets/generated-icons/originals/settings.png",
-        "file:assets/generated-icons/help.webp",
-        "file:assets/generated-icons/originals/help.png"
-      ],
-      "claimed_at": "2026-12-13T02:27:50.735Z",
-      "expires_at": "2026-12-13T03:12:50.735Z"
     }
   ],
   "completed": {
@@ -366,11 +335,17 @@
       "owner": "chatgpt",
       "at": "2026-12-13T02:24:34.112Z",
       "evidence": "186/188 partial: PR12 direct reconciliation 68deb30/a58bc7e/15533e1/0aee557, exact source verified; 78+44 deterministic checks passed including early first beat, current mic/lighting fixes preserved. Browser journey test recovered; contributor browser evidence not rerun on final main. Physical/stable gate separate."
+    },
+    {
+      "lease": "b29d138b-8c9f-4eca-8c2c-dc8d5c702714",
+      "owner": "chatgpt",
+      "at": "2026-12-13T02:34:42.764Z",
+      "evidence": "183 PARTIAL: 42ce490 / ea2533d / 51fa2d5: all nine generated original PNGs and nine optimized WebP assets on main, 18/18 Git blob hashes match local source; app artwork 196564 bytes. Integration and full-app visual acceptance remain; follow docs/GENERATED-ICONS.md. No stable/installer/HTML edits."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 168,
+  "revision": 169,
   "schema": 1,
-  "updated_at": "2026-12-13T02:27:50.735Z"
+  "updated_at": "2026-12-13T02:34:42.764Z"
 }
