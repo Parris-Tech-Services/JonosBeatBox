@@ -44,6 +44,19 @@
       "tasks": [
         147
       ]
+    },
+    {
+      "owner": "chatgpt",
+      "lease_id": "a14fece0-bb29-4bb5-b967-630a69f65810",
+      "tasks": [
+        183
+      ],
+      "resources": [
+        "file:assets/production-art",
+        "file:docs/ARTWORK-59.md"
+      ],
+      "claimed_at": "2026-12-13T06:35:36.003Z",
+      "expires_at": "2026-12-13T07:20:36.003Z"
     }
   ],
   "completed": {
@@ -624,7 +637,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 298,
+  "revision": 299,
   "schema": 1,
-  "updated_at": "2026-12-13T06:34:15.446Z"
+  "updated_at": "2026-12-13T06:35:36.003Z"
 }
