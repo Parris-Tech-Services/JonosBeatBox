@@ -1,9 +1,9 @@
 {
-  "commit": "da40d495dab2beb98e4b0084344b57c938f2f9b1",
-  "evidence": "da40d49: v1.0.9 stronger Rhythm Arcade kit feedback; app 114/114",
+  "commit": "afcf2d1b9e923ffe91d686456c3a1dbb5d8621bc",
+  "evidence": "afcf2d1: v1.0.10 Playground mic sensitivity 4; app 114/114",
   "files": {
     "beat-lab.html": {
-      "sha256": "0df401d0f0159f555216c3fb0a454c113c8413e287793bb53bc584e3fe258064",
+      "sha256": "3edf32a882b50f997f6b272644c00f991993de3543397ec8e54e3be01ca8be73",
       "size": 74293
     },
     "drum-tutor.html": {
@@ -11,10 +11,10 @@
       "size": 38520
     },
     "index.html": {
-      "sha256": "9b9363aa103c7185414c339f44a546d528bc9b7f4249954bfcca6a380f972596",
-      "size": 74328
+      "sha256": "3371a967153f2259e858c4e2520565c1e8bd18d98cc28675b6a97ef85bc29c89",
+      "size": 74331
     }
   },
   "schema": 1,
-  "sequence": 10
+  "sequence": 11
 }
