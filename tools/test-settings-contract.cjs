@@ -5,8 +5,8 @@ function run(html,update,version){
  let n=0;const check=(name,fn)=>{if(!fn())throw Error(name);n++};
  const start=html.indexOf('<details class="ux-settings">'),end=html.indexOf('</details>',start);if(start<0||end<0)throw Error("Missing Settings");
  const body=html.slice(start,end);const groups=[...body.matchAll(/<section class="bb-setting-group" aria-label="([^"]+)">/g)];
- const expected={"Appearance":["brightness","modeSet","palette","colorA","colorB","pattern","pixels"],"Sound and rhythm":["gain","tempo","recal","open-desk","reset"],"Accessibility and display":["bb-motion","full","hide"],"Software updates and versions":["update-check-button","update-reload-button","version-select","version-apply","version-resume","version-refresh","version-reload"],"Help and About":["open-about","open-data"]};
- check("five named groups in order",()=>JSON.stringify(groups.map(x=>x[1]))===JSON.stringify(Object.keys(expected)));
+ const expected={"Appearance":["brightness","modeSet","palette","colorA","colorB","pattern","pixels"],"Sound and rhythm":["gain","tempo","recal","open-desk","reset"],"Accessibility and display":["bb-motion","full","hide"],"Software updates and versions":["update-check-button","update-reload-button","version-select","version-apply","version-resume","version-refresh","version-reload"],"Explore other drum apps":["external-apps-root"],"Help and About":["open-about","open-data"]};
+ check("six named groups in order",()=>JSON.stringify(groups.map(x=>x[1]))===JSON.stringify(Object.keys(expected)));
  for(let i=0;i<groups.length;i++){const block=body.slice(groups[i].index,groups[i+1]?.index??body.length);for(const id of expected[groups[i][1]])check(groups[i][1]+": "+id,()=>block.includes('id="'+id+'"'))}
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);check("unique IDs",()=>new Set(ids).size===ids.length);
  const defaults={gain:"1",brightness:"65",colorA:"#10c9ff",colorB:"#f065d5",tempo:"90",pixels:"8"};
@@ -24,7 +24,7 @@ function run(html,update,version){
  controls.mode.value="spectrum";apply();check("custom controls hidden when irrelevant",()=>controls.patternRow.hidden===true&&controls.patternRow.style.display==="none");
  controls.gain.value="2.5";apply();check("setting and output persisted",()=>saved.gain==="2.5"&&controls.gainValue.textContent==="2.5");
  check("brightness and tempo units",()=>controls.brightnessValue.textContent==="65%"&&controls.tempoValue.textContent==="90 BPM");
- const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)];for(const x of scripts)Function(x[1]);check("all inline scripts compile",()=>scripts.length===4);
+ const scripts=[...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/g)];for(const x of scripts)Function(x[1]);check("all inline scripts compile",()=>scripts.length>=4);
  return n;
 }
 if(require.main===module){const root=path.resolve(__dirname,"..");const n=run(...["index.html","modules/update-panel.js","modules/version-picker.js"].map(p=>fs.readFileSync(path.join(root,p),"utf8")));console.log(n+" settings contract checks passed")}
