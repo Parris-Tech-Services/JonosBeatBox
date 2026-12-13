@@ -86,7 +86,8 @@
         "file:tests/browser-p0.cjs",
         "file:tests/browser-input.cjs",
         "file:tests/browser-mic-state.cjs",
-        "file:tools/test-mic-startup.cjs"
+        "file:tools/test-mic-startup.cjs",
+        "file:beat-lab.html"
       ],
       "tasks": [
         192,
@@ -504,7 +505,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 230,
+  "revision": 231,
   "schema": 1,
-  "updated_at": "2026-12-13T04:54:22.075Z"
+  "updated_at": "2026-12-13T04:55:57.195Z"
 }
