@@ -64,7 +64,7 @@ if(require.main===module){
  const experimental=compareExperimental(require("./drum-kit-emulator.cjs"),require("../audio-detector.js"),require("../modules/onset-experimental.js"));
  const stress=process.argv.includes("--phase-stress")?phaseStress(require("./drum-kit-emulator.cjs"),require("../audio-detector.js"),require("../modules/onset-experimental.js")):null;
  console.log(JSON.stringify({current:result,experimental,stress},null,2));
- if(process.argv.includes("--candidate-strict")&&!experimental.gate)process.exitCode=1;
+ if(process.argv.includes("--candidate-strict")&&(!experimental.gate||(stress&&stress.summary.some(x=>x.profile==="experimental"&&(x.matched!==x.expected||x.within12!==x.expected||x.extras!==0)))))process.exitCode=1;
  if(process.argv.includes("--strict")&&!result.gate)process.exitCode=1;
 }
 module.exports={extract,compare,compareExperimental,phaseStress};
