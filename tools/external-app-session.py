@@ -3,6 +3,7 @@
 Separate origin/profile, fixed paths and return control. Not an OS sandbox.
 """
 import argparse
+import importlib.util
 import http.server
 import json
 import mimetypes
@@ -139,8 +140,6 @@ def run(app):
         # Do not signal unrelated processes. A surviving descendant in the
         # broker's group keeps its session uncertain; require device review.
         if proc and proc.poll() is None:proc.terminate()
-        try:pathlib.Path("/tmp/jonos-external-session.pid").unlink(missing_ok=True)
-        except OSError:pass
 
 def make_kiosk_handler(base,broker_module,marker):
     """Wrap the reviewed installed launcher handler, not the legacy installer.
@@ -154,11 +153,21 @@ def make_kiosk_handler(base,broker_module,marker):
         raise PermissionError("Unsafe session marker directory")
     if os.geteuid()==0:raise PermissionError("Unprivileged kiosk required")
     broker=broker_module.Broker(marker)
+    # Old unauthenticated launcher sessions require owner reconciliation.
+    legacy=Path("/tmp/jonos-external-session.pid")
+    if legacy.exists() or legacy.is_symlink():broker.blocked=True
     token=secrets.token_urlsafe(32)
     class KioskHandler(broker_module.ExternalRoutes,base):
         external_broker=broker
         external_token=token
+        def _legacy_route(self):
+            route=unquote(urlsplit(self.path).path)
+            return route.startswith("/external-apps/") or route.startswith("/external-app/")
+        def do_HEAD(self):
+            if self._legacy_route():self.send_error(405);return
+            return super().do_HEAD()
         def do_GET(self):
+            if self._legacy_route():self.send_error(405);return
             route=urlsplit(self.path).path
             if route not in ("/","/index.html","/beat-lab.html","/drum-tutor.html"):
                 return super().do_GET()
@@ -189,12 +198,47 @@ def make_kiosk_handler(base,broker_module,marker):
                 self.send_error(503,"External app candidate unavailable")
     return KioskHandler
 
+def load_broker():
+    path=Path("/usr/local/libexec/jonos-beatbox/external-app-broker.py")
+    if not trusted(path):raise PermissionError("Untrusted broker source")
+    spec=importlib.util.spec_from_file_location("external_app_broker",path)
+    module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+def wrap_installed_handler(base):
+    """No privileged changes; reuse existing updater and static route behavior."""
+    marker=Path.home()/".local/share/jonos-beatbox/external-state/session"
+    return make_kiosk_handler(base,load_broker(),marker)
+
+def prepare_launcher(source):
+    """Generate a separate reviewed candidate; deny old GET controls at dispatch."""
+    anchor="    handler = functools.partial(Handler, directory=str(ROOT))"
+    if source.count(anchor)!=1 or "wrap_installed_handler" in source:
+        raise ValueError("Unexpected/already integrated launcher; inspect manually")
+    new="""    import importlib.util
+    _external_path = pathlib.Path("/usr/local/libexec/jonos-beatbox/external-app-session.py")
+    _external_spec = importlib.util.spec_from_file_location("external_session", _external_path)
+    _external = importlib.util.module_from_spec(_external_spec)
+    _external_spec.loader.exec_module(_external)
+    _secure_handler = _external.wrap_installed_handler(Handler)
+    handler = functools.partial(_secure_handler, directory=str(ROOT))"""
+    candidate=source.replace(anchor,new).replace("connect-src 'none'","connect-src 'self'")
+    compile(candidate,"secure-launcher-candidate.py","exec")
+    return candidate
+
 def self_test():
     import tempfile
     import http.client
     import unittest
     from unittest.mock import patch
     class SessionTests(unittest.TestCase):
+        def test_prepare_launcher(self):
+            src="import functools, pathlib\ndef main():\n    handler = functools.partial(Handler, directory=str(ROOT))\n"
+            out=prepare_launcher(src)
+            self.assertIn("wrap_installed_handler(Handler)",out)
+            self.assertRaises(ValueError,prepare_launcher,out)
+            self.assertRaises(ValueError,prepare_launcher,"unknown")
         def test_isolated_profiles(self):
             with tempfile.TemporaryDirectory() as tmp:
                 one=profile_for("sticklab",tmp);two=profile_for("beatsense",tmp)
@@ -236,6 +280,11 @@ def self_test():
 if __name__=="__main__":
     import sys
     if sys.argv[1:]==["--self-test"]:raise SystemExit(self_test())
+    if len(sys.argv)==4 and sys.argv[1]=="--prepare-launcher":
+        src,dst=map(Path,sys.argv[2:]);candidate=prepare_launcher(src.read_text())
+        with dst.open("x") as f:f.write(candidate)
+        print("Prepared distinct candidate; review before installing:",dst)
+        raise SystemExit(0)
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("app",choices=APPS)
     args=parser.parse_args()
