@@ -1,0 +1,35 @@
+# Physical BeatBox test log — 13 December 2026
+
+Device: Lenovo C260, Linux Mint, internal Realtek ALC269VC microphone, Firefox kiosk.
+Deployed at the time of these tests: **v1.0.6 / stable sequence 7**.
+Microphone hardware: Internal Mic Boost 0 dB, Capture 18 (-3.75 dB).
+
+## Passes
+
+| Test | Result |
+|---|---|
+| Cold boot / restart sequence | Plymouth splash, desktop loading splash, fullscreen BeatBox; three consecutive restarts completed without a forced power-off after the firmware fast-boot setting was changed |
+| Home logo link | Logo/title navigates Free Play, Drum Studio and Playground back to `index.html` |
+| Drum Studio | 30 lesson cards, level/tip labels, variable 4/6/8-beat patterns, metronome, tap tempo, loop, guide sounds, live mic status and progress footer |
+| Beat Creator | Groove plays; clicking a step edits the pattern while it loops; tempo/swing/volume controls visible |
+| Rhythm Arcade | Challenge starts; LISTEN/LOW cue and pad highlighting respond; fits 1600x900 with no scrolling after the compact layout fix |
+| Jam Along | Style/density/section controls and live stage render |
+| Sound Engineer | MIC/KICK/SNARE/HI-HAT/MASTER strips, input selector, gain, PAD, polarity, HPF, 4-band EQ, compressor, gate, pan, faders, mute/solo, meters and master limiter render; state and reset present |
+| Light/dark mode | Switching works; performance canvas stays dark for contrast |
+| Five-minute quiet run | **Hits: 0**, flat spectrum, live microphone at capture 18 / sensitivity 4 |
+| Synthetic 120 BPM pattern at Mac volume 85 | 74 hits for 64 acoustic events at sensitivity 4 |
+| Real live drum recording at Mac volume 60 | 10 hits in a 20 s sample |
+| Real live drum recording at Mac volume 85 | 77 hits in a 20 s sample |
+| Mic device selection | `enumerateDevices()` list, persisted selection, `devicechange` refresh and clean stop on removal implemented; one internal device available for physical test |
+
+## Defects / limitations found
+
+- Sensitivity 4 over-counts dense synthetic patterns (74/64) and sensitivity 2 under-counts (32/64 in the tested run). The user-facing slider is continuous, but physical tuning is still needed.
+- Tempo estimate reported about 128 BPM for a 120 BPM synthetic pattern — outside the 5 BPM target.
+- The live drum sample is not ground truth for individual hits, so its hit counts are evidence of responsiveness, not accuracy.
+- USB/Bluetooth microphone hotplug could not be exercised because no alternate input device was connected.
+- Two-hour soak, real acoustic drum kit, Windows recovery and a full retained-release rollback remain.
+
+## Test assets
+
+Synthetic patterns and a live drum recording were played from the Mac speakers at 60 and 85 percent system volume. No microphone audio was uploaded or retained.
