@@ -22,6 +22,7 @@ async function run(engine,options){
    const devices=navigator.mediaDevices;
    const get=devices.getUserMedia.bind(devices);
    devices.getUserMedia=async constraints=>{
+    if(window.failure)throw new DOMException('Simulated failure',window.failure);
     const stream=await get(constraints);
     window.track=stream.getAudioTracks()[0];
     return stream;
@@ -40,11 +41,34 @@ async function run(engine,options){
   await page.click('#full');
   await page.waitForFunction(()=>!document.fullscreenElement);
   await page.click('.ux-settings summary');
+  for(const [name,message] of Object.entries({
+   NotAllowedError:'Microphone blocked',NotFoundError:'No microphone found',
+   NotReadableError:'Microphone busy',OverconstrainedError:'Selected microphone missing'
+  })){
+   await page.evaluate(name=>window.failure=name,name);
+   await page.click('#mic');
+   await page.waitForFunction(text=>document.getElementById('status').textContent.includes(text),message);
+   assert.ok(await page.isEnabled('#mic'));
+   await page.click('#demo');
+   assert.match(await page.textContent('#source'),/DEMO/);
+   await page.click('#stop');
+  }
+  await page.evaluate(()=>window.failure=null);
   await page.click('#mic');
   await page.waitForFunction(()=>window.track?.readyState==='live'&&window.__beatbox.micReady);
   // Firefox's native fake input is a continuous tone. Chromium plays a WAV.
   if(engine===chromium)await page.waitForFunction(()=>window.__beatbox.hitCount>0);
   await page.waitForFunction(()=>window.signal===true);
+  await page.evaluate(()=>{
+   window.oldTrack=window.track;
+   oldTrack.stop(); // stop() alone does not dispatch the device removal event.
+   oldTrack.dispatchEvent(new Event('ended'));
+   window.signal=false;
+  });
+  assert.match(await page.textContent('#status'),/disconnected/);
+  assert.equal(await page.evaluate(()=>window.__beatbox.micReady),false);
+  await page.click('#mic');
+  await page.waitForFunction(()=>window.track!==window.oldTrack&&window.signal&&window.__beatbox.micReady);
   await page.click('#stop');
   assert.equal(await page.evaluate(()=>window.track.readyState),'ended');
   assert.deepEqual(errors,[]);

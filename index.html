@@ -352,7 +352,7 @@ function fmtTime(ms){const t=Math.max(0,Math.floor(ms/1000));return Math.floor(t
 
 function reset(){hitCount=score=attempts=0;combo=0;parts.length=0;lastScored=-1;lastHit=-1000;epoch=performance.now();$("count").textContent="Hits: 0";$("rhythm").textContent=""}
 function release(){if(micTimer!==null){clearInterval(micTimer);micTimer=null}if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;analyser=null;micChain=null;frequency=wave=linearBands=null;bandRanges=[];micDetector=null;lastAudioHop=-1;micReady=micWasReady=false;clipUntil=0;if(audio)audio.close().catch(()=>{});audio=null}
-function stop(){request++;release();source="idle";$("mic").disabled=false;$("source").textContent="Ready";status("Stopped. Microphone released.");}
+function stop(){request++;release();$("micState").textContent="";source="idle";$("mic").disabled=false;$("source").textContent="Ready";status("Stopped. Microphone released.");}
 async function startMic(){
   stop();const token=request;$("mic").disabled=true;$("micState").textContent="";status("Allow microphone access in your browser…");
   let candidate=null,ac=null;
@@ -371,11 +371,21 @@ async function startMic(){
     source="mic";$("source").textContent="CALIBRATING · quiet please";
     let previousSample=performance.now();micTimer=setInterval(()=>{const now=performance.now(),dt=clamp(now-previousSample,8,40);previousSample=now;sample(now,dt)},10);
     status("Stay quiet for 2 seconds while the room noise is measured…");
-    for(const t of stream.getAudioTracks())t.onended=()=>{if(stream===candidate){stop();status("Microphone disconnected. Restart or use Demo.")}};
+    for(const t of stream.getAudioTracks())t.onended=()=>{if(stream===candidate){stop();status("Microphone disconnected. Plug it back in and choose Play with mic, or try Demo.")}};
   }catch(e){
     if(candidate)candidate.getTracks().forEach(t=>t.stop());
     if(ac&&ac.state!=="closed")ac.close().catch(()=>{});
-    if(token===request){micError=e.message;stop();status("Microphone unavailable: "+e.message+" Try Demo or launch via localhost.")}
+    if(token===request){
+      micError=e.message;
+      stop();
+      const reason={
+        NotAllowedError:"Microphone blocked. Allow microphone access in your browser.",
+        NotFoundError:"No microphone found. Plug in a microphone.",
+        OverconstrainedError:"Selected microphone missing. Choose another input in Sound Desk.",
+        NotReadableError:"Microphone busy. Close other apps using it."
+      }[e.name]||"Microphone unavailable. "+e.message;
+      status(reason+" Choose Play with mic to retry, or try Demo.");
+    }
   }finally{if(token===request)$("mic").disabled=false}
 }
 function demo(){stop();source="demo";lastDemoBeat=-1;epoch=performance.now();$("source").textContent="DEMO · simulated sound";status("Demo is simulated. No microphone is active.")}
