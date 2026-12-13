@@ -105,10 +105,14 @@
         "file:beat-lab.html",
         "file:tools/integrate-shared-motion.cjs",
         "file:docs/SHARED-MOTION.md",
-        "file:tools/test-shared-motion-browser.py"
+        "file:tools/test-shared-motion-browser.py",
+        "docs:backlog",
+        "file:docs/P0-ACCEPTANCE.md",
+        "file:tools/test-settings-contract.cjs"
       ],
       "tasks": [
-        193
+        193,
+        190
       ]
     }
   ],
@@ -467,7 +471,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 212,
+  "revision": 213,
   "schema": 1,
-  "updated_at": "2026-12-13T04:22:00Z"
+  "updated_at": "2026-12-13T04:23:00Z"
 }
