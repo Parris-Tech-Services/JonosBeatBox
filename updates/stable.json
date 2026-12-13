@@ -1,20 +1,20 @@
 {
-  "commit": "3e09e71bbe23d495fca359ac12da0f0f3c76fdd7",
-  "evidence": "3e09e71: Playground forest mission context, compact hero and hidden test menu; app 114/114, Flow 1769, Playground 78; Lenovo forest/cheat visual checks",
+  "commit": "c8eef262560472c758c3ca7336a4b5d5de1c619c",
+  "evidence": "c8eef26: Free Play classic default, AudioParam hardening; app 114, Flow 1769; Lenovo physical verification",
   "files": {
     "beat-lab.html": {
-      "sha256": "17a4f73d44c5eea6c149d21da747bbf24d7db6dfe9d36bf37697f8474810b885",
-      "size": 1057774
+      "sha256": "caf3e185c452a6c9bb996444cee3e0674bd1a33f2520cfd6f4f1b0e19f714f72",
+      "size": 1169282
     },
     "drum-tutor.html": {
-      "sha256": "f3194674e6c7798bfa42176cadbeec598b4b5c451bd66d4aad656c5a922bb273",
-      "size": 244160
+      "sha256": "db0d43b8c6e8943dbf4c122dd15f630048832c4a4f10c848a74ea39d419d4162",
+      "size": 282751
     },
     "index.html": {
-      "sha256": "672148dc582c24d4501f338a6e1552ff1c31c125340844b7fb42ce1502a25c57",
-      "size": 1031239
+      "sha256": "f13a3b2d0e44e96e3596983ab066badc1961fa017c6ce8fa635bb29ffcd5823f",
+      "size": 1868412
     }
   },
   "schema": 1,
-  "sequence": 31
+  "sequence": 32
 }
