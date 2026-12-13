@@ -44,6 +44,31 @@
       "tasks": [
         147
       ]
+    },
+    {
+      "owner": "chatgpt",
+      "lease_id": "f0871364-8ec8-416f-a41a-03fe3f8def3a",
+      "tasks": [
+        229,
+        230,
+        232,
+        239,
+        242,
+        243
+      ],
+      "resources": [
+        "app:index",
+        "file:beat-lab.html",
+        "file:modules/creature-live.js",
+        "file:tools/test-creature-live.cjs",
+        "file:tests/browser-creature-live.cjs",
+        "file:.github/workflows/creature-live.yml",
+        "file:docs/CREATURE-QUEST.md",
+        "docs:backlog",
+        "file:tests/browser-privacy.cjs"
+      ],
+      "claimed_at": "2026-12-13T05:53:03.320Z",
+      "expires_at": "2026-12-13T06:38:03.320Z"
     }
   ],
   "completed": {
@@ -594,7 +619,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 280,
+  "revision": 281,
   "schema": 1,
-  "updated_at": "2026-12-13T05:51:57.382Z"
+  "updated_at": "2026-12-13T05:53:03.320Z"
 }
