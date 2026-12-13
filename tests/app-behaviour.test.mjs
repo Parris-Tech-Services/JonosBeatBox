@@ -107,9 +107,9 @@ const check = (name, ok, detail = "") => {
   const normal = makeEnv({ automic: null });
   const optOut = makeEnv();
   const explicit = makeEnv({ automic: true });
-  check("Free Play auto-starts the microphone by default", normal.context.__beatbox.autoStartMic && normal.timers.some(t => t.delay === 900));
-  check("diagnostic opt-out disables microphone auto-start", !optOut.context.__beatbox.autoStartMic && !optOut.timers.some(t => t.delay === 900));
-  check("explicit appliance auto-start remains supported", explicit.context.__beatbox.autoStartMic && explicit.timers.some(t => t.delay === 900));
+  check("Free Play auto-starts the microphone by default", normal.context.__beatbox.autoStartMic && normal.timers.some(t => t.delay === 80));
+  check("diagnostic opt-out disables microphone auto-start", !optOut.context.__beatbox.autoStartMic && !optOut.timers.some(t => t.delay === 80));
+  check("explicit appliance auto-start remains supported", explicit.context.__beatbox.autoStartMic && explicit.timers.some(t => t.delay === 80));
 }
 
 // ---------------------------------------------------------------------------
