@@ -14,3 +14,7 @@ The capture source is explicitly kept out of idle suspend by a user systemd time
 - Browser crash recovery was exercised on the C260: the Firefox kiosk process was killed while the supervisor was running. Within ten seconds the supervisor/launcher started a new Firefox kiosk against the same release. `supervisor.sh`, `desktop-session.sh`, `launch.py` and Firefox were all present again.
 - The microphone keep-awake timer was active and the capture level remained at 32 (6.75 dB).
 - Stable release 31 was already active during the recovery check.
+
+## Kiosk lock-screen decision, 13 December 2026
+
+`light-locker-command -l` produced a black screen and started a second greeter on display :1; killing the locker left the kiosk microphone off until it was restarted. A kiosk should not blank or lock unattended. `light-locker` is now disabled via `~/.config/autostart/light-locker.desktop`, `xfce4-session /shutdown/LockScreen` is false, and `xset s off; xset -dpms` keeps the display awake. The microphone was restored with **Play with mic** and verified `Mic on · listening`.
