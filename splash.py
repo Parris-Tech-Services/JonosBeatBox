@@ -48,6 +48,7 @@ class Splash(Gtk.Window):
         ''')
         Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         GLib.timeout_add(120, self.tick)
+        GLib.timeout_add_seconds(12, self.close)
         self.connect('destroy', Gtk.main_quit)
     def tick(self):
         if self.fraction < 0.94:
