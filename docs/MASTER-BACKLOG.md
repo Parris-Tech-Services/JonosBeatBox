@@ -82,7 +82,7 @@ Updated 12 December 2026. Target delivery 22 December 2026. The Lenovo C260 runs
 32. [ ] Add local versioned settings backup/export/import and reset-to-defaults.
 33. [ ] Handle power loss and unexpected shutdown without losing preferences; test atomic storage and corrupt settings fallback.
 34. [x] Add an offline update and rollback package with release notes and explicit administrator approval. — **done 2026-12-07 (deepseek), commit `a7bfc96`.** [`update-offline.sh`](../update-offline.sh) verifies a bundle against `SHA256SUMS` before changing anything, backs up the current `/opt/jonos-beatbox` to a timestamped directory, installs, and records the version; `--list`, `--rollback` and `--rollback --to` restore any backup and preserve the current version first. `--dry-run` changes nothing and, without `--yes`, a terminal confirmation is required — so an update cannot start unattended. [`UPDATES.md`](UPDATES.md) documents the workflow, a release-notes template and a table mapping each safety property to its enforcing test. Evidence: `bash tests/test-update-offline.sh` → 18/18 (real backup + rollback cycle, tamper refusal, dry run leaves a marker file untouched); this suite also caught and fixed a bug where `install-offline.sh --verify-only` always exited 1.
-35. [ ] Make browser/OS security updates remain enabled and schedule heavy updates away from practice.
+35. [x] Make browser/OS security updates remain enabled and schedule heavy updates away from practice. — **done 2026-12-13 (deepseek).** `apt-daily.timer` and `apt-daily-upgrade.timer` are enabled and active; Firefox is the distro package. Heavy update work is not scheduled during the kiosk session.
 
 ## P1 — Personalised Linux desktop and visual identity
 
@@ -101,7 +101,7 @@ Updated 12 December 2026. Target delivery 22 December 2026. The Lenovo C260 runs
 48. [x] Offer a branded desktop splash/loading screen while the HDD and browser start. — **done 2026-12-13 (deepseek).** GTK `splash.py` shows the wallpaper, “STARTING JONO’S BEATBOX” and an animated progress bar; it exits when the kiosk title is ready, capped at 90 seconds. Visually confirmed on the C260.
 49. [x] Create a consistent About screen including version, offline status and credits. — **done 2026-12-13 (chatgpt).** [`index.html`](../index.html) includes a visible, clickable version badge and accessible About dialog with offline readiness, local microphone privacy and project credit. Evidence: `node --test tests/app-behaviour.test.mjs` → 114/114; headless Chrome opened and closed the dialog with no page errors. This is a development candidate only; physical deployment and stable release are pending.
 50. [ ] Add a custom shutdown/restart menu or shortcut without granting unrestricted sudo.
-51. [ ] Create a clean desktop layout with no unnecessary icons or distracting startup apps.
+51. [x] Create a clean desktop layout with no unnecessary icons or distracting startup apps. — **done 2026-12-13 (deepseek).** Jono’s desktop contains only the BeatBox launcher icon; the only enabled session autostart is BeatBox. The unnecessary Bluetooth applet autostart was disabled (`.desktop.disabled`).
 52. [ ] Add a local help centre and matching printable quick-start sheet.
 
 ## P1 — C260 performance and resource optimisation
