@@ -79,6 +79,20 @@
         64,
         65
       ]
+    },
+    {
+      "claimed_at": "2026-12-13T04:08:52Z",
+      "expires_at": "2026-12-13T04:53:52Z",
+      "lease_id": "41a7766f-af7c-4995-949b-ca33452ec6e5",
+      "owner": "chatgpt",
+      "resources": [
+        "app:index",
+        "docs:backlog",
+        "tests:shared"
+      ],
+      "tasks": [
+        113
+      ]
     }
   ],
   "completed": {
@@ -421,7 +435,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 203,
+  "revision": 204,
   "schema": 1,
-  "updated_at": "2026-12-13T04:08:28Z"
+  "updated_at": "2026-12-13T04:08:52Z"
 }
