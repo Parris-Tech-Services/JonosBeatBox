@@ -82,23 +82,6 @@
       "tasks": [
         260
       ]
-    },
-    {
-      "lease_id": "b9b8cda3-75b5-433c-b6fd-74dcbdf9f713",
-      "owner": "chatgpt",
-      "tasks": [
-        248,
-        258
-      ],
-      "resources": [
-        "file:.github/workflows/external-apps.yml",
-        "file:.github/workflows/external-app-lock-recovery.yml",
-        "file:external-apps/drumcraft/package-lock.json",
-        "file:docs/EXTERNAL-APP-DEPLOYMENT.md",
-        "docs:backlog"
-      ],
-      "claimed_at": "2026-12-13T07:48:30.380Z",
-      "expires_at": "2026-12-13T08:33:30.380Z"
     }
   ],
   "completed": {
@@ -749,11 +732,17 @@
       "evidence": "PARTIAL 247/248/249/259/260/261/262/264/265: 656ff33 CI 49082958791 all checks pass incl 17 Python + 47 JS + 2 profile/HTTP tests and 8 native browser combinations (6 upstream apps + 2 generated Settings simulated broker automatic return). DrumCraft production artifact 16663136809: npm audit fix compatible repair zero known full/runtime findings, lock/hash evidence in daeff17. Separate Firefox session and guarded Settings generator committed (8795d3f/c9afe18). Backlog 711c7bc/afd1284. Exact deployment handoff docs/EXTERNAL-APP-DEPLOYMENT.md. DeepSeek owns actual launcher integration, reviewed installation, licence and containment checks, real acoustic accuracy, physical verification, stable release. No shipped HTML/OS/stable changes; physical tasks remain open.",
       "lease": "81bce157-78a2-4b50-bc35-02e38daf88ac",
       "owner": "chatgpt"
+    },
+    {
+      "lease": "b9b8cda3-75b5-433c-b6fd-74dcbdf9f713",
+      "owner": "chatgpt",
+      "at": "2026-12-13T07:55:54.850Z",
+      "evidence": "PARTIAL 248/258: durable exact repaired lock 219b114, workflow e0efa6a reproduced verified bundle hash, final CI 49084100736 passed all steps incl 6 native upstream app/mic lifecycle and 2 frozen Settings preview tests, both npm audits zero known findings. Offline artifact 16663682178 independently downloaded and verified 22 manifest entries, exact archive SHA-256 2cd954eedcf732f688a7f114fa830b035996a12d88009690630f078d69c4b643, no install scripts/readiness markers. StickLab not redistributed pending full licence. Prior preview test duplicate-catalogue failure caused by concurrent live integration; isolated frozen fixture explicitly not a live index test, DeepSeek notified. Docs 21f3b84, backlog c400544. Actual launcher/live Settings, physical installation, real acoustic accuracy and stable release remain open."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 328,
+  "revision": 329,
   "schema": 1,
-  "updated_at": "2026-12-13T07:48:30.380Z"
+  "updated_at": "2026-12-13T07:55:54.850Z"
 }
