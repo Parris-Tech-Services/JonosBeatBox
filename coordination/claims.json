@@ -32,19 +32,6 @@
         64,
         65
       ]
-    },
-    {
-      "claimed_at": "2026-12-13T05:07:20.092Z",
-      "expires_at": "2026-12-13T05:52:20.092Z",
-      "lease_id": "c149c7a5-6611-4dd3-943c-220d211e56ab",
-      "owner": "chatgpt",
-      "resources": [
-        "file:assets/production-art",
-        "file:docs/ARTWORK-59.md"
-      ],
-      "tasks": [
-        183
-      ]
     }
   ],
   "completed": {
@@ -491,11 +478,16 @@
       "at": "2026-12-13T05:05:32.163Z",
       "evidence": "PARTIAL task 183: 7fadec4 main; master-extracted floor-tom normal/hit exact Git blob matches, 960x640 alpha masks identical, overlapping stand excluded, tracker 8/59. Runtime and physical acceptance pending.",
       "lease": "fb9fce28-d03d-45a1-9195-f8e22e79b832"
+    },
+    {
+      "at": "2026-12-13T05:09:21.150Z",
+      "lease": "c149c7a5-6611-4dd3-943c-220d211e56ab",
+      "evidence": "PARTIAL task 183: 064b9f9 main; master-extracted hi-hat normal/hit exact Git blob matches, 960x640 alpha masks identical, stand excluded, tracker 9/59. Runtime and physical acceptance pending."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 247,
+  "revision": 248,
   "schema": 1,
-  "updated_at": "2026-12-13T05:08:00.579Z"
+  "updated_at": "2026-12-13T05:09:21.150Z"
 }
