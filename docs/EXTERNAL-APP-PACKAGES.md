@@ -50,3 +50,15 @@ Next: test actual local web apps in isolated native Firefox/Chromium, review lic
 StickLab, BeatSense and DrumCraft source trees were staged under `/home/jono/external-apps-stage/` with the pinned downloader; every blob hash verified. They are not installed and not exposed by the Settings catalogue.
 
 StickLab was served from a loopback-only Python static server and opened in a separate Firefox profile on the C260. The full Today screen, workout options, navigation and local artwork rendered with no internet dependency. No external requests were made; the only non-local URL in the tree is an upstream project link in README/attribution, not a runtime fetch. Trainer microphone testing is still outstanding, and the full licence text is not present at the pinned upstream revision, so StickLab remains **not Ready**.
+
+### StickLab privacy/microphone audit
+
+Source inspection at the pinned revision found:
+
+- `getUserMedia({audio:{channelCount:1,echoCancellation:false,noiseSuppression:false}})`, used by the trainer.
+- **No `MediaRecorder`, no audio upload, no `fetch`/XHR runtime calls.**
+- Periodic state and workout recovery in `localStorage` only.
+
+The app therefore requests live microphone input but does not record or transmit it. This is source evidence, not a physical microphone/timing acceptance. The separate Firefox test window loaded the complete Today screen from a loopback static server with no internet dependency.
+
+StickLab remains **not Ready** until the full licence text is resolved and trainer microphone timing is tested on the C260. Its test window and local static server were closed; the BeatBox kiosk remained running.
