@@ -1,0 +1,18 @@
+# Flow final acceptance and C260 release handoff
+
+The current development candidate implements shared Flow streaks and XP in Free Play, Playground (all five worlds, all five Arcade game types, Adventure missions, Jam and Creature Quest) and Drum Studio. See FLOW-IMPLEMENTATION.md, FLOW-WORLD-LAYERS.md, FLOW-HUD.md, FLOW-REWARDS.md and WORLD-NAVIGATION.md. Tests use actual app source and synthetic inputs; they do not establish real acoustic detection or owner approval.
+
+## Software acceptance
+
+Run the repository BeatBox checks workflow on the exact final candidate and read each result, including native browser Flow, integrated navigation/rewards/backup, Tutor and offline kit tests. The original production kit is now embedded in index.html, with eight independently mapped hit overlays, no redundant normal sprites, 25% opacity cap, time-based decay and reduced-motion suppression. The approved Rhythm Forest and Neon City assets are embedded in both world hosts. The other three use the existing original WebPs. No installer or update allowlist expansion.
+
+## Physical acceptance (DeepSeek, designated device owner)
+
+1. Use the current claims registry to acquire app/release and physical:c260 resources as necessary. Preserve the current installed version, files, local saves and rollback. Do not operate on the running machine from an unreviewed candidate. Verify the stable release manifest and current installed version separately.
+2. Record the exact stable and candidate commit, version, three page hashes and sizes, native display resolution, browser and OS, hardware, current microphone settings and battery/power conditions. Do not commit private identifiers, user data, recordings or credentials.
+3. With identical microphone gain, noise gate, AGC off, display settings and kit, verify the plain application URL (no automic=0) starts listening. Test 60/90/120/160 BPM, sparse notes, rolls, count-ins, intentional rests, quiet/ambient speech and band guide playback; record accepted, missed and extra counts, do not infer true drum-family classification from a synthetic fixture.
+4. Compare baseline and candidate using the same repeatable input sequence in each of the five worlds at maximum tier. Record median/p95 actual displayed frame intervals, CPU utilisation, browser RSS, system RAM/swap, latency and accepted/missed/extra hits. Use the existing diagnostic and profiling tools where available. Measure actual screen capture and audio separately if needed; synthetic input only supplements physical kit. Run a 60-minute soak and verify no cumulative memory growth or input stalls.
+5. Review the actual screen at idle, each tier, after timeout/stop, reduced motion and intensity changes, all five worlds, including clear kit/notes and actual 200% zoom. Full general/red-flash analysis and manual comfort review are required; a limited low-opacity pixel-change fixture is not WCAG certification. If baseline permits target >=25 fps and no >10% regression without owner review. Confirm game scoring and XP stay fair.
+6. Verify Flow backup/restore, cosmetic reset, local data deletion, retained-version rollback and re-upgrade on disposable profiles. Older releases that do not understand the rewards fragment may discard it when writing; preserve a portable Flow backup before rollback and test restoration. Never reset the real user's data for testing.
+7. Only the release owner publishes immutable allowlisted pages after all safety, visual and device gates pass. Verify actual installed version and rollback, then update tasks 223/224 with exact evidence. Stable sequence 30 was already published; do not equate its publication with full completion or owner acceptance.
+
