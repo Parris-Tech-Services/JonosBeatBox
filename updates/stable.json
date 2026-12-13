@@ -1,20 +1,20 @@
 {
-  "commit": "0e3ae9f0097d38a7874b40e0787c0c85888558ae",
-  "evidence": "0e3ae9f: v1.0.26 reverts cross-stick low-hit rule; stable kick/tom/floor/snare/hat restored; cross-stick known limitation; app 114/114",
+  "commit": "316bf4c9e8481d941ba7527a7ec5477a03c95afe",
+  "evidence": "316bf4c: v1.0.27 Free Play mic starts at 80ms with retries; app 114/114",
   "files": {
     "beat-lab.html": {
-      "sha256": "f06c583e8a4a7e3bf41f564f6e66c3815563b91c1cf5d9249e154061871ee61a",
-      "size": 980154
+      "sha256": "1eab2dbf30d264adfd2f2e6cc44e559f4872bf41f5537708344c83ab3fe36e5b",
+      "size": 981990
     },
     "drum-tutor.html": {
-      "sha256": "1d659e0ba968451f995b924013ec59fdddb77cc5366295e730b172931baea611",
-      "size": 241252
+      "sha256": "f42f221cb2642345008ffebe0731ba1e267b3915fd659ac9fa5ab76373611669",
+      "size": 243565
     },
     "index.html": {
-      "sha256": "30e1d1eaa7e4419ef99d0a751057ef29a8942ea6a808d32c9546c9b090ce25f1",
-      "size": 347991
+      "sha256": "e6d867e75733a772faa5d5df7c48c218b3b3fabb09cc96fbdbe7af470e5b9d74",
+      "size": 355953
     }
   },
   "schema": 1,
-  "sequence": 26
+  "sequence": 27
 }
