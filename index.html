@@ -1204,13 +1204,13 @@ function inventory(raw){
  for(const item of raw.slice(0,100)){
   if(!item||!known.has(item.id)||duplicates.has(item.id))continue;
   if(result.has(item.id)){result.delete(item.id);duplicates.add(item.id);continue;}
-  result.set(item.id,{ready:item.state==="ready",version:typeof item.version==="string"?item.version.slice(0,80):""});
+  result.set(item.id,{state:item.state,ready:item.state==="ready",version:typeof item.version==="string"?item.version.slice(0,80):""});
  }
  return result;
 }
 function entries(raw,advanced=false){
  const avail=inventory(raw);
- return catalog.filter(a=>advanced||!a.advanced).map(a=>({...a,ready:avail.get(a.id)?.ready===true,version:avail.get(a.id)?.version||"",status:avail.get(a.id)?.ready?"Ready to open":a.advanced?"Experimental / not verified":"Not installed or not verified"}));
+ return catalog.filter(a=>advanced||!a.advanced).map(a=>{const av=avail.get(a.id),ready=av?.ready===true,installed=av?.state==="installed";return {...a,ready,installed,version:av?.version||"",status:ready?"Ready to open":installed?"Installed locally · not verified":a.advanced?"Experimental / not verified":"Not installed or not verified"}});
 }
 // Transport is injected: no direct network, process or shell execution here.
 // Host pause must be atomic on rejection; restore must be safe to retry.
@@ -1296,4 +1296,4 @@ function mount(doc,container,options){
 }
 return {catalog,entries,controller,mount};
 });
-</script><script>/* Optional external-app catalogue. No transport is enabled until a reviewed local broker exists. */ (function(){const root=document.getElementById("external-apps-root");if(!root||!window.BeatBoxExternalApps)return;const unavailable=async()=>{throw Error("Local app service unavailable")};const host={pause:async()=>{throw Error("Local app service unavailable")},restore:async()=>{}};window.BeatBoxExternalApps.mount(document,root,{transport:{status:unavailable,open:unavailable,close:unavailable},host});})();</script></body></html>
+</script><script>/* Optional external-app catalogue. Inventory is read-only; launch remains disabled until the broker is enabled. */ (function(){const root=document.getElementById("external-apps-root");if(!root||!window.BeatBoxExternalApps)return;const status=async()=>{const r=await fetch("/external-apps-inventory.json",{cache:"no-store",credentials:"same-origin"});if(!r.ok)throw Error("Inventory unavailable");return r.json()};const unavailable=async()=>{throw Error("Local launch broker not enabled")};const host={pause:async()=>{throw Error("Local launch broker not enabled")},restore:async()=>{}};window.BeatBoxExternalApps.mount(document,root,{transport:{status,open:unavailable,close:unavailable},host});})();</script></body></html>

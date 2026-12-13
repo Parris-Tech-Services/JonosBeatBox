@@ -51,13 +51,13 @@ function inventory(raw){
  for(const item of raw.slice(0,100)){
   if(!item||!known.has(item.id)||duplicates.has(item.id))continue;
   if(result.has(item.id)){result.delete(item.id);duplicates.add(item.id);continue;}
-  result.set(item.id,{ready:item.state==="ready",version:typeof item.version==="string"?item.version.slice(0,80):""});
+  result.set(item.id,{state:item.state,ready:item.state==="ready",version:typeof item.version==="string"?item.version.slice(0,80):""});
  }
  return result;
 }
 function entries(raw,advanced=false){
  const avail=inventory(raw);
- return catalog.filter(a=>advanced||!a.advanced).map(a=>({...a,ready:avail.get(a.id)?.ready===true,version:avail.get(a.id)?.version||"",status:avail.get(a.id)?.ready?"Ready to open":a.advanced?"Experimental / not verified":"Not installed or not verified"}));
+ return catalog.filter(a=>advanced||!a.advanced).map(a=>{const av=avail.get(a.id),ready=av?.ready===true,installed=av?.state==="installed";return {...a,ready,installed,version:av?.version||"",status:ready?"Ready to open":installed?"Installed locally · not verified":a.advanced?"Experimental / not verified":"Not installed or not verified"}});
 }
 // Transport is injected: no direct network, process or shell execution here.
 // Host pause must be atomic on rejection; restore must be safe to retry.
