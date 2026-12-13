@@ -40,6 +40,7 @@ async function run(engine){
   assert.equal(await page.evaluate(()=>window.__beatboxFlow.state().xp),retained);
   // Free Play deliberately starts on the classic stage, not a leaked Playground Flow world.
   assert.equal(await page.evaluate(()=>window.__beatboxFlow.state().intensity),"off");
+  await page.click(".bb-flow-settings summary");
   await page.selectOption("#flow-intensity","spectacular");
   await page.waitForFunction(()=>window.__flowArtSeen.length>=1);
   for(let i=0;i<5;i++){await page.click("#ux-tap-proxy");await page.waitForTimeout(90)}
