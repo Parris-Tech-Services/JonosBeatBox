@@ -1,0 +1,39 @@
+name: Creature Quest live acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'beat-lab.html'
+      - 'modules/creature-live.js'
+      - 'tests/browser-creature-live.cjs'
+      - 'tools/test-creature-live.cjs'
+      - '.github/workflows/creature-live.yml'
+permissions:
+  contents: read
+jobs:
+  creature:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Deterministic creature and source checks
+        run: |
+          node tools/test-creature-quest.cjs
+          node tools/build-creature-quest.cjs --check
+          node tools/test-creature-live.cjs
+      - name: Install isolated browsers
+        run: |
+          npm install --prefix "$RUNNER_TEMP/creature-browsers" --ignore-scripts --no-audit --no-fund playwright@1.66.0
+          "$RUNNER_TEMP/creature-browsers/node_modules/.bin/playwright" install --with-deps chromium firefox
+          echo "NODE_PATH=$RUNNER_TEMP/creature-browsers/node_modules" >> "$GITHUB_ENV"
+      - name: Exercise native Creature Quest
+        run: |
+          sudo apt-get install -y pulseaudio
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=beatbox
+          pactl set-default-sink beatbox
+          node tests/browser-creature-live.cjs

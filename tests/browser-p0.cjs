@@ -4,6 +4,7 @@ const {chromium,firefox}=require('playwright');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
 const root=path.join(__dirname,'..'),out=process.env.BEATBOX_SCREENSHOTS||'/tmp/beatbox-p0-visual';
 const names=['index.html','drum-tutor.html','beat-lab.html'];
+const localArt=["/assets/production-art/02-home-studio.webp","/assets/production-art/03-master-kit.webp","/assets/production-art/04-kick-normal.webp","/assets/production-art/04-kick-hit.webp","/assets/production-art/05-snare-normal.webp","/assets/production-art/05-snare-hit.webp","/assets/production-art/06-high-tom-normal.webp","/assets/production-art/06-high-tom-hit.webp","/assets/production-art/07-mid-tom-normal.webp","/assets/production-art/07-mid-tom-hit.webp","/assets/production-art/08-floor-tom-normal.webp","/assets/production-art/08-floor-tom-hit.webp","/assets/production-art/09-hi-hat-normal.webp","/assets/production-art/09-hi-hat-hit.webp","/assets/production-art/10-crash-normal.webp","/assets/production-art/10-crash-hit.webp","/assets/production-art/11-ride-normal.webp","/assets/production-art/11-ride-hit.webp","/assets/production-art/12-rhythm-forest-stage.webp"];
 const sources=Object.fromEntries(names.map(n=>[n,fs.readFileSync(path.join(root,n))]));
 const hashes=Object.fromEntries(names.map(n=>[n,crypto.createHash('sha256').update(sources[n]).digest('hex')]));
 const sizes=[[1600,900],[1366,768],[1280,720],[390,844],[800,450]];
@@ -21,6 +22,7 @@ async function run(engine){
     const u=new URL(r.request().url()),name=u.pathname.slice(1);
     if(u.origin==='http://localhost'&&r.request().method()==='GET'){
      if(names.includes(name))return r.fulfill({body:sources[name],contentType:'text/html; charset=utf-8'});
+     if(localArt.includes(u.pathname))return r.fulfill({body:fs.readFileSync(path.join(root,u.pathname.slice(1))),contentType:'image/webp'});
      if(['/update-status.json','/update-versions.json'].includes(u.pathname))return r.fulfill({status:503,body:'No installed updater in test'});
     }
     unexpected.push(r.request().method()+' '+r.request().url());return r.abort();
