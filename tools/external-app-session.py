@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Reviewed-candidate external web app session. Run only as kiosk user, never root.
+Separate origin/profile, fixed paths and return control. Not an OS sandbox.
+"""
+import argparse
+import http.server
+import json
+import mimetypes
+import os
+from pathlib import Path
+import re
+import secrets
+import signal
+import stat
+import subprocess
+import threading
+from urllib.parse import urlsplit, unquote
+
+ROOT=Path("/opt/jonos-beatbox/external-apps")
+APPS={"sticklab":(8771,"/"),"beatsense":(8772,"/"),"drumcraft":(8773,"/drumcraft/")}
+FIREFOX="/usr/bin/firefox"
+CSP="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; form-action 'none'; base-uri 'none'"
+ASSET_EXT={".html",".js",".css",".png",".svg",".webmanifest",".ico",".woff2",".jpg",".webp",".json"}
+def trusted(path):
+    for p in (path,*path.parents):
+        st=p.lstat()
+        if st.st_uid!=0 or st.st_mode&0o022 or stat.S_ISLNK(st.st_mode):
+            return False
+        if p!=path and not stat.S_ISDIR(st.st_mode):
+            return False
+    return stat.S_ISREG(path.lstat().st_mode)
+def files_for(root):
+    result={}
+    for p in root.rglob("*"):
+        if p.is_file() and p.suffix.lower() in ASSET_EXT:
+            if not trusted(p):raise PermissionError("Untrusted app file")
+            if p.stat().st_size>8*1024*1024:raise ValueError("Oversized app asset")
+            name=p.relative_to(root).as_posix()
+            # Stage manifests and review metadata are not served.
+            if name in ("beatbox-stage.json","upstream-stage.json"):continue
+            result[name]=p
+    if "index.html" not in result:raise ValueError("No reviewed entry page")
+    return result
+def profile_for(app,home=None):
+    if app not in APPS:raise ValueError("Unknown app")
+    base=(Path.home() if home is None else Path(home))/".local/share/jonos-beatbox/external-profiles"
+    p=base/app
+    p.mkdir(mode=0o700,parents=True,exist_ok=True)
+    for q in (p,base,base.parent,base.parent.parent):
+        s=q.lstat()
+        if not stat.S_ISDIR(s.st_mode) or stat.S_ISLNK(s.st_mode) or s.st_uid!=os.getuid() or s.st_mode&0o022:
+            raise PermissionError("Unsafe profile directory")
+    if p.stat().st_mode&0o077:raise PermissionError("Profile not private")
+    prefs={
+        "browser.shell.checkDefaultBrowser":False,"browser.startup.page":0,
+        "browser.startup.homepage_override.mstone":"ignore","browser.sessionstore.resume_from_crash":False,
+        "browser.sessionstore.max_resumed_crashes":0,"browser.tabs.warnOnClose":False,
+        "browser.newtabpage.enabled":False,"browser.policies.runOncePerModification":False,
+        "network.proxy.type":1,"network.proxy.http":"127.0.0.1","network.proxy.http_port":9,
+        "network.proxy.ssl":"127.0.0.1","network.proxy.ssl_port":9,
+        "network.proxy.no_proxies_on":"127.0.0.1","network.trr.mode":5,
+        "network.prefetch-next":False,"network.dns.disablePrefetch":True,
+        "network.http.speculative-parallel-limit":0,"toolkit.telemetry.enabled":False,
+        "datareporting.healthreport.uploadEnabled":False,
+        "media.peerconnection.enabled":False,"browser.safebrowsing.downloads.remote.enabled":False
+    }
+    # Firefox profiles are ordinary-user data. Replace only this reviewed prefs file.
+    temp=p/(".beatbox-prefs-"+secrets.token_hex(8))
+    with temp.open("x") as f:
+        for k,v in prefs.items():f.write("user_pref("+json.dumps(k)+", "+json.dumps(v)+");\n")
+    os.chmod(temp,0o600)
+    os.replace(temp,p/"user.js")
+    return p
+
+def local_html(data,origin,token):
+    # Add a fixed return control; do not modify the upstream source on disk.
+    text=data.decode("utf-8")
+    script="""<script>(()=>{const b=document.createElement('button');b.type='button';b.textContent='← Return to BeatBox';b.id='bb-external-return';b.style.cssText='position:fixed;top:8px;right:8px;z-index:2147483647;padding:12px;background:#18233a;color:#fff;border:1px solid #aabbd0;border-radius:8px;font:600 15px system-ui';document.body.append(b);b.onclick=async()=>{b.disabled=true;try{const r=await fetch('/__return',{method:'POST',headers:{'X-BeatBox-Return':TOKEN}});if(!r.ok)throw Error();}catch{b.disabled=false;b.textContent='Retry return to BeatBox'}};document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(a){try{const u=new URL(a.href,location.href);if(u.origin!==location.origin){e.preventDefault();e.stopImmediatePropagation()}}catch{e.preventDefault()}}},true);})();</script>""".replace("TOKEN",json.dumps(token))
+    if "</body>" not in text.lower():raise ValueError("No closing body tag")
+    i=text.lower().rindex("</body>")
+    return (text[:i]+script+text[i:]).encode()
+
+def make_handler(files,prefix,origin,token,finished):
+    host=urlsplit(origin).netloc
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def log_message(self,*args):pass
+        def valid_host(self):return self.client_address[0]=="127.0.0.1" and self.headers.get_all("Host")==[host]
+        def headers_for(self,code,mime,n):
+            self.send_response(code);self.send_header("Content-Type",mime)
+            self.send_header("Content-Length",str(n));self.send_header("Cache-Control","no-store")
+            self.send_header("Content-Security-Policy",CSP);self.send_header("X-Content-Type-Options","nosniff")
+            self.send_header("Referrer-Policy","no-referrer");self.send_header("Permissions-Policy","microphone=(self), camera=(), geolocation=()")
+            self.end_headers()
+        def do_GET(self):
+            if not self.valid_host():self.send_error(403);return
+            try:
+                u=urlsplit(self.path)
+                if u.scheme or u.netloc or not u.path.startswith(prefix):raise ValueError()
+                name=unquote(u.path[len(prefix):]) or "index.html"
+                if name not in files:raise ValueError()
+                data=files[name].read_bytes()
+                if name=="index.html":data=local_html(data,origin,token)
+                mime=mimetypes.guess_type(name)[0] or "application/octet-stream"
+                self.headers_for(200,mime,len(data));self.wfile.write(data)
+            except (OSError,ValueError,UnicodeError):self.send_error(404)
+        def do_POST(self):
+            if not self.valid_host() or self.path!="/__return" or self.headers.get_all("Origin")!=[origin] or self.headers.get_all("X-BeatBox-Return")!=[token] or self.headers.get("Transfer-Encoding") or self.headers.get("Content-Length") not in (None,"0"):
+                self.send_error(403);return
+            self.headers_for(200,"text/plain",2);self.wfile.write(b"OK");self.wfile.flush()
+            finished.set()
+    return Handler
+
+def run(app):
+    if os.geteuid()==0:raise PermissionError("Run as kiosk user")
+    port,prefix=APPS[app];origin="http://127.0.0.1:"+str(port)
+    files=files_for(ROOT/app)
+    profile=profile_for(app)
+    finished=threading.Event()
+    token=secrets.token_urlsafe(32)
+    # Fixed port is intentionally not reused if occupied; broker then fails closed.
+    server=http.server.ThreadingHTTPServer(("127.0.0.1",port),make_handler(files,prefix,origin,token,finished))
+    server.daemon_threads=True
+    worker=threading.Thread(target=server.serve_forever,daemon=True)
+    worker.start()
+    for sig in (signal.SIGTERM,signal.SIGINT):signal.signal(sig,lambda *_:finished.set())
+    proc=None
+    try:
+        proc=subprocess.Popen([FIREFOX,"--no-remote","--new-instance","--profile",str(profile),"--kiosk",origin+prefix],shell=False,stdin=subprocess.DEVNULL)
+        while not finished.wait(.2):
+            if proc.poll() is not None:break
+        if proc.poll() is None:
+            proc.terminate()
+            try:proc.wait(timeout=5)
+            except subprocess.TimeoutExpired:proc.kill();proc.wait(timeout=5)
+        return proc.returncode or 0
+    finally:
+        server.shutdown();server.server_close();worker.join(timeout=2)
+        # Do not signal unrelated processes. A surviving descendant in the
+        # broker's group keeps its session uncertain; require device review.
+        if proc and proc.poll() is None:proc.terminate()
+
+if __name__=="__main__":
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("app",choices=APPS)
+    args=parser.parse_args()
+    raise SystemExit(run(args.app))
