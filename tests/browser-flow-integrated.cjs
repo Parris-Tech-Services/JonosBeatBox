@@ -33,6 +33,10 @@ async function run(engine){const browser=await engine.launch();try{
  await page.goto("http://localhost/index.html?automic=0");await page.waitForFunction(()=>window.__beatboxFlow);
  assert.equal(await page.evaluate(()=>window.__beatboxFlow.state().rewards.equipped.skin),"jade");
  assert.equal(await page.evaluate(()=>window.__beatboxFlow.state().xp),500);
+ // Free Play starts on the classic stage by design; opt into Flow before judging hits.
+ await page.click(".bb-flow-settings summary");
+ await page.selectOption("#flow-intensity","spectacular");
+ await page.waitForFunction(()=>window.__beatboxFlow.state().intensity==="spectacular");
  await page.click("#ux-tap-proxy");await page.waitForTimeout(100);await page.click("#ux-tap-proxy");assert.equal(await page.evaluate(()=>window.__beatboxFlow.state().xp),510);
  for(const w of [1366,1280,390,683]){await page.setViewportSize({width:w,height:844});assert.equal(await page.locator("#flow-level-meter").isVisible(),true)}
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);console.log(engine.name()+" integrated Flow: five worlds, mission restart, locked/equipped rewards, idempotent backup, cross-page progress, native level meter and offline requests passed");
