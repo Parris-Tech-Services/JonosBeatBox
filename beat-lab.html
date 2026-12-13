@@ -322,8 +322,7 @@ async function startMic(){
   if(out.hit){const feat=drumFeatures(frame,ac.sampleRate,zcr);
    if(cal){cal.hits.push(feat);if(cal.hits.length>=(cal.need||3)){kitTemplates=kitTemplates||{};kitTemplates[cal.order[cal.i]]=cal.hits.slice();cal.i++;cal.hits=[];cal.need=["tom","mid","high"].includes(cal.order[cal.i])?6:3;if(cal.i>=6){try{localStorage.setItem(KIT_KEY,JSON.stringify(kitTemplates))}catch{}cal=null;el("pg-teach").textContent="Teach kit";const t2c=document.getElementById("pg-teach2");if(t2c)t2c.textContent="Teach again";msg("Kit taught. Play your drums — the stage will follow.");el("pg-now").textContent="KIT READY"}else kitTeachPrompt()}else kitTeachPrompt()}
    else{
-     let taught=kitMatch(feat),at=clock(),round=active;
-     if(taught==="high"&&kitTemplates?.stick){const lowMid=feat.slice(0,6).reduce((a,b)=>a+b,0),high=feat.slice(8,11).reduce((a,b)=>a+b,0);if(lowMid>high*1.05)taught="stick"}
+     const taught=kitMatch(feat),at=clock(),round=active;
      if(taught)hit(taught,true);
      else setTimeout(()=>{
        if(token!==micGen||mic!==stream||active!==round)return;
