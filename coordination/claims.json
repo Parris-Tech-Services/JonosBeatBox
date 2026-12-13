@@ -86,6 +86,22 @@
       "tasks": [
         147
       ]
+    },
+    {
+      "owner": "chatgpt",
+      "lease_id": "9f4e711c-2619-41dd-88ab-472f29752c86",
+      "tasks": [
+        183,
+        184
+      ],
+      "resources": [
+        "file:tools/integrate-production-art.cjs",
+        "file:tools/browser-production-art.cjs",
+        "file:.github/workflows/production-art.yml",
+        "file:docs/PRODUCTION-ART-INTEGRATION.md"
+      ],
+      "claimed_at": "2026-12-13T05:34:36.945Z",
+      "expires_at": "2026-12-13T06:19:36.945Z"
     }
   ],
   "completed": {
@@ -571,7 +587,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 262,
+  "revision": 263,
   "schema": 1,
-  "updated_at": "2026-12-13T05:32:43.385Z"
+  "updated_at": "2026-12-13T05:34:36.945Z"
 }
