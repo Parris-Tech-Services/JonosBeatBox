@@ -54,4 +54,54 @@ async function run(engine,app,fixture){
   await context.close();
  }finally{await browser.close();await new Promise(r=>local.server.close(r))}
 }
-(async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'beatbox-mic-'));try{const file=path.join(dir,'180hz-120bpm.wav');wav(file);for(const app of apps)for(const engine of [chromium,firefox])await run(engine,app,file)}finally{fs.rmSync(dir,{recursive:true,force:true})}})().catch(e=>{console.error(e);process.exitCode=1});
+
+async function settings(engine,fixture){
+ const root=path.resolve(__dirname,'..'),{transform}=require('./integrate-external-apps.cjs');
+ const token='a'.repeat(43),origin='http://127.0.0.1:8765';
+ const html=transform(fs.readFileSync(path.join(root,'index.html'),'utf8'),fs.readFileSync(path.join(root,'modules/external-apps.js'),'utf8')).replace('<head>','<head><meta name="beatbox-external-token" content="'+token+'">');
+ const errors=[],unexpected=[],requests=[];let state='idle',app=null;
+ const browser=await engine.launch(engine===chromium?{args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-file-for-fake-audio-capture='+fixture]}:{firefoxUserPrefs:{'media.navigator.streams.fake':true,'media.navigator.permission.disabled':true}});
+ try{
+  const page=await browser.newPage({viewport:{width:1366,height:768},reducedMotion:'reduce'});page.setDefaultTimeout(15000);page.on('pageerror',e=>errors.push(String(e)));
+  await page.addInitScript(()=>{const get=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);window.__micTracks=[];navigator.mediaDevices.getUserMedia=async c=>{const stream=await get(c);window.__micTracks.push(...stream.getAudioTracks());return stream}});
+  await page.route('**/*',async route=>{
+   const req=route.request(),u=new URL(req.url());
+   if(u.origin!==origin){unexpected.push(u.origin);return route.abort()}
+   if(u.pathname==='/index.html')return route.fulfill({body:html,contentType:'text/html'});
+   if(u.pathname.startsWith('/external-app/')&&req.method()==='POST'){
+    assert.equal(req.headers()['x-beatbox-external'],token);
+    const body=req.postDataJSON(),action=u.pathname.split('/').at(-1);
+    requests.push(action);
+    if(action==='open'){assert.equal(body.id,'sticklab');state='running';app=body.id}
+    if(action==='close'){state='idle';app=null}
+    return route.fulfill({json:{state,app,operation:body.operation,apps:[{id:'sticklab',state:'ready',version:'fixture'}]}});
+   }
+   if(['/update-status.json','/update-versions.json'].includes(u.pathname))return route.fulfill({status:503,body:'Offline'});
+   if(/^\/assets\/production-art\/[a-z0-9-]+\.webp$/.test(u.pathname))return route.fulfill({body:fs.readFileSync(path.join(root,u.pathname.slice(1))),contentType:'image/webp'});
+   if(u.pathname==='/favicon.ico')return route.fulfill({status:204,body:''});
+   unexpected.push(u.pathname);return route.abort();
+  });
+  await page.goto(origin+'/index.html?automic=0');await page.waitForFunction(()=>document.querySelector('#bb-external-dismiss')?.disabled===false||document.querySelector('#bb-external-mount'));
+  await page.waitForFunction(()=>!document.querySelector('#mic').disabled);
+  // Wait for initial broker status to clear the boot hold (no mic auto-start).
+  await page.waitForTimeout(300);
+  await page.click('#mic');
+  await page.waitForFunction(()=>window.__micTracks.some(t=>t.readyState==='live'));
+  await page.locator('#bb-open-external').evaluate(b=>{b.closest('details').open=true});
+  await page.click('#bb-open-external');
+  await page.getByRole('button',{name:'Open StickLab',exact:true}).click();
+  await page.waitForFunction(()=>window.__micTracks.every(t=>t.readyState==='ended'));
+  await page.waitForFunction(()=>document.querySelector('#bb-external-mount [role=status]')?.textContent.includes('is open'));
+  assert.equal(state,'running');assert.ok(requests.includes('open'));
+  // External window exits; controller must poll and restore prior mic intent.
+  state='idle';app=null;
+  await page.waitForFunction(()=>window.__micTracks.length>=2&&window.__micTracks.some(t=>t.readyState==='live'));
+  await page.getByRole('button',{name:'Close catalogue',exact:true}).click();
+  assert.equal(await page.evaluate(()=>localStorage.getItem('beatbox-external-session-v1')),null);
+  await page.click('#stop');await page.waitForFunction(()=>window.__micTracks.every(t=>t.readyState==='ended'));
+  assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);
+  console.log(engine.name()+': generated Settings candidate opens, releases native fake mic, polls external exit and restores prior mic intent PASS (simulated broker)');
+ }finally{await browser.close()}
+}
+
+(async()=>{const dir=fs.mkdtempSync(path.join(os.tmpdir(),'beatbox-mic-'));try{const file=path.join(dir,'180hz-120bpm.wav');wav(file);for(const app of apps)for(const engine of [chromium,firefox])await run(engine,app,file);for(const engine of [chromium,firefox])await settings(engine,file)}finally{fs.rmSync(dir,{recursive:true,force:true})}})().catch(e=>{console.error(e);process.exitCode=1});
