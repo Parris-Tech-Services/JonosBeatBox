@@ -1,20 +1,20 @@
 {
-  "commit": "50e294424df59a9fa4ee877f29c79d03544d3ed7",
-  "evidence": "50e2944: v1.0.16 dedicated FLOOR lane and pad; Musicca floor-tom resolves FLOOR; app 114/114",
+  "commit": "3601362ab2e612bf2619fdc485e5eba72b10c4b0",
+  "evidence": "3601362: v1.0.17 both rack toms and closed/open hats; Musicca kick/tom1/tom2/floor/snare/hat at Mac 40-100; app 114/114",
   "files": {
     "beat-lab.html": {
-      "sha256": "6c7a5183e8ee16df583b1025c8a12b83f0a24e35c24446270e0bbb3c63aece60",
-      "size": 317355
+      "sha256": "99977198b7564ade835b756bbd45d44961dd8dd41d5e23d3906c066d7b88bab4",
+      "size": 322313
     },
     "drum-tutor.html": {
-      "sha256": "4f34c0d8682fd0f55a7d890f002884729a939f0a881611be0791fd032da33a8e",
-      "size": 235450
+      "sha256": "f8616552829f6ea570b2f49175b3e2b90e508746ddeae566f4c22b5d73ed713e",
+      "size": 238391
     },
     "index.html": {
-      "sha256": "8bdff8627384511b00938223b6e992eb7369e8c0e81875ce7112247dc9f03ecb",
-      "size": 74331
+      "sha256": "2ecbd9e48f2c3e9b4d61e18422a5117dfdf6bc3a14ffbef2e3448653aadb1a55",
+      "size": 74600
     }
   },
   "schema": 1,
-  "sequence": 17
+  "sequence": 18
 }
