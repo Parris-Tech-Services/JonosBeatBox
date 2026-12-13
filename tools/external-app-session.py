@@ -139,7 +139,100 @@ def run(app):
         # broker's group keeps its session uncertain; require device review.
         if proc and proc.poll() is None:proc.terminate()
 
+def make_kiosk_handler(base,broker_module,marker):
+    """Wrap the reviewed installed launcher handler, not the legacy installer.
+    Caller must preserve existing routes and connect-src 'self'. Never mount on LAN.
+    """
+    marker=Path(marker)
+    parent=marker.parent
+    parent.mkdir(parents=True,mode=0o700,exist_ok=True)
+    st=parent.lstat()
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode) or st.st_uid!=os.getuid() or st.st_mode&0o077:
+        raise PermissionError("Unsafe session marker directory")
+    if os.geteuid()==0:raise PermissionError("Unprivileged kiosk required")
+    broker=broker_module.Broker(marker)
+    token=secrets.token_urlsafe(32)
+    class KioskHandler(broker_module.ExternalRoutes,base):
+        external_broker=broker
+        external_token=token
+        def do_GET(self):
+            route=urlsplit(self.path).path
+            if route not in ("/","/index.html","/beat-lab.html","/drum-tutor.html"):
+                return super().do_GET()
+            if self.client_address[0]!="127.0.0.1" or self.headers.get_all("Host")!=[broker_module.HOST] or self.headers.get("Sec-Fetch-Site") not in (None,"same-origin","none"):
+                self.send_error(403);return
+            state=broker.handle("status",{"operation":None})["state"]
+            if route in ("/beat-lab.html","/drum-tutor.html"):
+                if state!="idle":
+                    self.send_error(409,"Return to BeatBox from the active external app first");return
+                return super().do_GET()
+            # Only add the ephemeral token to the reviewed candidate. Existing
+            # stable pages remain byte-identical when feature is not present.
+            try:
+                file=Path(self.translate_path("/index.html"))
+                data=file.read_bytes()
+                if b"<!-- beatbox-external-apps-candidate -->" not in data:
+                    if state!="idle":self.send_error(409,"External session requires recovery");return
+                    return super().do_GET()
+                if data.count(b'<meta name="beatbox-external-token"') or data.count(b"<head>")!=1:
+                    raise ValueError("Unexpected candidate page")
+                data=data.replace(b"<head>",b'<head><meta name="beatbox-external-token" content="'+token.encode("ascii")+b'">',1)
+                self.send_response(200)
+                self.send_header("Content-Type","text/html; charset=utf-8")
+                self.send_header("Content-Length",str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+            except (OSError,ValueError):
+                self.send_error(503,"External app candidate unavailable")
+    return KioskHandler
+
+def self_test():
+    import tempfile
+    import http.client
+    import unittest
+    from unittest.mock import patch
+    class SessionTests(unittest.TestCase):
+        def test_isolated_profiles(self):
+            with tempfile.TemporaryDirectory() as tmp:
+                one=profile_for("sticklab",tmp);two=profile_for("beatsense",tmp)
+                self.assertNotEqual(one,two)
+                self.assertEqual(one.stat().st_mode&0o777,0o700)
+                self.assertIn('network.proxy.http_port',(one/"user.js").read_text())
+                self.assertFalse((Path(tmp)/".local/share/jonos-beatbox/firefox").exists())
+                self.assertRaises(ValueError,profile_for,"../../sh",tmp)
+        def test_local_return_and_path_boundary(self):
+            with tempfile.TemporaryDirectory() as tmp:
+                entry=Path(tmp)/"index.html";entry.write_text("<html><head></head><body>Test</body></html>")
+                event=threading.Event()
+                # Bind first to obtain a disposable port and set its real origin.
+                server=http.server.ThreadingHTTPServer(("127.0.0.1",0),http.server.BaseHTTPRequestHandler)
+                origin="http://127.0.0.1:"+str(server.server_port);host=urlsplit(origin).netloc
+                server.RequestHandlerClass=make_handler({"index.html":entry},"/",origin,"test-token",event)
+                worker=threading.Thread(target=server.serve_forever,daemon=True);worker.start()
+                def call(method,path,headers=None):
+                    conn=http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=3)
+                    try:
+                        conn.request(method,path,headers=headers or {"Host":host})
+                        r=conn.getresponse();return r.status,r.read(),r.getheader("Content-Security-Policy")
+                    finally:conn.close()
+                try:
+                    code,data,csp=call("GET","/")
+                    self.assertEqual(code,200);self.assertIn(b"Return to BeatBox",data);self.assertIn("connect-src 'self'",csp)
+                    self.assertNotIn(b"Return to BeatBox",entry.read_bytes())
+                    self.assertEqual(call("GET","/%2e%2e/etc/passwd")[0],404)
+                    self.assertEqual(call("GET","/",{"Host":"example.org"})[0],403)
+                    self.assertEqual(call("POST","/__return",{"Host":host,"Origin":"https://example.org","X-BeatBox-Return":"test-token"})[0],403)
+                    self.assertFalse(event.is_set())
+                    self.assertEqual(call("POST","/__return",{"Host":host,"Origin":origin,"X-BeatBox-Return":"test-token"})[0],200)
+                    self.assertTrue(event.wait(1))
+                finally:server.shutdown();server.server_close();worker.join()
+    suite=unittest.defaultTestLoader.loadTestsFromTestCase(SessionTests)
+    result=unittest.TextTestRunner(verbosity=2).run(suite)
+    return 0 if result.wasSuccessful() else 1
+
 if __name__=="__main__":
+    import sys
+    if sys.argv[1:]==["--self-test"]:raise SystemExit(self_test())
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("app",choices=APPS)
     args=parser.parse_args()
