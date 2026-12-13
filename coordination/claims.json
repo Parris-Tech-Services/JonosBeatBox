@@ -81,24 +81,6 @@
       ]
     },
     {
-      "claimed_at": "2026-12-13T01:45:34.504Z",
-      "expires_at": "2026-12-13T02:30:34.504Z",
-      "lease_id": "907bc4cc-1bd9-49cb-bf85-134fc2833a13",
-      "owner": "chatgpt",
-      "resources": [
-        "file:beat-lab.html",
-        "file:modules/playground.js",
-        "file:tools/test-playground-experience.cjs",
-        "file:docs/PLAYGROUND-EXPERIENCE.md"
-      ],
-      "tasks": [
-        186,
-        188,
-        189,
-        197
-      ]
-    },
-    {
       "claimed_at": "2026-12-13T01:48:18.081Z",
       "expires_at": "2026-12-13T02:18:18.081Z",
       "lease_id": "98d55102-efbb-474c-b613-adc0f72a8e4e",
@@ -342,11 +324,16 @@
       "evidence": "Tasks 110/129 partial: main 99ecfa2 scanner 37/37 JS fixtures, 10 current source blobs zero findings, exact readback; 7ed550b release audit and provenance inventory. Native CLI, browser network trace, and full asset licence review remain. Preserve newer scanner when merging PR #7.",
       "lease": "e6252dd4-e510-49e1-9c19-bc10ee1ab220",
       "owner": "chatgpt"
+    },
+    {
+      "lease": "907bc4cc-1bd9-49cb-bf85-134fc2833a13",
+      "at": "2026-12-13T01:54:03.344Z",
+      "evidence": "PARTIAL acceptance for 186/188/189/197: actual implementation on main 25abd7f,579186d,6d2aa6a; original local illustrated worlds, phase and signed timing feedback, retry/map flow, beat-grid keyboard and design improvements. 44 new + 78 existing deterministic simulated checks passed; suite 8ea842d; docs 2e1594e. Real-browser visual and physical verification pending. Existing tests:shared claim and physical/stable claims preserved."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 138,
+  "revision": 139,
   "schema": 1,
-  "updated_at": "2026-12-13T01:53:32.628Z"
+  "updated_at": "2026-12-13T01:54:03.344Z"
 }
