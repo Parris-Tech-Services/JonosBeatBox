@@ -1199,8 +1199,9 @@ return {catalog,entries,controller,mount};
  const tokenValid=/^[A-Za-z0-9_-]{32,128}$/.test(externalToken);
  async function call(action,body){
   if(!tokenValid||location.origin!=="http://127.0.0.1:8765")throw Error("Local launcher not installed");
+  const route="/external-app/"+action;if(!["/external-app/status","/external-app/open","/external-app/close"].includes(route))throw Error("Unexpected external app route");
   const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),7000);
-  try{const r=await fetch("/external-app/"+action,{method:"POST",headers:{"Content-Type":"application/json","X-BeatBox-External":externalToken},body:JSON.stringify(body),cache:"no-store",signal:ac.signal});if(!r.ok)throw Error("Launcher unavailable");return await r.json()}finally{clearTimeout(timer)}
+  try{const r=await fetch(route,{method:"POST",headers:{"Content-Type":"application/json","X-BeatBox-External":externalToken},body:JSON.stringify(body),cache:"no-store",credentials:"same-origin",redirect:"error",signal:ac.signal});if(!r.ok)throw Error("Launcher unavailable");return await r.json()}finally{clearTimeout(timer)}
  }
  const transport={status:operation=>call("status",{operation:operation??null}),open:(id,operation)=>call("open",{id,operation}),close:(id,operation)=>call("close",{id,operation})};
  const host={
