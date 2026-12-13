@@ -1,6 +1,6 @@
 {
-  "commit": "8f5d135c7525a787a77f364a0a67c83d0a9855f9",
-  "evidence": "8f5d135: Free Play classic default, Flow test alignment, AudioParam guard, reduced-motion kit fix; full GitHub BeatBox checks 49079832812 passed Chromium+Firefox, P0 and stable payload",
+  "commit": "445d35869b773bda7ee09d3daa6a740c18fc3fd2",
+  "evidence": "445d358: fast-roll refractory fix with deterministic 160 BPM roll test; full BeatBox CI 49081105385 green including Chromium/Firefox, P0 and stable payload",
   "files": {
     "beat-lab.html": {
       "sha256": "caf3e185c452a6c9bb996444cee3e0674bd1a33f2520cfd6f4f1b0e19f714f72",
@@ -11,10 +11,10 @@
       "size": 282751
     },
     "index.html": {
-      "sha256": "34132100b40584222ee24a32eec6ab7fb998c3abafc5e852b31817fc44b1ae80",
-      "size": 1868635
+      "sha256": "d70745ec100fc8cb41f87c37d23646253cf4ed547ddfbd27ece2cc506948e440",
+      "size": 1868634
     }
   },
   "schema": 1,
-  "sequence": 33
+  "sequence": 34
 }
