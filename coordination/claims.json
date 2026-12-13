@@ -65,7 +65,10 @@
         "file:.github/workflows/creature-live.yml",
         "file:docs/CREATURE-QUEST.md",
         "docs:backlog",
-        "file:tests/browser-privacy.cjs"
+        "file:tests/browser-privacy.cjs",
+        "file:tools/test-musical-polish.cjs",
+        "tests:shared",
+        "file:tests/browser-p0.cjs"
       ],
       "claimed_at": "2026-12-13T05:53:03.320Z",
       "expires_at": "2026-12-13T06:38:03.320Z"
@@ -634,7 +637,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 282,
+  "revision": 283,
   "schema": 1,
-  "updated_at": "2026-12-13T05:56:53.928Z"
+  "updated_at": "2026-12-13T05:58:41.662Z"
 }
