@@ -1,0 +1,69 @@
+name: BeatBox checks
+on:
+  workflow_dispatch:
+    inputs:
+      stable:
+        description: Also verify the current stable manifest
+        type: boolean
+        default: true
+  pull_request:
+    paths: &app
+      - '*.html'
+      - '*.js'
+      - 'modules/**'
+      - 'assets/**'
+      - 'tests/**'
+      - 'tools/**'
+      - '*.sh'
+      - 'updates/stable.json'
+      - '.github/workflows/beatbox.yml'
+  push:
+    branches: [main]
+    paths: *app
+permissions:
+  contents: read
+concurrency:
+  group: beatbox-${{ github.event.pull_request.number || github.ref }}-${{ github.event_name }}
+  cancel-in-progress: false
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Static checks and deterministic tests
+        run: |
+          node tools/audit-runtime.cjs --self-test
+          node tools/audit-runtime.cjs
+          node tests/app-behaviour.test.mjs
+          node tools/test-playground.cjs
+          node tools/test-musical-polish.cjs
+          node tools/test-families.cjs
+      - name: Install browser dependencies outside the checkout
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browsers" --ignore-scripts --no-audit --no-fund playwright@1.66.0
+          "$RUNNER_TEMP/browsers/node_modules/.bin/playwright" install --with-deps chromium firefox
+          echo "NODE_PATH=$RUNNER_TEMP/browsers/node_modules" >> "$GITHUB_ENV"
+      - name: Chromium and Firefox
+        run: |
+          sudo apt-get install -y pulseaudio
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=beatbox
+          pactl set-default-sink beatbox
+          node tests/browser-privacy.cjs
+          node tests/browser-access.cjs
+          node tests/browser-input.cjs
+          node tests/browser-mic-state.cjs
+      - name: Check the stable payload when publishing
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          STABLE: ${{ inputs.stable }}
+        run: |
+          if [[ "$STABLE" == true ]] || { [[ -n "$BASE" ]] && ! git diff --quiet "$BASE" HEAD -- updates/stable.json; }; then
+            node tests/stable-browser.cjs
+          else
+            echo 'Stable payload check skipped (unchanged or omitted in manual run).' >> "$GITHUB_STEP_SUMMARY"
+          fi
