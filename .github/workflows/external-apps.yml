@@ -3,12 +3,16 @@ on:
   push:
     paths:
       - 'tools/external-app-*.py'
+      - 'tools/external-app-browser.cjs'
+      - 'tools/integrate-external-apps.cjs'
       - 'tools/test-external-apps.py'
       - 'modules/external-apps.js'
       - '.github/workflows/external-apps.yml'
   pull_request:
     paths:
       - 'tools/external-app-*.py'
+      - 'tools/external-app-browser.cjs'
+      - 'tools/integrate-external-apps.cjs'
       - 'tools/test-external-apps.py'
       - 'modules/external-apps.js'
       - '.github/workflows/external-apps.yml'
@@ -18,7 +22,7 @@ permissions:
 jobs:
   candidate:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
       - name: Python broker and staging tests
@@ -30,10 +34,38 @@ jobs:
           python3 tools/external-app-install.py sticklab
           python3 tools/external-app-install.py beatsense
           python3 tools/external-app-install.py drumcraft
-      - name: Download and verify pinned source only (never execute upstream code)
+      - name: Download and verify pinned sources
         run: |
-          stage=$(mktemp -d)
-          trap 'rm -rf "$stage"' EXIT
+          stage="$RUNNER_TEMP/music-apps"
+          mkdir "$stage"
           for app in sticklab beatsense drumcraft; do
             python3 tools/external-app-install.py "$app" --stage "$stage/$app"
           done
+          echo "MUSIC_STAGE=$stage" >> "$GITHUB_ENV"
+      - name: Build DrumCraft using locked dependencies
+        run: |
+          cd "$MUSIC_STAGE/drumcraft"
+          node --version
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm audit --json > "$RUNNER_TEMP/drumcraft-audit.json" || true
+          node node_modules/vite/bin/vite.js build
+          cp LICENSE dist/LICENSE
+          cp beatbox-stage.json dist/upstream-stage.json
+          (cd dist && find . -type f -print0 | sort -z | xargs -0 sha256sum) > "$RUNNER_TEMP/drumcraft-sha256.txt"
+          cat "$RUNNER_TEMP/drumcraft-sha256.txt"
+      - name: Retain production build and dependency audit (candidate only)
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: drumcraft-production-candidate
+          path: |
+            ${{ runner.temp }}/music-apps/drumcraft/dist
+            ${{ runner.temp }}/drumcraft-sha256.txt
+            ${{ runner.temp }}/drumcraft-audit.json
+          retention-days: 7
+      - name: Install isolated native browser test tools
+        run: |
+          npm install --prefix "$RUNNER_TEMP/music-browsers" --ignore-scripts --no-audit --no-fund playwright@1.66.0
+          "$RUNNER_TEMP/music-browsers/node_modules/.bin/playwright" install --with-deps chromium firefox
+          echo "NODE_PATH=$RUNNER_TEMP/music-browsers/node_modules" >> "$GITHUB_ENV"
+      - name: Native microphone lifecycle and offline browser acceptance
+        run: node tools/external-app-browser.cjs "$MUSIC_STAGE"
