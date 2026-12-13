@@ -82,6 +82,35 @@
       ],
       "claimed_at": "2026-12-13T06:05:40.977Z",
       "expires_at": "2026-12-13T06:50:40.977Z"
+    },
+    {
+      "owner": "chatgpt",
+      "lease_id": "8dc711ef-4fe7-4be4-9f25-1bc156fd23cf",
+      "tasks": [
+        226,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        240,
+        241,
+        245
+      ],
+      "resources": [
+        "file:assets/tuxemon",
+        "file:modules/creature-expansion.js",
+        "file:tools/integrate-creature-expansion.cjs",
+        "file:tools/test-creature-expansion.cjs",
+        "file:docs/CREATURE-EXPANSION.md",
+        "docs:backlog",
+        "file:.github/workflows/creature-expansion.yml"
+      ],
+      "claimed_at": "2026-12-13T06:06:41.552Z",
+      "expires_at": "2026-12-13T06:51:41.552Z"
     }
   ],
   "completed": {
@@ -647,7 +676,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 289,
+  "revision": 290,
   "schema": 1,
-  "updated_at": "2026-12-13T06:05:40.977Z"
+  "updated_at": "2026-12-13T06:06:41.552Z"
 }
