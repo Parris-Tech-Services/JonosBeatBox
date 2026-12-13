@@ -66,3 +66,7 @@ Samples were Musicca's own `bass`, `tom1`, `tom2`, `floor-tom`, `snare-drum`, `h
 Stable sequence 19 deployed through the Settings/request path. Teaching now includes a CROSS-STICK step mapped to the snare visual lane. With Musicca's `snare-stick` sample, the live build still reports **Likely HAT** and lights the hat pad. Cross-stick therefore remains an open defect; it needs a different feature (decay/attack) or an explicit stick lane visual.
 
 The kiosk microphone stopped working after a manual launcher restart that omitted `XDG_RUNTIME_DIR` and `DBUS_SESSION_BUS_ADDRESS`. Restarting with the normal session environment restored `Listening · estimated drum families`. Autologin supplies that environment; manual starts must include it.
+
+## v1.0.23 cross-stick conclusion
+
+Nearest-template matching classifies the Musicca cross-stick sample as HAT. A bounded stick-distance bias fixed cross-stick but misclassified normal snare and closed hat; a low/mid-energy rule classified cross-stick as TOM. Both were reverted. Stable sequence 23 therefore keeps the reliable kick/tom/floor/snare/hat behaviour and leaves cross-stick as an explicit unresolved articulation.
