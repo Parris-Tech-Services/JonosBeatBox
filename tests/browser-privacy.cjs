@@ -5,7 +5,7 @@ const fs=require('node:fs'),path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'../index.html'));
 const keys=['beatbox-v1','beatbox-best-v1','beatbox-input-v1','beatbox-mode-set-v1',
  'beatbox-desk-v1','beatbox-theme-v1','beatbox-drum-kit-v1','beatbox-custom-v1',
- 'beatbox-progress-v1','beatbox-playground-v1','jono-beat-lab-v1','beatbox-flow-v1','beatbox-motion-v1'];
+ 'beatbox-progress-v1','beatbox-playground-v1','jono-beat-lab-v1','beatbox-flow-v1','beatbox-motion-v1','beatbox-creature-quest-v1'];
 async function run(engine){
  const browser=await engine.launch(engine===chromium?{executablePath:process.env.BEATBOX_BROWSER_PATH}:{});
  try{
