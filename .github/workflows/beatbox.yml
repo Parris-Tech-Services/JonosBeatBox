@@ -46,6 +46,7 @@ jobs:
           node tests/flow-world-layers.test.cjs
           node tests/world-navigation.test.cjs
           node tests/flow-integrated.test.cjs
+          node tests/flow-tutor.test.cjs
           node tools/test-musical-polish.cjs
           node tools/test-families.cjs
           node tools/test-update-ui-races.cjs
@@ -69,6 +70,7 @@ jobs:
           node tests/browser-mic-state.cjs
           node tests/browser-flow.cjs
           node tests/browser-flow-integrated.cjs
+          node tests/browser-flow-tutor.cjs
       - name: P0 visual and motion acceptance
         run: node tests/browser-p0.cjs
       - name: Check the stable payload when publishing
