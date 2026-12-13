@@ -87,3 +87,9 @@ Source/build audit:
 - The upstream MIT licence is present.
 
 DrumCraft remains **not Ready** until physical pitch accuracy, microphone privacy behaviour, install inventory and launch/return are accepted. Its local test server/window were closed; the BeatBox kiosk remained running.
+
+### StickLab reviewed session open/return
+
+StickLab was installed root-owned under `/opt/jonos-beatbox/external-apps/sticklab` and launched through the reviewed loopback session tool, not the Settings catalogue. On the C260 it opened fullscreen in a dedicated Firefox profile with the fixed **Return to BeatBox** button. Clicking Return closed the app session and removed its Firefox window; the BeatBox kiosk remained running underneath.
+
+This proves the local open/return path and offline serving. It is **not** a Ready entry: Settings transport/inventory is not enabled, trainer microphone timing is untested, and the full upstream licence text is still unresolved.
