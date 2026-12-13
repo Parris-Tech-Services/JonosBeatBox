@@ -91,23 +91,6 @@
       "tasks": [
         156
       ]
-    },
-    {
-      "lease_id": "2e1c51d5-e0be-47a7-b631-b1c05af79a92",
-      "owner": "chatgpt",
-      "tasks": [
-        186,
-        188
-      ],
-      "resources": [
-        "file:beat-lab.html",
-        "file:tests/arcade-journey.cjs",
-        "tests:shared",
-        "file:modules/playground.js",
-        "file:tools/test-playground.cjs"
-      ],
-      "claimed_at": "2026-12-13T02:22:14.762Z",
-      "expires_at": "2026-12-13T02:52:14.762Z"
     }
   ],
   "completed": {
@@ -346,11 +329,17 @@
       "owner": "chatgpt",
       "at": "2026-12-13T02:16:36.493Z",
       "evidence": "Task 163 PARTIAL: current modeled capture profiles show timing misses. Test-only retrigger detector aa8edcf; 145/145 within ±12ms vs 113/145 existing at 10ms RMS sensitivity2; both 240/240 isolated phase/sample-rate strikes, max 11.7ms, no extras. Runner 0e45aad and docs a2b6529 exact readback verified, JS runtime tests. Real capture, unseen acoustic conditions and hardware acceptance pending. Production app and stable unchanged."
+    },
+    {
+      "lease": "2e1c51d5-e0be-47a7-b631-b1c05af79a92",
+      "owner": "chatgpt",
+      "at": "2026-12-13T02:24:34.112Z",
+      "evidence": "186/188 partial: PR12 direct reconciliation 68deb30/a58bc7e/15533e1/0aee557, exact source verified; 78+44 deterministic checks passed including early first beat, current mic/lighting fixes preserved. Browser journey test recovered; contributor browser evidence not rerun on final main. Physical/stable gate separate."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 166,
+  "revision": 167,
   "schema": 1,
-  "updated_at": "2026-12-13T02:23:17.575Z"
+  "updated_at": "2026-12-13T02:24:34.112Z"
 }
