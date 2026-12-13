@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'tools/external-app-*.py'
+      - 'index.html'
+      - 'setup-linux.sh'
       - 'external-apps/drumcraft/package-lock.json'
       - 'tools/external-app-browser.cjs'
       - 'tools/integrate-external-apps.cjs'
@@ -12,6 +14,8 @@ on:
   pull_request:
     paths:
       - 'tools/external-app-*.py'
+      - 'index.html'
+      - 'setup-linux.sh'
       - 'external-apps/drumcraft/package-lock.json'
       - 'tools/external-app-browser.cjs'
       - 'tools/integrate-external-apps.cjs'
@@ -33,15 +37,14 @@ jobs:
         run: node modules/external-apps.js --self-test
       - name: Separate profile and local return route checks
         run: python3 tools/external-app-session.py --self-test
-      - name: Prepare immutable previously accepted Settings preview fixture
+      - name: Validate installer and generate secure launcher from setup source
         run: |
-          # This suite is for optional app packaging and the OLD standalone preview.
-          # Live index integration is independently owned and must pass its own tests.
-          git fetch --depth=1 origin 656ff33928c64aced4a05d65a09772ccc29f0aff
-          mkdir "$RUNNER_TEMP/settings-preview-fixture"
-          git archive 656ff33928c64aced4a05d65a09772ccc29f0aff index.html modules/external-apps.js tools/integrate-external-apps.cjs assets/production-art | tar -x -C "$RUNNER_TEMP/settings-preview-fixture"
-          cp tools/external-app-browser.cjs "$RUNNER_TEMP/settings-preview-fixture/tools/"
-          node "$RUNNER_TEMP/settings-preview-fixture/tools/integrate-external-apps.cjs"
+          bash -n setup-linux.sh
+          sed -n "/^cat > .*launch.py.*<<'PY'/,/^PY$/p" setup-linux.sh | sed '1d;$d' > "$RUNNER_TEMP/base-launch.py"
+          python3 tools/external-app-session.py --prepare-launcher "$RUNNER_TEMP/base-launch.py" "$RUNNER_TEMP/secure-launch.py"
+          python3 -m py_compile "$RUNNER_TEMP/secure-launch.py"
+          grep -F 'wrap_installed_handler(Handler)' "$RUNNER_TEMP/secure-launch.py"
+          grep -F '_secure_handler.external_broker.shutdown()' "$RUNNER_TEMP/secure-launch.py"
       - name: Verify dry-run plans
         run: |
           python3 tools/external-app-install.py sticklab
@@ -102,8 +105,8 @@ jobs:
           pulseaudio --start --exit-idle-time=-1
           pactl load-module module-null-sink sink_name=beatbox
           pactl set-default-sink beatbox
-      - name: Native app microphone lifecycle and frozen Settings preview regression (not live index)
-        run: node "$RUNNER_TEMP/settings-preview-fixture/tools/external-app-browser.cjs" "$MUSIC_STAGE"
+      - name: Native app microphone lifecycle and actual committed Settings acceptance
+        run: node tools/external-app-browser.cjs "$MUSIC_STAGE"
       - name: Assemble offline candidate packages after browser acceptance
         run: |
           set -euo pipefail
