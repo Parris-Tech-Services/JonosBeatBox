@@ -11,7 +11,7 @@ function challenge(game,level=1,seed=123){
  for(let i=0;i<n;i++){const lane=game==="echo"?LANES[[0,1,0,2,1,0,2,1][i%8]]:LANES[Math.floor(rand()*3)];out.push({beat,lane});beat+=game==="reflex"?(1+Math.floor(rand()*3)):game==="boss"?.5:game==="memory"?1:level>=3&&i%3===1?.5:1}
  return {game,level,events:out,length:Math.ceil(beat+1),listen:game!=="reflex"&&game!=="match"};
 }
-function judge(pattern,hits,bpm,strict=false,windowMs=160){
+function judge(pattern,hits,bpm,strict=false,windowMs=160,trace=false){
  const targets=pattern.events.map((e,i)=>({ms:e.beat*60000/bpm,lane:e.lane,i})).sort((a,b)=>a.ms-b.ms||a.i-b.i);
  const input=hits.map((h,i)=>({...h,i})).filter(h=>Number.isFinite(h.ms)).sort((a,b)=>a.ms-b.ms||a.i-b.i),matched=new Map();
  // Maximise matched beats, then minimise timing error, independently per lane in strict mode.
@@ -28,7 +28,7 @@ function judge(pattern,hits,bpm,strict=false,windowMs=160){
  }
  const signed=[...matched.values()],errors=signed.map(Math.abs);let combo=0,best=0;for(const e of targets){if(matched.has(e.i))best=Math.max(best,++combo);else combo=0}
  const wrong=hits.length-matched.size,score=targets.length?Math.max(0,Math.round(100*(matched.size-.25*wrong)/targets.length)):0;
- return {matched:matched.size,total:targets.length,extras:wrong,combo:best,score,stars:score>=90?3:score>=70?2:score>=45?1:0,mean:errors.length?Math.round(errors.reduce((a,b)=>a+b,0)/errors.length):null,early:signed.filter(n=>n< -35).length,late:signed.filter(n=>n>35).length,onTime:signed.filter(n=>Math.abs(n)<=35).length,missed:targets.length-matched.size};
+ return {matched:matched.size,total:targets.length,extras:wrong,combo:best,score,stars:score>=90?3:score>=70?2:score>=45?1:0,mean:errors.length?Math.round(errors.reduce((a,b)=>a+b,0)/errors.length):null,early:signed.filter(n=>n< -35).length,late:signed.filter(n=>n>35).length,onTime:signed.filter(n=>Math.abs(n)<=35).length,missed:targets.length-matched.size,...(trace?{trace:targets.map(e=>matched.has(e.i))}:{})};
 }
 function coaching(r){if(!r.matched)return "Try a slower tempo and follow the cue. Every round is practice.";if(r.missed>0)return "Focus on the next cue. Try a slower tempo if you like.";if(r.extras>0)return "Try one hit for each cue.";if(r.early>r.late&&r.early>r.onTime)return "Try waiting a little longer for the cue.";if(r.late>r.early&&r.late>r.onTime)return "Try meeting the cue a little sooner.";return "Nice groove! Repeat it or try the next challenge."}
 const WORLD_STORIES=["Find a steady beat among the trees.","Light up the city with a groove.","Find your rhythm among the stars.","Build a powerful rhythm, one beat at a time.","Bring all your skills to the final stage."];
@@ -67,7 +67,7 @@ function createStage(){let energy=[0,0,0],rings=[],particles=[],phase=0,seed=rng
  hit(lane){const i=LANES.indexOf(lane);if(i<0)return;energy[i]=1;rings.push({i,age:0});if(rings.length>12)rings.shift();for(let n=0;n<8;n++){const a=seed()*Math.PI*2;particles.push({i,age:0,x:Math.cos(a),y:Math.sin(a)})}if(particles.length>64)particles.splice(0,particles.length-64)},
  update(dt,reduced){dt=clamp(dt,0,100);energy=energy.map(e=>e*Math.exp(-dt/900));phase=(phase+(reduced?0:dt*.00012))%1;rings=rings.filter(r=>(r.age+=dt)<600);particles=particles.filter(r=>(r.age+=dt)<450);if(reduced){rings=[];particles=[]}},
  stats(){return {rings:rings.length,particles:particles.length,energy:energy.slice()}},
- draw(ctx,w,h,theme=0,stage=1,reduced=false){if(!(w>0&&h>0))return;const colors=THEMES[theme]||THEMES[0],s=Math.min(w/650,h/380)*(reduced?1:1+Math.max(...energy)*.018),cx=w/2,cy=h*.52,x=v=>cx+v*s,y=v=>cy+v*s;const glow=(i,a)=>{ctx.strokeStyle=colors[i];ctx.globalAlpha=a};ctx.save();ctx.fillStyle="#080d21";ctx.fillRect(0,0,w,h);
+ draw(ctx,w,h,theme=0,stage=1,reduced=false,background=null){if(!(w>0&&h>0))return;const colors=THEMES[theme]||THEMES[0],s=Math.min(w/650,h/380)*(reduced?1:1+Math.max(...energy)*.018),cx=w/2,cy=h*.52,x=v=>cx+v*s,y=v=>cy+v*s;const glow=(i,a)=>{ctx.strokeStyle=colors[i];ctx.globalAlpha=a};ctx.save();ctx.fillStyle="#080d21";ctx.fillRect(0,0,w,h);
  const g=ctx.createLinearGradient(0,0,0,h);g.addColorStop(0,["#16243c","#21183d","#101f3c","#25152f","#1c183d"][stage]||"#121532");g.addColorStop(.6,"#10172b");g.addColorStop(1,"#080b17");ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
  // Stage backdrop, bounded light washes, no full-screen flashes.
  for(let i=0;i<5;i++){const p=(i+1)/6,sw=reduced?0:Math.sin((phase+i*.23)*Math.PI*2)*w*.05;ctx.globalAlpha=.06+energy[i%3]*.045;ctx.fillStyle=colors[i%3];ctx.beginPath();ctx.moveTo(w*p,0);ctx.lineTo(w*p-w*.16+sw,h*.88);ctx.lineTo(w*p+w*.16+sw,h*.88);ctx.closePath();ctx.fill()}
@@ -80,6 +80,8 @@ function createStage(){let energy=[0,0,0],rings=[],particles=[],phase=0,seed=rng
  // Lightweight concert atmosphere: static gradients, small speaker cones and a soft floor haze.
  const haze=ctx.createLinearGradient(0,h*.58,0,h*.93);haze.addColorStop(0,"rgba(100,120,180,0)");haze.addColorStop(.65,"rgba(116,147,202,.09)");haze.addColorStop(1,"rgba(90,100,140,0)");ctx.fillStyle=haze;ctx.fillRect(0,h*.58,w,h*.35);
  if(stage!==2){for(const side of [-1,1]){const px=cx+side*w*.38,py=h*.46,sw=Math.min(w*.075,48),sh=h*.24;ctx.fillStyle="#0c1322";ctx.fillRect(px-sw/2,py-sh/2,sw,sh);ctx.strokeStyle="#354863";ctx.strokeRect(px-sw/2,py-sh/2,sw,sh);for(let j=0;j<2;j++){ctx.beginPath();ctx.arc(px,py+(j-.5)*sh*.48,sw*.33,0,Math.PI*2);ctx.fillStyle="#18283b";ctx.fill();ctx.strokeStyle=colors[0];ctx.globalAlpha=.23+energy[0]*.38;ctx.stroke();ctx.globalAlpha=1}}}
+ // Optional Flow scene uses the same frame and stays behind the playable kit.
+ if(typeof background==='function')background(ctx,w,h);
  // Hardware silhouettes, stands, drum shells and illuminated skins.
  const kit=[[-168,-86,55,15,2,"HI-HAT"],[165,-103,67,16,2,"CRASH"],[-65,-32,45,34,1,"TOM"],[61,-32,45,34,1,"TOM"],[-135,45,56,32,1,"SNARE"],[140,45,54,40,0,"FLOOR TOM"],[0,90,68,65,0,"KICK"]];
  for(const [px,py,rx,ry,i,label] of kit){const e=energy[i];ctx.globalAlpha=1;ctx.strokeStyle="#6f86a5";ctx.lineWidth=3*s;ctx.beginPath();ctx.moveTo(x(px),y(py));ctx.lineTo(x(px),y(py+ry+54));ctx.lineTo(x(px-22),y(py+ry+68));ctx.moveTo(x(px),y(py+ry+54));ctx.lineTo(x(px+22),y(py+ry+68));ctx.stroke();
