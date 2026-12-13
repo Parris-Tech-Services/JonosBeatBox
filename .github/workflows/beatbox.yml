@@ -71,6 +71,7 @@ jobs:
           node tests/browser-flow.cjs
           node tests/browser-flow-integrated.cjs
           node tests/browser-flow-tutor.cjs
+          node tests/browser-flow-safety.cjs
       - name: P0 visual and motion acceptance
         run: node tests/browser-p0.cjs
       - name: Check the stable payload when publishing
