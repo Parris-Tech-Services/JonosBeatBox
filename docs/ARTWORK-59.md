@@ -1,6 +1,6 @@
 # BeatBox production artwork — 59-asset tracker
 
-Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **15/59 artwork designs prepared; 23 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
+Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **16/59 artwork designs prepared; 24 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
 
 1. [x] Welcome splash hero — artwork prepared, repository asset only
 2. [x] Home / Play-now hero — artwork prepared, repository asset only
@@ -17,7 +17,7 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 13. [x] Neon City stage background — artwork prepared, repository asset only
 14. [x] Space Dome stage background — artwork prepared, repository asset only
 15. [x] Volcano Stage background — artwork prepared, repository asset only
-16. [ ] Galaxy Arena background
+16. [x] Galaxy Arena background — artwork prepared, repository asset only
 17. [ ] Echo Me artwork
 18. [ ] Lane Match artwork
 19. [ ] Beat Memory artwork
@@ -103,7 +103,9 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 
 | 15-volcano-stage.webp | 65808 | `bda6c01a20d9145487095442ff1068f1b923f253` |
 
-The twenty-three numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
+| 16-galaxy-arena-stage.webp | 101084 | `612176e4cdf80031b84922ac6f20e2adb67c3591` |
+
+The twenty-four numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
 
 ### Playable stage backgrounds
 
@@ -115,6 +117,8 @@ The twenty-three numbered Git blob SHAs returned by the repository API match the
 
 15: Volcano Stage, 960×540 WebP; original volcanic arena, clear central basalt performance platform, no baked-in controls or instruments. Runtime integration remains pending.
 
+16: Galaxy Arena, 960×540 WebP; original orbital arena with a clear circular performance platform, cosmic panorama and static lighting; no interactive controls or playable instruments baked in. Runtime integration remains pending.
+
 ### Integration candidate
 
-An isolated [production art integration tool and handoff](PRODUCTION-ART-INTEGRATION.md) has been prepared and source-transformation tested. The 12 designs remain asset-only in the shipped pages until the active application lease is handed over and browser/device acceptance completed.
+An isolated [production art integration tool and handoff](PRODUCTION-ART-INTEGRATION.md) has been prepared and source-transformation tested. The 16 designs remain asset-only in the shipped pages until the active application lease is handed over and browser/device acceptance completed.
