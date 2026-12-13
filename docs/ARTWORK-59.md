@@ -1,6 +1,6 @@
 # BeatBox production artwork — 59-asset tracker
 
-Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **16/59 artwork designs prepared; 24 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
+Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **17/59 artwork designs prepared; 25 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
 
 1. [x] Welcome splash hero — artwork prepared, repository asset only
 2. [x] Home / Play-now hero — artwork prepared, repository asset only
@@ -18,7 +18,7 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 14. [x] Space Dome stage background — artwork prepared, repository asset only
 15. [x] Volcano Stage background — artwork prepared, repository asset only
 16. [x] Galaxy Arena background — artwork prepared, repository asset only
-17. [ ] Echo Me artwork
+17. [x] Echo Me artwork — artwork prepared, repository asset only
 18. [ ] Lane Match artwork
 19. [ ] Beat Memory artwork
 20. [ ] Quick Reflex artwork
@@ -105,7 +105,9 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 
 | 16-galaxy-arena-stage.webp | 101084 | `612176e4cdf80031b84922ac6f20e2adb67c3591` |
 
-The twenty-four numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
+| 17-echo-me.webp | 63066 | `41bdc2582a3bf12cdab6f781ae60815c6297d1b1` |
+
+The twenty-five numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
 
 ### Playable stage backgrounds
 
@@ -118,6 +120,10 @@ The twenty-four numbered Git blob SHAs returned by the repository API match the 
 15: Volcano Stage, 960×540 WebP; original volcanic arena, clear central basalt performance platform, no baked-in controls or instruments. Runtime integration remains pending.
 
 16: Galaxy Arena, 960×540 WebP; original orbital arena with a clear circular performance platform, cosmic panorama and static lighting; no interactive controls or playable instruments baked in. Runtime integration remains pending.
+
+### Arcade mode artwork
+
+17: Echo Me, 960×540 WebP; original call-and-response drum illustration, text-free, intended for the mode card rather than interactive controls. Runtime integration remains pending.
 
 ### Integration candidate
 
