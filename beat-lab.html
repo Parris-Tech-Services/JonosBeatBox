@@ -564,7 +564,7 @@ function flowRewardUI(s){
 }
 function flowUpdate(s=flow.snapshot()){
  const hud=el("pg-flow-hud"),m=flowMilestones.update(s,performance.now());hud.hidden=!m.visible;flowRewardUI(s);if(hud.hidden)return;
- const txt=(id,value)=>{const e=$(id);if(e&&e.textContent!==value)e.textContent=value};
+ const txt=(id,value)=>{const e=el(id);if(e&&e.textContent!==value)e.textContent=value};
  txt("pg-flow-tier",m.streak+" · "+m.label);txt("pg-flow-xp",m.sessionXp+" session XP");el("pg-flow-progress").value=m.tierPercent;txt("pg-flow-summary",m.tierText+" · Best "+m.best+" · "+m.xp+" lifetime XP");txt("pg-flow-level","Level "+m.level);el("pg-flow-level-meter").value=m.levelPercent;txt("pg-flow-level-target",m.levelText);txt("pg-flow-notice",m.notice);
 }
 function flowRewardControls(){
