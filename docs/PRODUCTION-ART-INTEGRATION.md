@@ -28,3 +28,9 @@ Chromium 144.0.7559.96, headless, offline, CSP restricted to inline script and d
 ## Full application acceptance candidate
 
 Added `tools/browser-production-art.cjs` and a separately scoped GitHub Actions workflow. It serves the actual transformed application pages in memory in Chromium and Firefox, at desktop and compact viewports. It checks actual renderer use, each drum family, stage and mission routing, reduced motion, preserved routes, byte limits and unexpected requests. No app file is modified. It also corrects a stage-selection carryover bug when switching from Forest to other missions and clears hit energy under reduced motion. CI results are required; adding a test is not evidence that it passed. Screenshots and reports are written to the runner's temporary directory. Physical mic and Lenovo acceptance remain separate.
+
+### Additional sprite and CI evidence
+
+All eight local optimized normal/hit pairs decoded at 960×640. Alpha arrays are exactly equal within each pair; zero pixels with alpha >127 fall outside the master kit's nonzero alpha. Pairwise alpha >127 overlap is at most 2 pixels (kick/snare 2, high tom/floor 1), with all other pairs disjoint. Mean absolute RGB change on the visible region ranges from 17.14 to 44.41. These are local asset checks, not real microphone accuracy.
+
+Candidate commit `08173da` has [full-app CI run 49072431760](https://github.com/Parris-Tech-Services/JonosBeatBox/actions/runs/49072431760), observed completed / success. Do not treat the CI launch as release approval. Main application pages remain reserved by flow development at this observation.
