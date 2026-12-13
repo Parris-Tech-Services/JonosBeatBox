@@ -34,19 +34,6 @@
       ]
     },
     {
-      "claimed_at": "2026-12-13T05:18:48.784Z",
-      "expires_at": "2026-12-13T06:03:48.784Z",
-      "lease_id": "bb1292c1-4549-4dd6-8e3c-7efdbb1cb012",
-      "owner": "chatgpt",
-      "resources": [
-        "file:assets/production-art",
-        "file:docs/ARTWORK-59.md"
-      ],
-      "tasks": [
-        183
-      ]
-    },
-    {
       "lease_id": "e3b83f63-f27b-4a5d-8ebf-fd4c4f28a23e",
       "owner": "chatgpt",
       "tasks": [
@@ -554,11 +541,16 @@
       "at": "2026-12-13T05:17:24.521Z",
       "lease": "b5c2048b-115c-4fea-838e-249cc35e1429",
       "evidence": "PARTIAL task 183: c7e22a7 main; master-extracted upper-right ride cymbal normal/hit exact Git blob matches, 960x640 alpha masks identical, mounting hardware excluded, composite preview reviewed, tracker 11/59. All eight planned drum component pairs prepared. Runtime and physical acceptance pending."
+    },
+    {
+      "at": "2026-12-13T05:20:46.058Z",
+      "lease": "bb1292c1-4549-4dd6-8e3c-7efdbb1cb012",
+      "evidence": "PARTIAL task 183: a55df2c main; Rhythm Forest playable background 960x540 WebP, 141280 bytes, exact local Git blob SHA match, separate drum kit composite preview visually inspected. Tracker 12/59. Runtime integration and physical acceptance pending."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 257,
+  "revision": 258,
   "schema": 1,
-  "updated_at": "2026-12-13T05:20:04.371Z"
+  "updated_at": "2026-12-13T05:20:46.058Z"
 }
