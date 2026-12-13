@@ -89,7 +89,8 @@
         "file:tests/flow-tutor.test.cjs",
         "file:tests/browser-flow-tutor.cjs",
         "file:tests/browser-flow-safety.cjs",
-        "file:docs/FLOW-C260-ACCEPTANCE.md"
+        "file:docs/FLOW-C260-ACCEPTANCE.md",
+        "docs:backlog"
       ],
       "claimed_at": "2026-12-13T06:05:40.977Z",
       "expires_at": "2026-12-13T06:50:40.977Z"
@@ -668,7 +669,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 296,
+  "revision": 297,
   "schema": 1,
-  "updated_at": "2026-12-13T06:25:09.282Z"
+  "updated_at": "2026-12-13T06:31:04.119Z"
 }
