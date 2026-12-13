@@ -96,20 +96,6 @@
         135,
         136
       ]
-    },
-    {
-      "claimed_at": "2026-12-13T01:55:19Z",
-      "expires_at": "2026-12-13T03:25:19Z",
-      "lease_id": "ba6e497e-7d74-4677-b444-cb0779d184a1",
-      "owner": "chatgpt",
-      "resources": [
-        "file:beat-lab.html",
-        "tests:shared"
-      ],
-      "tasks": [
-        186,
-        188
-      ]
     }
   ],
   "completed": {
@@ -119,20 +105,45 @@
       "owner": "deepseek",
       "verification": "contributor-reported"
     },
-    "4": {
-      "at": "2026-12-07T11:38:05Z",
-      "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate.",
-      "owner": "chatgpt"
+    "101": {
+      "at": "2026-12-07T12:10:32Z",
+      "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
+      "owner": "deepseek"
     },
     "11": {
       "at": "2026-12-07T11:50:45Z",
       "evidence": "12a82e1: compatibility gate; ae235b0: 12/12 unprivileged Debian fixture tests passed; 6841527 and bbd71b0 integrate checks before sudo; 967f4af: pinned bootstrap; df09597: backlog. Exact local test and preflight blobs verified; five payload SHAs verified. Physical Mint acceptance remains separate.",
       "owner": "chatgpt"
     },
+    "118": {
+      "at": "2026-12-12T11:15:42Z",
+      "evidence": "ddebf05 codex/beatbox-audio node tests/app-behaviour.test.mjs 83/83 incl 42 mocked frames",
+      "owner": "chatgpt"
+    },
     "12": {
       "at": "2026-12-07T12:01:19.700Z",
       "evidence": "169055b: expanded dry-run plan; 2645b68: test fixture; 4ac0a96: refreshed bootstrap; d1c0e9c: README. 13/13 Linux pre-privilege fixture cases passed (mock compatibility gate and mutation-boundary trap); pushed test blob and tested installer prefix verified; all five pinned payloads verified. Real Mint acceptance separate. MASTER-BACKLOG checkbox not edited because DeepSeek holds docs:backlog; registry is authoritative, reconcile checkbox when free.",
       "owner": "chatgpt"
+    },
+    "128": {
+      "at": "2026-12-13T01:52:00Z",
+      "evidence": "4cd956f docs/ARCHITECTURE.md exact readback blob cc1d3ab773d566f9d035ad15208b20fab70289e5; inspected three current HTML pages, installer and update docs, 26/26 relative links verified against full Git tree. cc43db8 marks backlog. Documentation acceptance only; no hardware claim.",
+      "owner": "chatgpt"
+    },
+    "154": {
+      "at": "2026-12-07T12:12:33Z",
+      "evidence": "commit pushed this round. Task 154: allowFlash() rolling 1 s window, max 3 flashes; edge flash + combo milestones spend it, text celebrations do not, reduced motion spends none, particles continue. Task 160: mode change snapshots the previous frame and cross-fades out over 420 ms. Evidence: node tests/app-behaviour.test.mjs -> 38/38 (flash cap, particles survive budget exhaustion, reduced-motion spends zero, blend starts/activates/completes); bash verify-linux.sh passes. Both ticked in docs/MASTER-BACKLOG.md with the same evidence.",
+      "owner": "deepseek"
+    },
+    "160": {
+      "at": "2026-12-07T12:12:33Z",
+      "evidence": "commit pushed this round. Task 154: allowFlash() rolling 1 s window, max 3 flashes; edge flash + combo milestones spend it, text celebrations do not, reduced motion spends none, particles continue. Task 160: mode change snapshots the previous frame and cross-fades out over 420 ms. Evidence: node tests/app-behaviour.test.mjs -> 38/38 (flash cap, particles survive budget exhaustion, reduced-motion spends zero, blend starts/activates/completes); bash verify-linux.sh passes. Both ticked in docs/MASTER-BACKLOG.md with the same evidence.",
+      "owner": "deepseek"
+    },
+    "162": {
+      "at": "2026-12-07T12:14:07Z",
+      "evidence": "commit just pushed. Task 162: diagnostics() exposes sampleRate/fftSize/smoothing/hopMs/mode/bpm/dpr/reducedMotion/analysis method, drawn on screen with the 'd' key; exposed to tests. Evidence: tests/app-behaviour.test.mjs 41/41 including the click-track measurement (11.6 ms: 8/8, worst 10.4 ms; 40 ms: 8/8, worst 20.0 ms; silence: 0 false onsets), verify-linux.sh passes. Task 163 deliberately not claimed (synthetic decision-stage test only, not the full capture path).",
+      "owner": "deepseek"
     },
     "18": {
       "at": "2026-12-07T11:52:01Z",
@@ -154,6 +165,11 @@
       "evidence": "commit af1710d ticks both tasks in docs/MASTER-BACKLOG.md with evidence. Task 18 implemented in fd42bcb: make-offline-bundle.sh + install-offline.sh + docs/RECOVERY.md, tests/test-offline-bundle.sh 18/18 (incl. tamper refusal and no-disk-tools checks). Task 34 implemented in a7bfc96: update-offline.sh + docs/UPDATES.md + tests/test-update-offline.sh 18/18 (backup/rollback cycle, dry-run safety, tamper refusal); that suite also found and fixed --verify-only always exiting 1. Caveat recorded in the backlog: neither has run on the C260 yet, and the physical recovery stick is a manual handover step.",
       "owner": "deepseek"
     },
+    "4": {
+      "at": "2026-12-07T11:38:05Z",
+      "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate.",
+      "owner": "chatgpt"
+    },
     "49": {
       "at": "2026-12-12T13:20:51Z",
       "evidence": "Commit da1ee1e pushed on codex/version-label; PR #3. Task 49 About dialog/version candidate: node --test tests/app-behaviour.test.mjs 114/114; headless Chrome opened/closed dialog and verified matching version/offline/local-audio text; no browser errors. Physical deployment remains with DeepSeek.",
@@ -172,36 +188,6 @@
     "94": {
       "at": "2026-12-07T12:10:32Z",
       "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
-      "owner": "deepseek"
-    },
-    "101": {
-      "at": "2026-12-07T12:10:32Z",
-      "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
-      "owner": "deepseek"
-    },
-    "118": {
-      "at": "2026-12-12T11:15:42Z",
-      "evidence": "ddebf05 codex/beatbox-audio node tests/app-behaviour.test.mjs 83/83 incl 42 mocked frames",
-      "owner": "chatgpt"
-    },
-    "128": {
-      "at": "2026-12-13T01:52:00Z",
-      "evidence": "4cd956f docs/ARCHITECTURE.md exact readback blob cc1d3ab773d566f9d035ad15208b20fab70289e5; inspected three current HTML pages, installer and update docs, 26/26 relative links verified against full Git tree. cc43db8 marks backlog. Documentation acceptance only; no hardware claim.",
-      "owner": "chatgpt"
-    },
-    "154": {
-      "at": "2026-12-07T12:12:33Z",
-      "evidence": "commit pushed this round. Task 154: allowFlash() rolling 1 s window, max 3 flashes; edge flash + combo milestones spend it, text celebrations do not, reduced motion spends none, particles continue. Task 160: mode change snapshots the previous frame and cross-fades out over 420 ms. Evidence: node tests/app-behaviour.test.mjs -> 38/38 (flash cap, particles survive budget exhaustion, reduced-motion spends zero, blend starts/activates/completes); bash verify-linux.sh passes. Both ticked in docs/MASTER-BACKLOG.md with the same evidence.",
-      "owner": "deepseek"
-    },
-    "160": {
-      "at": "2026-12-07T12:12:33Z",
-      "evidence": "commit pushed this round. Task 154: allowFlash() rolling 1 s window, max 3 flashes; edge flash + combo milestones spend it, text celebrations do not, reduced motion spends none, particles continue. Task 160: mode change snapshots the previous frame and cross-fades out over 420 ms. Evidence: node tests/app-behaviour.test.mjs -> 38/38 (flash cap, particles survive budget exhaustion, reduced-motion spends zero, blend starts/activates/completes); bash verify-linux.sh passes. Both ticked in docs/MASTER-BACKLOG.md with the same evidence.",
-      "owner": "deepseek"
-    },
-    "162": {
-      "at": "2026-12-07T12:14:07Z",
-      "evidence": "commit just pushed. Task 162: diagnostics() exposes sampleRate/fftSize/smoothing/hopMs/mode/bpm/dpr/reducedMotion/analysis method, drawn on screen with the 'd' key; exposed to tests. Evidence: tests/app-behaviour.test.mjs 41/41 including the click-track measurement (11.6 ms: 8/8, worst 10.4 ms; 40 ms: 8/8, worst 20.0 ms; silence: 0 false onsets), verify-linux.sh passes. Task 163 deliberately not claimed (synthetic decision-stage test only, not the full capture path).",
       "owner": "deepseek"
     }
   },
@@ -293,7 +279,7 @@
     },
     {
       "at": "2026-12-13T01:41:46.607Z",
-      "evidence": "Owner requested design audit and canonical todo list. DESIGN-QUALITY.md 17c1ed0 and MASTER-BACKLOG.md 154a7fe committed and exact readback verified; tasks 174–200 added open (18 P0, 9 P1), no existing completion claims changed. Design implementation and owner visual acceptance pending. Codex software design and DeepSeek device/release roles preserved.",
+      "evidence": "Owner requested design audit and canonical todo list. DESIGN-QUALITY.md 17c1ed0 and MASTER-BACKLOG.md 154a7fe committed and exact readback verified; tasks 174\u2013200 added open (18 P0, 9 P1), no existing completion claims changed. Design implementation and owner visual acceptance pending. Codex software design and DeepSeek device/release roles preserved.",
       "lease": "af672f31-2e95-433b-9ddf-03c8b18b718e"
     },
     {
@@ -308,14 +294,14 @@
       "lease": "907bc4cc-1bd9-49cb-bf85-134fc2833a13"
     },
     {
-      "lease": "98d55102-efbb-474c-b613-adc0f72a8e4e",
       "at": "2026-12-13T01:57:34.528Z",
-      "evidence": "PR consolidation: #9/#10/#11 merged bfa6ef5/03a5a36/7463b68; #2 superseded; #7 reconciled directly into main feb5fa5 and supporting commits, closed; 36 model/structural and 37 audit fixtures passed. docs/PR-CONSOLIDATION.md af1bf9f verified. Stable seq8 published by release owner contains both panels; service/device acceptance for tasks 172/173 pending. Other claims preserved."
+      "evidence": "PR consolidation: #9/#10/#11 merged bfa6ef5/03a5a36/7463b68; #2 superseded; #7 reconciled directly into main feb5fa5 and supporting commits, closed; 36 model/structural and 37 audit fixtures passed. docs/PR-CONSOLIDATION.md af1bf9f verified. Stable seq8 published by release owner contains both panels; service/device acceptance for tasks 172/173 pending. Other claims preserved.",
+      "lease": "98d55102-efbb-474c-b613-adc0f72a8e4e"
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 143,
+  "revision": 144,
   "schema": 1,
-  "updated_at": "2026-12-13T01:57:34.528Z"
+  "updated_at": "2026-12-13T01:58:36Z"
 }
