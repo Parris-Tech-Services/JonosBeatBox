@@ -403,7 +403,7 @@ function hit(lane,fromMic=false,at=clock()){const shown=lane;if(lane==="stick")l
   pad.classList.toggle("hit",true);
   flashTimers.set(lane,setTimeout(()=>pad.classList.toggle("hit",false),900));
  }
- el("pg-now").textContent=(fromMic?"Likely ":"Pad · ")+(fromMic?KIT_LABELS[shown]:shown.toUpperCase());const s=active,t=at;
+ el("pg-now").textContent=fromMic?KIT_LABELS[shown]:"Pad · "+shown.toUpperCase();const s=active,t=at;
  if(s?.kind==="arcade"&&t>=s.acceptFrom&&t<=s.end){if(s.hits.length<256)s.hits.push({ms:(t-s.response)*1000,lane});el("pg-hit-count").textContent=s.hits.length+" hits this round"}
  else if(s?.kind==="band"&&s.wait&&t>=s.waitAt+.35){s.wait=false;if(!s.first&&!el("pg-loop").checked)s.section=(s.section+1)%4;s.first=false;selectedSection=s.section;arrangement();s.next=t+.1;s.start=s.next+s.count*s.sec;s.notes=null;s.visualChanges=[];s.visualSection=s.section;msg("Here comes the band!");scheduleBand()}
  else if(view==="stage"&&!p.stage){p.stage=1;save();map()}
