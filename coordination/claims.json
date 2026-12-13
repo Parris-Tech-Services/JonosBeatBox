@@ -111,6 +111,20 @@
         "file:tests/test-shell-syntax.sh"
       ],
       "tasks": []
+    },
+    {
+      "claimed_at": "2026-12-13T01:50:58Z",
+      "expires_at": "2026-12-13T03:20:58Z",
+      "lease_id": "e1d9a648-f9d0-461d-be61-7dd06fcac1d2",
+      "owner": "chatgpt",
+      "resources": [
+        "file:drum-tutor.html",
+        "tests:shared"
+      ],
+      "tasks": [
+        89,
+        185
+      ]
     }
   ],
   "completed": {
@@ -306,7 +320,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 134,
+  "revision": 135,
   "schema": 1,
-  "updated_at": "2026-12-13T01:50:35Z"
+  "updated_at": "2026-12-13T01:50:58Z"
 }
