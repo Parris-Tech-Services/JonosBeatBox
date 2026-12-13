@@ -79,53 +79,6 @@
         64,
         65
       ]
-    },
-    {
-      "claimed_at": "2026-12-13T03:01:00Z",
-      "expires_at": "2026-12-13T03:46:00Z",
-      "lease_id": "1d86aec2-3d39-4a3e-a137-719252159992",
-      "owner": "chatgpt",
-      "resources": [
-        "file:tools/audit-visual-tokens.cjs",
-        "file:tools/benchmark-browser.py",
-        "file:tools/test-benchmark-browser.py",
-        "file:docs/P0-ACCEPTANCE.md",
-        "docs:backlog",
-        "file:tools/integrate-visual-accessibility.cjs",
-        "file:tools/integrate-tutor-audio-clock.cjs",
-        "file:tools/check-kiosk-readiness.py",
-        "file:tools/test-kiosk-readiness.py",
-        "file:drum-tutor.html",
-        "file:beat-lab.html",
-        "app:index",
-        "file:tools/integrate-settings-groups.cjs",
-        "file:docs/GENERATED-ICONS.md"
-      ],
-      "tasks": [
-        174,
-        180,
-        194,
-        198,
-        199,
-        200,
-        175,
-        181,
-        182,
-        193,
-        195,
-        164,
-        147,
-        150,
-        151,
-        176,
-        177,
-        178,
-        179,
-        183,
-        190,
-        192,
-        196
-      ]
     }
   ],
   "completed": {
@@ -264,6 +217,11 @@
       "at": "2026-12-07T12:14:07Z",
       "evidence": "commit just pushed. Task 162: diagnostics() exposes sampleRate/fftSize/smoothing/hopMs/mode/bpm/dpr/reducedMotion/analysis method, drawn on screen with the 'd' key; exposed to tests. Evidence: tests/app-behaviour.test.mjs 41/41 including the click-track measurement (11.6 ms: 8/8, worst 10.4 ms; 40 ms: 8/8, worst 20.0 ms; silence: 0 false onsets), verify-linux.sh passes. Task 163 deliberately not claimed (synthetic decision-stage test only, not the full capture path).",
       "owner": "deepseek"
+    },
+    "164": {
+      "owner": "chatgpt",
+      "at": "2026-12-13T03:20:00Z",
+      "evidence": "476b831 main, exact tested Tutor and Playground blobs 40c7f827/96ea1f81; Web Audio clock Tutor transport, 120ms lookahead, metronome count-in and stale/duplicate cue handling. 12/12 timing and 339/339 actual-source deterministic musical regressions passed; static audit clean. Physical latency/CPU and browser acceptance tracked separately by 198/199."
     }
   },
   "handovers": [
@@ -428,11 +386,17 @@
       "at": "2026-12-13T03:13:17.348Z",
       "evidence": "89/187/96 PARTIAL: startup regression fixed 7d12e61; actual fair scoring and richer band 1297952/6976ccc; optional practice timer da479dd; 297/297 deterministic production-script checks 36f5e84. docs/MUSICAL-POLISH.md. Full browser/audio/physical acceptance, latency calibration and stable publication remain; no physical claims changed.",
       "lease": "2fdc6b34-ae37-4b8a-8d6c-19f485407bd1"
+    },
+    {
+      "lease": "1d86aec2-3d39-4a3e-a137-719252159992",
+      "owner": "chatgpt",
+      "at": "2026-12-13T03:20:00Z",
+      "evidence": "164 COMPLETE software; 476b831/81c1db9 integrated shared accessibility CSS across all pages, artwork and grouped home settings. Other P0 design/physical tasks remain partial; 4613eba/21e4523 evidence/backlog. Full browser and device acceptance pending; release owner to publish after verification. No hardware/stable reservation touched."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 188,
+  "revision": 189,
   "schema": 1,
-  "updated_at": "2026-12-13T03:17:00Z"
+  "updated_at": "2026-12-13T03:20:00Z"
 }
