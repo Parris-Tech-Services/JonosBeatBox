@@ -1,9 +1,9 @@
 {
-  "commit": "5284eb3b143f986d81ab2175f7c0d189a73d170f",
-  "evidence": "5284eb3: v1.0.8 Rhythm Arcade pad flash, keyboard focus fix, auto mic; app 114/114",
+  "commit": "da40d495dab2beb98e4b0084344b57c938f2f9b1",
+  "evidence": "da40d49: v1.0.9 stronger Rhythm Arcade kit feedback; app 114/114",
   "files": {
     "beat-lab.html": {
-      "sha256": "ae31bfd1b207778ef160ebb0e99f46d88cd3087038425b088210b1118a6654c2",
+      "sha256": "0df401d0f0159f555216c3fb0a454c113c8413e287793bb53bc584e3fe258064",
       "size": 74293
     },
     "drum-tutor.html": {
@@ -11,10 +11,10 @@
       "size": 38520
     },
     "index.html": {
-      "sha256": "cce6686b354329b41b649d0e450a13196ae0972a172d31887cd63f966e8215f0",
+      "sha256": "9b9363aa103c7185414c339f44a546d528bc9b7f4249954bfcca6a380f972596",
       "size": 74328
     }
   },
   "schema": 1,
-  "sequence": 9
+  "sequence": 10
 }
