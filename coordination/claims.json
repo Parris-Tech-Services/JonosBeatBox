@@ -46,19 +46,6 @@
       ]
     },
     {
-      "claimed_at": "2026-12-13T06:49:12Z",
-      "expires_at": "2026-12-13T07:19:12Z",
-      "lease_id": "e8651bfc-9d7a-40ac-867b-60af62c8d8eb",
-      "owner": "deepseek",
-      "resources": [
-        "file:tests/browser-flow.cjs",
-        "tests:shared"
-      ],
-      "tasks": [
-        203
-      ]
-    },
-    {
       "claimed_at": "2026-12-13T07:17:48Z",
       "expires_at": "2026-12-13T07:47:48Z",
       "lease_id": "dcf73ae6-6dbb-4823-b0f5-81f269d67cc4",
@@ -723,7 +710,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 317,
+  "revision": 318,
   "schema": 1,
-  "updated_at": "2026-12-13T07:21:08Z"
+  "updated_at": "2026-12-13T07:24:09Z"
 }
