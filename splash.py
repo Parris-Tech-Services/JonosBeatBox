@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-import gi, signal, sys
+import gi, signal, sys, subprocess
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk, Gdk, GLib, GdkPixbuf
 
@@ -48,8 +48,18 @@ class Splash(Gtk.Window):
         ''')
         Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         GLib.timeout_add(120, self.tick)
-        GLib.timeout_add_seconds(12, self.close)
+        GLib.timeout_add(500, self.check_ready)
+        GLib.timeout_add_seconds(45, self.close)
         self.connect('destroy', Gtk.main_quit)
+    def check_ready(self):
+        try:
+            out = subprocess.check_output(["wmctrl", "-l"], text=True, stderr=subprocess.DEVNULL)
+        except Exception:
+            out = ""
+        if "Jono's BeatBox" in out:
+            Gtk.main_quit()
+            return False
+        return True
     def tick(self):
         if self.fraction < 0.94:
             self.fraction = min(0.94, self.fraction + 0.0035)
