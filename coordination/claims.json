@@ -93,23 +93,6 @@
       ]
     },
     {
-      "lease_id": "26eb374e-2f75-49ba-9fde-18feae2bb4c8",
-      "owner": "chatgpt",
-      "tasks": [
-        40
-      ],
-      "resources": [
-        "file:assets/beatbox-icon.svg",
-        "file:assets/beatbox-icon-32.png",
-        "file:assets/beatbox-icon-64.png",
-        "file:assets/beatbox-icon-128.png",
-        "file:docs/ICON-ASSETS.md",
-        "docs:backlog"
-      ],
-      "claimed_at": "2026-12-13T02:13:00Z",
-      "expires_at": "2026-12-13T02:58:00Z"
-    },
-    {
       "lease_id": "4cf7bf3b-0e82-42ef-9ac0-8aee08bf42c7",
       "owner": "chatgpt",
       "tasks": [
@@ -164,6 +147,11 @@
       "at": "2026-12-07T11:52:01Z",
       "evidence": "commit af1710d ticks both tasks in docs/MASTER-BACKLOG.md with evidence. Task 18 implemented in fd42bcb: make-offline-bundle.sh + install-offline.sh + docs/RECOVERY.md, tests/test-offline-bundle.sh 18/18 (incl. tamper refusal and no-disk-tools checks). Task 34 implemented in a7bfc96: update-offline.sh + docs/UPDATES.md + tests/test-update-offline.sh 18/18 (backup/rollback cycle, dry-run safety, tamper refusal); that suite also found and fixed --verify-only always exiting 1. Caveat recorded in the backlog: neither has run on the C260 yet, and the physical recovery stick is a manual handover step.",
       "owner": "deepseek"
+    },
+    "40": {
+      "owner": "chatgpt",
+      "at": "2026-12-13T02:16:00Z",
+      "evidence": "0f1ae4d and 389079c: SVG unchanged, 3 PNG sizes 32/64/128 verified natively via Pillow decode, dimensions, alpha and exact remote Git blob hashes, 4,136 bytes total; 681a7de backlog. Physical desktop integration remains separate."
     },
     "49": {
       "at": "2026-12-12T13:20:51Z",
@@ -353,7 +341,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 160,
+  "revision": 161,
   "schema": 1,
-  "updated_at": "2026-12-13T02:16:51.773Z"
+  "updated_at": "2026-12-13T02:16:00Z"
 }
