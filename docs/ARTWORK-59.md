@@ -1,6 +1,6 @@
 # BeatBox production artwork — 59-asset tracker
 
-Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **17/59 artwork designs prepared; 25 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
+Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **18/59 artwork designs prepared; 26 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
 
 1. [x] Welcome splash hero — artwork prepared, repository asset only
 2. [x] Home / Play-now hero — artwork prepared, repository asset only
@@ -19,7 +19,7 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 15. [x] Volcano Stage background — artwork prepared, repository asset only
 16. [x] Galaxy Arena background — artwork prepared, repository asset only
 17. [x] Echo Me artwork — artwork prepared, repository asset only
-18. [ ] Lane Match artwork
+18. [x] Lane Match artwork — artwork prepared, repository asset only
 19. [ ] Beat Memory artwork
 20. [ ] Quick Reflex artwork
 21. [ ] Boss Groove artwork
@@ -107,7 +107,9 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 
 | 17-echo-me.webp | 63066 | `41bdc2582a3bf12cdab6f781ae60815c6297d1b1` |
 
-The twenty-five numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
+| 18-lane-match.webp | 93174 | `ba58a6c612c7a11d7b542a9d4a4a86c119ae35ee` |
+
+The twenty-six numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
 
 ### Playable stage backgrounds
 
@@ -124,6 +126,8 @@ The twenty-five numbered Git blob SHAs returned by the repository API match the 
 ### Arcade mode artwork
 
 17: Echo Me, 960×540 WebP; original call-and-response drum illustration, text-free, intended for the mode card rather than interactive controls. Runtime integration remains pending.
+
+18: Lane Match, 960×540 WebP; decorative rhythm-lane illustration with five colourful note lanes and drums. Not a playable interface or a specification of actual lane counts. Runtime integration pending.
 
 ### Integration candidate
 
