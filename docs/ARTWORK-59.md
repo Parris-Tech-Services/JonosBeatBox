@@ -1,0 +1,86 @@
+# BeatBox production artwork — 59-asset tracker
+
+Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **6/59 artwork designs prepared; 9 optimized WebP files in this commit.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
+
+1. [x] Welcome splash hero — artwork prepared, repository asset only
+2. [x] Home / Play-now hero — artwork prepared, repository asset only
+3. [x] Full drum kit composition — artwork prepared, repository asset only
+4. [x] Kick drum — artwork prepared, repository asset only
+5. [x] Snare drum — artwork prepared, repository asset only
+6. [x] High tom — artwork prepared, repository asset only
+7. [ ] Mid tom
+8. [ ] Floor tom
+9. [ ] Hi-hat
+10. [ ] Crash cymbal
+11. [ ] Ride cymbal
+12. [ ] Rhythm Forest stage background
+13. [ ] Neon City stage background
+14. [ ] Space Dome stage background
+15. [ ] Volcano Stage background
+16. [ ] Galaxy Arena background
+17. [ ] Echo Me artwork
+18. [ ] Lane Match artwork
+19. [ ] Beat Memory artwork
+20. [ ] Quick Reflex artwork
+21. [ ] Boss Groove artwork
+22. [ ] Rock band artwork
+23. [ ] Funk band artwork
+24. [ ] Pop band artwork
+25. [ ] Electronic band artwork
+26. [ ] March band artwork
+27. [ ] Pulse effect tile
+28. [ ] Rainbow effect tile
+29. [ ] Fire effect tile
+30. [ ] Ice effect tile
+31. [ ] Neon effect tile
+32. [ ] Strobe effect tile
+33. [ ] Galaxy effect tile
+34. [ ] Bubbles effect tile
+35. [ ] Particles effect tile
+36. [ ] Waves effect tile
+37. [ ] Aurora effect tile
+38. [ ] Matrix effect tile
+39. [ ] First Beat badge
+40. [ ] Lesson Pro badge
+41. [ ] Arcade Hero badge
+42. [ ] World Explorer badge
+43. [ ] Band Player badge
+44. [ ] Beat Creator badge
+45. [ ] Sound Engineer badge
+46. [ ] Practice Champ badge
+47. [ ] BeatBox Master badge
+48. [ ] Drum Basics illustration
+49. [ ] Beats & Timing illustration
+50. [ ] Groove Building illustration
+51. [ ] Fills & Transitions illustration
+52. [ ] Play a Song illustration
+53. [ ] Beat Creator studio background
+54. [ ] Drums track icon
+55. [ ] Bass track icon
+56. [ ] Keys track icon
+57. [ ] Guitar track icon
+58. [ ] Synth track icon
+59. [ ] Sound Engineer console hero artwork
+
+## Integration contract
+
+- All kit overlays use the same 960×640 coordinate system as the optimized master kit. Normal and hit layers share a silhouette. Original full-resolution extracts were locally verified for matching position; optimized WebP is lossy RGB with transparency. Test visual compositing on actual browsers. Do not use independently generated angled product art. Individual pieces are visible-region overlays, not full hidden geometry.
+- Welcome image includes decorative baked-in Play artwork; do not treat the painted button as an accessible interactive control. Home art is text-free. Use real labelled controls.
+- The originally proposed effect, badge and lesson names above are art direction, not confirmed features; reconcile each with actual app mode IDs and achievement keys before generation or integration. Do not add a strobe effect or unsafe flashing; replace that planned tile with a suitable existing effect. Do not imply unimplemented instruments or achievements exist.
+- Runtime remains offline and the updater allowlist unchanged. Test asset decoding, placement, reduced motion, contrast, and native browser/device performance before publication. Never add large originals to the shipped payload.
+
+## File integrity
+
+| File | Bytes | Git blob SHA-1 |
+|---|---:|---|
+| 01-welcome-splash.webp | 114610 | `07ac73d2f70c9b6f8aaa46d525131ac4f3396a88` |
+| 02-home-studio.webp | 149134 | `c217b3b2dbb7398eb807c25247c61baba1d576b2` |
+| 03-master-kit.webp | 244244 | `1b992cd4c85509b11c8c87f0b0026b54cfaacdda` |
+| 04-kick-normal.webp | 35400 | `dc5f4498acb6339013c3949ed18496504886e3f0` |
+| 04-kick-hit.webp | 35506 | `7bc0726ea60b172fee2f7be62b9761d2e7fda7d3` |
+| 05-snare-normal.webp | 15374 | `a12196ecad0dcdc14e4dd54a38a6590a61d49b9a` |
+| 05-snare-hit.webp | 13816 | `8db8176ba6d39d7940bd7736cb83a7a4fc3868bb` |
+| 06-high-tom-normal.webp | 19706 | `a69f2d962f4857b2d0ea00db38a3e658cc54cadb` |
+| 06-high-tom-hit.webp | 19790 | `585c9910d3d8441421003d8a495507ec9522a8e6` |
+
+The nine Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
