@@ -51,7 +51,15 @@ jobs:
           cd "$MUSIC_STAGE/drumcraft"
           node --version
           npm ci --ignore-scripts --no-audit --no-fund
+          npm audit --json > "$RUNNER_TEMP/drumcraft-original-audit.json" || true
+          npm audit --omit=dev --json > "$RUNNER_TEMP/drumcraft-original-runtime-audit.json" || true
+          # Non-forced semver-compatible remediation in this disposable checkout only.
+          npm audit fix --package-lock-only --ignore-scripts --no-fund || true
+          npm ci --ignore-scripts --no-audit --no-fund
           npm audit --json > "$RUNNER_TEMP/drumcraft-audit.json" || true
+          npm audit --omit=dev --json > "$RUNNER_TEMP/drumcraft-runtime-audit.json" || true
+          cp package-lock.json "$RUNNER_TEMP/drumcraft-reviewed-candidate-lock.json"
+          node -e 'const a=require(process.argv[1]); const v=a.metadata?.vulnerabilities; console.log("Runtime audit:",JSON.stringify(v??a.error)); if(!v||v.high||v.critical)process.exit(1)' "$RUNNER_TEMP/drumcraft-runtime-audit.json"
           node -e 'const a=require(process.argv[1]); console.log("DrumCraft dependency audit:", JSON.stringify(a.metadata?.vulnerabilities??{error:a.error??"missing metadata"}))' "$RUNNER_TEMP/drumcraft-audit.json"
           node node_modules/vite/bin/vite.js build
           cp LICENSE dist/LICENSE
@@ -66,6 +74,10 @@ jobs:
             ${{ runner.temp }}/music-apps/drumcraft/dist
             ${{ runner.temp }}/drumcraft-sha256.txt
             ${{ runner.temp }}/drumcraft-audit.json
+            ${{ runner.temp }}/drumcraft-original-audit.json
+            ${{ runner.temp }}/drumcraft-original-runtime-audit.json
+            ${{ runner.temp }}/drumcraft-runtime-audit.json
+            ${{ runner.temp }}/drumcraft-reviewed-candidate-lock.json
           retention-days: 7
       - name: Install isolated native browser test tools
         run: |
