@@ -105,3 +105,9 @@ The **Enable Listen Mode** control did not visibly change state under the automa
 In the reviewed DrumCraft session, the Firefox permission prompt offered **Built-in Audio Analog Stereo**. Allowing it started the tuner (`STOP` visible). Playing a snare sample near the C260 produced **344.6 Hz**, reported as **+69.6 Hz HIGH** against a 275 Hz target. This confirms live microphone acquisition and on-device pitch analysis in the external session, but it is a speaker sample, not a real drum head at a lug.
 
 The fixed Return button was present, but the automated click did not close this run; the session was closed by terminating the reviewed session process. The kiosk remained running. DrumCraft stays **not Ready** until a real drum/lug reading and a clean Return are verified.
+
+### BeatSense physical microphone/tempo result
+
+In the reviewed BeatSense session, Firefox offered **Built-in Audio Analog Stereo**; allowing it started Listen Mode. Playing the 120 BPM reference pattern produced **average 121.5 BPM, range 120–122 BPM** on the C260, with the tempo graph updating. The fixed Return button then closed the session and left BeatBox running.
+
+This is real local microphone/tempo evidence for BeatSense. Remaining before Ready: quiet/noisy input, deliberate tempo changes, and Settings catalogue/broker integration. No recording or upload occurred.
