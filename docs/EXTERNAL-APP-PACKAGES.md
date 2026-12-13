@@ -99,3 +99,9 @@ This proves the local open/return path and offline serving. It is **not** a Read
 The reviewed StickLab session was opened again and the **Trainer** page was reached. It showed the Adaptive Trainer, Single Paradiddle, start/target BPM, count-in and Listen Mode. The page explicitly states that raw audio is analysed only on-device, is never retained or uploaded, and that a mono microphone cannot identify hands independently.
 
 The **Enable Listen Mode** control did not visibly change state under the automated click, so live microphone permission/onset acceptance is **not** confirmed. The session was closed manually; the BeatBox kiosk remained running. StickLab stays **not Ready**.
+
+### DrumCraft physical microphone reading
+
+In the reviewed DrumCraft session, the Firefox permission prompt offered **Built-in Audio Analog Stereo**. Allowing it started the tuner (`STOP` visible). Playing a snare sample near the C260 produced **344.6 Hz**, reported as **+69.6 Hz HIGH** against a 275 Hz target. This confirms live microphone acquisition and on-device pitch analysis in the external session, but it is a speaker sample, not a real drum head at a lug.
+
+The fixed Return button was present, but the automated click did not close this run; the session was closed by terminating the reviewed session process. The kiosk remained running. DrumCraft stays **not Ready** until a real drum/lug reading and a clean Return are verified.
