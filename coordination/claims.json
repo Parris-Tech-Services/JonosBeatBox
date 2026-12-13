@@ -44,6 +44,18 @@
       "tasks": [
         147
       ]
+    },
+    {
+      "claimed_at": "2026-12-13T06:38:32Z",
+      "expires_at": "2026-12-13T06:58:32Z",
+      "lease_id": "15a096ee-d2d6-45c8-bc6b-9fdbbbcd970a",
+      "owner": "deepseek",
+      "resources": [
+        "file:updates/stable.json"
+      ],
+      "tasks": [
+        222
+      ]
     }
   ],
   "completed": {
@@ -634,7 +646,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 302,
+  "revision": 303,
   "schema": 1,
-  "updated_at": "2026-12-13T06:37:37Z"
+  "updated_at": "2026-12-13T06:38:32Z"
 }
