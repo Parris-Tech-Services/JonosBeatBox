@@ -53,3 +53,19 @@ test("flux rejects a level jump without spectral change and reports clipping", (
   const result = processFrame(2000, 0.3, 1, bands);
   assert.ok(result.ready && result.clipped && !result.hit);
 });
+
+test("flux follows a 160 BPM sixteenth-note roll without collapse or runaway", () => {
+  const processFrame = createDetector();
+  const bands = new Float32Array(32);
+  let seed = 97, hits = 0;
+  const random = () => (seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296;
+  for (let time = 0; time <= 4000; time += 10) {
+    const phase = time >= 2000 ? (time - 2000) % 93.75 : 93.75;
+    const strike = time >= 2000 ? 0.14 * Math.exp(-phase / 32) : 0;
+    const noise = 0.012 * (0.8 + random() * 0.4);
+    const level = noise + strike;
+    for (let index = 0; index < bands.length; index++) bands[index] = noise * random() + strike / (index + 1);
+    if (processFrame(time, level, level * 2, bands).hit) hits++;
+  }
+  assert.ok(hits >= 20 && hits <= 23, "roll hits " + hits);
+});

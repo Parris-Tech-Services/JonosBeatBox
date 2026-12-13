@@ -41,7 +41,7 @@ function createBeatDetector({ method = "flux", size = 32 } = {}) {
       intervals.length = 0;
       output.bpm = 0;
     }
-    if (armed && open && rising && gap >= 140 && (method === "rms" || flux > threshold * 0.5)) {
+    if (armed && open && rising && gap >= 90 && (method === "rms" || flux > threshold * 0.5)) {
       armed = false;
       lastHit = now;
       output.hit = true;
