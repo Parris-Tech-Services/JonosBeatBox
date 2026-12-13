@@ -11,7 +11,7 @@ from pathlib import Path
 
 ORIGIN = "http://127.0.0.1:8765"
 HOST = "127.0.0.1:8765"
-IDS = ("sticklab","drumcraft","beatsense","friture","cava")
+IDS = ("sticklab","drumcraft","beatsense")
 ROOT = Path("/usr/local/libexec/jonos-beatbox/external-apps")
 OP = re.compile(r"[a-zA-Z0-9-]{8,80}\Z")
 MAX_BODY = 512
@@ -43,6 +43,17 @@ def installed():
             if set(d)=={"id","state","version"} and d["id"]==id and d["state"]=="ready" and isinstance(d["version"],str) and 0<len(d["version"])<=80:
                 result[id]=d["version"]
         except (OSError,ValueError,TypeError):
+            pass
+    return result
+
+def staged_inventory():
+    """Report observed installed pages, never promote them to approved readiness."""
+    result={}
+    for id in IDS:
+        try:
+            if trusted_file(Path("/opt/jonos-beatbox/external-apps")/id/"index.html"):
+                result[id]="local install"
+        except OSError:
             pass
     return result
 
@@ -119,12 +130,22 @@ class Broker:
         payload={"state":"unknown" if self.blocked else "running" if self.proc else "idle",
                  "app":self.app,"apps":[{"id":id,"state":"ready","version":v}
                  for id,v in available.items() if id in IDS]}
+        if not self.blocked and self.inventory is installed:
+            payload["apps"].extend({"id":id,"state":"installed","version":v} for id,v in staged_inventory().items() if id not in available)
         if op is not None:
             if op!=self.last or self.blocked:
                 payload["state"]="unknown"
             else:
                 payload["operation"]=op
         return payload
+    def shutdown(self):
+        """Only request close of the owned process; retain marker if uncertain."""
+        with self.lock:
+            if self.proc is not None:
+                try:self.proc.close()
+                except Exception:self.blocked=True
+            self._observe()
+            return not self.blocked and self.proc is None
     def handle(self,action,body):
         if not isinstance(body,dict) or action not in ROUTES.values():
             raise ValueError("Invalid request")
