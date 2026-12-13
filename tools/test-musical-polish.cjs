@@ -20,7 +20,7 @@ async function run(lab,tutor,check){
  const stage={hit(){},update(){},draw(){},stats:()=>({energy:P.LANES.map(()=>0)})};
  const f=part(L[1],"function bandDisplay(","function map()")+part(L[1],"function halt()","function stopMic()")+part(L[1],"function scheduleBand()","const padByLane")+part(L[1],"function hit(lane","P.STAGES.forEach");
  const api=new Function("P","el","clock","tone","setInterval","clearInterval","stage","document","requestAnimationFrame",[
- 'let active=null,view="jam",selectedSection=0,generation=0,voices=new Set(),p={jam:0},raf=0,last=0;const sections=["Intro","Verse","Chorus","Bridge"],padByLane=new Map(),flashTimers=new Map(),canvas={width:650,height:380},context={},bpm=()=>+el("pg-tempo").value,msg=()=>{},cue=()=>{},save=()=>{},map=()=>{},audioReady=async()=>{};',
+ 'let active=null,view="jam",selectedSection=0,generation=0,voices=new Set(),p={jam:0},raf=0,last=0;const sections=["Intro","Verse","Chorus","Bridge"],padByLane=new Map(),flashTimers=new Map(),canvas={width:650,height:380},context={},bpm=()=>+el("pg-tempo").value,msg=()=>{},cue=()=>{},save=()=>{},map=()=>{},audioReady=async()=>{};const flowBreak=()=>{},flowAccept=()=>{},flowJudgeRound=()=>{},flowNow=()=>clock()*1000,flowUpdate=()=>{},flow={tick:()=>({intensity:"off"})};let cal=null;',
  f,'return {startBand,halt,scheduleBand,paint,hit,state:()=>active};'
  ].join("\n"))(P,el,()=>now,(note,t,dur,vel,type)=>notes.push({note,t,dur,vel,type}),(fn)=>{timers.set(++nextId,fn);return nextId},id=>timers.delete(id),stage,{hidden:false,querySelectorAll:()=>[]},()=>1);
  const advance=ms=>{const until=now+ms/1000;while(now<until-1e-8){now=Math.min(until,now+.025);for(const f of timers.values())f();api.paint(now*1000)}};
