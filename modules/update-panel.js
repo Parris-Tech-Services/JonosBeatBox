@@ -23,13 +23,16 @@ function describe(s,initial){
 function mount(doc,request,clock=globalThis){
  const el=id=>doc.getElementById(id),button=el("update-check-button"),reload=el("update-reload-button"),panel=el("update-panel");
  if(!button||!reload||!panel)return;
- let initial=null,timer=null,attempt=0,disposed=false,generation=0;
- function paint(s){if(initial===null&&Number.isSafeInteger(s?.installed))initial=s.installed;const v=describe(s,initial);el("update-title").textContent=v.title;el("update-detail").textContent=v.detail;el("update-installed").textContent=v.info;el("update-checked").textContent=v.time;button.disabled=v.busy;button.textContent=v.busy?"Checking…":"Check for updates";reload.hidden=!v.reload;return v}
+ let initial=null,timer=null,attempt=0,disposed=false,generation=0,lastSuccessful=0,lastInstalled=null,loading=false;
+ function paint(s){if(Number.isSafeInteger(s?.installed)){lastInstalled=s.installed;if(initial===null)initial=s.installed}if(Number.isFinite(s?.checked_at)&&s.checked_at>lastSuccessful&&["current","ready","rollback","inactive","pinned"].includes(s.state))lastSuccessful=s.checked_at;const v=describe({...s,installed:Number.isSafeInteger(s?.installed)?s.installed:lastInstalled,checked_at:lastSuccessful},initial);el("update-title").textContent=v.title;el("update-detail").textContent=v.detail;el("update-installed").textContent=v.info;el("update-checked").textContent=v.time;button.disabled=v.busy;button.textContent=v.busy?"Checking…":"Check for updates";reload.hidden=!v.reload;return v}
  async function refresh(poll=false,token=generation){
+  if(disposed||token!==generation||loading)return;
+  loading=true;
   try{const s=await request("/update-status.json",{cache:"no-store"});if(disposed||token!==generation)return;const v=paint(s);if(v.busy&&attempt++<90)timer=clock.setTimeout(()=>refresh(true,token),2000);else if(v.busy){paint({...s,state:"error"})}}
-  catch{if(!disposed&&token===generation)paint({state:"unavailable"})}
+  catch{if(!disposed&&token===generation){if(poll&&attempt++<90)timer=clock.setTimeout(()=>refresh(true,token),2000);else paint({state:"unavailable"})}}
+  finally{if(token===generation)loading=false}
  }
- button.onclick=async()=>{clock.clearTimeout(timer);attempt=0;const token=++generation;paint({state:"checking",installed:initial});try{await request("/update-check",{method:"POST",headers:{"X-BeatBox-Update":"1"}});if(!disposed&&token===generation)timer=clock.setTimeout(()=>refresh(true,token),500)}catch{if(!disposed&&token===generation)paint({state:"unavailable"})}};
+ button.onclick=async()=>{clock.clearTimeout(timer);attempt=0;const token=++generation;loading=false;paint({state:"checking",installed:lastInstalled});try{await request("/update-check",{method:"POST",headers:{"X-BeatBox-Update":"1"}});if(!disposed&&token===generation)timer=clock.setTimeout(()=>refresh(true,token),500)}catch{if(!disposed&&token===generation)paint({state:"unavailable"})}};
  reload.onclick=()=>{if(clock.confirm("Reload BeatBox now? This ends the current practice session."))clock.location.reload()};
  const details=panel.closest("details");if(details)details.addEventListener("toggle",()=>{if(details.open&&!button.disabled)refresh()});
  clock.addEventListener?.("pagehide",()=>{disposed=true;generation++;clock.clearTimeout(timer)},{once:true});
