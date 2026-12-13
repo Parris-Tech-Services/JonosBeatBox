@@ -394,6 +394,11 @@ Owner-approved direction, 13 December 2026. The better the drummer plays, the mo
 224. [ ] [P1] **Flow visual acceptance and stable delivery.** Capture before/after, all 35 world-tier states plus reset, reduced-motion and intensity variants in Chromium/Firefox; manually review clarity, art, safety and owner approval. Record exact commit, tests, assets and device evidence. Release owner publishes immutable allowlisted offline package through existing gate, verifies installed Lenovo version and rollback. No enabling Flow in stable before 219–223 pass. Depends on 201–223,199–200,172–173.
 
 
+### Flow implementation handoff — 13 December 2026
+
+PR [#25](https://github.com/Parris-Tech-Services/JonosBeatBox/pull/25) implements the expanded shared progression, all five world layers, reward equipping, portable backups, Adventure context and Tutor integration. Native Chromium and Firefox suites pass including all 35 rendered world/tier states, cross-page XP, Tutor pause/rest/Wait Mode, and embedded kit decay/reduced-motion checks. See [the detailed 201–224 evidence ledger](FLOW-FINAL-INTEGRATION.md) and [physical/release checklist](FLOW-C260-ACCEPTANCE.md). Candidate workflow: [49077013962](https://github.com/Parris-Tech-Services/JonosBeatBox/actions/runs/49077013962). Stable sequence 31 predates this candidate. Keep the acceptance boxes open where the full specified hardware, photosensitivity, layout, rollback or owner-review evidence is missing; publication of an older stable release is not a substitute. DeepSeek owns physical/release acceptance.
+
+
 ## Creature Quest — Tuxemon artwork and musical companions (225–245)
 
 Owner-requested 13 December 2026. Separate optional offline mode, using appropriately licensed Tuxemon artwork; independent project, no official Pokémon assets or endorsement. Start small, reuse validated BeatBox progression and input, and never delay the working gift for optional content.
