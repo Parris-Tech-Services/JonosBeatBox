@@ -1,6 +1,6 @@
 # BeatBox production artwork — 59-asset tracker
 
-Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **14/59 artwork designs prepared; 22 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
+Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **15/59 artwork designs prepared; 23 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
 
 1. [x] Welcome splash hero — artwork prepared, repository asset only
 2. [x] Home / Play-now hero — artwork prepared, repository asset only
@@ -16,7 +16,7 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 12. [x] Rhythm Forest stage background — artwork prepared, repository asset only
 13. [x] Neon City stage background — artwork prepared, repository asset only
 14. [x] Space Dome stage background — artwork prepared, repository asset only
-15. [ ] Volcano Stage background
+15. [x] Volcano Stage background — artwork prepared, repository asset only
 16. [ ] Galaxy Arena background
 17. [ ] Echo Me artwork
 18. [ ] Lane Match artwork
@@ -101,7 +101,9 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 | 13-neon-city-stage.webp | 137534 | `2eccddbed2d934e1ecefb5701ad4c987b9cb8458` |
 | 14-space-dome-stage.webp | 140688 | `0e47d07ea3dc222f049991bd29132496bb442966` |
 
-The twenty-two numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
+| 15-volcano-stage.webp | 65808 | `bda6c01a20d9145487095442ff1068f1b923f253` |
+
+The twenty-three numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
 
 ### Playable stage backgrounds
 
@@ -110,6 +112,8 @@ The twenty-two numbered Git blob SHAs returned by the repository API match the l
 13: Neon City, 960×540 WebP; empty performance platform, separate instrument layers, no baked-in controls. Local composite with the same master-kit placement as stage 12 visually inspected. Ready for future stage integration; does not alter the active DeepSeek application work.
 
 14: Space Dome, 960×540 WebP; separate playable stage with empty performance area. Local master-kit composite uses the same 540×360 kit at (210,93). Asset generation only; native stage routing and release remain separate.
+
+15: Volcano Stage, 960×540 WebP; original volcanic arena, clear central basalt performance platform, no baked-in controls or instruments. Runtime integration remains pending.
 
 ### Integration candidate
 
