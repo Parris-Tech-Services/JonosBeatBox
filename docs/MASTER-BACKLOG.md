@@ -394,6 +394,52 @@ Owner-approved direction, 13 December 2026. The better the drummer plays, the mo
 224. [ ] [P1] **Flow visual acceptance and stable delivery.** Capture before/after, all 35 world-tier states plus reset, reduced-motion and intensity variants in Chromium/Firefox; manually review clarity, art, safety and owner approval. Record exact commit, tests, assets and device evidence. Release owner publishes immutable allowlisted offline package through existing gate, verifies installed Lenovo version and rollback. No enabling Flow in stable before 219–223 pass. Depends on 201–223,199–200,172–173.
 
 
+## Creature Quest — Tuxemon artwork and musical companions (225–245)
+
+Owner-requested 13 December 2026. Separate optional offline mode, using appropriately licensed Tuxemon artwork; independent project, no official Pokémon assets or endorsement. Start small, reuse validated BeatBox progression and input, and never delay the working gift for optional content.
+
+225. [ ] [P1] **Creature Quest scope and naming.** Independent BeatBox creature section; no Pokémon logos, official characters, endorsement, or paid mechanics. Keep gift-ready core priorities.
+
+226. [ ] [P1] **Licensed Tuxemon import.** Audit each creature's creator, source, exact licence, immutable revision and modification notes. Import original sheets, hash verification, CC BY-SA notices and accessible credits. Starter six imported in this slice; audit remaining forms individually.
+
+227. [ ] [P1] **Offline creature collection.** Accessible standalone collection grid, locked/unlocked requirements, selected companion, source credits, keyboard/touch and responsive design. Starter six implemented in candidate; native browser acceptance pending.
+
+228. [ ] [P1] **Starter rhythm practice.** Eight-beat guided timing with count-in, forgiving window, score and positive feedback; keyboard/touch candidate first, live mic integration separate.
+
+229. [ ] [P1] **Real drum input adapter.** Connect actual accepted drum-hit events to shared timing matcher, distinguish demo, count-in, noise and calibration. No additional mic capture.
+
+230. [ ] [P1] **Shared Flow XP and save migration.** Integrate idempotent accepted hit rewards with Flow progression; migrate isolated preview without double counting, preserve existing records and beats.
+
+231. [ ] [P1] **Creature discovery rules.** Deterministic achievements and lesson completion unlock creatures, not random loot. All core worlds remain available; clear preview of requirements.
+
+232. [ ] [P1] **Evolution families.** Use real Tuxemon family relationships; show evolution progress, retain past forms, avoid invented canonical levels. Rockitten/Rockat/Jemuar first, other audited families later.
+
+233. [ ] [P1] **15 starter families / 45 forms target.** Curate three suitable families per world where available; use real two/three-stage families rather than inventing upstream evolutions. Audit credits before importing.
+
+234. [ ] [P1] **Rhythm Forest collection.** Forest/earth creatures and habitat display; map to actual lessons, not arbitrary rarity.
+
+235. [ ] [P1] **Neon City collection.** Metal/lightning creatures and rhythm challenges; link to real world IDs.
+
+236. [ ] [P1] **Space Dome collection.** Cosmic/sky creatures, appropriate existing sprites and gentle stage feedback.
+
+237. [ ] [P1] **Volcano Stage collection.** Fire creatures and rhythm challenges; non-strobing visuals.
+
+238. [ ] [P1] **Galaxy Arena collection.** Cosmic and special milestone companions; no artificial scarcity or daily pressure.
+
+239. [ ] [P1] **Companion stage rendering.** Equip one unlocked creature on the existing stage; non-obstructive pixel art and bounded movement with static reduced-motion equivalent.
+
+240. [ ] [P1] **Creature encyclopaedia.** Name, element, world, evolution relationship, credits, discovery requirements and accessible filtering; author original BeatBox descriptions.
+
+241. [ ] [P1] **Optional musical encounters.** Nonviolent call-and-response, lane match and rhythm challenges; friendly success/retry without losing progress.
+
+242. [ ] [P1] **Navigation and release payload integration.** Add real accessible entry to home/Playground only after app lease handover; explicitly review updater allowlist, existing offline packaging and rollback before deployment.
+
+243. [ ] [P1] **Creature mode regression and privacy.** Chromium/Firefox, actual timing, duplicate/invalid events, storage failure, migration, reset/export, no external requests or recordings, reduced motion and compact layouts.
+
+244. [ ] [P1] **Lenovo acceptance and stable release.** Actual microphone and family testing, latency/performance, 60-minute soak, owner design approval, exact version and hashes, stable publication and device adoption.
+
+245. [ ] [P2] **Expand to all suitable Tuxemon Set 1 creatures.** Audit the complete published pack with per-monster attribution and exact licence; add only age-appropriate, useful assets. Keep payload bounded and independent of core release.
+
 ## Release gate
 
 A gift-ready release requires all P0 tasks and the core P1 real-device acceptance checks, not every optional feature. The whole-app design quality gate (tasks 174–200) requires actual before/after visual evidence and owner design acceptance; passing code tests alone is not visual acceptance. Record exceptions, actual results and unresolved issues. Do not delay the working gift for P2 additions. Keep a stable working release before adding experimental features.
