@@ -108,11 +108,13 @@
         "file:tools/test-shared-motion-browser.py",
         "docs:backlog",
         "file:docs/P0-ACCEPTANCE.md",
-        "file:tools/test-settings-contract.cjs"
+        "file:tools/test-settings-contract.cjs",
+        "file:tools/test-effect-previews.cjs"
       ],
       "tasks": [
         193,
-        190
+        190,
+        178
       ]
     }
   ],
@@ -471,7 +473,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 213,
+  "revision": 214,
   "schema": 1,
-  "updated_at": "2026-12-13T04:23:00Z"
+  "updated_at": "2026-12-13T04:27:34.070Z"
 }
