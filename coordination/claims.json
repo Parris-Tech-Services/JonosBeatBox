@@ -46,20 +46,6 @@
       ]
     },
     {
-      "claimed_at": "2026-12-13T05:38:32.215Z",
-      "expires_at": "2026-12-13T06:23:32.215Z",
-      "lease_id": "d5e7caa1-8b2d-4d5b-9c24-8d520c96a327",
-      "owner": "chatgpt",
-      "resources": [
-        "file:modules/flow-rewards.js",
-        "file:tests/flow-rewards.test.cjs",
-        "file:docs/FLOW-REWARDS.md"
-      ],
-      "tasks": [
-        209
-      ]
-    },
-    {
       "claimed_at": "2026-12-13T05:39:07Z",
       "expires_at": "2026-12-13T06:39:07Z",
       "lease_id": "b290447b-8cd2-40d8-bed6-365d34bf0cec",
@@ -585,11 +571,16 @@
       "at": "2026-12-13T05:38:42.874Z",
       "evidence": "Owner requests DeepSeek integrate artwork 1–12; explicit handoff instructions in docs/PRODUCTION-ART-INTEGRATION.md. Full-app candidate CI success 49072431760. Artwork resources released; Flow application-page lease unchanged. DeepSeek may claim after coordination. No device deployment claimed.",
       "lease": "d4b5c3c6-b21a-4bb1-bbf7-c49854b91c39"
+    },
+    {
+      "at": "2026-12-13T05:40:39.367Z",
+      "lease": "d5e7caa1-8b2d-4d5b-9c24-8d520c96a327",
+      "evidence": "Task 209 partial: modules/flow-rewards.js 3f98cbe, tests 011f076, integration contract 686490c, 212 deterministic checks passed and all three main blobs readback verified. 21 cosmetic definitions in five categories; no app edits. DeepSeek may integrate after claiming. Leave task open until UI/persistence/browser acceptance."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 269,
+  "revision": 270,
   "schema": 1,
-  "updated_at": "2026-12-13T05:40:02.512Z"
+  "updated_at": "2026-12-13T05:40:39.367Z"
 }
