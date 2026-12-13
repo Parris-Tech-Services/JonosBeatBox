@@ -5,4 +5,4 @@ for i in $(seq 1 20); do
   sleep 1
 done
 amixer -c 0 sset 'Internal Mic Boost' 0 >/dev/null 2>&1 || true
-amixer -c 0 sset 'Capture' 18 >/dev/null 2>&1 || true
+amixer -c 0 sset 'Capture' 32 >/dev/null 2>&1 || true
