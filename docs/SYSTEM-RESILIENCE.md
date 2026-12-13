@@ -18,3 +18,9 @@ The capture source is explicitly kept out of idle suspend by a user systemd time
 ## Kiosk lock-screen decision, 13 December 2026
 
 `light-locker-command -l` produced a black screen and started a second greeter on display :1; killing the locker left the kiosk microphone off until it was restarted. A kiosk should not blank or lock unattended. `light-locker` is now disabled via `~/.config/autostart/light-locker.desktop`, `xfce4-session /shutdown/LockScreen` is false, and `xset s off; xset -dpms` keeps the display awake. The microphone was restored with **Play with mic** and verified `Mic on · listening`.
+
+## Version rollback test and resume defect, 13 December 2026
+
+- Switching the retained version selector to release 26 succeeded (`version-result` state `done`, `managed/current` pointed at release 26).
+- Requesting `resume` also returned `done` and cleared the pin, but the updater logged **“No new stable release”** and stayed on release 26. The version catalog also stopped listing releases newer than the installed one.
+- The active symlink was restored manually to release 31 and the app reloaded. This resume path is a real defect and must be fixed before handover; it must not strand the kiosk on an old release.
