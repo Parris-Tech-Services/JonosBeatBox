@@ -1,20 +1,20 @@
 {
-  "commit": "aa36e5cfa54b2520d912d57576069f7e393ca316",
-  "evidence": "aa36e5c: Flow 201-224 + production artwork; app 114/114, Flow 1769, Playground 78; Lenovo art/Flow live verified, full physical acceptance pending",
+  "commit": "3e09e71bbe23d495fca359ac12da0f0f3c76fdd7",
+  "evidence": "3e09e71: Playground forest mission context, compact hero and hidden test menu; app 114/114, Flow 1769, Playground 78; Lenovo forest/cheat visual checks",
   "files": {
     "beat-lab.html": {
-      "sha256": "e5875222600a479a21dc979e671340aa5f286853e08f8062acd899c3b436d22b",
-      "size": 997000
+      "sha256": "17a4f73d44c5eea6c149d21da747bbf24d7db6dfe9d36bf37697f8474810b885",
+      "size": 1057774
     },
     "drum-tutor.html": {
       "sha256": "f3194674e6c7798bfa42176cadbeec598b4b5c451bd66d4aad656c5a922bb273",
       "size": 244160
     },
     "index.html": {
-      "sha256": "9d06427e7fddbffb3a842938f8d11ac7e84e7e53f0ee82327a559240d4e60ee5",
-      "size": 1028038
+      "sha256": "672148dc582c24d4501f338a6e1552ff1c31c125340844b7fb42ce1502a25c57",
+      "size": 1031239
     }
   },
   "schema": 1,
-  "sequence": 30
+  "sequence": 31
 }
