@@ -1,7 +1,7 @@
 "use strict";
 const {ROSTER,expansionFactory}=require("../modules/creature-expansion.js");
 function integrate(source,catalog,data,factory){
- const marker="/* Creature Quest expanded roster v1 */";if(source.includes(marker))return source;
+ const marker="/* Creature Quest expanded roster v1 */";if(source.includes(marker))return integrateArena(source,data.arena);
  const replace=(a,b)=>{if(source.split(a).length!==2)throw Error("Changed expansion anchor "+a.slice(0,90));source=source.replace(a,()=>b)};
  const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
  if(!catalog.every(c=>typeof data[c.id]==="string"&&/^iVBORw0KGgo[A-Za-z0-9+/=]+$/.test(data[c.id])))throw Error("Missing verified PNG data");
@@ -21,9 +21,23 @@ function integrate(source,catalog,data,factory){
  replace('b.disabled=!unlocked;b.setAttribute("aria-pressed",String(c.id===selected));el("cq-"+c.id+"-status").textContent=c.id===selected?"Companion":unlocked?"Discovered":Math.max(0,c.need-total)+" XP to go"','b.hidden=!CEX.visible(c,el("cq-filter").value||"all");b.disabled=!unlocked;b.setAttribute("aria-pressed",String(c.id===selected));el("cq-"+c.id+"-status").textContent=c.id===selected?"Companion":CEX.requirement(c,total,cqMissions())');
  replace('el("cq-show-stage").checked=cqSave.showOnStage;','el("cq-show-stage").checked=cqSave.showOnStage;const info=CQ.catalog.find(c=>c.id===selected);el("cq-codex").textContent=info.name+" · "+info.element+" · "+info.habitat+" · form "+info.stage+". "+info.description;');
  replace('function cqInit(){for(const c of CQ.catalog)','function cqInit(){el("cq-filter").onchange=()=>cqPaint(true);el("cq-encounter").onclick=()=>{show("arcade");el("pg-game").value="echo";el("pg-level").value="1";msg("Musical encounter · listen and copy, then return to Creature Quest. No progress is lost.")};for(const c of CQ.catalog)');
- if(source.length>1950000)throw Error("Expanded page exceeds conservative limit");return source;
+ if(source.length>1950000)throw Error("Expanded page exceeds conservative limit");return integrateArena(source,data.arena);
+}
+function integrateArena(source,arena){
+ const marker="/* Creature Quest dedicated arena v1 */";if(source.includes(marker))return source;
+ if(typeof arena!=="string"||!/^UklGR[A-Za-z0-9+/=]+$/.test(arena))throw Error("Missing dedicated arena");
+ const anchor="function cqDraw(){";
+ if(source.split(anchor).length!==2)throw Error("Creature draw anchor changed");
+ const code=marker+"\nconst cqArenaImage=typeof Image==='function'?new Image():null;if(cqArenaImage)cqArenaImage.src='data:image/webp;base64,"+arena+"';\nfunction cqArenaBackdrop(ctx,w,h,fallback){if(view!=='creatures'||!cqArenaImage?.complete||cqArenaImage.naturalWidth!==960||cqArenaImage.naturalHeight!==540){if(typeof fallback==='function')fallback(ctx,w,h);return false}ctx.save();try{ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';const scale=Math.min(w/960,h/540),dw=960*scale,dh=540*scale;ctx.fillStyle='#10152e';ctx.fillRect(0,0,w,h);ctx.drawImage(cqArenaImage,(w-dw)/2,(h-dh)/2,dw,dh);return true}finally{ctx.restore()}}\n";
+ source=source.replace(anchor,()=>code+anchor);
+ // Preserve the existing stage renderer and Flow callback for all other activities.
+ const draw=/stage\.draw\(context,canvas\.width,canvas\.height,\+el\("pg-theme"\)\.value,\+el\("pg-stage"\)\.value,reduced,([^\n]*?)\);cqDraw\(\);/g;
+ const matches=[...source.matchAll(draw)];if(matches.length!==1)throw Error("Stage background callback changed; reconcile with app owner");
+ const old=matches[0][0],fallback=matches[0][1];
+ source=source.replace(old,()=>old.replace(fallback,"(ctx,w,h)=>cqArenaBackdrop(ctx,w,h,"+fallback+")"));
+ if(source.length>1950000)throw Error("Arena exceeds conservative page limit");return source;
 }
 const fs=require("node:fs"),path=require("node:path"),vm=require("node:vm"),crypto=require("node:crypto");
-function assets(root){return Object.fromEntries(ROSTER.map(c=>{const b=fs.readFileSync(path.join(root,"assets/tuxemon",c.id+"-sheet.png"));if(crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex")!==c.sha||b.readUInt32BE(16)!==128||b.readUInt32BE(20)!==88)throw Error("Asset mismatch "+c.id);return [c.id,b.toString("base64")]}))}
-module.exports={integrate,assets};
+function assets(root){const data=Object.fromEntries(ROSTER.map(c=>{const b=fs.readFileSync(path.join(root,"assets/tuxemon",c.id+"-sheet.png"));if(crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex")!==c.sha||b.readUInt32BE(16)!==128||b.readUInt32BE(20)!==88)throw Error("Asset mismatch "+c.id);return [c.id,b.toString("base64")]}));const b=fs.readFileSync(path.join(root,"assets/production-art/creature-quest-arena.webp"));if(crypto.createHash("sha1").update("blob "+b.length+"\0").update(b).digest("hex")!=="a2c4d2dfcf1886044d9821254fc7f0be602cbc08"||b.toString("ascii",8,12)!=="WEBP")throw Error("Arena asset mismatch");data.arena=b.toString("base64");return data}
+module.exports={integrate,integrateArena,assets};
 if(require.main===module){const root=path.resolve(__dirname,".."),p=path.join(root,"beat-lab.html"),before=fs.readFileSync(p,"utf8"),after=integrate(before,ROSTER,assets(root),expansionFactory);for(const m of after.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);if(Buffer.byteLength(after)>1950000)throw Error("Payload");if(process.argv.includes("--apply"))fs.writeFileSync(p,after);else console.log("Dry run only; pass --apply after app lease handover");console.log(Buffer.byteLength(after)+" bytes; "+ROSTER.length+" forms")}

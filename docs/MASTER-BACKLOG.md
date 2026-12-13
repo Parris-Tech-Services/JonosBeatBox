@@ -426,7 +426,7 @@ Owner-requested 13 December 2026. Separate optional offline mode, using appropri
 
 238. [ ] [P1] **Galaxy Arena collection.** Cosmic and special milestone companions; no artificial scarcity or daily pressure. — **Three cosmic-themed families; habitat and missions.**
 
-239. [ ] [P1] **Companion stage rendering.** Equip one unlocked creature on the existing stage; non-obstructive pixel art and bounded movement with static reduced-motion equivalent. — **Native static companion rendering on Creature Quest and optional other Playground stages; browser tested, physical visual review pending.**
+239. [ ] [P1] **Companion stage rendering.** Equip one unlocked creature on the existing stage; non-obstructive pixel art and bounded movement with static reduced-motion equivalent. — **Native static companion rendering on Creature Quest and optional other Playground stages; browser tested, physical visual review pending.** — **Dedicated original Creature Quest arena asset and activity-scoped renderer candidate prepared.**
 
 240. [ ] [P1] **Creature encyclopaedia.** Name, element, world, evolution relationship, credits, discovery requirements and accessible filtering; author original BeatBox descriptions. — **40-form encyclopaedia and habitat filtering candidate.**
 

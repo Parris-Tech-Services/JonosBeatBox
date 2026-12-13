@@ -10,6 +10,11 @@ async function run(engine){const browser=await engine.launch();try{
  await page.addInitScript(()=>{if(navigator.mediaDevices)navigator.mediaDevices.getUserMedia=async()=>{throw new DOMException("Fixture denies microphone","NotAllowedError")}});
  await page.goto("http://localhost/beat-lab.html?activity=creatures");await page.waitForFunction(()=>window.__beatboxPlayground?.state().view==="creatures");
  check(await page.locator(".cq-grid .cq-card").count()===40,"all 40 cards");
+ await page.evaluate(()=>{window.cqArenaDraws=0;const orig=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(img,...args){if(img?.naturalWidth===960&&img.naturalHeight===540&&img.src?.startsWith("data:image/webp;base64,UklGR")){if(img.src==="data:image/webp;base64,"+window.cqExpectedArena)window.cqArenaDraws++}return orig.call(this,img,...args)}});
+ await page.evaluate(data=>window.cqExpectedArena=data,assets(root).arena);
+ await page.waitForFunction(()=>window.cqArenaDraws>0);check(true,"dedicated arena actually drawn");
+ await page.click("[data-tab=stage]");await page.evaluate(()=>window.cqArenaDraws=0);await page.waitForTimeout(250);check(await page.evaluate(()=>window.cqArenaDraws===0),"arena does not leak into other stages");
+ await page.click("[data-tab=creatures]");await page.waitForFunction(()=>window.cqArenaDraws>0);check(true,"arena restored on return");
  const decoded=await page.evaluate(async()=>Promise.all([...document.querySelectorAll(".cq-card .cq-sprite")].map(async el=>{const src=el.style.backgroundImage.slice(4,-1).replace(/^["']|["']$/g,""),img=new Image();img.src=src;await img.decode();return img.naturalWidth===128&&img.naturalHeight===88})));
  check(decoded.length===40&&decoded.every(Boolean),"all 40 decode offline");
  for(const w of expansionFactory(ROSTER).worlds){await page.selectOption("#cq-filter",w);check(await page.locator(".cq-card:visible").count()===ROSTER.filter(c=>c.habitat===w).length,"filter "+w)}
