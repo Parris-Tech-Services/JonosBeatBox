@@ -125,7 +125,10 @@
         182,
         193,
         195,
-        164
+        164,
+        147,
+        150,
+        151
       ],
       "resources": [
         "file:tools/audit-visual-tokens.cjs",
@@ -134,7 +137,9 @@
         "file:docs/P0-ACCEPTANCE.md",
         "docs:backlog",
         "file:tools/integrate-visual-accessibility.cjs",
-        "file:tools/integrate-tutor-audio-clock.cjs"
+        "file:tools/integrate-tutor-audio-clock.cjs",
+        "file:tools/check-kiosk-readiness.py",
+        "file:tools/test-kiosk-readiness.py"
       ],
       "claimed_at": "2026-12-13T03:01:00Z",
       "expires_at": "2026-12-13T03:46:00Z"
@@ -429,7 +434,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 181,
+  "revision": 182,
   "schema": 1,
-  "updated_at": "2026-12-13T03:05:00Z"
+  "updated_at": "2026-12-13T03:06:00Z"
 }
