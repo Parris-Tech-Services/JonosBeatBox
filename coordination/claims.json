@@ -106,18 +106,6 @@
         195,
         196
       ]
-    },
-    {
-      "claimed_at": "2026-12-13T04:48:43Z",
-      "expires_at": "2026-12-13T05:33:43Z",
-      "lease_id": "526f40f6-0ab9-4488-906a-72ea8ccaf994",
-      "owner": "deepseek",
-      "resources": [
-        "file:tools/rotate-admin-password.sh"
-      ],
-      "tasks": [
-        170
-      ]
     }
   ],
   "completed": {
@@ -226,6 +214,11 @@
       "at": "2026-12-13T03:20:00Z",
       "evidence": "476b831 main, exact tested Tutor and Playground blobs 40c7f827/96ea1f81; Web Audio clock Tutor transport, 120ms lookahead, metronome count-in and stale/duplicate cue handling. 12/12 timing and 339/339 actual-source deterministic musical regressions passed; static audit clean. Physical latency/CPU and browser acceptance tracked separately by 198/199.",
       "owner": "chatgpt"
+    },
+    "170": {
+      "at": "2026-12-13T04:49:04Z",
+      "evidence": "tools/rotate-admin-password.sh yescrypt verification self-tested on disposable account",
+      "owner": "deepseek"
     },
     "178": {
       "at": "2026-12-13T04:30:22.983Z",
@@ -502,7 +495,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 221,
+  "revision": 222,
   "schema": 1,
-  "updated_at": "2026-12-13T04:48:43Z"
+  "updated_at": "2026-12-13T04:49:04Z"
 }
