@@ -18,7 +18,7 @@ permissions:
 jobs:
   candidate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
       - name: Python broker and staging tests
@@ -29,3 +29,11 @@ jobs:
         run: |
           python3 tools/external-app-install.py sticklab
           python3 tools/external-app-install.py beatsense
+          python3 tools/external-app-install.py drumcraft
+      - name: Download and verify pinned source only (never execute upstream code)
+        run: |
+          stage=$(mktemp -d)
+          trap 'rm -rf "$stage"' EXIT
+          for app in sticklab beatsense drumcraft; do
+            python3 tools/external-app-install.py "$app" --stage "$stage/$app"
+          done
