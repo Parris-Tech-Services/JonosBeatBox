@@ -79,17 +79,6 @@
         64,
         65
       ]
-    },
-    {
-      "lease_id": "af672f31-2e95-433b-9ddf-03c8b18b718e",
-      "owner": "chatgpt",
-      "tasks": [],
-      "resources": [
-        "docs:backlog",
-        "file:docs/DESIGN-QUALITY.md"
-      ],
-      "claimed_at": "2026-12-13T01:39:23.459Z",
-      "expires_at": "2026-12-13T02:09:23.459Z"
     }
   ],
   "completed": {
@@ -265,11 +254,16 @@
       "at": "2026-12-13T01:18:18.454Z",
       "evidence": "PARTIAL: safe version selector, pin/resume service, desktop fallback, task 173; 14/14 JS model/UI checks, 15/15 native fixture tests with exact Git blobs, real Chromium picker test with simulated service. Combined actual index/tutor on draft PR #7, docs 4cf27fa. No physical installation/stable publish; PR #6 preserved. Full browser, launcher/path unit and device tests remain.",
       "lease": "d3792400-4c7d-4ce9-b013-00bf6af72e28"
+    },
+    {
+      "lease": "af672f31-2e95-433b-9ddf-03c8b18b718e",
+      "at": "2026-12-13T01:41:46.607Z",
+      "evidence": "Owner requested design audit and canonical todo list. DESIGN-QUALITY.md 17c1ed0 and MASTER-BACKLOG.md 154a7fe committed and exact readback verified; tasks 174–200 added open (18 P0, 9 P1), no existing completion claims changed. Design implementation and owner visual acceptance pending. Codex software design and DeepSeek device/release roles preserved."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 122,
+  "revision": 123,
   "schema": 1,
-  "updated_at": "2026-12-13T01:39:23.459Z"
+  "updated_at": "2026-12-13T01:41:46.607Z"
 }
