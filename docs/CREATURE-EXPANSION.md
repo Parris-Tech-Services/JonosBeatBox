@@ -1,0 +1,24 @@
+# Creature Quest expanded roster
+
+40 original Tuxemon sprite sheets: 15 evolution families (39 forms) and standalone Hydrone. 34 additional sheets, all 128×88 and exact upstream Git blob matches at 30b0514c9d451343e23980ba5baef4fd4d7545e9. Individual upstream attribution notices retained; world labels and XP are BeatBox design choices, not Tuxemon canon. Family edges checked against pinned upstream monster YAML history. Source credits still require manual visual and licence review before stable.
+
+- Rhythm Forest — Rockitten → Rockat → Jemuar
+- Rhythm Forest — Lambert → Legko → Moloch
+- Neon City — Nut → Bolt → Arthrobolt
+- Volcano Stage — Agnite → Agnidon → Agnigon
+- Space Dome — Tweesher → Heronquak → Eaglace
+- Rhythm Forest — Chloragon → Sapragon → Dragarbor
+- Volcano Stage — Cardiling → Cardiwing → Cardinale
+- Galaxy Arena — Merlicun → Firomenis
+- Neon City — Wrougon → Allagon → Ferricran
+- Space Dome — Noctula → Noctalo
+- Galaxy Arena — Eyenemy → Eyesore
+- Galaxy Arena — Cairfrey → Possessun
+- Space Dome — Chillimp → Snowrilla
+- Volcano Stage — Selket → Selmatek
+- Rhythm Forest — Anoleaf → Gectile → Velocitile
+- Neon City — Hydrone
+
+Expansion is prepared separately because the active Flow integration session owns the application pages. The transformer adds full roster, real evolution chains, habitat filters, encyclopedia, validated world-mission alternative unlocks for new starters, and a musical encounter shortcut to the existing Echo Me mode. No new XP writing, microphone capture or fourth release file. Original native timing, saves and legacy discovery floor preserved. 236 deterministic roster checks executed in connector runtime. The CI dry-run checks exact PNG hashes, generated script syntax, size, cards and idempotency against current main. This is not native browser/Lenovo acceptance.
+
+After app owner handover: `node tools/test-creature-expansion.cjs`, `node tools/integrate-creature-expansion.cjs --apply`, rerun test and full browser acceptance including all 40 sprites and filters, mission alternatives, encounter return, save/reset, both themes and compact layout. Reconcile any changed Flow hooks. Only release owner deploys after approval. 114 other Set 1 creatures remain unaudited; upstream current sheets may differ from original release so no blanket import. No claim of exact 45 forms; genuine two-stage families retained.

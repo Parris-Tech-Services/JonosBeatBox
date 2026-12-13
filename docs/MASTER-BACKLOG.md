@@ -400,7 +400,7 @@ Owner-requested 13 December 2026. Separate optional offline mode, using appropri
 
 225. [ ] [P1] **Creature Quest scope and naming.** Independent BeatBox creature section; no Pokémon logos, official characters, endorsement, or paid mechanics. Keep gift-ready core priorities. — **Name and independent scope established in the native candidate.**
 
-226. [ ] [P1] **Licensed Tuxemon import.** Audit each creature's creator, source, exact licence, immutable revision and modification notes. Import original sheets, hash verification, CC BY-SA notices and accessible credits. Starter six imported in this slice; audit remaining forms individually.
+226. [ ] [P1] **Licensed Tuxemon import.** Audit each creature's creator, source, exact licence, immutable revision and modification notes. Import original sheets, hash verification, CC BY-SA notices and accessible credits. Starter six imported in this slice; audit remaining forms individually. — **34 additional upstream PNG blobs verified against the pinned revision; creator/licence notices included. 40 total; full-pack audit still pending.**
 
 227. [ ] [P1] **Offline creature collection.** Accessible standalone collection grid, locked/unlocked requirements, selected companion, source credits, keyboard/touch and responsive design. Starter six implemented in candidate; native browser acceptance pending. — **Native collection and selection passed Chromium/Firefox acceptance.**
 
@@ -410,27 +410,27 @@ Owner-requested 13 December 2026. Separate optional offline mode, using appropri
 
 230. [ ] [P1] **Shared Flow XP and save migration.** Integrate idempotent accepted hit rewards with Flow progression; migrate isolated preview without double counting, preserve existing records and beats. — **Shared Flow 5 XP per accepted match; legacy discovery floor without double-credit, persisted XP and reload passed both browsers.**
 
-231. [ ] [P1] **Creature discovery rules.** Deterministic achievements and lesson completion unlock creatures, not random loot. All core worlds remain available; clear preview of requirements. — **Deterministic XP discovery works for six forms; lesson/achievement rules remain.**
+231. [ ] [P1] **Creature discovery rules.** Deterministic achievements and lesson completion unlock creatures, not random loot. All core worlds remain available; clear preview of requirements. — **Deterministic XP discovery works for six forms; lesson/achievement rules remain.** — **Expansion candidate adds alternative validated world-mission discovery for new starters; no extra Flow XP writes.**
 
-232. [ ] [P1] **Evolution families.** Use real Tuxemon family relationships; show evolution progress, retain past forms, avoid invented canonical levels. Rockitten/Rockat/Jemuar first, other audited families later. — **Rockitten → Rockat → Jemuar implemented with explicit evolution and earlier forms retained; browser tested. Remaining families pending.**
+232. [ ] [P1] **Evolution families.** Use real Tuxemon family relationships; show evolution progress, retain past forms, avoid invented canonical levels. Rockitten/Rockat/Jemuar first, other audited families later. — **Rockitten → Rockat → Jemuar implemented with explicit evolution and earlier forms retained; browser tested. Remaining families pending.** — **15 genuine evolution families encoded, with previous forms retained.**
 
-233. [ ] [P1] **15 starter families / 45 forms target.** Curate three suitable families per world where available; use real two/three-stage families rather than inventing upstream evolutions. Audit credits before importing.
+233. [ ] [P1] **15 starter families / 45 forms target.** Curate three suitable families per world where available; use real two/three-stage families rather than inventing upstream evolutions. Audit credits before importing. — **15 evolving families, 39 evolving forms plus standalone Hydrone (40 total); original families vary in length, no fabricated forms.**
 
-234. [ ] [P1] **Rhythm Forest collection.** Forest/earth creatures and habitat display; map to actual lessons, not arbitrary rarity.
+234. [ ] [P1] **Rhythm Forest collection.** Forest/earth creatures and habitat display; map to actual lessons, not arbitrary rarity. — **Four forest families; habitat filter and mission discovery candidate.**
 
-235. [ ] [P1] **Neon City collection.** Metal/lightning creatures and rhythm challenges; link to real world IDs.
+235. [ ] [P1] **Neon City collection.** Metal/lightning creatures and rhythm challenges; link to real world IDs. — **Two metal evolution families and standalone Hydrone; habitat and missions.**
 
-236. [ ] [P1] **Space Dome collection.** Cosmic/sky creatures, appropriate existing sprites and gentle stage feedback.
+236. [ ] [P1] **Space Dome collection.** Cosmic/sky creatures, appropriate existing sprites and gentle stage feedback. — **Three sky/frost families; habitat and missions.**
 
-237. [ ] [P1] **Volcano Stage collection.** Fire creatures and rhythm challenges; non-strobing visuals.
+237. [ ] [P1] **Volcano Stage collection.** Fire creatures and rhythm challenges; non-strobing visuals. — **Three fire/earth families; habitat and missions.**
 
-238. [ ] [P1] **Galaxy Arena collection.** Cosmic and special milestone companions; no artificial scarcity or daily pressure.
+238. [ ] [P1] **Galaxy Arena collection.** Cosmic and special milestone companions; no artificial scarcity or daily pressure. — **Three cosmic-themed families; habitat and missions.**
 
 239. [ ] [P1] **Companion stage rendering.** Equip one unlocked creature on the existing stage; non-obstructive pixel art and bounded movement with static reduced-motion equivalent. — **Native static companion rendering on Creature Quest and optional other Playground stages; browser tested, physical visual review pending.**
 
-240. [ ] [P1] **Creature encyclopaedia.** Name, element, world, evolution relationship, credits, discovery requirements and accessible filtering; author original BeatBox descriptions.
+240. [ ] [P1] **Creature encyclopaedia.** Name, element, world, evolution relationship, credits, discovery requirements and accessible filtering; author original BeatBox descriptions. — **40-form encyclopaedia and habitat filtering candidate.**
 
-241. [ ] [P1] **Optional musical encounters.** Nonviolent call-and-response, lane match and rhythm challenges; friendly success/retry without losing progress.
+241. [ ] [P1] **Optional musical encounters.** Nonviolent call-and-response, lane match and rhythm challenges; friendly success/retry without losing progress. — **Musical encounter routes to existing Echo Me; no new scoring engine or reward inflation.**
 
 242. [ ] [P1] **Navigation and release payload integration.** Add real accessible entry to home/Playground only after app lease handover; explicitly review updater allowlist, existing offline packaging and rollback before deployment. — **Native Home and Playground entry, inlined assets and existing three-file updater contract; browser navigation passed. Stable publication pending.**
 
@@ -438,7 +438,7 @@ Owner-requested 13 December 2026. Separate optional offline mode, using appropri
 
 244. [ ] [P1] **Lenovo acceptance and stable release.** Actual microphone and family testing, latency/performance, 60-minute soak, owner design approval, exact version and hashes, stable publication and device adoption. — **Hand off candidate to DeepSeek after full CI; no deployment yet.**
 
-245. [ ] [P2] **Expand to all suitable Tuxemon Set 1 creatures.** Audit the complete published pack with per-monster attribution and exact licence; add only age-appropriate, useful assets. Keep payload bounded and independent of core release.
+245. [ ] [P2] **Expand to all suitable Tuxemon Set 1 creatures.** Audit the complete published pack with per-monster attribution and exact licence; add only age-appropriate, useful assets. Keep payload bounded and independent of core release. — **40 selected sheets imported; remaining 114 of the original 154 not claimed audited.**
 
 ## Release gate
 
