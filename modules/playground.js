@@ -12,9 +12,23 @@ function challenge(game,level=1,seed=123){
  return {game,level,events:out,length:Math.ceil(beat+1),listen:game!=="reflex"&&game!=="match"};
 }
 function judge(pattern,hits,bpm,strict=false,windowMs=160){
- const targets=pattern.events.map(e=>({ms:e.beat*60000/bpm,lane:e.lane})),used=new Set(),errors=[],signed=[];let combo=0,best=0,wrong=0;
- for(const e of targets){let bestIndex=-1,delta=Infinity;hits.forEach((h,i)=>{if(used.has(i)||strict&&h.lane!==e.lane)return;const d=Math.abs(h.ms-e.ms);if(d<=windowMs&&d<delta){delta=d;bestIndex=i}});if(bestIndex>=0){used.add(bestIndex);errors.push(delta);signed.push(hits[bestIndex].ms-e.ms);best=Math.max(best,++combo)}else combo=0}
- wrong=hits.length-used.size;const score=Math.max(0,Math.round(100*(used.size-.25*wrong)/targets.length));return {matched:used.size,total:targets.length,extras:wrong,combo:best,score,stars:score>=90?3:score>=70?2:score>=45?1:0,mean:errors.length?Math.round(errors.reduce((a,b)=>a+b,0)/errors.length):null,early:signed.filter(n=>n< -35).length,late:signed.filter(n=>n>35).length,onTime:signed.filter(n=>Math.abs(n)<=35).length,missed:targets.length-used.size};
+ const targets=pattern.events.map((e,i)=>({ms:e.beat*60000/bpm,lane:e.lane,i})).sort((a,b)=>a.ms-b.ms||a.i-b.i);
+ const input=hits.map((h,i)=>({...h,i})).filter(h=>Number.isFinite(h.ms)).sort((a,b)=>a.ms-b.ms||a.i-b.i),matched=new Map();
+ // Maximise matched beats, then minimise timing error, independently per lane in strict mode.
+ for(const lane of strict?[...new Set(targets.map(e=>e.lane))]:[null]){
+  const a=lane===null?targets:targets.filter(e=>e.lane===lane),b=lane===null?input:input.filter(e=>e.lane===lane),width=b.length+1,size=(a.length+1)*width;
+  const counts=new Uint16Array(size),loss=new Float64Array(size),moves=new Uint8Array(size);
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++){
+   const k=i*width+j,up=k-width,left=k-1,diag=up-1,d=Math.abs(a[i-1].ms-b[j-1].ms);
+   counts[k]=counts[up];loss[k]=loss[up];moves[k]=1;
+   if(counts[left]>counts[k]||counts[left]===counts[k]&&loss[left]<loss[k]){counts[k]=counts[left];loss[k]=loss[left];moves[k]=2}
+   if(d<=windowMs&&(counts[diag]+1>counts[k]||counts[diag]+1===counts[k]&&loss[diag]+d<=loss[k])){counts[k]=counts[diag]+1;loss[k]=loss[diag]+d;moves[k]=3}
+  }
+  let i=a.length,j=b.length;while(i&&j){const move=moves[i*width+j];if(move===3){matched.set(a[i-1].i,b[j-1].ms-a[i-1].ms);i--;j--}else if(move===1)i--;else j--}
+ }
+ const signed=[...matched.values()],errors=signed.map(Math.abs);let combo=0,best=0;for(const e of targets){if(matched.has(e.i))best=Math.max(best,++combo);else combo=0}
+ const wrong=hits.length-matched.size,score=targets.length?Math.max(0,Math.round(100*(matched.size-.25*wrong)/targets.length)):0;
+ return {matched:matched.size,total:targets.length,extras:wrong,combo:best,score,stars:score>=90?3:score>=70?2:score>=45?1:0,mean:errors.length?Math.round(errors.reduce((a,b)=>a+b,0)/errors.length):null,early:signed.filter(n=>n< -35).length,late:signed.filter(n=>n>35).length,onTime:signed.filter(n=>Math.abs(n)<=35).length,missed:targets.length-matched.size};
 }
 function coaching(r){if(!r.matched)return "Try a slower tempo and follow the cue. Every round is practice.";if(r.missed>0)return "Focus on the next cue. Try a slower tempo if you like.";if(r.extras>0)return "Try one hit for each cue.";if(r.early>r.late&&r.early>r.onTime)return "Try waiting a little longer for the cue.";if(r.late>r.early&&r.late>r.onTime)return "Try meeting the cue a little sooner.";return "Nice groove! Repeat it or try the next challenge."}
 const WORLD_STORIES=["Find a steady beat among the trees.","Light up the city with a groove.","Find your rhythm among the stars.","Build a powerful rhythm, one beat at a time.","Bring all your skills to the final stage."];
@@ -25,11 +39,27 @@ function unlocked(p,id){return Number.isInteger(id)&&id>=0&&id<15&&(id===0||!!p.
 function record(p,result,id=null,game="echo"){p=cleanProgress(p);p.rounds++;p.hits+=result.matched;p.bestCombo=Math.max(p.bestCombo,result.combo);if(game==="echo"&&result.stars)p.echo++;if(id!==null&&unlocked(p,id)&&result.stars)p.best[id]=Math.max(p.best[id]||0,result.stars);return cleanProgress(p)}
 function badges(p){return [["First Beat",p.hits>=1],["10 Clean Hits",p.hits>=10],["20 Beat Combo",p.bestCombo>=20],["Rhythm Echo",p.echo>=1],["Groove Explorer",p.rounds>=5],["Stage Star",p.stage>=1],["Band Starter",p.jam>=1],["Tempo Tapper",p.tempo>=1],["Drum Hero",Object.keys(p.best).length===15]]}
 function mission(id){if(!Number.isInteger(id)||id<0||id>=15)throw Error("Invalid mission");return {zone:ZONES[Math.floor(id/3)],name:["Warm up","Groove challenge","Rhythm echo"][id%3],game:["match","boss","echo"][id%3],level:Math.floor(id/3)+1}}
-const CHORDS={Rock:[48,55,57,53],Funk:[45,45,50,52],Pop:[48,55,57,53],Electronic:[45,53,48,55],March:[48,53,55,48]};
-function bandBar(genre,section,bar,density=1){if(!GENRES.includes(genre)||!Number.isInteger(section)||section<0||section>3||!Number.isInteger(bar)||bar<0)throw Error("Invalid band bar");density=Math.round(clamp(density,0,2));const roots=CHORDS[genre],root=roots[(bar+section)%4],minor=genre==="Funk"||genre==="Electronic"||root===57,third=minor?3:4;const out=[],put=(track,beat,note,duration,velocity)=>out.push({track,beat,note,duration,velocity});
- const bass=genre==="Funk"?[0,.75,1.5,2.5,3.5]:genre==="Electronic"?[0,1,2,3]:genre==="March"?[0,2]:[0,1.5,2,3];for(const [i,b] of bass.entries())if(density||i%2===0)put("bass",b,root-12+(i%3===2?7:0),.42,.7);
- const keys=section===0?[0]:genre==="Funk"?[.5,1.5,2.5,3.5]:[0,2];for(const b of keys)for(const n of [0,third,7])put("keys",b,root+12+n,section===0?2:.7,.32);
- const lead=genre==="March"?[0,1,2,3]:[.5,1.5,2.5,3.5];if(section!==0||density===2)for(const [i,b] of lead.entries())if(density===2||i%2===0)put("lead",b,root+12+[7,12,third,7][i],.24,.43);
+// Original four-bar progressions, explicit major/minor/seventh voicings.
+const CHORDS={
+ Rock:[[[48,4],[48,4],[53,4],[55,4]],[[48,4],[57,3],[53,4],[55,4]],[[53,4],[48,4],[55,4],[57,3]],[[57,3],[53,4],[48,4],[55,4]]],
+ Funk:[[[45,3,10],[45,3,10],[50,3,10],[52,4,10]],[[45,3,10],[50,3,10],[45,3,10],[52,4,10]],[[48,4,10],[50,3,10],[45,3,10],[45,3,10]],[[50,3,10],[53,4,10],[52,4,10],[52,4,10]]],
+ Pop:[[[48,4],[55,4],[57,3],[53,4]],[[57,3],[53,4],[48,4],[55,4]],[[48,4],[53,4],[57,3],[55,4]],[[50,3],[57,3],[53,4],[55,4]]],
+ Electronic:[[[45,3],[53,4],[48,4],[55,4]],[[45,3],[45,3],[53,4],[55,4]],[[53,4],[55,4],[45,3],[48,4]],[[50,3],[53,4],[45,3],[52,4]]],
+ March:[[[48,4],[48,4],[53,4],[55,4]],[[48,4],[53,4],[48,4],[55,4]],[[53,4],[55,4],[48,4],[48,4]],[[57,3],[50,3],[55,4],[55,4]]]};
+function bandBar(genre,section,bar,density=1){
+ if(!GENRES.includes(genre)||!Number.isInteger(section)||section<0||section>3||!Number.isInteger(bar)||bar<0)throw Error("Invalid band bar");
+ density=Math.round(clamp(density,0,2));const chords=CHORDS[genre][section],ch=chords[bar%4],root=ch[0],third=ch[1],next=chords[(bar+1)%4][0],out=[];
+ const put=(track,beat,note,duration,velocity)=>out.push({track,beat,note,duration:Math.min(duration,4-beat),velocity});
+ const bass=density===0?[0,2]:genre==="Funk"?[0,.75,1.5,2.5,3.5]:genre==="Electronic"?[0,1,2,3]:genre==="March"?[0,2]:[0,1.5,2,3];
+ const steps=density===2&&genre!=="Funk"?[...new Set([...bass,3.5])].sort((a,b)=>a-b):bass;
+ steps.forEach((b,i)=>put("bass",b,b===3.5?next-13:root-12+(i%3===2?7:0),Math.min(.66,(steps[i+1]??4)-b-.03),i===0?.72:.54));
+ const keys=section===0||density===0?[0]:genre==="Funk"?[.5,1.5,2.5,3.5]:genre==="Electronic"?[0,1,2,3]:[0,2];
+ const notes=[0,third,7,...(ch.length>2&&density===2?[ch[2]]:[])];
+ for(const b of keys)notes.forEach((n,i)=>put("keys",b,root+12+n,section===0||density===0?2.6:genre==="Funk"?.19:.65,(i===0?.30:.22)*(section===2?1.1:1)));
+ if(section!==0||density===2){
+  const lead=genre==="March"?[0,1,2,3]:genre==="Funk"?[.75,1.5,2.75,3.5]:[.5,1.5,2.5,3.5],motif=section===3?[12,7,third,0]:section===2?[7,12,14,12]:[third,7,12,7];
+  lead.forEach((b,i)=>{if(density===2||density===1&&i%2===0||density===0&&i===0)put("lead",b,root+12+motif[(i+bar%2)%4],genre==="Electronic"?.33:.24,section===2?.42:.34)});
+ }
  return out.sort((a,b)=>a.beat-b.beat);
 }
 function audible(track,mutes,solo){return !mutes[track]&&(!solo||solo===track)}
