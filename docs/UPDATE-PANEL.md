@@ -33,3 +33,9 @@ Do not publish an app page requiring the new routes before the existing launcher
 
 ## Release decision
 This is a committed implementation candidate, not yet in the installed index.html. Keep the previous stable channel working. DeepSeek owns physical and stable release; app:index and installer:setup remain separately claimed. No changes were made to the physical device or existing service by this task. Publish only after integration and actual test evidence.
+
+## Physical integration — 13 December 2026
+
+Installed the reviewed launcher candidate and helpers on the C260. The launcher now serves `/update-status.json`, `/update-check`, `/update-versions.json` and `/update-version` from the fixed root-owned scripts; CSP `connect-src` is `self`; both request markers are pre-provisioned root-directory files writeable by the kiosk owner and the restricted updater group. The existing update service ExecStart now runs `update-status.py` as `beatbox-update`, and `jonos-beatbox-update-request.path` triggers it.
+
+Live evidence: Settings showed **“Latest update is already installed”**, **Installed release 18**, and last check at 2:27 pm. The manual button triggered the existing service (`No new stable release`) and the version selector listed **v1.0.17 · Release 18 (installed)**. Physical switch-to-older-release acceptance remains open because only release 18 is retained.
