@@ -37,7 +37,7 @@ const {pathToFileURL}=require('node:url');
    await p.click('#demo');
    await p.waitForSelector('#source:text("DEMO")');
    await p.click('#stop');
-   assert.equal(await p.innerText('#source'),'Ready');
+   assert.equal(await p.innerText('#source'),'Mic off');
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
    if(width===1366){
     const home=p.url();

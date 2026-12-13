@@ -171,7 +171,7 @@ Updated 12 December 2026. Target delivery 22 December 2026. The Lenovo C260 runs
 106. [ ] Make warnings and rhythm feedback readable without relying only on colour or sound.
 107. [ ] Add accessible control names, meaningful status announcements and test screen-reader navigation.
 108. [x] Ensure fullscreen controls can always be restored and the app is not a keyboard trap. — 2026-12-13. Chromium and Firefox passed tests/browser-access.cjs and tests/browser-input.cjs. Free Play restores focus after Show controls, H, Escape and fullscreen exit. The restore button passed a 640×480 hit test. Tutor exits via keyboard with backward navigation verified. OS kiosk controls remain a device check.
-109. [ ] Make microphone state, offline status and data handling clear in plain language.
+109. [x] Make microphone state, offline status and data handling clear in plain language. — 2026-12-13. Run node tests/browser-mic-state.cjs with Playwright. Chromium and Firefox verified all three pages with simulated microphones, explicit listening and off states, no repeated listening announcements and ended tracks. Free Play and Tutor ignore delayed startup after Stop. Restored missing privacy dialog from before stable sequence 26. Run tests/browser-privacy.cjs before publication.
 110. [ ] Audit all app assets and requests for third-party dependencies, telemetry, ads and accidental network transmission.
 111. [ ] Keep personal names beyond the project nickname, photos, messages, Wi-Fi details, device serials and logs out of the public repo.
 112. [ ] Use least privilege for the Jono account, disable remote access by default, and avoid unnecessary browser extensions.
