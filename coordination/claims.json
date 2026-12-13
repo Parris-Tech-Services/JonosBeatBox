@@ -83,24 +83,6 @@
       "expires_at": "2026-12-13T06:26:51.420Z"
     },
     {
-      "owner": "chatgpt",
-      "lease_id": "6f52d81f-cc7b-46d2-8dc3-03394e13d023",
-      "tasks": [
-        183
-      ],
-      "resources": [
-        "docs:backlog",
-        "file:docs/CREATURE-QUEST.md",
-        "file:assets/tuxemon",
-        "file:modules/creature-quest.js",
-        "file:tools/build-creature-quest.cjs",
-        "file:tools/test-creature-quest.cjs",
-        "file:creature-quest.html"
-      ],
-      "claimed_at": "2026-12-13T05:45:19.492Z",
-      "expires_at": "2026-12-13T06:30:19.492Z"
-    },
-    {
       "lease_id": "c806cf57-a1ba-407e-97dd-25aa94b727b8",
       "owner": "chatgpt",
       "tasks": [
@@ -622,11 +604,16 @@
       "at": "2026-12-13T05:41:45.447Z",
       "lease": "cbdbf0e1-792e-4f6c-a62d-5c94d7e9c126",
       "evidence": "PARTIAL 183: d33cecf main; #13 Neon City 960x540 WebP, 137534 bytes, exact Git blob hash verified. Master kit composite inspected, tracker 13/59. Asset only; no application edits or deployment. DeepSeek retains application integration ownership."
+    },
+    {
+      "at": "2026-12-13T05:50:22.558Z",
+      "lease": "6f52d81f-cc7b-46d2-8dc3-03394e13d023",
+      "evidence": "PARTIAL task 183 / new 225–245: 6479ea0 main, 21 numbered creature-mode tasks, standalone offline creature-quest.html, six unchanged upstream Tuxemon sprites (all Git blob hashes and 128×88 PNG dimensions verified), per-creature credits and source licence links, 25 deterministic progression assertions passed. Current app page leases untouched. Tasks 226–228 started; browser/device acceptance, shared Flow XP, real drum input, navigation, allowlisted release and further creatures outstanding."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 275,
+  "revision": 276,
   "schema": 1,
-  "updated_at": "2026-12-13T05:49:01.320Z"
+  "updated_at": "2026-12-13T05:50:22.558Z"
 }
