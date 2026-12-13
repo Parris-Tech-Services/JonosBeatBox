@@ -57,3 +57,13 @@ All three pages were source-inspected; actual visual screenshots were not captur
 ## Environment limitations
 
 Direct GitHub checkout failed DNS resolution. Chromium navigation to both local HTTP and file URLs was blocked by administrator; in-memory Canvas fixture testing succeeded. Firefox not installed. Therefore no actual full-app screenshots, native full-app browser checks, physical metrics, installed kiosk inspection, owner approval or stable publication by this batch are claimed. All 23 critical tasks remain open as of this snapshot.
+
+## Follow-up — actual integration after page handovers
+
+- Task 156: separately completed and registered by the audio owner at 03:15 UTC; independent 10 ms timer, source and 114/114 app checks reported by that owner; published in sequence 18, v1.0.17.
+- Commit `476b8315426fd923fc7fe882618735481a3f9bbe`: merged shared accessibility styling in Drum Studio and Playground, plus audio-clock transport in Tutor. Exact tested Git blobs: Studio `40c7f827a01734ee9b4e2101fc4f9b5f9a7e5fe5`, Playground `96ea1f816959d9f1d2c62d366be85c49bcbe8485`. Actual source extracted deterministic regressions: 42/42 Tutor and 297/297 musical polish checks passed, 12/12 new transport checks, 6/6 CSS structural checks, zero static audit findings. Task 164's software implementation is complete; physical scheduling latency and C260 performance remain separately covered by 198/199.
+- Commit `81c1db97194260d24511ed4855f673896117a850`: merged nine generated artwork instances into Free Play, grouped Settings and applied shared accessible styling. Exact verified blob `753dea673599d7bb6b847a947b0e198efadd8322`; 16 artwork + 10 settings + 3 CSS structural checks passed, four inline script blocks byte-identical and compiled, zero static audit findings. Five semantic groups: Appearance, Sound and rhythm, Accessibility and display, Software updates and versions, Help and About. All existing labelled controls and IDs retained; no new service routes. Reproducible settings transformer `580e40d`.
+- All three main pages now carry the generated artwork and shared accessibility CSS. The remaining design tasks require real browser computed-style/interaction checks, screenshot review and owner acceptance; no physical or aesthetic completion claimed solely on this basis.
+- Stable sequence 18 was still pointing at the prior release on inspection. The new integrated source is on main but has not been published by this batch. Release owner must test exact integrated source, bump version and publish with verified hashes, retaining rollback.
+
+Full browser navigation and direct clone remain unavailable in this environment. No installer or physical changes were made.
