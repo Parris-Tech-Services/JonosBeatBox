@@ -193,7 +193,7 @@ Updated 12 December 2026. Target delivery 22 December 2026. The Lenovo C260 runs
 125. [ ] Use existing available runners or inexpensive local tests; avoid unnecessary paid CI compute or large retained artifacts.
 126. [ ] Add GitHub CI for static checks and browser tests, document runner prerequisites and distinguish skipped from passed.
 127. [ ] Add version tags, changelog, reproducible release packaging and artifact checksums.
-128. [ ] Document architecture, config locations, startup flow and how to contribute custom effects.
+128. [x] Document architecture, config locations, startup flow and how to contribute custom effects. — **done 2026-12-13 (chatgpt).** [ARCHITECTURE.md](ARCHITECTURE.md), commit `4cd956f`: inspected actual three-page source and installer, mapped local storage/configuration, startup, update boundaries, and safe effect contribution/test workflow. Exact source readback and 26/26 repository links verified; documentation only, not installed-device acceptance.
 129. [ ] Run a security/dependency/licence review before each release and keep release assets public-safe.
 130. [ ] Perform final real C260 acceptance: cold boot, all effects, real claps/drums, offline, sound, display, controls, restart and temperature.
 
