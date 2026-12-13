@@ -634,7 +634,7 @@ function syncKitArt(dt=40){
  const map={kick:["kick"],snare:["snare"],tom:["high","mid"],floor:["floor"],hats:["hats","crash","ride"]};
  for(const [zone,lanes] of Object.entries(map)){
   kitPulse[zone]=reduceMotion?0:(kitPulse[zone]||0)*Math.exp(-Math.max(0,Math.min(100,dt))/240);
-  const opacity=reduceMotion?0:(kitPulse[zone]<.015?0:Math.min(.25,.25*kitPulse[zone]));
+  const prefersReduced=reduceMotion||(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);const opacity=prefersReduced?0:(kitPulse[zone]<.015?0:Math.min(.25,.25*kitPulse[zone]));
   if(typeof root.querySelectorAll!=="function")continue;
   for(const lane of lanes)root.querySelectorAll('[data-kit="'+lane+'"].bb-kit-hit').forEach(el=>{if(el.style.opacity!==String(opacity))el.style.opacity=String(opacity)});
  }
