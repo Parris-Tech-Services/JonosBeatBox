@@ -44,19 +44,6 @@
       "tasks": [
         147
       ]
-    },
-    {
-      "owner": "chatgpt",
-      "lease_id": "a14fece0-bb29-4bb5-b967-630a69f65810",
-      "tasks": [
-        183
-      ],
-      "resources": [
-        "file:assets/production-art",
-        "file:docs/ARTWORK-59.md"
-      ],
-      "claimed_at": "2026-12-13T06:35:36.003Z",
-      "expires_at": "2026-12-13T07:20:36.003Z"
     }
   ],
   "completed": {
@@ -633,11 +620,16 @@
       "at": "2026-12-13T06:34:15.446Z",
       "lease": "30fa836b-5c78-4c48-a291-cc5eceb80af8",
       "evidence": "Flow integration PR #25 MERGED 742d987042ea06f9cb0733c2461816a134e2b188; exact candidate 339782e CI 49077013962 all steps success, main readback matched 3 app pages, engine, safety test and C260 checklist. All five worlds, 21 cosmetics, HUD, backup, Tutor, embedded kit integrated. See docs/FLOW-FINAL-INTEGRATION.md and docs/FLOW-C260-ACCEPTANCE.md. Remaining real-kit, full flash/zoom review, 60-minute C260 and rollback/owner stable gates; sequence 31 predates candidate. No stable or physical changes. App resources released for next owner."
+    },
+    {
+      "at": "2026-12-13T06:37:21.436Z",
+      "lease": "a14fece0-bb29-4bb5-b967-630a69f65810",
+      "evidence": "Partial 183: e1da0d2 adds numbered artwork 14 Space Dome, 960×540 WebP, 140688 bytes, exact local/Git blob SHA verified on main; 14/59 checked, 22 numbered WebPs. No runtime/release changes. Next 15 Volcano Stage."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 299,
+  "revision": 300,
   "schema": 1,
-  "updated_at": "2026-12-13T06:35:36.003Z"
+  "updated_at": "2026-12-13T06:37:21.436Z"
 }
