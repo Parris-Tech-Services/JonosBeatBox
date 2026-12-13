@@ -665,7 +665,9 @@ function flowRewardControls(){
  $("flow-import").onclick=()=>{if(!confirm("Restore Flow progress, keeping the higher XP and best streak?"))return;const ok=flow.importProgress($("flow-backup").value,performance.now());rewardSignature="";flowUpdate();$("flow-reward-status").textContent=ok?"Progress restored.":"Invalid Flow backup. Nothing changed."};
 }
 
-function flowPrefs(){flow.prefs($("flow-intensity").value,+$("flow-world").value,performance.now());parts.length=0;zoneFlash=0;blendStart=0;flowUpdate()}
+function flowPrefs(){flow.prefs($("flow-intensity").value,+$("flow-world").value,performance.now());try{localStorage.setItem("beatbox-free-flow-v1",$("flow-intensity").value)}catch{}parts.length=0;zoneFlash=0;blendStart=0;flowUpdate()}
+let freeFlow="off";try{freeFlow=localStorage.getItem("beatbox-free-flow-v1")||"off"}catch{}
+if(freeFlow==="off")flow.prefs("off",0,performance.now());
 const initialFlow=flow.snapshot();$("flow-intensity").value=initialFlow.intensity;$("flow-world").value=String(initialFlow.world);flowUpdate(initialFlow);flowRewardControls();$("flow-intensity").onchange=flowPrefs;$("flow-world").onchange=flowPrefs;
 window.__beatboxFlow={state:()=>flow.snapshot(),flush:()=>flow.flush(performance.now(),true)};
 window.addEventListener?.("pagehide",()=>flow.flush(performance.now(),true));
@@ -969,12 +971,13 @@ function buildMicChain(ac,stream){
 function applyDesk(){
   if(!micChain)return;
   const m=desk.mic,c=micChain;
-  c.trim.gain.value=dbToGain(Number(m.gain)+(m.pad?-20:0));
+  const f=(v,d=0)=>{const n=Number(v);return Number.isFinite(n)?n:d};
+  c.trim.gain.value=dbToGain(f(m.gain)+(m.pad?-20:0));
   c.phase.gain.value=m.phase?-1:1;
-  c.hpf.frequency.value=Number(m.hpf);
-  c.low.gain.value=m.eq?Number(m.low):0;c.lowMid.gain.value=m.eq?Number(m.lowMid):0;c.highMid.gain.value=m.eq?Number(m.highMid):0;c.high.gain.value=m.eq?Number(m.high):0;
-  c.comp.threshold.value=m.dyn?Number(m.comp):0;c.comp.ratio.value=m.dyn?Number(m.ratio):1;c.comp.attack.value=Number(m.attack)/1000;c.comp.release.value=Number(m.release)/1000;
-  c.pan.pan.value=Number(m.pan);c.fader.gain.value=deskBusGain("mic");c.master.gain.value=deskMasterGain();c.limiter.threshold.value=Number(desk.master.limit);
+  c.hpf.frequency.value=f(m.hpf,80);
+  c.low.gain.value=m.eq?f(m.low):0;c.lowMid.gain.value=m.eq?f(m.lowMid):0;c.highMid.gain.value=m.eq?f(m.highMid):0;c.high.gain.value=m.eq?f(m.high):0;
+  c.comp.threshold.value=m.dyn?f(m.comp,-24):0;c.comp.ratio.value=m.dyn?f(m.ratio,3):1;c.comp.attack.value=f(m.attack,10)/1000;c.comp.release.value=f(m.release,180)/1000;
+  c.pan.pan.value=f(m.pan);c.fader.gain.value=f(deskBusGain("mic"),1);c.master.gain.value=f(deskMasterGain(),1);c.limiter.threshold.value=f(desk.master.limit,-3);
 }
 function deskControl(label,key,min,max,step,value,unit=""){
   return `<label class="desk-ctl"><span>${label}<output>${value}${unit}</output></span><input type="range" data-desk="${key}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
