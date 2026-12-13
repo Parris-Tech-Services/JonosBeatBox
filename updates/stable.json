@@ -1,6 +1,6 @@
 {
-  "commit": "621603d242d2590714b76645a5064eae991f4245",
-  "evidence": "621603d: v1.0.3; sound desk, input hotplug, 30 lessons, app 114/114, desk/structural and module tests 30/30",
+  "commit": "3e715551940c6a9ab0c7645ecca88a482c6ba1e2",
+  "evidence": "3e71555: v1.0.4 startup false-hit suppression, sound desk, 30 lessons; app 114/114, desk structural test, module 30/30",
   "files": {
     "beat-lab.html": {
       "sha256": "e8a6459a44ad566b147fa63c1a05da8d6031961c0312af620e20b4b8810e1e6a",
@@ -11,10 +11,10 @@
       "size": 35799
     },
     "index.html": {
-      "sha256": "f4ac45317496ba4d13c1f1b653e507060ad043af72e03edc63b58189a18f5b6c",
-      "size": 58099
+      "sha256": "add62b443afe0a95e71455bc0fdc80fec33c364e3db0793715f4a57cf0eafd7d",
+      "size": 58201
     }
   },
   "schema": 1,
-  "sequence": 4
+  "sequence": 5
 }

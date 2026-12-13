@@ -226,39 +226,44 @@
       "lease": "2696b813-c0f1-468f-9775-5bf8262778fa"
     },
     {
-      "lease": "9cff8abf-e9a9-4a60-8819-b2fe180c0c65",
       "at": "2026-12-12T13:44:16.763Z",
-      "evidence": "PARTIAL task 172: update UI a57a5f0/6cdc6bb, candidate generator 1a66491, 17 JS model/structural checks 99b8b49; unprivileged fixed-route status bridge db3f60f/aed291f, nine unexecuted Python fixtures 3204462; docs d41056b and issue #5 updated/verified. Existing app:index, installer and stable/physical claims preserved. Requires one-time launcher/CSP/service/path unit integration, real tests and stable deployment; not yet installed."
+      "evidence": "PARTIAL task 172: update UI a57a5f0/6cdc6bb, candidate generator 1a66491, 17 JS model/structural checks 99b8b49; unprivileged fixed-route status bridge db3f60f/aed291f, nine unexecuted Python fixtures 3204462; docs d41056b and issue #5 updated/verified. Existing app:index, installer and stable/physical claims preserved. Requires one-time launcher/CSP/service/path unit integration, real tests and stable deployment; not yet installed.",
+      "lease": "9cff8abf-e9a9-4a60-8819-b2fe180c0c65"
     },
     {
-      "lease": "f7643f28-a3db-469f-871f-f89b30d30acb",
       "at": "2026-12-12T13:46:26.958Z",
-      "evidence": "Nightly checkpoint: signed-zero PCM fix fc0f9f9 verified; 30 lesson integration and release 3 reported live by DeepSeek on issue #5. No further Beat Lab edits or unfinished arcade source to save from this lease. Virtual band/copy-rhythm game and remaining UI work recorded in issue #5 for next session. Owner requested stop for tonight. Other sessions' leases preserved."
+      "evidence": "Nightly checkpoint: signed-zero PCM fix fc0f9f9 verified; 30 lesson integration and release 3 reported live by DeepSeek on issue #5. No further Beat Lab edits or unfinished arcade source to save from this lease. Virtual band/copy-rhythm game and remaining UI work recorded in issue #5 for next session. Owner requested stop for tonight. Other sessions' leases preserved.",
+      "lease": "f7643f28-a3db-469f-871f-f89b30d30acb"
     },
     {
-      "lease": "bb724fad-8a8c-43d1-9a03-b199fae028c4",
       "at": "2026-12-12T22:35:40.382Z",
-      "evidence": "PARTIAL 93/95/76/78/139: integrated five arcade games, five original band styles, 15 adventure missions, nine local badges and five neon stage environments into existing beat-lab.html (c6e59a8,2f93c02); original sequencer preserved; core fbf7126/748d95b, 78 deterministic simulated DOM/Audio/Canvas/mic checks 16beb6f, report 77e08ed. Native browser/audio/hardware and stable release verification outstanding. No index/installer/updater/physical edits."
+      "evidence": "PARTIAL 93/95/76/78/139: integrated five arcade games, five original band styles, 15 adventure missions, nine local badges and five neon stage environments into existing beat-lab.html (c6e59a8,2f93c02); original sequencer preserved; core fbf7126/748d95b, 78 deterministic simulated DOM/Audio/Canvas/mic checks 16beb6f, report 77e08ed. Native browser/audio/hardware and stable release verification outstanding. No index/installer/updater/physical edits.",
+      "lease": "bb724fad-8a8c-43d1-9a03-b199fae028c4"
     },
     {
-      "lease": "ae5a7f44-40ff-43ba-b5b0-fa1bc4295c18",
       "at": "2026-12-13T01:14:46.883Z",
-      "evidence": "Explicit reap of expired SOFTWARE-ONLY lease: owner reported Codex usage exhausted and requested stop overnight; DeepSeek end-of-session comment 7652719395 recorded PR #6 saved and all work stopped. No subsequent claim renewal. Owner now requests implementation. Preserve PR #6, do not modify physical or stable channel. New changes in separate review branch. Task 171 remains pending physical verification."
+      "evidence": "Explicit reap of expired SOFTWARE-ONLY lease: owner reported Codex usage exhausted and requested stop overnight; DeepSeek end-of-session comment 7652719395 recorded PR #6 saved and all work stopped. No subsequent claim renewal. Owner now requests implementation. Preserve PR #6, do not modify physical or stable channel. New changes in separate review branch. Task 171 remains pending physical verification.",
+      "lease": "ae5a7f44-40ff-43ba-b5b0-fa1bc4295c18"
     },
     {
-      "lease": "a110fc7c-0c27-4a0c-bd4a-50ef35bca68f",
       "at": "2026-12-13T01:18:18.454Z",
-      "evidence": "PARTIAL: visual redesign 6093524/47c2372, 78/78 deterministic Playground tests passed, browser suite c27e908 committed, exact full browser/device run still pending. Shared theme, responsive activity cards, stage haze/speaker effects/zoom, mission progress, deep links."
+      "evidence": "PARTIAL: visual redesign 6093524/47c2372, 78/78 deterministic Playground tests passed, browser suite c27e908 committed, exact full browser/device run still pending. Shared theme, responsive activity cards, stage haze/speaker effects/zoom, mission progress, deep links.",
+      "lease": "a110fc7c-0c27-4a0c-bd4a-50ef35bca68f"
     },
     {
-      "lease": "d3792400-4c7d-4ce9-b013-00bf6af72e28",
       "at": "2026-12-13T01:18:18.454Z",
-      "evidence": "PARTIAL: safe version selector, pin/resume service, desktop fallback, task 173; 14/14 JS model/UI checks, 15/15 native fixture tests with exact Git blobs, real Chromium picker test with simulated service. Combined actual index/tutor on draft PR #7, docs 4cf27fa. No physical installation/stable publish; PR #6 preserved. Full browser, launcher/path unit and device tests remain."
+      "evidence": "PARTIAL: safe version selector, pin/resume service, desktop fallback, task 173; 14/14 JS model/UI checks, 15/15 native fixture tests with exact Git blobs, real Chromium picker test with simulated service. Combined actual index/tutor on draft PR #7, docs 4cf27fa. No physical installation/stable publish; PR #6 preserved. Full browser, launcher/path unit and device tests remain.",
+      "lease": "d3792400-4c7d-4ce9-b013-00bf6af72e28"
+    },
+    {
+      "lease": "af672f31-2e95-433b-9ddf-03c8b18b718e",
+      "at": "2026-12-13T01:41:46.607Z",
+      "evidence": "Owner requested design audit and canonical todo list. DESIGN-QUALITY.md 17c1ed0 and MASTER-BACKLOG.md 154a7fe committed and exact readback verified; tasks 174–200 added open (18 P0, 9 P1), no existing completion claims changed. Design implementation and owner visual acceptance pending. Codex software design and DeepSeek device/release roles preserved."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 119,
+  "revision": 123,
   "schema": 1,
-  "updated_at": "2026-12-13T01:18:18.454Z"
+  "updated_at": "2026-12-13T01:41:46.607Z"
 }
