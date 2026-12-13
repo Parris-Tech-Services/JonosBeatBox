@@ -62,6 +62,25 @@
         211,
         217
       ]
+    },
+    {
+      "lease_id": "b854ac07-e6c0-41b7-95a2-4e0b63d29161",
+      "owner": "chatgpt",
+      "tasks": [
+        212,
+        213,
+        214,
+        215
+      ],
+      "resources": [
+        "file:modules/flow-world-layers.js",
+        "file:tests/flow-world-layers.test.cjs",
+        "file:tests/browser-flow-world-layers.cjs",
+        "file:docs/FLOW-WORLD-LAYERS.md",
+        "file:.github/workflows/flow-world-layers.yml"
+      ],
+      "claimed_at": "2026-12-13T05:41:51.420Z",
+      "expires_at": "2026-12-13T06:26:51.420Z"
     }
   ],
   "completed": {
@@ -572,7 +591,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 271,
+  "revision": 272,
   "schema": 1,
-  "updated_at": "2026-12-13T05:41:45.447Z"
+  "updated_at": "2026-12-13T05:41:51.420Z"
 }
