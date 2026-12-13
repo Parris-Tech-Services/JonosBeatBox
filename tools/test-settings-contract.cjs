@@ -16,7 +16,7 @@ function run(html,update,version){
  check("update clients exact inline",()=>html.includes(update)&&html.includes(version));
  for(const [button,dialog] of [["open-about","about-dialog"],["open-data","local-data"],["open-desk","sound-desk"]])check("linked dialog "+button,()=>new RegExp('id="'+button+'"[^>]*aria-controls="'+dialog+'"').test(body)&&new RegExp('<dialog[^>]*id="'+dialog+'"').test(html));
  check("about opens real dialog",()=>html.includes('$("open-about")?.addEventListener("click",()=>aboutDialog?.showModal())'));
- check("privacy confirmation",()=>html.includes('if(!dataDialog.open||!confirmData.checked)return;')&&html.includes('"beatbox-motion-v1"];'));
+ check("privacy confirmation",()=>html.includes('if(!dataDialog.open||!confirmData.checked)return;')&&html.includes('"beatbox-motion-v1","beatbox-creature-quest-v1"];'));
  const fn=html.match(/function settings\(\)\{[^\n]*return o\}/)?.[0];if(!fn)throw Error("Settings function anchor missing");
  const controls=Object.fromEntries(["mode","gain","brightness","palette","colorA","colorB","tempo","pattern","pixels","gainValue","brightnessValue","tempoValue","pixelsValue","patternRow"].map(id=>[id,{value:defaults[id]||"",style:{}}]));let saved;
  const apply=Function("$","localStorage","ids",fn+";return settings;")(id=>controls[id],{setItem:(k,v)=>{saved=JSON.parse(v)}},["mode","gain","brightness","palette","colorA","colorB","tempo","pattern","pixels"]);
