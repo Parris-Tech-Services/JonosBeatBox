@@ -191,6 +191,8 @@ html[data-bb-motion=reduce] *,html[data-bb-motion=reduce] *::before,html[data-bb
 <script>
 "use strict";
 const lite=new URLSearchParams(location.search).get("lite")==="1";
+// AudioParam hardening: one bad stored value must not mute the whole instrument.
+try{const d=Object.getOwnPropertyDescriptor(AudioParam.prototype,"value");if(d?.set)Object.defineProperty(AudioParam.prototype,"value",{...d,set(v){const n=Number(v);if(Number.isFinite(n))d.set.call(this,n)}})}catch{}
 const $=id=>document.getElementById(id), canvas=$("screen"), ctx=canvas.getContext("2d");
 // Bump this before each release; stable releases remove the -preview suffix.
 const APP_VERSION="1.0.30";
