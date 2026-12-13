@@ -175,7 +175,7 @@ Updated 12 December 2026. Target delivery 22 December 2026. The Lenovo C260 runs
 110. [ ] Audit all app assets and requests for third-party dependencies, telemetry, ads and accidental network transmission.
 111. [ ] Keep personal names beyond the project nickname, photos, messages, Wi-Fi details, device serials and logs out of the public repo.
 112. [ ] Use least privilege for the Jono account, disable remote access by default, and avoid unnecessary browser extensions.
-113. [ ] Add a local data reset and a privacy explanation; do not record microphone audio by default.
+113. [x] Add a local data reset and a privacy explanation; do not record microphone audio by default. — 2026-12-13. Free Play → Settings & Help → Privacy & saved data. BeatBox analyses live audio locally and stores numerical kit features. No recording path in the three app pages. Run node tests/browser-privacy.cjs with Playwright. Both engines passed cancel, storage error, retry, deletion of all 11 app keys, unrelated data preservation and restart in temporary profiles. Close other BeatBox tabs before resetting.
 114. [ ] Review and test loopback server access from another LAN device; confirm it is not exposed.
 
 ## P1 — Testing, quality assurance and release engineering
