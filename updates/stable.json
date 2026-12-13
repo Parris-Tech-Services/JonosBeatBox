@@ -1,20 +1,20 @@
 {
-  "commit": "e84ac03475bd5c7075869c2bba201f819c2e700d",
-  "evidence": "e84ac03: v1.0.11 four-lane Teach Kit calibration, auto mic, input gain, visible per-drum feedback; app 114/114",
+  "commit": "9a1dc0e4a3561f7d4f2b4cc01b4954a8b71e63f1",
+  "evidence": "9a1dc0e: v1.0.12 full-width Teach my drums button; v1.0.11 calibration verified all four drums at volumes 100 and 60; app 114/114",
   "files": {
     "beat-lab.html": {
-      "sha256": "5b41b4f2c5ead1c01e89435d0f42e821c0fcbc79850a25210a518748a8e0eb23",
-      "size": 77900
+      "sha256": "f6d1569133a7938a0ab72d3a304ad438b639589efdf5c1d67433032c0c84d5c6",
+      "size": 78409
     },
     "drum-tutor.html": {
       "sha256": "6ff05760a9e52d5ac05895f936cde4880c599a5b6d9fd54e64e0dc278f045ae2",
       "size": 38520
     },
     "index.html": {
-      "sha256": "58fa9a1127d1c4453b77086d84005aa634f8527a16ef3216db227f39e1d05179",
+      "sha256": "99c615c3b2b99bc3d02d904d59011e70aa125201d90211776ed8145cb78b41be",
       "size": 74331
     }
   },
   "schema": 1,
-  "sequence": 12
+  "sequence": 13
 }
