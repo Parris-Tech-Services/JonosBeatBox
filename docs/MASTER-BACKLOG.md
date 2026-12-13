@@ -182,7 +182,7 @@ Updated 12 December 2026. Target delivery 22 December 2026. The Lenovo C260 runs
 
 115. [ ] Add automated shell lint/syntax tests for installer, preflight and recovery scripts.
 116. [x] Add automated Python server tests for allowed routes, blocked paths, port conflict and shutdown. — **done 2026-12-13 (chatgpt).** `d5aa72d` / `50867a4`: 13/13 native Python tests passed against extracted launcher, including exact responses, security headers, 18 blocked-path requests, unsupported methods, loopback, port conflict, shutdown and simulated browser retry lifecycle. Exact test blob verified; [evidence and limitations](SERVER-ACCEPTANCE.md). Installed launcher and real Firefox remain separate.
-117. [ ] Add a reproducible unit test harness for audio math, hit detection, tempo and settings validation.
+117. [x] Add a reproducible unit test harness for audio math, hit detection, tempo and settings validation. — **verified:** `a32981f` / `9ba0263`, 93/93 actual-source deterministic unit checks; see [CORE-UNIT-TESTS.md](CORE-UNIT-TESTS.md). Native CLI and physical gates separate.
 118. [x] Commit the existing mocked rendering tests and extend them to all modes and normal/lite settings. — 2026-12-12, `node tests/app-behaviour.test.mjs` passed 83/83 including 42 mocked frame checks. Browser and hardware checks remain separate.
 119. [ ] Add real Firefox and Chromium browser tests for controls, storage, fullscreen and simulated microphone input.
 120. [ ] Add screenshot-based UI regression checks for C260-native resolution and smaller screens.
