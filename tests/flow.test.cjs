@@ -62,4 +62,15 @@ for(let world=0;world<5;world++){
 }
 const raw=fs.readFileSync(path.join(__dirname,"../modules/flow.js"),"utf8"),factory=raw.slice(0,raw.indexOf("\nif(typeof module"));
 for(const name of ["index.html","beat-lab.html"]){const html=fs.readFileSync(path.join(__dirname,"..",name),"utf8");check(html.includes(factory),"same shared engine in "+name);check(Buffer.byteLength(html)<2*1024*1024,"release size "+name)}
+
+for(const bpm of [60,90,120,160]){
+ const s=F.create(makeStore());s.prefs("gentle",0,0);
+ const sub=60000/bpm/2, expected=Math.max(900,Math.min(2800,2.1*60000/bpm));
+ for(let i=1;i<=12;i++)s.hit({at:i*sub,id:i,bpm});
+ check(s.snapshot().streak===12,"subdivision streak "+bpm);
+ check(s.tick(12*sub+expected-20).streak===12,"short gap retained "+bpm);
+ check(s.tick(12*sub+expected+20).streak===0,"timeout boundary "+bpm);
+ check(s.snapshot().xp===60,"no elapsed-time XP "+bpm);
+}
+const fallback=F.create(makeStore());fallback.prefs("gentle",0,0);fallback.hit({at:0,id:1});check(fallback.tick(1590).streak===1&&fallback.tick(1610).streak===0,"safe 1600 ms fallback");
 console.log(count+" Flow deterministic checks passed");
