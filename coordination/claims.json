@@ -81,19 +81,6 @@
       ]
     },
     {
-      "claimed_at": "2026-12-12T13:27:03Z",
-      "expires_at": "2026-12-12T14:12:03Z",
-      "lease_id": "ae5a7f44-40ff-43ba-b5b0-fa1bc4295c18",
-      "owner": "chatgpt",
-      "resources": [
-        "app:index",
-        "tests:shared"
-      ],
-      "tasks": [
-        171
-      ]
-    },
-    {
       "lease_id": "a110fc7c-0c27-4a0c-bd4a-50ef35bca68f",
       "owner": "chatgpt",
       "tasks": [
@@ -120,7 +107,10 @@
       "owner": "chatgpt",
       "tasks": [
         173,
-        172
+        172,
+        102,
+        103,
+        104
       ],
       "resources": [
         "file:tools/version-switch.py",
@@ -135,7 +125,12 @@
         "file:modules/update-panel.js",
         "file:tools/test-update-panel.cjs",
         "file:tools/test-update-status.py",
-        "file:docs/UPDATE-PANEL.md"
+        "file:docs/UPDATE-PANEL.md",
+        "app:index",
+        "file:drum-tutor.html",
+        "file:tools/integrate-update-launcher.py",
+        "file:tools/test-integrate-update-launcher.py",
+        "file:tools/audit-runtime.cjs"
       ],
       "claimed_at": "2026-12-13T00:56:01.645Z",
       "expires_at": "2026-12-13T01:41:01.645Z"
@@ -299,11 +294,16 @@
       "lease": "bb724fad-8a8c-43d1-9a03-b199fae028c4",
       "at": "2026-12-12T22:35:40.382Z",
       "evidence": "PARTIAL 93/95/76/78/139: integrated five arcade games, five original band styles, 15 adventure missions, nine local badges and five neon stage environments into existing beat-lab.html (c6e59a8,2f93c02); original sequencer preserved; core fbf7126/748d95b, 78 deterministic simulated DOM/Audio/Canvas/mic checks 16beb6f, report 77e08ed. Native browser/audio/hardware and stable release verification outstanding. No index/installer/updater/physical edits."
+    },
+    {
+      "lease": "ae5a7f44-40ff-43ba-b5b0-fa1bc4295c18",
+      "at": "2026-12-13T01:14:46.883Z",
+      "evidence": "Explicit reap of expired SOFTWARE-ONLY lease: owner reported Codex usage exhausted and requested stop overnight; DeepSeek end-of-session comment 7652719395 recorded PR #6 saved and all work stopped. No subsequent claim renewal. Owner now requests implementation. Preserve PR #6, do not modify physical or stable channel. New changes in separate review branch. Task 171 remains pending physical verification."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 117,
+  "revision": 118,
   "schema": 1,
-  "updated_at": "2026-12-13T01:02:32.622Z"
+  "updated_at": "2026-12-13T01:14:46.883Z"
 }
