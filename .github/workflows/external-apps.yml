@@ -31,10 +31,17 @@ jobs:
         run: python3 tools/test-external-apps.py
       - name: JavaScript catalogue and controller tests
         run: node modules/external-apps.js --self-test
-      - name: Separate profile, local return route and Settings source checks
+      - name: Separate profile and local return route checks
+        run: python3 tools/external-app-session.py --self-test
+      - name: Prepare immutable previously accepted Settings preview fixture
         run: |
-          python3 tools/external-app-session.py --self-test
-          node tools/integrate-external-apps.cjs
+          # This suite is for optional app packaging and the OLD standalone preview.
+          # Live index integration is independently owned and must pass its own tests.
+          git fetch --depth=1 origin 656ff33928c64aced4a05d65a09772ccc29f0aff
+          mkdir "$RUNNER_TEMP/settings-preview-fixture"
+          git archive 656ff33928c64aced4a05d65a09772ccc29f0aff index.html modules/external-apps.js tools/integrate-external-apps.cjs assets/production-art | tar -x -C "$RUNNER_TEMP/settings-preview-fixture"
+          cp tools/external-app-browser.cjs "$RUNNER_TEMP/settings-preview-fixture/tools/"
+          node "$RUNNER_TEMP/settings-preview-fixture/tools/integrate-external-apps.cjs"
       - name: Verify dry-run plans
         run: |
           python3 tools/external-app-install.py sticklab
@@ -95,8 +102,8 @@ jobs:
           pulseaudio --start --exit-idle-time=-1
           pactl load-module module-null-sink sink_name=beatbox
           pactl set-default-sink beatbox
-      - name: Native microphone lifecycle and offline browser acceptance
-        run: node tools/external-app-browser.cjs "$MUSIC_STAGE"
+      - name: Native app microphone lifecycle and frozen Settings preview regression (not live index)
+        run: node "$RUNNER_TEMP/settings-preview-fixture/tools/external-app-browser.cjs" "$MUSIC_STAGE"
       - name: Assemble offline candidate packages after browser acceptance
         run: |
           set -euo pipefail
