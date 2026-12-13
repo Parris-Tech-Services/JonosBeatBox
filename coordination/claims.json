@@ -95,21 +95,6 @@
       ]
     },
     {
-      "claimed_at": "2026-12-13T02:09:44.995Z",
-      "expires_at": "2026-12-13T02:54:44.995Z",
-      "lease_id": "1293928f-230b-4f94-b815-d47c24884bd2",
-      "owner": "chatgpt",
-      "resources": [
-        "file:modules/tempo-estimator.js",
-        "file:tools/test-tempo-estimator.cjs",
-        "file:docs/TEMPO-ACCURACY.md",
-        "file:tools/integrate-tempo-estimator.cjs"
-      ],
-      "tasks": [
-        158
-      ]
-    },
-    {
       "claimed_at": "2026-12-13T02:12:22Z",
       "expires_at": "2026-12-13T03:12:22Z",
       "lease_id": "fcc051a5-91e9-4eff-9297-bb4613c095e9",
@@ -354,11 +339,16 @@
       "evidence": "136 PARTIAL: 2a155bc/eeea788 native Python 16/16 on disposable Git repository, exact blobs 5333cf81a57111506c3f8fd47d1c6f5aac65bdf1 and 2b2fc140b683e12abc6b1c549c87fd358ddda85d. Real known-good archive, actual private settings backup and separate copy require local checkout/device; legacy installer still requires external preverification.",
       "lease": "c7a14ed3-225c-4d9e-b0b5-a8e89e2d9fcf",
       "owner": "chatgpt"
+    },
+    {
+      "lease": "1293928f-230b-4f94-b815-d47c24884bd2",
+      "at": "2026-12-13T02:14:51.399Z",
+      "evidence": "158 PARTIAL: tempo estimator a0bd02e, 42/42 deterministic tests 6e89914, generator 151f33e with 10 integration checks against actual index blob 106e648; docs/TEMPO-ACCURACY.md. App:index became claimed by another agent, so no live app edit or stable publication. Native browser/physical tests and actual integration outstanding. Task 163 left to separate owner."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 157,
+  "revision": 158,
   "schema": 1,
-  "updated_at": "2026-12-13T02:13:00Z"
+  "updated_at": "2026-12-13T02:14:51.399Z"
 }
