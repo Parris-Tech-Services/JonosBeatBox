@@ -24,4 +24,5 @@ check(migration.equip("skin","copper",0),"legacy reward");
 const other=F.create(old);other.hit({at:100,id:1,bpm:120});other.flush(100,true);check(F.create(old).snapshot().rewards.equipped.skin==="copper","XP writes keep rewards");
 old.removeItem(F.KEY);migration.discard();migration.flush(1000,true);check(old.getItem(F.KEY)===null,"privacy discard no recreation");
 const denied=F.create({getItem(){throw Error("blocked")},setItem(){throw Error("blocked")}});denied.prefs("gentle",0,0);check(denied.importProgress(backup,1)&&denied.snapshot().xp===500&&!denied.flush(1,true),"in-memory restore when storage denied");
+denied.hit({at:100,id:1,bpm:120});check(denied.snapshot().xp===505,"new hit after denied restore remains earned");
 console.log(n+" integrated Flow persistence assertions passed");
