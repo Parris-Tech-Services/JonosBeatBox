@@ -91,6 +91,24 @@
       "tasks": [
         156
       ]
+    },
+    {
+      "lease_id": "2fdc6b34-ae37-4b8a-8d6c-19f485407bd1",
+      "owner": "chatgpt",
+      "tasks": [
+        89,
+        187,
+        96
+      ],
+      "resources": [
+        "file:beat-lab.html",
+        "file:drum-tutor.html",
+        "file:modules/playground.js",
+        "file:tools/test-musical-polish.cjs",
+        "file:docs/MUSICAL-POLISH.md"
+      ],
+      "claimed_at": "2026-12-13T02:59:28.743Z",
+      "expires_at": "2026-12-13T03:44:28.743Z"
     }
   ],
   "completed": {
@@ -382,7 +400,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 177,
+  "revision": 178,
   "schema": 1,
-  "updated_at": "2026-12-13T02:51:00Z"
+  "updated_at": "2026-12-13T02:59:28.743Z"
 }
