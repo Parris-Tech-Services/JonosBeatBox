@@ -46,6 +46,21 @@ APPS = {
         "icon-192.png":"2627c6aeb6b24c825e2d9ae616b5fc86c44feceb",
         "icon-512.png":"1fff1a97366b1d29cd0af75814da6d8840fb49f8",
     }),
+    "drumcraft": ("indjoov/drumcraft", "ba55a44b7c295aa387bf63b46fe31a734c17ad71", "", {
+        "LICENSE":"02fac931aa4897f6fa6f1844182fdde34d26bccd",
+        "README.md":"6f9923c9c187f00cf18b48499fe017962b39b7be",
+        "index.html":"342b9fc0676bd70344188abd5368ffe9b844e3e5",
+        "package.json":"be963781e104254c8d2aebc00c05bd6185c6eb81",
+        "package-lock.json":"6d79ec7974463b2cd73257283ce5d52d287989c0",
+        "vite.config.js":"b63f042b212e1b4f75a452f8433abc28277ed1cc",
+        "eslint.config.js":"4fa125da29e01fa85529cfa06a83a7c0ce240d55",
+        "src/App.jsx":"ce433470a9a2aac6859174135e0e5d032a30958b",
+        "src/main.jsx":"b9a1a6deac8775b5598874b2bc3c7971d82cf211",
+        "src/index.css":"08a3ac9e1e5c44ce374f782d7c4fa3aa70e4c1ff",
+        "src/drumcraft-tuner.jsx":"082e61ed2b5975872d020d05aa39d6b1ca2aefd9",
+        "src/assets/react.svg":"6c87de9bb3358469122cc991d5cf578927246184",
+        "public/vite.svg":"e7b8dfb1b2a60bd50538bec9f876511b9cac21e3",
+    }),
 }
 MAX_FILE = 2 * 1024 * 1024
 def blob_id(data):
@@ -66,7 +81,7 @@ def download(url):
 def plan(app):
     repo, revision, prefix, files = APPS[app]
     return {"id":app, "source":repo, "revision":revision, "state":"staged-not-verified",
-            "files":len(files), "runtime_dependencies":["Firefox", "loopback static server"],
+            "files":len(files), "build_required":app=="drumcraft", "runtime_dependencies":["Firefox", "loopback static server"],
             "licence_review":"required before redistribution or enablement"}
 
 def stage(app, dest, fetch=download):
