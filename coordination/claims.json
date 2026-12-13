@@ -81,20 +81,6 @@
       ]
     },
     {
-      "claimed_at": "2026-12-13T02:08:46.942Z",
-      "expires_at": "2026-12-13T02:53:46.942Z",
-      "lease_id": "c89b5d9a-c621-4d5e-b28f-976685866ad3",
-      "owner": "chatgpt",
-      "resources": [
-        "file:tools/test-onset-calibration.cjs",
-        "file:docs/ONSET-CALIBRATION.md",
-        "file:modules/onset-experimental.js"
-      ],
-      "tasks": [
-        163
-      ]
-    },
-    {
       "claimed_at": "2026-12-13T02:12:22Z",
       "expires_at": "2026-12-13T03:12:22Z",
       "lease_id": "fcc051a5-91e9-4eff-9297-bb4613c095e9",
@@ -344,11 +330,17 @@
       "lease": "1293928f-230b-4f94-b815-d47c24884bd2",
       "at": "2026-12-13T02:14:51.399Z",
       "evidence": "158 PARTIAL: tempo estimator a0bd02e, 42/42 deterministic tests 6e89914, generator 151f33e with 10 integration checks against actual index blob 106e648; docs/TEMPO-ACCURACY.md. App:index became claimed by another agent, so no live app edit or stable publication. Native browser/physical tests and actual integration outstanding. Task 163 left to separate owner."
+    },
+    {
+      "lease": "c89b5d9a-c621-4d5e-b28f-976685866ad3",
+      "owner": "chatgpt",
+      "at": "2026-12-13T02:16:36.493Z",
+      "evidence": "Task 163 PARTIAL: current modeled capture profiles show timing misses. Test-only retrigger detector aa8edcf; 145/145 within ±12ms vs 113/145 existing at 10ms RMS sensitivity2; both 240/240 isolated phase/sample-rate strikes, max 11.7ms, no extras. Runner 0e45aad and docs a2b6529 exact readback verified, JS runtime tests. Real capture, unseen acoustic conditions and hardware acceptance pending. Production app and stable unchanged."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 158,
+  "revision": 159,
   "schema": 1,
-  "updated_at": "2026-12-13T02:14:51.399Z"
+  "updated_at": "2026-12-13T02:16:36.493Z"
 }
