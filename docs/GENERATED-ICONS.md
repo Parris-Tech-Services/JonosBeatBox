@@ -28,3 +28,21 @@ node tools/audit-runtime.cjs
 ```
 
 Then run native Chromium and Firefox application smoke tests across all three pages at native Lenovo resolution and smaller viewports, in both themes, checking icon decoding, card fit, keyboard focus, actual activity navigation, audio operation and zero unexpected external requests. Check the installed version separately from main; do not publish stable until the designated release owner verifies the integrated candidate. Keep original images out of runtime packaging. The existing desktop icon and installer remain untouched under physical owner reservations. Task 183 is partial.
+
+## Browser acceptance gate — follow-up
+
+Commit `0d7d43c`: [test-generated-icons-browser.py](../tools/test-generated-icons-browser.py) adds an isolated, three-page HTTP test with restrictive CSP, read-only update route allowlist, exact image byte and decoded dimension checks, decorative accessibility attributes, card clipping checks, keyboard selection and screenshots across 1600×900 (provisional C260 native), 1366×768, 1280×720 and 390×844, both themes. It records browser version and actual source SHA-256. Full suite is 24 page/viewport/theme combinations plus Playground activity captures.
+
+**Verified here:** native Python compilation; actual Chromium image-decoding and exact-byte checks passed on three synthetic fixtures (9, 7 and 8 image instances), using the real nine generated artwork files. The committed test blob cb84d6e574a4c65b9a68a6f1b2c993c17bb52090 exactly matches the tested script. The full fixture HTTP run stopped at browser navigation with ERR_BLOCKED_BY_ADMINISTRATOR; no full-app browser pass is claimed. GitHub checkout also remains unavailable here. Firefox is not installed. Do not substitute synthetic fixture results for release acceptance.
+
+Run from a full reviewed checkout on a permitted local machine:
+
+```sh
+# Before Free Play is integrated:
+python3 tools/test-generated-icons-browser.py --engine chromium --pages drum-tutor.html beat-lab.html
+# After the active Free Play claim is handed over and integration completed:
+python3 tools/test-generated-icons-browser.py --engine chromium
+python3 tools/test-generated-icons-browser.py --engine firefox
+```
+
+Requires Python Playwright and installed supported browsers. Review generated screenshots manually; the automated checks do not prove aesthetic quality or full WCAG compliance. No stable manifest or physical installation changed by this follow-up.
