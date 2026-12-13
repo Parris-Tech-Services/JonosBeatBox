@@ -1,20 +1,20 @@
 {
-  "commit": "3601362ab2e612bf2619fdc485e5eba72b10c4b0",
-  "evidence": "3601362: v1.0.17 both rack toms and closed/open hats; Musicca kick/tom1/tom2/floor/snare/hat at Mac 40-100; app 114/114",
+  "commit": "0936745ffe82e9b0779894512e9c23b5ea002845",
+  "evidence": "0936745: v1.0.18 cross-stick lane mapped to snare; app 114/114; physical cross-stick adoption pending",
   "files": {
     "beat-lab.html": {
-      "sha256": "99977198b7564ade835b756bbd45d44961dd8dd41d5e23d3906c066d7b88bab4",
-      "size": 322313
+      "sha256": "0da6ec36ee9f4bf47fbe58e7a04e497c69a24ef206362954e6fdcd484d8e2bf3",
+      "size": 325937
     },
     "drum-tutor.html": {
-      "sha256": "f8616552829f6ea570b2f49175b3e2b90e508746ddeae566f4c22b5d73ed713e",
-      "size": 238391
+      "sha256": "24fcf888c9e3f8ada7a88b7ec7ed2a53ccbf2427aebd8ec3eada70cfcea131d0",
+      "size": 240749
     },
     "index.html": {
-      "sha256": "2ecbd9e48f2c3e9b4d61e18422a5117dfdf6bc3a14ffbef2e3448653aadb1a55",
-      "size": 74600
+      "sha256": "20ada6541cbe8dec690fed31c6aa04429c468182963b73de68f90518faef956d",
+      "size": 344946
     }
   },
   "schema": 1,
-  "sequence": 18
+  "sequence": 19
 }
