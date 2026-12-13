@@ -1,6 +1,6 @@
 # BeatBox production artwork — 59-asset tracker
 
-Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **8/59 artwork designs prepared; 13 optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
+Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **9/59 artwork designs prepared; 15 optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
 
 1. [x] Welcome splash hero — artwork prepared, repository asset only
 2. [x] Home / Play-now hero — artwork prepared, repository asset only
@@ -10,7 +10,7 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 6. [x] High tom — artwork prepared, repository asset only
 7. [x] Mid tom — artwork prepared, repository asset only
 8. [x] Floor tom — artwork prepared, repository asset only
-9. [ ] Hi-hat
+9. [x] Hi-hat — artwork prepared, repository asset only
 10. [ ] Crash cymbal
 11. [ ] Ride cymbal
 12. [ ] Rhythm Forest stage background
@@ -89,4 +89,7 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 | 08-floor-tom-normal.webp | 25974 | `4de1f809fdc60dce3ddc2ea542aac19533e0c8ab` |
 | 08-floor-tom-hit.webp | 26744 | `76434c55a1b63c1ed3e4607b143a4cc2810c82e1` |
 
-The thirteen Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
+| 09-hi-hat-normal.webp | 7702 | `61b06dfa12ca5595d0718df79309bdb6714be3aa` |
+| 09-hi-hat-hit.webp | 7788 | `b7623eb7895ccbaf3434fff3f37298d28dc6bc3a` |
+
+The fifteen Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
