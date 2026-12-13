@@ -209,7 +209,7 @@ async function startMic(){
   for(let j=0;j<32;j++){let n=0;for(let i=j*16;i<(j+1)*16;i++)n+=Number.isFinite(freq[i])?10**(freq[i]/20):0;bands[j]=n/16}
   for(let i=1;i<freq.length;i++){const f=i*ac.sampleRate/1024,k=f<180?0:f<2600?1:f<12000?2:-1;if(k>=0){energies[k]+=Number.isFinite(freq[i])?10**(freq[i]/20):0;counts[k]++}}
   for(let k=0;k<3;k++)energies[k]/=Math.max(1,counts[k]);
-  const out=detect(now,Math.sqrt(sum/wave.length),peak,bands,1);el("pg-mic-state").textContent=out.clipped?"Input clipping · reduce gain":out.ready?"Listening · estimated drum families":"Calibrating · keep quiet";
+  const out=detect(now,Math.sqrt(sum/wave.length),peak,bands,4);el("pg-mic-state").textContent=out.clipped?"Input clipping · reduce gain":out.ready?"Listening · estimated drum families":"Calibrating · keep quiet";
   if(out.hit){const [lo,mid,hi]=energies;hit(lo>mid*1.12&&lo>hi*1.2?"low":hi>mid*1.12?"high":"mid",true)}
  },25);
  stream.getAudioTracks().forEach(t=>t.onended=()=>{if(token===micGen){stopMic();el("pg-mic-state").textContent="Mic disconnected"}});
