@@ -52,6 +52,7 @@
       "tasks": [
         201,
         202,
+        203,
         204,
         206,
         207,
@@ -63,8 +64,10 @@
         214,
         215,
         216,
+        217,
         218,
-        219
+        219,
+        220
       ],
       "resources": [
         "app:index",
@@ -73,7 +76,10 @@
         "file:tests/flow.test.cjs",
         "file:docs/FLOW-IMPLEMENTATION.md",
         "tests:shared",
-        "docs:backlog"
+        "docs:backlog",
+        "file:modules/playground.js",
+        "file:tools/test-flow.cjs",
+        "file:.github/workflows/beatbox.yml"
       ],
       "claimed_at": "2026-12-13T05:18:59.554Z",
       "expires_at": "2026-12-13T06:03:59.554Z"
@@ -552,7 +558,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 256,
+  "revision": 257,
   "schema": 1,
-  "updated_at": "2026-12-13T05:18:59.554Z"
+  "updated_at": "2026-12-13T05:20:04.371Z"
 }
