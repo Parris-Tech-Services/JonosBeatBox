@@ -56,9 +56,9 @@ async function run(engine,app,fixture){
 }
 
 async function settings(engine,fixture){
- const root=path.resolve(__dirname,'..'),{transform}=require('./integrate-external-apps.cjs');
+ const root=path.resolve(__dirname,'..');
  const token='a'.repeat(43),origin='http://127.0.0.1:8765';
- const html=transform(fs.readFileSync(path.join(root,'index.html'),'utf8'),fs.readFileSync(path.join(root,'modules/external-apps.js'),'utf8')).replace('<head>','<head><meta name="beatbox-external-token" content="'+token+'">');
+ const source=fs.readFileSync(path.join(root,'index.html'),'utf8');assert.ok(source.includes('<!-- beatbox-external-apps-candidate -->'));assert.ok(!source.includes('/external-apps/open/'));assert.equal(source.split('id="bb-external-mount"').length,2);const html=source.replace('<head>','<head><meta name="beatbox-external-token" content="'+token+'">');
  const errors=[],unexpected=[],requests=[];let state='idle',app=null;
  const browser=await engine.launch(engine===chromium?{args:['--use-fake-device-for-media-stream','--use-fake-ui-for-media-stream','--use-file-for-fake-audio-capture='+fixture]}:{firefoxUserPrefs:{'media.navigator.streams.fake':true,'media.navigator.permission.disabled':true}});
  try{
@@ -89,7 +89,7 @@ async function settings(engine,fixture){
   await page.waitForFunction(()=>window.__micTracks.some(t=>t.readyState==='live'));
   await page.locator('#bb-open-external').evaluate(b=>{b.closest('details').open=true});
   await page.click('#bb-open-external');
-  await page.getByRole('button',{name:'Open StickLab',exact:true}).click();
+  await page.locator('#bb-external-mount').getByRole('button',{name:'Open StickLab',exact:true}).click();
   await page.waitForFunction(()=>window.__micTracks.every(t=>t.readyState==='ended'));
   await page.waitForFunction(()=>document.querySelector('#bb-external-mount [role=status]')?.textContent.includes('is open'));
   assert.equal(state,'running');assert.ok(requests.includes('open'));
@@ -100,7 +100,7 @@ async function settings(engine,fixture){
   assert.equal(await page.evaluate(()=>localStorage.getItem('beatbox-external-session-v1')),null);
   await page.click('#stop');await page.waitForFunction(()=>window.__micTracks.every(t=>t.readyState==='ended'));
   assert.deepEqual(errors,[]);assert.deepEqual(unexpected,[]);
-  console.log(engine.name()+': generated Settings candidate opens, releases native fake mic, polls external exit and restores prior mic intent PASS (simulated broker)');
+  console.log(engine.name()+': actual committed Settings opens, releases native fake mic, polls external exit and restores prior mic intent PASS (simulated broker)');
  }finally{await browser.close()}
 }
 

@@ -3,6 +3,7 @@
 Separate origin/profile, fixed paths and return control. Not an OS sandbox.
 """
 import argparse
+import importlib.util
 import http.server
 import json
 import mimetypes
@@ -139,10 +140,8 @@ def run(app):
         # Do not signal unrelated processes. A surviving descendant in the
         # broker's group keeps its session uncertain; require device review.
         if proc and proc.poll() is None:proc.terminate()
-        try:pathlib.Path("/tmp/jonos-external-session.pid").unlink(missing_ok=True)
-        except OSError:pass
 
-def make_kiosk_handler(base,broker_module,marker):
+def make_kiosk_handler(base,broker_module,marker,legacy_marker=Path("/tmp/jonos-external-session.pid")):
     """Wrap the reviewed installed launcher handler, not the legacy installer.
     Caller must preserve existing routes and connect-src 'self'. Never mount on LAN.
     """
@@ -154,11 +153,24 @@ def make_kiosk_handler(base,broker_module,marker):
         raise PermissionError("Unsafe session marker directory")
     if os.geteuid()==0:raise PermissionError("Unprivileged kiosk required")
     broker=broker_module.Broker(marker)
+    # Old unauthenticated launcher sessions require owner reconciliation.
+    legacy=Path(legacy_marker)
+    if legacy.exists() or legacy.is_symlink():broker.blocked=True
     token=secrets.token_urlsafe(32)
     class KioskHandler(broker_module.ExternalRoutes,base):
         external_broker=broker
         external_token=token
+        def _legacy_route(self):
+            route=unquote(urlsplit(self.path).path)
+            return route.startswith("/external-apps/") or route.startswith("/external-app/")
+        def do_POST(self):
+            if self._legacy_route() and self.path not in broker_module.ROUTES:self.send_error(405);return
+            return super().do_POST()
+        def do_HEAD(self):
+            if self._legacy_route():self.send_error(405);return
+            return super().do_HEAD()
         def do_GET(self):
+            if self._legacy_route():self.send_error(405);return
             route=urlsplit(self.path).path
             if route not in ("/","/index.html","/beat-lab.html","/drum-tutor.html"):
                 return super().do_GET()
@@ -189,12 +201,116 @@ def make_kiosk_handler(base,broker_module,marker):
                 self.send_error(503,"External app candidate unavailable")
     return KioskHandler
 
+def load_broker():
+    path=Path("/usr/local/libexec/jonos-beatbox/external-app-broker.py")
+    if not trusted(path):raise PermissionError("Untrusted broker source")
+    spec=importlib.util.spec_from_file_location("external_app_broker",path)
+    module=importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+def wrap_installed_handler(base):
+    """No privileged changes; reuse existing updater and static route behavior."""
+    marker=Path.home()/".local/share/jonos-beatbox/external-state/session"
+    return make_kiosk_handler(base,load_broker(),marker)
+
+def prepare_launcher(source):
+    """Generate a separate reviewed candidate; deny old GET controls at dispatch."""
+    anchor="    handler = functools.partial(Handler, directory=str(ROOT))"
+    if source.count(anchor)!=1 or "wrap_installed_handler" in source:
+        raise ValueError("Unexpected/already integrated launcher; inspect manually")
+    new="""    import importlib.util
+    _external_path = pathlib.Path("/usr/local/libexec/jonos-beatbox/external-app-session.py")
+    _external_spec = importlib.util.spec_from_file_location("external_session", _external_path)
+    _external = importlib.util.module_from_spec(_external_spec)
+    _external_spec.loader.exec_module(_external)
+    _secure_handler = _external.wrap_installed_handler(Handler)
+    handler = functools.partial(_secure_handler, directory=str(ROOT))"""
+    candidate=source.replace(anchor,new).replace("connect-src 'none'","connect-src 'self'")
+    shutdown="        server.shutdown()\n        server.server_close()"
+    if candidate.count(shutdown)!=1:raise ValueError("Unexpected launcher shutdown; inspect manually")
+    candidate=candidate.replace(shutdown,shutdown+"\n        _secure_handler.external_broker.shutdown()")
+    compile(candidate,"secure-launcher-candidate.py","exec")
+    return candidate
+
 def self_test():
     import tempfile
     import http.client
     import unittest
     from unittest.mock import patch
     class SessionTests(unittest.TestCase):
+        def test_prepare_launcher(self):
+            src="import functools, pathlib\ndef main():\n    handler = functools.partial(Handler, directory=str(ROOT))\n    try:pass\n    finally:\n        server.shutdown()\n        server.server_close()\n"
+            out=prepare_launcher(src)
+            self.assertIn("wrap_installed_handler(Handler)",out)
+            self.assertRaises(ValueError,prepare_launcher,out)
+            self.assertRaises(ValueError,prepare_launcher,"unknown")
+        def test_secure_kiosk_routes(self):
+            import functools
+            from types import SimpleNamespace
+            path=Path(__file__).with_name("external-app-broker.py")
+            spec=importlib.util.spec_from_file_location("broker_test",path)
+            mod=importlib.util.module_from_spec(spec);spec.loader.exec_module(mod)
+            class Proc:
+                def __init__(self,id):self.running=True
+                def alive(self):return self.running
+                def close(self):self.running=False
+            class Base(http.server.SimpleHTTPRequestHandler):
+                def log_message(self,*args):pass
+                def do_GET(self):
+                    if self.path.startswith("/external-apps/"):
+                        self.send_response(200);self.end_headers();self.wfile.write(b"LEGACY")
+                    else:super().do_GET()
+                def end_headers(self):
+                    self.send_header("Content-Security-Policy","default-src 'none'; connect-src 'self'")
+                    super().end_headers()
+            with tempfile.TemporaryDirectory() as tmp:
+                root=Path(tmp)
+                body=b'<!doctype html><html><head></head><body><!-- beatbox-external-apps-candidate --></body></html>'
+                (root/"index.html").write_bytes(body);(root/"beat-lab.html").write_bytes(b"Playground")
+                with patch.object(os,"geteuid",return_value=1000):
+                    handler=make_kiosk_handler(Base,mod,root/"private"/"session",root/"legacy")
+                broker=handler.external_broker
+                self.assertFalse(broker.blocked)
+                broker.inventory=lambda:{"beatsense":"fixture"}
+                broker.spawn=Proc
+                with http.server.ThreadingHTTPServer(("127.0.0.1",0),functools.partial(handler,directory=str(root))) as server:
+                    worker=threading.Thread(target=server.serve_forever,daemon=True);worker.start()
+                    def call(method,path,payload=None,token=None,origin=mod.ORIGIN,site=None):
+                        conn=http.client.HTTPConnection("127.0.0.1",server.server_port,timeout=4)
+                        headers={"Host":mod.HOST}
+                        if site:headers["Sec-Fetch-Site"]=site
+                        if payload is not None:
+                            headers.update({"Origin":origin,"Content-Type":"application/json"})
+                            if token:headers["X-BeatBox-External"]=token
+                        try:
+                            conn.request(method,path,json.dumps(payload) if payload is not None else None,headers)
+                            res=conn.getresponse();return res.status,res.read(),res.getheader("Content-Security-Policy")
+                        finally:conn.close()
+                    try:
+                        code,data,csp=call("GET","/")
+                        self.assertEqual(code,200)
+                        self.assertIn(handler.external_token.encode(),data)
+                        self.assertEqual((root/"index.html").read_bytes(),body)
+                        self.assertIn("connect-src 'self'",csp)
+                        self.assertEqual(call("GET","/",site="cross-site")[0],403)
+                        for method in ("GET","HEAD"):
+                            self.assertEqual(call(method,"/external-apps/open/beatsense")[0],405)
+                            self.assertEqual(call(method,"/external-apps/close")[0],405)
+                            self.assertEqual(call(method,"/external-app/open")[0],405)
+                        self.assertEqual(call("POST","/external-apps/close",{})[0],405)
+                        request={"id":"beatsense","operation":"launch-001"}
+                        self.assertEqual(call("POST","/external-app/open",request)[0],403)
+                        self.assertEqual(call("POST","/external-app/open",request,handler.external_token,origin="http://127.0.0.1:8772")[0],403)
+                        self.assertFalse(broker.marker.exists())
+                        code,data,_=call("POST","/external-app/open",request,handler.external_token)
+                        self.assertEqual(code,200);self.assertEqual(json.loads(data)["state"],"running")
+                        self.assertEqual(call("GET","/beat-lab.html")[0],409)
+                        code,data,_=call("POST","/external-app/close",{"id":"beatsense","operation":"close-001"},handler.external_token)
+                        self.assertEqual(json.loads(data)["state"],"idle")
+                        self.assertFalse(broker.marker.exists())
+                        self.assertEqual(call("GET","/beat-lab.html")[0],200)
+                    finally:server.shutdown();worker.join()
         def test_isolated_profiles(self):
             with tempfile.TemporaryDirectory() as tmp:
                 one=profile_for("sticklab",tmp);two=profile_for("beatsense",tmp)
@@ -236,6 +352,11 @@ def self_test():
 if __name__=="__main__":
     import sys
     if sys.argv[1:]==["--self-test"]:raise SystemExit(self_test())
+    if len(sys.argv)==4 and sys.argv[1]=="--prepare-launcher":
+        src,dst=map(Path,sys.argv[2:]);candidate=prepare_launcher(src.read_text())
+        with dst.open("x") as f:f.write(candidate)
+        print("Prepared distinct candidate; review before installing:",dst)
+        raise SystemExit(0)
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("app",choices=APPS)
     args=parser.parse_args()

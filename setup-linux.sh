@@ -28,6 +28,7 @@ if ((DRY)); then
   echo "=== Jono's BeatBox installation preview ==="
   echo "Account: create or reuse standard user jono; keep current administrator."
   echo "Application: /opt/jonos-beatbox (offline visualiser, launcher and artwork)."
+  echo "Optional apps: install fixed-ID authenticated broker and wrappers; no third-party apps enabled."
   echo "Desktop: Jono-only dark theme, wallpaper, fullscreen startup and shortcut."
   if [[ -n "$WALLPAPER" ]]; then
     echo "Wallpaper: use supplied local PNG/JPEG."
@@ -49,6 +50,13 @@ if ((DRY)); then
   echo "DRY RUN COMPLETE: no sudo, accounts, packages or system settings changed."
   exit 0
 fi
+if [[ -e "$ROOT/managed" || -L "$ROOT/managed" ]]; then
+  echo "Managed release installation detected. Do not rerun setup over it; use reviewed separate launcher maintenance." >&2
+  exit 1
+fi
+for helper in external-app-session.py external-app-broker.py; do
+  [[ -f "$SOURCE_DIR/tools/$helper" && ! -L "$SOURCE_DIR/tools/$helper" ]] || { echo "Missing reviewed external app helper: $helper" >&2; exit 1; }
+done
 sudo -v
 if id "$TARGET" >/dev/null 2>&1; then
   if id -nG "$TARGET" | tr ' ' '\n' | grep -Eq '^(sudo|adm|root)$'; then
@@ -224,7 +232,18 @@ if [[ -n "$WALLPAPER" ]]; then
   sudo install -m 0644 "$WALLPAPER" "$ROOT/wallpaper.$extension"
   sudo ln -sfn "wallpaper.$extension" "$ROOT/custom-wallpaper"
 fi
-sudo install -m 0755 "$tmp/launch.py" "$tmp/desktop-session.sh" "$ROOT/"
+# Broker maintenance is separate from the three-page updater. Never enable readiness here.
+lib=/usr/local/libexec/jonos-beatbox
+sudo install -d -m 0755 "$lib" "$lib/external-apps"
+sudo install -m 0644 "$SOURCE_DIR/tools/external-app-broker.py" "$lib/external-app-broker.py"
+sudo install -m 0755 "$SOURCE_DIR/tools/external-app-session.py" "$lib/external-app-session.py"
+for app in sticklab beatsense drumcraft; do
+  printf '#!/bin/sh\nexec /usr/bin/python3 /usr/local/libexec/jonos-beatbox/external-app-session.py %s\n' "$app" > "$tmp/external-wrapper"
+  sudo install -m 0755 "$tmp/external-wrapper" "$lib/external-apps/$app"
+done
+python3 "$SOURCE_DIR/tools/external-app-session.py" --prepare-launcher "$tmp/launch.py" "$tmp/secure-launch.py"
+sudo install -m 0755 "$tmp/secure-launch.py" "$ROOT/launch.py"
+sudo install -m 0755 "$tmp/desktop-session.sh" "$ROOT/desktop-session.sh"
 cat > "$tmp/beatbox.desktop" <<'DESKTOP'
 [Desktop Entry]
 Type=Application
