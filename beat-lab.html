@@ -201,7 +201,7 @@ async function startMic(){
  el("pg-mic").textContent="Stop mic";
  micTimer=setInterval(()=>{
   if(!mic)return;const now=performance.now();if(now<=lastAudio)return;lastAudio=now;
-  const suppressed=active&&(active.kind==="band"&&(!active.wait||clock()<active.waitAt+.35)||active.kind==="arcade"&&clock()<active.response);
+  const suppressed=active&&(active.kind==="band"&&(!active.wait||clock()<active.waitAt+.35)||active.kind==="arcade"&&clock()<active.acceptFrom);
   if(suppressed){el("pg-mic-state").textContent="Scoring paused during guide audio";return}
   analyser.getFloatTimeDomainData(wave);analyser.getFloatFrequencyData(freq);let sum=0,peak=0;
   for(const v of wave){sum+=v*v;peak=Math.max(peak,Math.abs(v))}
@@ -215,18 +215,24 @@ async function startMic(){
  stream.getAudioTracks().forEach(t=>t.onended=()=>{if(token===micGen){stopMic();el("pg-mic-state").textContent="Mic disconnected"}});
  }catch(e){if(stream)stream.getTracks().forEach(t=>t.stop());if(ac)ac.close().catch(()=>{});if(token===micGen){stopMic();el("pg-mic-state").textContent="Mic unavailable · use pads"}}
 }
-function show(name){halt();stopMic();if(typeof stop==="function")stop();view=name;selectedMission=null;lastRound=null;el("pg").dataset.view=name;el("pg-return-map").hidden=true;el("pg-retry").disabled=true;el("pg-next").disabled=true;document.querySelectorAll("#pg-nav [data-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===name)));el("pg-old").hidden=name!=="create";el("pg").hidden=name==="create";for(const id of ["arcade","jam","adventure"])el("pg-"+id).hidden=id!==name;el("pg-stage-only").hidden=name!=="stage";el("pg-title").textContent=({arcade:"Rhythm Arcade",jam:"Jam Along",adventure:"Musical Adventures",stage:"Neon Drum Stage"})[name]||"Beat Creator";el("pg-subtitle").textContent=({arcade:"Listen, copy and find your groove.",jam:"You are the drummer in the band.",adventure:"Explore at your own pace.",stage:"Your own concert stage."})[name]||"Create a groove of your own.";if(name==="adventure")map();if(name==="create"||name==="adventure"){cancelAnimationFrame(raf);raf=0}else if(!raf)raf=requestAnimationFrame(paint);if((name==="arcade"||name==="jam"||name==="stage")&&!mic)setTimeout(()=>{if(!mic)startMic()},350)}
+function show(name){halt();stopMic();if(typeof stop==="function")stop();view=name;selectedMission=null;lastRound=null;el("pg").dataset.view=name;el("pg-return-map").hidden=true;el("pg-retry").disabled=true;el("pg-next").disabled=true;document.querySelectorAll("#pg-nav [data-tab]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.tab===name)));el("pg-old").hidden=name!=="create";el("pg").hidden=name==="create";for(const id of ["arcade","jam","adventure"])el("pg-"+id).hidden=id!==name;el("pg-stage-only").hidden=name!=="stage";el("pg-title").textContent=({arcade:"Rhythm Arcade",jam:"Jam Along",adventure:"Musical Adventures",stage:"Neon Drum Stage"})[name]||"Beat Creator";el("pg-subtitle").textContent=({arcade:"Listen, copy and find your groove.",jam:"You are the drummer in the band.",adventure:"Explore at your own pace.",stage:"Your own concert stage."})[name]||"Create a groove of your own.";if(name==="adventure")map();if(name==="create"||name==="adventure"){cancelAnimationFrame(raf);raf=0}else if(!raf)raf=requestAnimationFrame(paint);if(["arcade","jam","stage"].includes(name)){
+ const token=micGen;
+ setTimeout(()=>{if(token===micGen&&view===name&&!document.hidden&&!mic)startMic()},350)
+}}
 async function startArcade(retry=null){
  halt();const token=generation;el("pg-start").disabled=true;el("pg-retry").disabled=true;el("pg-next").disabled=true;el("pg-return-map").hidden=selectedMission===null&&retry?.mission==null;el("pg-coach").textContent="Follow the cue. You can practise as often as you like.";el("pg-score").textContent="";
  try{await audioReady()}catch(e){if(token===generation){el("pg-start").disabled=false;msg("Audio unavailable. Try again.")}return}
  if(token!==generation)return;
  if(retry){el("pg-game").value=retry.pattern.game;el("pg-level").value=String(retry.pattern.level)}
  const pattern=retry?.pattern||P.challenge(el("pg-game").value,+el("pg-level").value,Date.now()>>>0),sec=60/bpm(),start=clock()+.3,response=start+(pattern.listen?pattern.length*sec:0)+2*sec;
- active={kind:"arcade",pattern,sec,start,response,end:response+pattern.length*sec+.2,hits:[],shown:-1,mission:retry?.mission??selectedMission,bpm:bpm(),strict:el("pg-strict").checked};selectedMission=null;
+ // Open input symmetrically around beat one. The last guide click is
+ // a full beat before response, outside this window at every tempo.
+ const windowMs=Math.min(220,Math.max(100,sec*330));
+ active={kind:"arcade",pattern,sec,start,response,windowMs,acceptFrom:response-windowMs/1000,end:response+pattern.length*sec+.2,hits:[],shown:-1,mission:retry?.mission??selectedMission,bpm:bpm(),strict:el("pg-strict").checked};selectedMission=null;
  if(el("pg-guide").checked){if(pattern.listen)for(const e of pattern.events)tone({low:36,mid:55,high:86}[e.lane],start+e.beat*sec,.09,.7);for(let i=2;i>0;i--)tone(72,response-i*sec,.06,.5)}
  cue(pattern.listen?"LISTEN":"COUNT-IN",pattern.listen?"Listen to the rhythm":"Get ready");msg("Player "+player+" · play at your own pace");
 }
-function finish(s){const result=P.judge(s.pattern,s.hits,s.bpm,s.strict,Math.min(220,Math.max(100,s.sec*330)));p=P.record(p,result,s.mission,s.pattern.game);save();map();halt();lastRound={pattern:s.pattern,mission:s.mission};cue("ROUND COMPLETE","Nice work!");el("pg-score").textContent="Player "+player+" · "+result.matched+"/"+result.total+" matched · "+result.score+"% · "+result.stars+"★ · combo "+result.combo;el("pg-coach").textContent=result.onTime+" on time · "+result.early+" early · "+result.late+" late · "+result.missed+" missed. "+P.coaching(result);el("pg-retry").disabled=false;el("pg-next").disabled=false;el("pg-return-map").hidden=s.mission===null;msg(s.mission!==null&&result.stars?"Mission complete! Explore the next one or repeat this rhythm.":"Round saved locally. Try again whenever you like.")}
+function finish(s){const result=P.judge(s.pattern,s.hits,s.bpm,s.strict,s.windowMs);p=P.record(p,result,s.mission,s.pattern.game);save();map();halt();lastRound={pattern:s.pattern,mission:s.mission};cue("ROUND COMPLETE","Nice work!");el("pg-score").textContent="Player "+player+" · "+result.matched+"/"+result.total+" matched · "+result.score+"% · "+result.stars+"★ · combo "+result.combo;el("pg-coach").textContent=result.onTime+" on time · "+result.early+" early · "+result.late+" late · "+result.missed+" missed. "+P.coaching(result);el("pg-retry").disabled=false;el("pg-next").disabled=false;el("pg-return-map").hidden=s.mission===null;msg(s.mission!==null&&result.stars?"Mission complete! Explore the next one or repeat this rhythm.":"Round saved locally. Try again whenever you like.")}
 function scheduleBand(){
  const s=active;if(!s||s.kind!=="band"||s.wait)return;const now=clock();
  if(s.next<now-.3){s.next=now+.04;s.notes=null;s.index=0}
@@ -245,8 +251,16 @@ async function startBand(){
  active={kind:"band",mode,sec:60/bpm(),section:selectedSection,bar:0,count:4,next:t,start:t+4*60/bpm(),notes:null,wait:mode==="leader",waitAt:t-.4,first:mode==="leader"};
  active.timer=setInterval(scheduleBand,25);scheduleBand();msg(mode==="leader"?"Hit a pad or drum to lead the band.":"Four-beat count-in, then jam!");p.jam++;save();map();
 }
-function hit(lane,fromMic=false){if(view==="create"||!P.LANES.includes(lane))return;stage.hit(lane);const pad=document.querySelector(`#pg-pads button[data-lane="${lane}"]`);if(pad){pad.classList.add("hit");setTimeout(()=>pad.classList.remove("hit"),900)}el("pg-now").textContent=(fromMic?"Likely ":"Pad · ")+lane.toUpperCase();const s=active,t=clock();
- if(s?.kind==="arcade"&&t>=s.response&&t<=s.end){if(s.hits.length<256)s.hits.push({ms:(t-s.response)*1000,lane});el("pg-hit-count").textContent=s.hits.length+" hits this round"}
+const padByLane=new Map(Array.from(document.querySelectorAll("#pg-pads button"),pad=>[pad.dataset.lane,pad]));
+const flashTimers=new Map();
+function hit(lane,fromMic=false){if(view==="create"||!P.LANES.includes(lane))return;stage.hit(lane);const pad=padByLane.get(lane);
+ if(pad){
+  clearTimeout(flashTimers.get(lane));
+  pad.classList.toggle("hit",true);
+  flashTimers.set(lane,setTimeout(()=>pad.classList.toggle("hit",false),900));
+ }
+ el("pg-now").textContent=(fromMic?"Likely ":"Pad · ")+lane.toUpperCase();const s=active,t=clock();
+ if(s?.kind==="arcade"&&t>=s.acceptFrom&&t<=s.end){if(s.hits.length<256)s.hits.push({ms:(t-s.response)*1000,lane});el("pg-hit-count").textContent=s.hits.length+" hits this round"}
  else if(s?.kind==="band"&&s.wait&&t>=s.waitAt+.35){s.wait=false;if(!s.first&&!el("pg-loop").checked)s.section=(s.section+1)%4;s.first=false;selectedSection=s.section;arrangement();s.next=t+.1;s.start=s.next+s.count*s.sec;s.notes=null;msg("Here comes the band!");scheduleBand()}
  else if(view==="stage"&&!p.stage){p.stage=1;save();map()}
 }
