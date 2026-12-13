@@ -8,3 +8,9 @@
 ## Microphone idle suspend
 
 The capture source is explicitly kept out of idle suspend by a user systemd timer (`beatbox-keep-mic-awake.timer`) that runs `pactl suspend-source alsa_input.pci-0000_00_1b.0.analog-stereo 0` every 20 seconds. This avoids the earlier WirePlumber configuration that made the PipeWire session unresponsive. Verified source state `RUNNING` after enabling.
+
+## Verified recovery, 13 December 2026
+
+- Browser crash recovery was exercised on the C260: the Firefox kiosk process was killed while the supervisor was running. Within ten seconds the supervisor/launcher started a new Firefox kiosk against the same release. `supervisor.sh`, `desktop-session.sh`, `launch.py` and Firefox were all present again.
+- The microphone keep-awake timer was active and the capture level remained at 32 (6.75 dB).
+- Stable release 31 was already active during the recovery check.
