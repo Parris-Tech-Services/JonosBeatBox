@@ -98,6 +98,21 @@
       "tasks": [
         188
       ]
+    },
+    {
+      "claimed_at": "2026-12-13T04:03:01Z",
+      "expires_at": "2026-12-13T04:48:01Z",
+      "lease_id": "5cc18413-a756-43f6-8c0f-e52c26b30ccc",
+      "owner": "chatgpt",
+      "resources": [
+        "app:index",
+        "docs:backlog",
+        "file:drum-tutor.html",
+        "tests:shared"
+      ],
+      "tasks": [
+        121
+      ]
     }
   ],
   "completed": {
@@ -425,7 +440,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 196,
+  "revision": 197,
   "schema": 1,
-  "updated_at": "2026-12-13T04:02:40Z"
+  "updated_at": "2026-12-13T04:03:01Z"
 }
