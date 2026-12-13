@@ -93,3 +93,9 @@ DrumCraft remains **not Ready** until physical pitch accuracy, microphone privac
 StickLab was installed root-owned under `/opt/jonos-beatbox/external-apps/sticklab` and launched through the reviewed loopback session tool, not the Settings catalogue. On the C260 it opened fullscreen in a dedicated Firefox profile with the fixed **Return to BeatBox** button. Clicking Return closed the app session and removed its Firefox window; the BeatBox kiosk remained running underneath.
 
 This proves the local open/return path and offline serving. It is **not** a Ready entry: Settings transport/inventory is not enabled, trainer microphone timing is untested, and the full upstream licence text is still unresolved.
+
+### StickLab Trainer / Listen Mode test
+
+The reviewed StickLab session was opened again and the **Trainer** page was reached. It showed the Adaptive Trainer, Single Paradiddle, start/target BPM, count-in and Listen Mode. The page explicitly states that raw audio is analysed only on-device, is never retained or uploaded, and that a mono microphone cannot identify hands independently.
+
+The **Enable Listen Mode** control did not visibly change state under the automated click, so live microphone permission/onset acceptance is **not** confirmed. The session was closed manually; the BeatBox kiosk remained running. StickLab stays **not Ready**.
