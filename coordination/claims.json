@@ -99,6 +99,22 @@
       ],
       "claimed_at": "2026-12-13T05:45:19.492Z",
       "expires_at": "2026-12-13T06:30:19.492Z"
+    },
+    {
+      "lease_id": "c806cf57-a1ba-407e-97dd-25aa94b727b8",
+      "owner": "chatgpt",
+      "tasks": [
+        207,
+        208,
+        216
+      ],
+      "resources": [
+        "file:modules/flow-hud.js",
+        "file:tests/flow-hud.test.cjs",
+        "file:docs/FLOW-HUD.md"
+      ],
+      "claimed_at": "2026-12-13T05:46:17.349Z",
+      "expires_at": "2026-12-13T06:31:17.349Z"
     }
   ],
   "completed": {
@@ -609,7 +625,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 273,
+  "revision": 274,
   "schema": 1,
-  "updated_at": "2026-12-13T05:45:19.492Z"
+  "updated_at": "2026-12-13T05:46:17.349Z"
 }
