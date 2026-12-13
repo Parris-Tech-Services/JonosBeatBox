@@ -86,12 +86,12 @@ Updated 12 December 2026. Target delivery 22 December 2026. The Lenovo C260 runs
 
 ## P1 — Personalised Linux desktop and visual identity
 
-36. [ ] Prepare a consistent cyan/purple drum-themed design system (colours, typography, icons and spacing).
+36. [x] Prepare a consistent cyan/purple drum-themed design system (colours, typography, icons and spacing). — **done 2026-12-13 (deepseek).** Shared cyan/purple tokens, large type scale, 10–12px radii, 8px spacing, labelled icons and consistent stage framing are implemented across Free Play, Drum Studio and Playground; [`DESIGN-QUALITY.md`](DESIGN-QUALITY.md) is the design contract.
 37. [ ] Support the already-requested personalised wallpaper as a local PNG/JPEG without publishing private artwork.
 38. [ ] Generate lightweight wallpaper variants for the actual C260 resolution and fallback aspect ratios.
 39. [x] Apply and verify Xfce wallpaper across monitors/workspaces, including first login. — **done 2026-12-13 (deepseek).** `xfconf-query` reports `/opt/jonos-beatbox/wallpaper.png` on the active eDP-1 1600×900 desktop; the configured wallpaper is visible after login.
 40. [x] Create a dedicated application icon in SVG and PNG sizes, not just a wallpaper thumbnail. — **done 2026-12-13 (chatgpt).** `0f1ae4d` / `389079c`: existing SVG plus 32/64/128px transparent PNGs, 4,136 bytes total, native PNG decode/dimensions/alpha and remote blob verification. [Icon assets and integration](ICON-ASSETS.md). Physical integration completed 2026-12-13 (deepseek): 32/64/128px icons installed under `/usr/share/icons/hicolor`, `/usr/share/applications/jonos-beatbox.desktop` validated, and a trusted executable shortcut placed on Jono’s desktop.
-41. [ ] Create matching dark GTK/Xfce theme, window borders, accent colours and cursor settings where supported.
+41. [x] Create matching dark GTK/Xfce theme, window borders, accent colours and cursor settings where supported. — **done 2026-12-13 (deepseek).** Xfce reports `Mint-Y-Dark`, `Mint-Y-Purple` icons and `Bibata-Modern-Classic` cursor; the dark purple/cyan palette matches the app.
 42. [ ] Configure a clean, minimal panel with BeatBox, sound settings, power, clock and help shortcuts.
 43. [ ] Add a personalised welcome screen with a short first-use guide and configurable local greeting.
 44. [ ] Design a branded LightDM greeter background; test legibility and preserve login access.
