@@ -80,7 +80,7 @@ function drawScene(ctx,w,h,s,now,reduced=false,art=null){
  if(energy>0&&!reduced){ctx.globalAlpha=.08*intensity*s.pulse;ctx.strokeStyle=colors[1];ctx.lineWidth=Math.max(1,unit*.004);ctx.strokeRect(4,4,w-8,h-8)}
  ctx.globalAlpha=1;ctx.restore();
 }
-function artLoader(uri){const cache=new Map();return id=>{if(!cache.has(id)&&typeof Image==="function"){const src=uri(id);if(typeof src==="string"&&/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(src)){const img=new Image();img.src=src;cache.set(id,img)}}return cache.get(id)||null}}
+function artLoader(uri){const cache=new Map();return id=>{if(!cache.has(id)&&typeof Image==="function"){const src=uri(id);if(typeof src==="string"&&(/^data:image\/webp;base64,[A-Za-z0-9+/=]+$/.test(src)||src.startsWith("/assets/production-art/"))){const img=new Image();img.src=src;cache.set(id,img)}}return cache.get(id)||null}}
 return Object.freeze({KEY,TIERS,LABELS,WORLDS,INTENSITIES,clean,load,tier,level,timeout,create,createGuided,drawScene,artLoader});
 }
 if(typeof module==='object'&&module.exports)module.exports=BeatBoxFlowFactory();
