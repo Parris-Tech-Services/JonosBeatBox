@@ -60,3 +60,9 @@ Five learned lanes: KICK, TOM (both rack toms), FLOOR, SNARE, HAT (closed and op
 | 40 | Kick | Tom | Tom | Floor | Snare | Hat | Hat |
 
 Samples were Musicca's own `bass`, `tom1`, `tom2`, `floor-tom`, `snare-drum`, `hihat` and `hihat-open` MP3s, played through the Mac speakers to the C260 microphone. Cross-stick currently resolves to HAT rather than SNARE and remains a known limitation.
+
+## v1.0.18 cross-stick check — 13 December 2026
+
+Stable sequence 19 deployed through the Settings/request path. Teaching now includes a CROSS-STICK step mapped to the snare visual lane. With Musicca's `snare-stick` sample, the live build still reports **Likely HAT** and lights the hat pad. Cross-stick therefore remains an open defect; it needs a different feature (decay/attack) or an explicit stick lane visual.
+
+The kiosk microphone stopped working after a manual launcher restart that omitted `XDG_RUNTIME_DIR` and `DBUS_SESSION_BUS_ADDRESS`. Restarting with the normal session environment restored `Listening · estimated drum families`. Autologin supplies that environment; manual starts must include it.
