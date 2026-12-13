@@ -5,7 +5,7 @@ check(api.catalog.length===11,"catalog count");check(api.entries([]).length===5,
 check(!api.entries([{id:"sticklab",state:"installed"}])[0].ready,"installed is not verified ready");
 check(api.entries([{id:"sticklab",state:"ready",version:"1"}])[0].ready,"ready");
 check(!api.entries([{id:"sticklab",state:"disabled"},{id:"sticklab",state:"ready"}])[0].ready,"duplicate fail closed");
-check(api.entries([{id:"../../bin/sh",state:"ready"}]).every(x=>!x.ready),"unknown path");
+check(api.entries([{id:"../../bin/sh",state:"ready"}]).every(x=>!x.ready),"unknown path");check(!api.entries([{id:"sticklab",state:"ready"},{id:"sticklab",state:"disabled"}])[0].ready,"duplicate reverse fail closed");
 let events=[],mode="ok",serial=0,restoreFail=false,op,release;const ready=[{id:"sticklab",state:"ready"},{id:"aubio",state:"ready"}];
 const transport={status:async id=>{events.push("status");if(mode==="offline")throw Error("offline");if(id)return {state:mode==="settled"?"idle":"running",app:"sticklab",operation:mode==="mismatch"?"wrong-id":id,apps:ready};return {state:"idle",apps:ready}},open:async(id,o)=>{events.push("open:"+id);op=o;if(mode==="ambiguous")throw Error("timeout");if(mode==="reject")return {state:"idle",operation:o};if(mode==="delay")await new Promise(r=>{release=r});return {state:"running",app:id,operation:o}},close:async(id,o)=>{events.push("close:"+id);op=o;if(mode==="ambiguous")throw Error("timeout");return {state:"idle",operation:o}}};
 const host={pause:async()=>{events.push("pause");if(mode==="pauseFail")throw Error("pause");return {mic:true,view:"free"}},restore:async s=>{check(s.mic===true&&s.view==="free","snapshot preserved");events.push("restore");if(restoreFail)throw Error("audio")}};
@@ -24,7 +24,9 @@ mode="settled";await c.refresh();check(c.view().phase==="idle"&&events.at(-1)===
 mode="ok";await c.open("sticklab");mode="ambiguous";await c.close();check(c.view().phase==="uncertain"&&events.at(-1)==="close:sticklab","unknown close no restore");
 mode="settled";restoreFail=true;await c.refresh();check(c.view().phase==="restore-failed","restore failure visible");restoreFail=false;await c.refresh();check(c.view().phase==="idle","restore retry");
 mode="delay";const opening=c.open("sticklab");await Promise.resolve();await Promise.resolve();check(c.view().phase==="opening","inflight opening");await c.open("sticklab");check(c.view().phase==="opening","concurrent launch denied");release();await opening;check(c.view().phase==="running","delayed success");
-mode="ok";await c.close();check(c.view().phase==="idle","clean end");
+mode="settled";await c.refresh();check(c.view().phase==="idle"&&events.at(-1)==="restore","external exit reconciled");
+mode="ok";await c.open("sticklab");await c.close();check(c.view().phase==="idle","clean end");
+const make=tag=>({tag,children:[],attrs:{},append(...children){this.children.push(...children)},replaceChildren(...children){this.children=children},setAttribute(k,v){this.attrs[k]=v}});const root=make("section"),doc={createElement:make};const ui=api.mount(doc,root,{transport,host,operationId:()=>`ui-${++serial}-id`});check(root.children.length===5,"mount root");check(root.children[2].children.length===5,"visible app rows");const first=root.children[2].children[0];check(first.children[4].disabled,"unavailable button disabled");await root.children[3].onclick();check(!first.children[4].disabled,"ready button enabled");await first.children[4].onclick();check(root.children[4].disabled===false,"return button enabled");await root.children[4].onclick();check(root.children[4].disabled===true,"return disabled after exit");
 return n;
 })(api).then(n=>console.log(n+" external app checks passed"),e=>{console.error(e);process.exitCode=1})}}else root.BeatBoxExternalApps=api})(typeof globalThis!=="undefined"?globalThis:this,function factory(){
 "use strict";
@@ -44,10 +46,11 @@ const rows=[
 const catalog=Object.freeze(rows.map(([id,name,category,icon,description,advanced])=>Object.freeze({id,name,category,icon,description,advanced})));
 const known=new Map(catalog.map(a=>[a.id,a]));
 function inventory(raw){
- const result=new Map();
+ const result=new Map(),duplicates=new Set();
  if(!Array.isArray(raw))return result;
  for(const item of raw.slice(0,100)){
-  if(!item||!known.has(item.id)||result.has(item.id))continue;
+  if(!item||!known.has(item.id)||duplicates.has(item.id))continue;
+  if(result.has(item.id)){result.delete(item.id);duplicates.add(item.id);continue;}
   result.set(item.id,{ready:item.state==="ready",version:typeof item.version==="string"?item.version.slice(0,80):""});
  }
  return result;
@@ -59,20 +62,21 @@ function entries(raw,advanced=false){
 // Transport is injected: no direct network, process or shell execution here.
 // Host pause must be atomic on rejection; restore must be safe to retry.
 function controller({transport,host,advanced=false,operationId=()=>globalThis.crypto.randomUUID(),onChange=()=>{}}){
- let phase="unavailable",items=[],app=null,snapshot,paused=false,pending=null,detail="Local app service unavailable";
- const view=()=>({phase,app,detail,entries:entries(items,advanced),canReturn:phase==="running",canCheck:["unavailable","idle","uncertain","restore-failed"].includes(phase)});
+ let phase="unavailable",items=[],app=null,snapshot,paused=false,pending=null,session=null,detail="Local app service unavailable";
+ const view=()=>({phase,app,detail,entries:entries(items,advanced),canReturn:phase==="running",canCheck:["unavailable","idle","running","uncertain","restore-failed"].includes(phase)});
  const emit=(p,d)=>{phase=p;detail=d;onChange(view());return view()};
  const valid=(r,op)=>r&&r.operation===op&&["idle","running"].includes(r.state);
  const newOp=()=>{const id=operationId();if(typeof id!=="string"||!/^[a-zA-Z0-9-]{8,80}$/.test(id))throw Error("Invalid operation ID");return id};
  async function restore(){
   if(paused){try{await host.restore(snapshot)}catch{return emit("restore-failed","App closed. BeatBox audio could not be restored; retry.")}}
-  paused=false;snapshot=undefined;app=null;pending=null;
+  paused=false;snapshot=undefined;app=null;pending=null;session=null;
   return emit("idle","Ready to explore");
  }
  async function refresh(){
   if(!view().canCheck)return view();
   if(phase==="restore-failed"){emit("checking","Restoring BeatBox");return restore()}
-  const op=pending;
+  const op=pending||session;
+  if(op)pending=op;
   emit("checking","Checking local app service");
   try{
    const r=await transport.status(op);
@@ -80,7 +84,7 @@ function controller({transport,host,advanced=false,operationId=()=>globalThis.cr
    if(op){
     if(!valid(r,op))return emit("uncertain","Waiting for the launcher to confirm the previous operation. BeatBox audio stays paused.");
     if(r.state==="idle")return restore();
-    if(r.app===app){pending=null;return emit("running",known.get(app).name+" is open")}
+    if(r.app===app){session=op;pending=null;return emit("running",known.get(app).name+" is open")}
     return emit("uncertain","Launcher session does not match. Ask an adult; BeatBox audio stays paused.");
    }
    if(r?.state==="idle")return emit("idle","Ready to explore");
@@ -96,7 +100,7 @@ function controller({transport,host,advanced=false,operationId=()=>globalThis.cr
   try{
    const r=await transport.open(id,op);
    if(valid(r,op)&&r.state==="idle")return restore();
-   if(valid(r,op)&&r.state==="running"&&r.app===id){pending=null;return emit("running",known.get(id).name+" is open")}
+   if(valid(r,op)&&r.state==="running"&&r.app===id){session=op;pending=null;return emit("running",known.get(id).name+" is open")}
   }catch{}
   return emit("uncertain","Launch result unknown. Check the local service before restoring audio.");
  }
@@ -107,7 +111,7 @@ function controller({transport,host,advanced=false,operationId=()=>globalThis.cr
   try{
    const r=await transport.close(app,op);
    if(valid(r,op)&&r.state==="idle")return restore();
-   if(valid(r,op)&&r.state==="running"&&r.app===app){pending=null;return emit("running","App still open; retry return")}
+   if(valid(r,op)&&r.state==="running"&&r.app===app){session=op;pending=null;return emit("running","App still open; retry return")}
   }catch{}
   return emit("uncertain","Cannot confirm app exit. BeatBox audio stays paused.");
  }
@@ -122,9 +126,10 @@ function mount(doc,container,options){
  container.replaceChildren(heading,status,list,check,back);
  const buttons=new Map();
  for(const a of entries([],options.advanced===true)){
-  const row=node("div"),title=node("strong",a.name),desc=node("p",a.category+" · "+a.description),state=node("p"),button=node("button","Open "+a.name);
-  row.setAttribute("role","listitem");button.type="button";button.disabled=true;button.onclick=()=>api.open(a.id);
-  row.append(title,desc,state,button);list.append(row);buttons.set(a.id,{button,state});
+  const icons={drum:"🥁",sliders:"🎚",tempo:"⏱",wave:"〰",bars:"▥",game:"🎮",music:"♪",stars:"✦"};
+  const row=node("div"),glyph=node("span",icons[a.icon]||"♪"),title=node("strong",a.name),desc=node("p",a.category+" · "+a.description),state=node("p"),button=node("button","Open "+a.name);
+  row.setAttribute("role","listitem");row.className="external-app-card";glyph.setAttribute("aria-hidden","true");button.type="button";button.disabled=true;button.onclick=()=>api.open(a.id);
+  row.append(glyph,title,desc,state,button);list.append(row);buttons.set(a.id,{button,state});
  }
  const api=controller({...options,onChange:paint});
  function paint(v){
