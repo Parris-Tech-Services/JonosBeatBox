@@ -92,10 +92,10 @@ const check = (name, ok, detail = "") => {
 {
   const { context, el } = makeEnv();
   check("version badge displays the stable version",
-    el("app-version").textContent === "v1.0.10", el("app-version").textContent);
+    el("app-version").textContent === "v1.0.11", el("app-version").textContent);
   check("runtime diagnostics expose the same version",
-    context.window.__beatbox.version === "1.0.10", context.window.__beatbox.version);
-  check("about panel shows the matching version", el("about-version").textContent === "1.0.10",
+    context.window.__beatbox.version === "1.0.11", context.window.__beatbox.version);
+  check("about panel shows the matching version", el("about-version").textContent === "1.0.11",
     el("about-version").textContent);
   check("about panel explains offline use and local audio",
     html.includes("Offline ready") && html.includes("not recorded or uploaded"));
