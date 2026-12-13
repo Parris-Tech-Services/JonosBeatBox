@@ -299,7 +299,8 @@ function create(storage){
   const t=pausedAt??Math.max(lastTime,Number.isFinite(at)?at:lastTime),k=tier(streak),next=TIERS[k+1]??null,xp=Math.min(MAX,saved.xp+pending);
   return {streak,best:Math.max(record,saved.best),tier:k,label:LABELS[k],next,progress:next===null?1:(streak-TIERS[k])/(next-TIERS[k]),xp,sessionXp,level:level(xp),world:saved.world,intensity:saved.intensity,energy:saved.intensity==="off"?0:energy(t,reduced),pulse:reduced?0:clamp(1-(t-hitAt)/700,0,1),milestone,paused:pausedAt!==null};
  }
- return {hit,breakAt,reset,pause,resume,prefs,flush,tick(at,reduced){advance(at);flush(at);return snapshot(at,reduced)},snapshot};
+ function discard(){saved=clean(null);pending=record=sessionXp=streak=milestone=from=to=0;deadline=Infinity;pausedAt=null;prefsDirty=false;hitAt=-Infinity;since=lastTime}
+ return {hit,breakAt,reset,pause,resume,prefs,flush,discard,tick(at,reduced){advance(at);flush(at);return snapshot(at,reduced)},snapshot};
 }
 // Independent timing-window components. No input can match targets in two
 // distinct groups, so running the existing optimal matcher on each closed group
