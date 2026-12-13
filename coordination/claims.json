@@ -86,22 +86,6 @@
       "tasks": [
         147
       ]
-    },
-    {
-      "owner": "chatgpt",
-      "lease_id": "9f4e711c-2619-41dd-88ab-472f29752c86",
-      "tasks": [
-        183,
-        184
-      ],
-      "resources": [
-        "file:tools/integrate-production-art.cjs",
-        "file:tools/browser-production-art.cjs",
-        "file:.github/workflows/production-art.yml",
-        "file:docs/PRODUCTION-ART-INTEGRATION.md"
-      ],
-      "claimed_at": "2026-12-13T05:34:36.945Z",
-      "expires_at": "2026-12-13T06:19:36.945Z"
     }
   ],
   "completed": {
@@ -583,11 +567,16 @@
       "at": "2026-12-13T05:32:43.385Z",
       "lease": "c4295c47-b2f7-4e9d-8aac-bf9f931f7d6f",
       "evidence": "PARTIAL 183/184: 71210b4 integration tool, tests and handoff committed to main; 34 renderer mock +18 exact-source structural checks passed, standalone offline Chromium fixture decodes 10/10 and responds to all five families, reduced motion pixel-identical to idle, no external requests/page errors. Active flow lease e3b83f63 owns both app pages and shared module; no runtime edits, stable publication or device adoption. Apply reviewed transformer after coordination; browser and Lenovo gates outstanding."
+    },
+    {
+      "at": "2026-12-13T05:37:39.096Z",
+      "lease": "9f4e711c-2619-41dd-88ab-472f29752c86",
+      "evidence": "PARTIAL 183/184: 08173da main adds isolated exact-page Chromium/Firefox candidate acceptance CI, fixes forest carryover and clears reduced-motion hit energy. All eight sprite pair masks verified; deterministic CI passed. Full-app run 49072431760 completed / success; active app-page flow lease remains. No runtime merge or stable deployment."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 263,
+  "revision": 264,
   "schema": 1,
-  "updated_at": "2026-12-13T05:34:36.945Z"
+  "updated_at": "2026-12-13T05:37:39.096Z"
 }
