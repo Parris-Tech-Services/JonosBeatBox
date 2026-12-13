@@ -229,7 +229,18 @@ $('waitMode').onchange=()=>{
  reset();$('waitTip').hidden=!$('waitMode').checked;
  $('difficulty').disabled=$('waitMode').checked;
 };
-$('full').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen?.();else document.documentElement.requestFullscreen?.()};$('pattern').onchange=reset;$('tempo').oninput=()=>{pause();bpm=Number($('tempo').value);$('bpm').textContent=bpm+' BPM';reset()};$('loop').onchange=reset;$('sound').onchange=pause;$('metronome').onchange=pause;$('view').onchange=draw;$('clear').onclick=()=>{reset();custom=[];grid();draw()};$('save').onclick=()=>{try{localStorage.setItem('beatbox-custom-v1',JSON.stringify(custom));$('feedback').textContent='Beat saved on this device'}catch{$('feedback').textContent='Storage unavailable — beat not saved'}};window.addEventListener('resize',draw);document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();stopMic()}});window.addEventListener('pagehide',()=>{pause();stopMic();clearInterval(practiceRestTimer)});document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!['INPUT','BUTTON','SELECT','A','SUMMARY','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();tap()}});grid();let saved='dark';try{saved=localStorage.getItem('beatbox-theme-v1')==='light'?'light':'dark'}catch{}theme(saved);reset();const studioParams=new URLSearchParams(location.search);if(studioParams.get('automic')!=='0')setTimeout(()=>{if(!micActive)startMic()},900);
+document.addEventListener('fullscreenchange',()=>{
+  $('full').textContent=document.fullscreenElement?'Exit full screen':'Full screen';
+});
+$('full').onclick=async()=>{
+  try{
+    if(document.fullscreenElement)await document.exitFullscreen();
+    else await document.documentElement.requestFullscreen();
+  }catch{
+    $('feedback').textContent=document.fullscreenElement?'Press Escape to leave full screen.':'Full screen unavailable. You can keep playing here.';
+  }
+};
+$('pattern').onchange=reset;$('tempo').oninput=()=>{pause();bpm=Number($('tempo').value);$('bpm').textContent=bpm+' BPM';reset()};$('loop').onchange=reset;$('sound').onchange=pause;$('metronome').onchange=pause;$('view').onchange=draw;$('clear').onclick=()=>{reset();custom=[];grid();draw()};$('save').onclick=()=>{try{localStorage.setItem('beatbox-custom-v1',JSON.stringify(custom));$('feedback').textContent='Beat saved on this device'}catch{$('feedback').textContent='Storage unavailable — beat not saved'}};window.addEventListener('resize',draw);document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();stopMic()}});window.addEventListener('pagehide',()=>{pause();stopMic();clearInterval(practiceRestTimer)});document.addEventListener('keydown',e=>{if(e.code==='Space'&&!e.repeat&&!['INPUT','BUTTON','SELECT','A','SUMMARY','TEXTAREA'].includes(document.activeElement.tagName)){e.preventDefault();tap()}});grid();let saved='dark';try{saved=localStorage.getItem('beatbox-theme-v1')==='light'?'light':'dark'}catch{}theme(saved);reset();const studioParams=new URLSearchParams(location.search);if(studioParams.get('automic')!=='0')setTimeout(()=>{if(!micActive)startMic()},900);
 
 // Accessible lesson cards use the existing exercise select and engine, not a second transport.
 

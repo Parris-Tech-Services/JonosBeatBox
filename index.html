@@ -394,8 +394,36 @@ function demo(){stop();source="demo";lastDemoBeat=-1;epoch=performance.now();$("
 function hit(now,manual=false,zoneOverride=""){const gap=now-lastHit;if(gap<45)return;lastHit=now;combo=(gap<900&&hitCount>0)?combo+1:1;hitCount++;pulse=1;if(combo>bestCombo){bestCombo=combo;saveBest()}if(hitCount>bestHits){bestHits=hitCount;saveBest()}if((combo===10||combo===20||combo===30||combo===50||combo===100)&&(reduceMotion||allowFlash(now))){celebrate=now;celebrateText="COMBO x"+combo}lastZone=zoneOverride||zoneOf();lastZoneAt=performance.now();if(!reduceMotion){if(allowFlash(now))zoneFlash=1;spawnBurst(lastZone,clamp(level*2,0,1))}if(gap>60&&gap<2000){tempoGaps.push(gap);if(tempoGaps.length>8)tempoGaps.shift()}else{tempoGaps.length=0}if(!sessionStart)sessionStart=now;if(lastZone&&kitPulse[lastZone]!==undefined)kitPulse[lastZone]=1;if(!goalDone&&hitCount>=goalHits){goalDone=true;celebrate=now;celebrateText="100 HITS! NICE ONE";celebrateDur=2600}$("count").textContent="Hits: "+hitCount+(combo>1?"  \u00b7  x"+combo+" combo":"")+(bestCombo>1?"  \u00b7  best "+bestCombo:"");if($("mode").value==="rhythm"&& (source!=="demo"||manual)){const period=60000/Number($("tempo").value),beat=Math.round((now-epoch)/period),error=Math.abs(now-epoch-beat*period);if(beat!==lastScored){lastScored=beat;attempts++;if(error<=160){score++;notice="Nice timing!"}else notice="Keep practising";noticeUntil=now+500}}}
 $("mic").onclick=startMic;$("recal").onclick=startMic;$("demo").onclick=demo;$("stop").onclick=stop;$("reset").onclick=reset;$("tap").onclick=()=>hit(performance.now(),true);
 function full(){if(document.fullscreenElement){document.exitFullscreen?.().catch(()=>{});return}if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>status("Full screen unavailable; try the browser's F11 key."));else status("Use your browser's full screen option.")}
-function toggle(){document.body.classList.toggle("hide");resize()}$("full").onclick=full;$("hide").onclick=$("show").onclick=toggle;
-document.addEventListener("keydown",e=>{if(e.repeat||e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey||/^(INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY|A)$/.test(e.target.tagName))return;if(e.code==="Space"){e.preventDefault();hit(performance.now(),true)}else if(e.key.toLowerCase()==="f")full();else if(e.key.toLowerCase()==="h")toggle();else if(e.key.toLowerCase()==="d")showDiag=!showDiag;else if(/^[1-7]$/.test(e.key)){$("mode").selectedIndex=Number(e.key)-1;settings()}});
+let controlsOrigin=null;
+function toggle(){
+  const origin=document.activeElement;
+  const hidden=document.body.classList.toggle("hide");
+  resize();
+  if(hidden){
+    controlsOrigin=origin;
+    $("show").focus();
+  }else{
+    const target=controlsOrigin&&controlsOrigin!==document.body&&controlsOrigin.getClientRects().length
+      ?controlsOrigin:$("ux-tap-proxy");
+    target.focus();
+    controlsOrigin=null;
+  }
+}
+$("full").onclick=full;
+$("hide").onclick=$("show").onclick=toggle;
+document.addEventListener("fullscreenchange",()=>{
+  $("full").textContent=document.fullscreenElement?"Exit full screen":"Full screen";
+  if(!document.fullscreenElement&&document.body.classList.contains("hide"))toggle();
+});
+document.addEventListener("keydown",e=>{
+  if(e.repeat||e.defaultPrevented||e.ctrlKey||e.altKey||e.metaKey)return;
+  const hidden=document.body.classList.contains("hide");
+  const key=e.key.toLowerCase();
+  if(hidden&&(key==="escape"||key==="h")){toggle();return}
+  if((e.target===$("hide")||e.target===$("show"))&&key==="f"){full();return}
+  if(e.target===$("hide")&&key==="h"){toggle();return}
+  if(/^(INPUT|SELECT|TEXTAREA|BUTTON|SUMMARY|A)$/.test(e.target.tagName))return;
+  if(e.code==="Space"){e.preventDefault();hit(performance.now(),true)}else if(e.key.toLowerCase()==="f")full();else if(e.key.toLowerCase()==="h")toggle();else if(e.key.toLowerCase()==="d")showDiag=!showDiag;else if(/^[1-7]$/.test(e.key)){$("mode").selectedIndex=Number(e.key)-1;settings()}});
 let W=0,H=0;
 function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,lite?1:1.5);W=r.width;H=r.height;canvas.width=Math.max(1,Math.round(W*d));canvas.height=Math.max(1,Math.round(H*d));ctx.setTransform(d,0,0,d,0,0)}
 window.addEventListener("resize",resize);document.addEventListener("fullscreenchange",resize);if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas);resize();
