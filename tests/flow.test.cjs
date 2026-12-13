@@ -47,7 +47,7 @@ for(const game of P.GAMES)for(let l=1;l<=5;l++)for(const bpm of [60,90,120,160,2
 }
 const fakeArt={complete:true,naturalWidth:800,naturalHeight:450};
 function scene(world,energy,intensity="spectacular",reduced=true,now=2000){
- const calls=[],ctx=new Proxy({},{get:(o,k)=>o[k]??((...args)=>{assert.ok(args.every(a=>typeof a!=="number"||Number.isFinite(a)),"finite coordinates");calls.push([k,...args])}),set:(o,k,v)=>{o[k]=v;calls.push([k,v]);return true}});
+ const calls=[],ctx=new Proxy({},{get:(o,k)=>o[k]??(k==="createRadialGradient"?()=>({addColorStop(){}}):(...args)=>{assert.ok(args.every(a=>typeof a!=="number"||Number.isFinite(a)),"finite coordinates");calls.push([k,...args])}),set:(o,k,v)=>{o[k]=v;calls.push([k,v]);return true}});
  F.drawScene(ctx,650,380,{world,energy,intensity,pulse:1},now,reduced,fakeArt);
  assert.ok(calls.length<1800,"bounded drawing workload");
  return JSON.stringify(calls);
