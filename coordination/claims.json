@@ -81,20 +81,6 @@
       ]
     },
     {
-      "claimed_at": "2026-12-13T02:08:45Z",
-      "expires_at": "2026-12-13T02:53:45Z",
-      "lease_id": "dc6fd143-0eb4-4c9c-90c5-c38af84968e2",
-      "owner": "chatgpt",
-      "resources": [
-        "file:tools/test-local-server.py",
-        "file:docs/SERVER-ACCEPTANCE.md",
-        "docs:backlog"
-      ],
-      "tasks": [
-        116
-      ]
-    },
-    {
       "claimed_at": "2026-12-13T02:08:46.942Z",
       "expires_at": "2026-12-13T02:53:46.942Z",
       "lease_id": "c89b5d9a-c621-4d5e-b28f-976685866ad3",
@@ -188,6 +174,11 @@
       "at": "2026-12-07T12:10:32Z",
       "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
       "owner": "deepseek"
+    },
+    "116": {
+      "owner": "chatgpt",
+      "at": "2026-12-13T02:12:00Z",
+      "evidence": "d5aa72d / 50867a4: 13/13 native Python tests on reconstructed complete embedded launcher, real loopback HTTP and simulated browser subprocess, exact test blob 08fe37ec300c4031f61fe0082e65445b2150f60e verified; 477d044 backlog. Physical and actual Firefox acceptance separate."
     },
     "118": {
       "at": "2026-12-12T11:15:42Z",
@@ -336,7 +327,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 152,
+  "revision": 153,
   "schema": 1,
-  "updated_at": "2026-12-13T02:09:44.995Z"
+  "updated_at": "2026-12-13T02:12:00Z"
 }
