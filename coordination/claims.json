@@ -79,61 +79,6 @@
         64,
         65
       ]
-    },
-    {
-      "lease_id": "a110fc7c-0c27-4a0c-bd4a-50ef35bca68f",
-      "owner": "chatgpt",
-      "tasks": [
-        76,
-        78,
-        89,
-        93,
-        95,
-        139,
-        170
-      ],
-      "resources": [
-        "file:beat-lab.html",
-        "file:modules/playground.js",
-        "file:tools/test-playground.cjs",
-        "file:tools/test-playground-browser.py",
-        "file:docs/PLAYGROUND.md"
-      ],
-      "claimed_at": "2026-12-13T00:52:22.130Z",
-      "expires_at": "2026-12-13T01:37:22.130Z"
-    },
-    {
-      "lease_id": "d3792400-4c7d-4ce9-b013-00bf6af72e28",
-      "owner": "chatgpt",
-      "tasks": [
-        173,
-        172,
-        102,
-        103,
-        104
-      ],
-      "resources": [
-        "file:tools/version-switch.py",
-        "file:tools/test-version-switch.py",
-        "file:docs/VERSION-SWITCH.md",
-        "file:modules/version-picker.js",
-        "file:tools/integrate-version-picker.cjs",
-        "file:tools/test-version-picker.cjs",
-        "docs:backlog",
-        "file:tools/version-desktop.py",
-        "file:tools/update-status.py",
-        "file:modules/update-panel.js",
-        "file:tools/test-update-panel.cjs",
-        "file:tools/test-update-status.py",
-        "file:docs/UPDATE-PANEL.md",
-        "app:index",
-        "file:drum-tutor.html",
-        "file:tools/integrate-update-launcher.py",
-        "file:tools/test-integrate-update-launcher.py",
-        "file:tools/audit-runtime.cjs"
-      ],
-      "claimed_at": "2026-12-13T00:56:01.645Z",
-      "expires_at": "2026-12-13T01:41:01.645Z"
     }
   ],
   "completed": {
@@ -299,11 +244,21 @@
       "lease": "ae5a7f44-40ff-43ba-b5b0-fa1bc4295c18",
       "at": "2026-12-13T01:14:46.883Z",
       "evidence": "Explicit reap of expired SOFTWARE-ONLY lease: owner reported Codex usage exhausted and requested stop overnight; DeepSeek end-of-session comment 7652719395 recorded PR #6 saved and all work stopped. No subsequent claim renewal. Owner now requests implementation. Preserve PR #6, do not modify physical or stable channel. New changes in separate review branch. Task 171 remains pending physical verification."
+    },
+    {
+      "lease": "a110fc7c-0c27-4a0c-bd4a-50ef35bca68f",
+      "at": "2026-12-13T01:18:18.454Z",
+      "evidence": "PARTIAL: visual redesign 6093524/47c2372, 78/78 deterministic Playground tests passed, browser suite c27e908 committed, exact full browser/device run still pending. Shared theme, responsive activity cards, stage haze/speaker effects/zoom, mission progress, deep links."
+    },
+    {
+      "lease": "d3792400-4c7d-4ce9-b013-00bf6af72e28",
+      "at": "2026-12-13T01:18:18.454Z",
+      "evidence": "PARTIAL: safe version selector, pin/resume service, desktop fallback, task 173; 14/14 JS model/UI checks, 15/15 native fixture tests with exact Git blobs, real Chromium picker test with simulated service. Combined actual index/tutor on draft PR #7, docs 4cf27fa. No physical installation/stable publish; PR #6 preserved. Full browser, launcher/path unit and device tests remain."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 118,
+  "revision": 119,
   "schema": 1,
-  "updated_at": "2026-12-13T01:14:46.883Z"
+  "updated_at": "2026-12-13T01:18:18.454Z"
 }
