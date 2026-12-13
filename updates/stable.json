@@ -1,6 +1,6 @@
 {
-  "commit": "445d35869b773bda7ee09d3daa6a740c18fc3fd2",
-  "evidence": "445d358: fast-roll refractory fix with deterministic 160 BPM roll test; full BeatBox CI 49081105385 green including Chromium/Firefox, P0 and stable payload",
+  "commit": "9aef7416e3a78fa0a4b1e09f3389badb2e97d3cc",
+  "evidence": "9aef741: Flow pauses while the page is hidden and resumes on return; full BeatBox CI 49081674498 green including Chromium/Firefox, P0 and stable payload",
   "files": {
     "beat-lab.html": {
       "sha256": "caf3e185c452a6c9bb996444cee3e0674bd1a33f2520cfd6f4f1b0e19f714f72",
@@ -11,10 +11,10 @@
       "size": 282751
     },
     "index.html": {
-      "sha256": "d70745ec100fc8cb41f87c37d23646253cf4ed547ddfbd27ece2cc506948e440",
-      "size": 1868634
+      "sha256": "4e6817685945d6a737371ddcad4b21edcb61783375c9ec31d50d295077e885e9",
+      "size": 1868715
     }
   },
   "schema": 1,
-  "sequence": 34
+  "sequence": 35
 }
