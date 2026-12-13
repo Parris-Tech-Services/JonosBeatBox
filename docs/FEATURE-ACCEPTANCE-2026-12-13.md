@@ -22,3 +22,7 @@ The older browser-smoke helper could not complete in this headless macOS Chrome 
 - Crash recovery: killing Firefox relaunched the kiosk within ten seconds.
 - Lock screen: disabled after light-locker produced a black screen; microphone restored.
 - Capture gain guarded at 32 (+6.75 dB).
+
+## Fast-roll detector check (205)
+
+The 140 ms refractory collapsed a 160 BPM sixteenth-note roll to roughly every other onset. Both the inline detector and `audio-detector.js` now use a **90 ms** refractory, which follows the roll without double-triggering. A deterministic fixture asserts **20–23 accepted hits** over the 2-second roll. Full BeatBox CI run **49081105385** passed Chromium, Firefox, P0 and stable-payload checks; stable sequence **34** was published from `445d358` (release `57f2663`) and deployed to the Lenovo. Real-kit roll acceptance remains open.
