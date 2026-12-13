@@ -276,9 +276,65 @@ instrument rather than a toy.
 
 173. [ ] [P1] **Add safe version selection in Settings.** List retained verified app releases, allow an explicit confirmed switch, hold a selected older release until automatic updates are resumed, preserve preferences and the anti-downgrade floor, revalidate hashes, and show actual installed state. No arbitrary Git URLs, root commands or OS downgrade. Verify on C260.
 
+## Whole-app design quality and owner visual acceptance
+
+174. [ ] [P0] **Baseline and design review.** Capture actual Free Play, Tutor, Playground, all four Playground activities, Sound Desk and Settings before changes; record source SHA, viewport, theme and state. Audit screenshots against every principle in DESIGN-QUALITY.md; document specific defects, not generic aesthetics. (Design acceptance refinement of tasks 36,83,120; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+175. [ ] [P0] **Single shared visual system.** Define reusable semantic colour, type, spacing, radius, elevation, icon and state tokens across all three shipped HTML pages; preserve offline inlining. Compare computed styles and shared theme persistence, including dark/light/high contrast. (Design acceptance refinement of tasks 36,105; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+176. [ ] [P0] **Purposeful visual hierarchy.** One main action per screen; make stage or active gameplay dominant, place key status beside it, downplay diagnostics. Test initial view without scrolling on native display; reviewer identifies primary action without explanation. (Design acceptance refinement of tasks 102–104; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+177. [ ] [P0] **Beautiful startup/home screen.** Build a stage-led welcome with large original illustrated Play, Practice, Create, Arcade, Jam and Adventure choices, a clear quick-start action and settings/help. Every card opens working content; no modal tutorial prerequisite or extra server routes. (Design acceptance refinement of tasks 43,102; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+178. [ ] [P0] **Free Play transformation.** Replace toolbar-heavy initial view with a large framed live stage, clear Start/Stop, current effect and mic status. Group 11+ effects into intuitive categories with local previews; move advanced adjustments into accessible Settings. Preserve every existing mode and control. (Design acceptance refinement of tasks 76–82,102–104,171; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+179. [ ] [P0] **Navigation and transport consistency.** Use identical labelled Home/Back, activity navigation, Settings, Help and Start/Stop conventions; show current activity and restore focus on return. Test route changes, unsaved creative state and no duplicate running audio/mic sessions. (Design acceptance refinement of tasks 98,102,108; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+180. [ ] [P0] **Colour harmony and semantic roles.** Use restrained midnight blue, turquoise and violet with warm reward accents, not competing rainbow chrome; reserve functional colour for action/status and let stage art vary. Verify normal, hover, focus, disabled, selected, error and light/dark/high-contrast pairs. (Design acceptance refinement of tasks 36,79,83,105–106; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+181. [ ] [P0] **Typography and distance readability.** Use one offline system font family, limited type scale, clear headings and tabular timing/level numbers. Start at 16px body/control text, 14px secondary and 24–32px titles; increase where native-distance tests demand it. No critical instructions in tiny text. (Design acceptance refinement of tasks 36,83,103; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+182. [ ] [P0] **Spacing, alignment and grouping.** Use consistent 4/8/12/16/24/32px spacing tokens and alignment grid; group related controls, reduce competing borders, allow whitespace. No clipped controls or unexplained empty dead space; inspect native and small viewports. (Design acceptance refinement of tasks 36,103–104; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+183. [ ] [P1] **Original visual identity.** Create coherent locally drawn drum icon, original activity illustrations, distinctive stage scenery and recognisable labelled icons with consistent stroke weight; avoid generic UI clutter, licensed artwork or web fonts. Tie branding across existing pages and About. (Design acceptance refinement of tasks 36,40,49; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+184. [ ] [P1] **Neon stage artistry.** Refine perspective, depth, drum shapes, skin highlights, stage lights, idle ambience and impact decay; give low/mid/high distinct shape and motion. Clearly label family estimates; no claim of exact individual drums; no aggressive flash. (Design acceptance refinement of tasks 76–82,171; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+185. [ ] [P1] **Practice screen design.** Make scrolling notes/lanes, beat marker and next instruction primary; group 30 lessons by level with searchable or grouped selector, simple transport, optional coach/timing/Wait Mode. Preserve original lessons, metronome, tap tempo and practice controls. (Design acceptance refinement of tasks 86–90,92,100; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+186. [ ] [P1] **Arcade design and feedback.** Give all five games coherent ready/listen/count-in/play/results states, large cue lanes, restrained feedback, early/late/missed text and retry/next. Avoid colour-only cues, punitive scores and manipulative streaks; verify each game end-to-end. (Design acceptance refinement of tasks 89,93,95,101,106; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+187. [ ] [P1] **Jam Along design.** Show band identity and four arrangement sections with clear count-in, active section, tempo and instrument mute/solo state. Stage is primary, advanced mix controls secondary. Preserve all five styles, four modes, original offline audio and guide suppression. (Design acceptance refinement of tasks 86–93,104; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+188. [ ] [P1] **Adventure and progress design.** Give five worlds distinct original visual character; show 15 missions, progress, clear unlock reasons and optional cosmetic rewards. Keep free play accessible, no pressure, no network; verify persisted achievements and reset scope. (Design acceptance refinement of tasks 95,101; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+189. [ ] [P1] **Beat Creator design.** Retain the 4×16 sequencer and original playback, improve visual beat grouping, selected/accent/current states, clear transport and accessible keyboard/touch pad labels. Preserve import/export, undo and saved grooves. (Design acceptance refinement of tasks 91–92,98–99; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+190. [ ] [P0] **Settings information architecture.** Organise Appearance, Sound, Accessibility, Software updates, Help/About; show advanced sound desk as a deliberate separate destination. Preserve all settings and defaults, keyboard access, local privacy and recovery; no placeholder actions. (Design acceptance refinement of tasks 104,109,172–173; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+191. [ ] [P1] **Professional sound desk polish.** Use a consistent channel-strip grid, labelled input/output routing, legible meters/scales, faders, mute/solo, clipping indication and device hotplug states. Preserve real underlying controls; distinguish digital dBFS/estimates from calibrated SPL, do not claim whole-OS control without verification. (Design acceptance refinement of tasks 65,66–75,85; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+192. [ ] [P0] **Update and version UX.** Show actual semantic version and release sequence, checking/download/current/offline/error/pinned states, last successful check, confirmed reload and safe retained-version selection. Test desktop fallback when older releases lack picker; preserve anti-downgrade floor and restricted updater. (Design acceptance refinement of tasks 49,172–173; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+193. [ ] [P0] **Motion and sensory safety.** Animation must communicate a beat, cue, progress or transition; avoid perpetual unnecessary movement, full-screen flashes or abrupt luminance changes. Respect OS and local reduced motion on every page; verify static equivalents and WCAG flash criteria. (Design acceptance refinement of tasks 78,82,105; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+194. [ ] [P0] **Accessibility and interaction states.** Meet WCAG 2.2 AA relevant contrast targets (4.5:1 normal text, 3:1 large text and required non-text controls), visible focus, labels, keyboard/escape and no colour-only feedback; aim ≥44×44 CSS px for child-facing primary controls. Test screen-reader status without announcing each hit. (Design acceptance refinement of tasks 83,103,105–109,121; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+195. [ ] [P0] **Responsive layout and scaling.** Test actual Lenovo native resolution, 1366×768, 1280×720, 390×844 and 200% browser zoom; verify no document horizontal overflow except purposeful sequencer/desk subregions, no inaccessible clipped controls, safe scrolling and restored fullscreen. (Design acceptance refinement of tasks 103,108,120; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+196. [ ] [P0] **First-run and failure experience.** Quick start without manual, optional short guided first beat, clear permission/calibration, listening, paused, disconnected, offline and unavailable states; always offer pads or keyboard fallback. Measure time to first playable feedback; target ≤10s after permission, not a guaranteed startup time. (Design acceptance refinement of tasks 25–29,100,109,122; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+197. [ ] [P1] **Microcopy and emotional design.** Use short encouraging verbs, consistent labels, constructive corrections and simple instructions. Rewards celebrate playing and creativity rather than performance pressure; no accounts, ads or recording. Provide adult help without cluttering child-facing UI. (Design acceptance refinement of tasks 95–96,100–101,109; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+198. [ ] [P0] **Performance-aware visual quality.** Measure candidate against current baseline using same device/settings/input and repeatable duration; report median/p95 frame interval, CPU/memory and dropped/late audio events. Keep lightweight Canvas2D and bounded effects; target smooth ≥25fps on C260 where baseline permits, no >10% regression without explicit review. Do not invent benchmark results. (Design acceptance refinement of tasks 53–65,156,164–168; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+199. [ ] [P0] **Real-browser visual regression.** Run native Chromium and Firefox with deterministic synthetic inputs, fixed viewport/theme/state and offline network trace; capture before/after idle, hit, practice, arcade, jam, adventure, creator, desk, settings and version states. Review screenshots manually, preserve actual test results and distinguish skipped tests. (Design acceptance refinement of tasks 119–122,170; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
+200. [ ] [P0] **Owner visual acceptance and release.** Provide a concise screenshot contact sheet and per-principle checklist mapped to exact commit; obtain owner design acceptance before claiming whole-app redesign complete. Release owner runs existing regressions, verifies actual installed version/hashes and native display; keep previous stable available. No claim of beauty from passing syntax tests alone. (Design acceptance refinement of tasks 127,130,139–140,172–173; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
+
 ## Release gate
 
-A gift-ready release requires all P0 tasks and the core P1 real-device acceptance checks, not every optional feature. Record exceptions, actual results and unresolved issues. Do not delay the working gift for P2 additions. Keep a stable working release before adding experimental features.
+A gift-ready release requires all P0 tasks and the core P1 real-device acceptance checks, not every optional feature. The whole-app design quality gate (tasks 174–200) requires actual before/after visual evidence and owner design acceptance; passing code tests alone is not visual acceptance. Record exceptions, actual results and unresolved issues. Do not delay the working gift for P2 additions. Keep a stable working release before adding experimental features.
 
 ## Sources
 
