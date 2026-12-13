@@ -93,6 +93,21 @@
       "tasks": [
         150
       ]
+    },
+    {
+      "claimed_at": "2026-12-13T04:14:54Z",
+      "expires_at": "2026-12-13T04:59:54Z",
+      "lease_id": "c8edfa74-46bf-40cb-8f9d-6728c0ec91df",
+      "owner": "chatgpt",
+      "resources": [
+        "docs:backlog",
+        "file:.github/workflows/beatbox.yml",
+        "file:docs/CI.md",
+        "tests:shared"
+      ],
+      "tasks": [
+        126
+      ]
     }
   ],
   "completed": {
@@ -445,7 +460,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 208,
+  "revision": 209,
   "schema": 1,
-  "updated_at": "2026-12-13T04:14:26Z"
+  "updated_at": "2026-12-13T04:14:54Z"
 }
