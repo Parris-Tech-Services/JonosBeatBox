@@ -82,36 +82,6 @@
       ],
       "claimed_at": "2026-12-13T06:05:40.977Z",
       "expires_at": "2026-12-13T06:50:40.977Z"
-    },
-    {
-      "owner": "chatgpt",
-      "lease_id": "8dc711ef-4fe7-4be4-9f25-1bc156fd23cf",
-      "tasks": [
-        226,
-        231,
-        232,
-        233,
-        234,
-        235,
-        236,
-        237,
-        238,
-        240,
-        241,
-        245
-      ],
-      "resources": [
-        "file:assets/tuxemon",
-        "file:modules/creature-expansion.js",
-        "file:tools/integrate-creature-expansion.cjs",
-        "file:tools/test-creature-expansion.cjs",
-        "file:docs/CREATURE-EXPANSION.md",
-        "docs:backlog",
-        "file:.github/workflows/creature-expansion.yml",
-        "file:tests/browser-creature-expansion.cjs"
-      ],
-      "claimed_at": "2026-12-13T06:06:41.552Z",
-      "expires_at": "2026-12-13T06:51:41.552Z"
     }
   ],
   "completed": {
@@ -673,11 +643,16 @@
       "at": "2026-12-13T06:02:24.398Z",
       "evidence": "Native Creature Quest integrated 6eaaaac, browser CI 49074407348 passed 28/28 Chromium + 28/28 Firefox; 33 native and 25 standalone logic checks. Existing full regression privacy fixture fixed d7e4b60; final run 49074514590 pending at handoff. Shared Flow, evolution, stage companion and navigation implemented, synthetic mic boundary verified, real kit and Lenovo stable release pending. DeepSeek owns physical/release; claim app resources and verify full gates. No stable manifest change.",
       "lease": "f0871364-8ec8-416f-a41a-03fe3f8def3a"
+    },
+    {
+      "at": "2026-12-13T06:16:43.995Z",
+      "lease": "8dc711ef-4fe7-4be4-9f25-1bc156fd23cf",
+      "evidence": "PARTIAL 226/231–238/240–241/245: f9b7bb5 imports 34 additional pinned original PNGs; all 40 hashes verified on main, 15 evolution families plus standalone, 236 deterministic checks and source transformation CI 49075563603 passed. World filters, encyclopedia, mission alternative unlocks and existing Echo encounter transformer ready. Browser candidate run 49075738772 completed / success. Other app lease preserved; apply after coordination, then verify full gates and Lenovo. Stable seq 31 separate; no expanded deployment claimed."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 291,
+  "revision": 292,
   "schema": 1,
-  "updated_at": "2026-12-13T06:14:29.221Z"
+  "updated_at": "2026-12-13T06:16:43.995Z"
 }
