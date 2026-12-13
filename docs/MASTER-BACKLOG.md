@@ -445,6 +445,56 @@ Owner-requested 13 December 2026. Separate optional offline mode, using appropri
 
 245. [ ] [P2] **Expand to all suitable Tuxemon Set 1 creatures.** Audit the complete published pack with per-monster attribution and exact licence; add only age-appropriate, useful assets. Keep payload bounded and independent of core release. — **40 selected sheets imported; remaining 114 of the original 154 not claimed audited.**
 
+
+## Explore other music apps — optional open-source workstation (246–265)
+
+Owner-requested 13 December 2026. Add a Settings → Explore other drum apps catalogue and safe local launcher for independently installed open-source tools. BeatBox remains the default boot/kiosk experience. Prioritise real acoustic microphone input; MIDI-only scoring or generic audio visualisation must be accurately labelled. All tasks below are optional P1/P2 extensions, not gift-ready P0 dependencies. No new app is claimed installed. ChatGPT owns catalogue/launcher software preparation subject to claims; DeepSeek owns reviewed Linux installation, physical C260 acceptance and release. Never sacrifice working core microphone behaviour to add optional software.
+
+### App research, installation and acceptance
+
+246. [ ] [P1] **Compatibility and provenance audit.** Review current upstream releases, maintenance, exact licences (including assets), build instructions, dependencies, Linux x86-64/Firefox support and microphone functionality for all eleven tools below. Pin reviewed release/commit and verify download integrity; record install size, resource requirements, known vulnerabilities, offline capability and uninstall steps. Do not install abandoned/untrusted binaries or assume README claims are working features.
+
+247. [ ] [P1] **StickLab — rudiment coach.** [Source](https://github.com/Herby9000/sticklab), [demo](https://herby9000.github.io/sticklab/). Evaluate local self-contained browser build for 40 rudiments, tempo practice, microphone timing, speed tests and progress. Verify acoustic snare/practice-pad hits, silence, timing feedback and no external requests. Clearly distinguish onset timing from full-kit classification.
+
+248. [ ] [P1] **DrumCraft — acoustic tuning.** [Source](https://github.com/indjoov/drumcraft), [demo](https://indjoov.github.io/drumcraft/). Package locally and test pitch/frequency readings on snare, tom and kick near tuning lugs; compare with known test tones, document mic limits and verify offline use.
+
+249. [ ] [P1] **BeatSense — live tempo.** [Source](https://github.com/heditrigui/beatsense), [demo](https://heditrigui.github.io/beatsense/). Evaluate local microphone BPM estimation, tempo graph and metronome; compare against 60/90/120/160 BPM reference patterns and actual kit. Test startup, quiet input, tempo changes and offline operation.
+
+250. [ ] [P1] **Friture — live audio analysis.** [Source](https://github.com/tlecomte/friture), [website](https://friture.org/). Evaluate a trusted Linux package for oscilloscope, spectrum and spectrogram using the existing capture source. Confirm low CPU/memory burden, clipping visibility, useful drum transient measurements and no persistent recording.
+
+251. [ ] [P1] **CAVA — lightweight spectrum visualiser.** [Source](https://github.com/karlstav/cava). Evaluate packaged Linux build with actual microphone source rather than speaker monitor; use readable fullscreen presets, bounded refresh and comfortable brightness. Compare CPU/RAM with projectM; verify clean exit.
+
+252. [ ] [P2] **fee[dB]ack — rhythm-game feasibility.** [Project](https://got-feedback.org/), [source organisation](https://github.com/got-feedback). Find the maintained playable Linux build and validate advertised acoustic microphone functionality separately from documented MIDI drum-school support. Test actual kick/snare/hat detection, lane scoring and latency; audit song/chart rights, offline dependencies and graphics requirements. If acoustic scoring is unavailable or C260 performance unacceptable, label MIDI-only/experimental or omit from ready catalogue rather than promise unsupported input.
+
+253. [ ] [P2] **TapBeats — microphone rhythm creation.** [Source](https://github.com/msitarzewski/tapbeats). Verify which recording, onset grouping, instrument assignment and looping features actually ship; distinguish roadmap from working code. Evaluate local build, licence obligations, offline behaviour, explicit recording consent, local-only retention and deletion. Do not expose recordings or enable background capture.
+
+254. [ ] [P2] **projectM — immersive visualisation.** [Source](https://github.com/projectM-visualizer/projectm). Evaluate a maintained Linux frontend with microphone input, GPU compatibility, bounded frame rate and safe curated presets. Exclude strobing/high-flash presets, verify comfort/reduced motion and benchmark against CAVA. Disable if it compromises audio capture or core stability.
+
+255. [ ] [P2] **aubio — independent onset/tempo benchmark.** [Upstream](https://aubio.org/). Install reviewed CLI/library through trusted package source; compare detection methods on identical reference signals and real-kit ground truth, measuring onset latency, extra/missed events and BPM error. Keep developer tools separate from child-facing catalogue unless useful and safe.
+
+256. [ ] [P2] **Pure Data drum transcription experiment.** [Research source](https://github.com/SMC-LAB/drumtranscription_pd). Verify dependencies and licence, isolate legacy experimental patch, compare kick/snare/hi-hat classification on labelled live input. Do not present research prototype as supported app unless it passes maintained-build and device gates.
+
+257. [ ] [P2] **x42 Onset Trigger — audio-to-MIDI experiment.** [Upstream](https://x42-plugins.com/x42/x42-onsettrigger). Evaluate reviewed LV2 host/plugin and microphone routing; measure kick onset accuracy, latency and false triggers. Document limitations, no assumed multi-drum recognition; no changes to persistent system audio routing without reviewed rollback.
+
+### Integration, safety and release
+
+258. [ ] [P1] **Local optional app installer and inventory.** Separate reviewed admin maintenance from application updates. Prefer distribution-signed packages or reproducible pinned local web builds. Provide dry-run plan, dependency/disk/architecture checks, per-app availability and versions, idempotent install/uninstall and rollback. Preserve kiosk, existing data and microphone settings. No curl-to-shell, downloaded privileged scripts or arbitrary package installation from browser.
+
+259. [ ] [P1] **Settings catalogue and launch UI.** Add accessible Explore other drum apps section with icons, category (Practice / Tuning / Sound exploration / Gaming / Creativity / Engineering), purpose, input support, installed/experimental/unavailable status and explicit Open/Return controls. Disabled options explain missing dependencies; developer apps remain in parent/advanced area. Match existing design, themes, focus and native/compact layouts. No internet dependency for ordinary launch.
+
+260. [ ] [P1] **Secure local launch broker and isolation.** Implement reviewed fixed-ID allowlist mapped to exact installed local applications or local URLs, unprivileged execution and loopback-only access with origin/request validation. No arbitrary paths, URLs, shell commands, arguments or privilege escalation. Reject unknown IDs and forged requests, avoid remote links/desktop escape in child mode, preserve parent exit policy; use fixed local browser profiles and restrict third-party app access to BeatBox saves. Test malicious input, offline, unavailable app and launch failure. Keep outside current three-page updater unless separately approved.
+
+261. [ ] [P1] **Microphone/audio handover.** Stop BeatBox capture/analysis and playback, pause game and preserve XP/saves before opening another app; avoid duplicate capture, audio feedback and heavy concurrent rendering. On exit/crash release other app audio, restore previous BeatBox view/focus and resume the prior mic state with clear status and retry. Test permissions, muted/denied devices, disconnects, double launch and timeouts.
+
+262. [ ] [P1] **Kiosk return and process lifecycle.** Provide prominent Return to BeatBox and keyboard recovery, one external app at a time, track owned process only, graceful exit and safe recovery when child app crashes/hangs. Supervisor must not relaunch a competing kiosk during an authorised external session. Boot always starts BeatBox; no disabling system security or closing unrelated processes. Preserve unsaved work and existing crash recovery.
+
+263. [ ] [P1] **Offline, privacy, licensing and sensory review.** Test every enabled app with internet disconnected, audit unexpected requests, telemetry, permissions, recording/retention and per-app data isolation. Preserve upstream attribution and source/licence obligations; no copyrighted song bundle without permission. No credentials or private audio in repo; clear parent controls for optional recordings. Review visual comfort, audio volume, content, reduced-motion and accessibility before child-facing availability.
+
+264. [ ] [P1] **Automated and physical C260 acceptance.** Unit/integration and native Chromium/Firefox launcher tests, plus actual Lenovo install/open/exit/reopen of each enabled app. Record exact versions/hashes, startup time, CPU/RSS/RAM/swap, latency and missed/extra hits using same reference input; test all apps sequentially and 60-minute stability of selected apps. Verify no persistent regression to core BeatBox, update/rollback and boot. Real microphone evidence required for acoustic-input claims; publish supported/experimental/not-suitable matrix with explicit limitations.
+
+265. [ ] [P1] **Document, release and verify installed catalogue.** Record installation commands, dependencies, licences, source pins, measured results, screenshots, parent quick-start, rollback and offline recovery instructions. Release owner reviews and applies separately maintained local launcher/install changes, publishes verified BeatBox UI via existing allowlisted update channel and confirms actual Lenovo adoption. Only mark individual apps complete with installation and acceptance evidence; defer unsuitable experiments rather than delay gift-ready core release.
+
+
 ## Release gate
 
 A gift-ready release requires all P0 tasks and the core P1 real-device acceptance checks, not every optional feature. The whole-app design quality gate (tasks 174–200) requires actual before/after visual evidence and owner design acceptance; passing code tests alone is not visual acceptance. Record exceptions, actual results and unresolved issues. Do not delay the working gift for P2 additions. Keep a stable working release before adding experimental features.
