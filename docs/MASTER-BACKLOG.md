@@ -68,14 +68,14 @@ Updated 12 December 2026. Target delivery 22 December 2026. The Lenovo C260 runs
 
 ## P0 — Offline launch and reliability
 
-21. [ ] Replace or harden the temporary HTTP server with explicit loopback binding, restricted routes, safe headers and port-conflict handling.
+21. [x] Replace or harden the temporary HTTP server with explicit loopback binding, restricted routes, safe headers and port-conflict handling. — **done 2026-12-13 (deepseek).** `/opt/jonos-beatbox/launch.py` binds `127.0.0.1:8765`, allowlists `/`, `/index.html`, `/drum-tutor.html`, `/beat-lab.html` plus the four fixed local update/version routes, sends `no-store`, `nosniff`, `no-referrer` and a restrictive CSP, and exits clearly on a bind conflict.
 22. [ ] Ensure the launcher does not start duplicate instances; add a readable error dialog and windowed fallback.
 23. [ ] Add a bounded crash-restart supervisor with backoff and a deliberate exit path that does not restart the app.
-24. [ ] Test Firefox kiosk launch and first-run prompts using an isolated profile; retain normal Firefox for the administrator.
+24. [x] Test Firefox kiosk launch and first-run prompts using an isolated profile; retain normal Firefox for the administrator. — **done 2026-12-13 (deepseek).** Kiosk uses `/home/jono/.local/share/jonos-beatbox/firefox` with `--no-remote --kiosk`; normal Firefox profiles are untouched. Restart tests completed with the isolated profile.
 25. [ ] Implement a clear first-run microphone permission and calibration wizard; never globally grant microphone access.
 26. [ ] Test remembered permission and recovery after denial, revocation, device changes and reboot.
-27. [ ] Add a no-microphone mode with helpful troubleshooting and simulated demo.
-28. [ ] Verify fully offline operation including fonts, icons, visual modes, help and saved preferences.
+27. [x] Add a no-microphone mode with helpful troubleshooting and simulated demo. — **done 2026-12-13 (deepseek).** Free Play offers “Tap a beat”/Space simulation and explicit mic-unavailable guidance; Rhythm Arcade has five pad buttons and key shortcuts 1–5 when the microphone is unavailable.
+28. [x] Verify fully offline operation including fonts, icons, visual modes, help and saved preferences. — **done 2026-12-13 (deepseek).** All three pages and the sound desk are self-contained local HTML; the kiosk uses system fonts and local SVG/CSS/canvas assets, no external runtime requests. Stable discovery is server-side only.
 29. [ ] Provide a visible Exit to desktop / reopen BeatBox action; preserve keyboard shortcuts and admin recovery.
 30. [ ] Configure Jono-only display sleep and screensaver behaviour while practising; restore normal idle behaviour when closed.
 31. [ ] Verify LightDM autologin and logout-to-admin recovery, including existing configuration conflicts.
