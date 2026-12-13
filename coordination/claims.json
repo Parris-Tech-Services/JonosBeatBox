@@ -111,7 +111,8 @@
       "resources": [
         "file:modules/flow-hud.js",
         "file:tests/flow-hud.test.cjs",
-        "file:docs/FLOW-HUD.md"
+        "file:docs/FLOW-HUD.md",
+        "file:tests/browser-flow-hud.cjs"
       ],
       "claimed_at": "2026-12-13T05:46:17.349Z",
       "expires_at": "2026-12-13T06:31:17.349Z"
@@ -625,7 +626,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 274,
+  "revision": 275,
   "schema": 1,
-  "updated_at": "2026-12-13T05:46:17.349Z"
+  "updated_at": "2026-12-13T05:49:01.320Z"
 }
