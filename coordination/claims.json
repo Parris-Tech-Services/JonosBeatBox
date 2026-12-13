@@ -62,19 +62,6 @@
         211,
         217
       ]
-    },
-    {
-      "owner": "chatgpt",
-      "lease_id": "cbdbf0e1-792e-4f6c-a62d-5c94d7e9c126",
-      "tasks": [
-        183
-      ],
-      "resources": [
-        "file:assets/production-art",
-        "file:docs/ARTWORK-59.md"
-      ],
-      "claimed_at": "2026-12-13T05:40:02.512Z",
-      "expires_at": "2026-12-13T06:25:02.512Z"
     }
   ],
   "completed": {
@@ -576,11 +563,16 @@
       "at": "2026-12-13T05:40:39.367Z",
       "lease": "d5e7caa1-8b2d-4d5b-9c24-8d520c96a327",
       "evidence": "Task 209 partial: modules/flow-rewards.js 3f98cbe, tests 011f076, integration contract 686490c, 212 deterministic checks passed and all three main blobs readback verified. 21 cosmetic definitions in five categories; no app edits. DeepSeek may integrate after claiming. Leave task open until UI/persistence/browser acceptance."
+    },
+    {
+      "at": "2026-12-13T05:41:45.447Z",
+      "lease": "cbdbf0e1-792e-4f6c-a62d-5c94d7e9c126",
+      "evidence": "PARTIAL 183: d33cecf main; #13 Neon City 960x540 WebP, 137534 bytes, exact Git blob hash verified. Master kit composite inspected, tracker 13/59. Asset only; no application edits or deployment. DeepSeek retains application integration ownership."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 270,
+  "revision": 271,
   "schema": 1,
-  "updated_at": "2026-12-13T05:40:39.367Z"
+  "updated_at": "2026-12-13T05:41:45.447Z"
 }
