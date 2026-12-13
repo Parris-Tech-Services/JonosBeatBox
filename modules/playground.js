@@ -12,10 +12,13 @@ function challenge(game,level=1,seed=123){
  return {game,level,events:out,length:Math.ceil(beat+1),listen:game!=="reflex"&&game!=="match"};
 }
 function judge(pattern,hits,bpm,strict=false,windowMs=160){
- const targets=pattern.events.map(e=>({ms:e.beat*60000/bpm,lane:e.lane})),used=new Set(),errors=[];let combo=0,best=0,wrong=0;
- for(const e of targets){let bestIndex=-1,delta=Infinity;hits.forEach((h,i)=>{if(used.has(i)||strict&&h.lane!==e.lane)return;const d=Math.abs(h.ms-e.ms);if(d<=windowMs&&d<delta){delta=d;bestIndex=i}});if(bestIndex>=0){used.add(bestIndex);errors.push(delta);best=Math.max(best,++combo)}else combo=0}
- wrong=hits.length-used.size;const score=Math.max(0,Math.round(100*(used.size-.25*wrong)/targets.length));return {matched:used.size,total:targets.length,extras:wrong,combo:best,score,stars:score>=90?3:score>=70?2:score>=45?1:0,mean:errors.length?Math.round(errors.reduce((a,b)=>a+b,0)/errors.length):null};
+ const targets=pattern.events.map(e=>({ms:e.beat*60000/bpm,lane:e.lane})),used=new Set(),errors=[],signed=[];let combo=0,best=0,wrong=0;
+ for(const e of targets){let bestIndex=-1,delta=Infinity;hits.forEach((h,i)=>{if(used.has(i)||strict&&h.lane!==e.lane)return;const d=Math.abs(h.ms-e.ms);if(d<=windowMs&&d<delta){delta=d;bestIndex=i}});if(bestIndex>=0){used.add(bestIndex);errors.push(delta);signed.push(hits[bestIndex].ms-e.ms);best=Math.max(best,++combo)}else combo=0}
+ wrong=hits.length-used.size;const score=Math.max(0,Math.round(100*(used.size-.25*wrong)/targets.length));return {matched:used.size,total:targets.length,extras:wrong,combo:best,score,stars:score>=90?3:score>=70?2:score>=45?1:0,mean:errors.length?Math.round(errors.reduce((a,b)=>a+b,0)/errors.length):null,early:signed.filter(n=>n< -35).length,late:signed.filter(n=>n>35).length,onTime:signed.filter(n=>Math.abs(n)<=35).length,missed:targets.length-used.size};
 }
+function coaching(r){if(!r.matched)return "Try a slower tempo and follow the cue. Every round is practice.";if(r.missed>0)return "Focus on the next cue. Try a slower tempo if you like.";if(r.extras>0)return "Try one hit for each cue.";if(r.early>r.late&&r.early>r.onTime)return "Try waiting a little longer for the cue.";if(r.late>r.early&&r.late>r.onTime)return "Try meeting the cue a little sooner.";return "Nice groove! Repeat it or try the next challenge."}
+const WORLD_STORIES=["Find a steady beat among the trees.","Light up the city with a groove.","Find your rhythm among the stars.","Build a powerful rhythm, one beat at a time.","Bring all your skills to the final stage."];
+function worldProgress(p,z){const done=[0,1,2].filter(i=>!!p.best[z*3+i]).length;return {done,total:3,stars:[0,1,2].reduce((s,i)=>s+(p.best[z*3+i]||0),0),story:WORLD_STORIES[z]||""}}
 const PROGRESS_KEY="beatbox-playground-v1";
 function cleanProgress(x){const best={};for(let i=0;i<15;i++){const n=x?.best?.[i];if(Number.isInteger(n)&&n>=1&&n<=3)best[i]=n}return {best,hits:Math.round(clamp(x?.hits,0,1000000)),rounds:Math.round(clamp(x?.rounds,0,100000)),bestCombo:Math.round(clamp(x?.bestCombo,0,1000)),jam:Math.round(clamp(x?.jam,0,100000)),stage:Math.round(clamp(x?.stage,0,100000)),echo:Math.round(clamp(x?.echo,0,100000)),tempo:Math.round(clamp(x?.tempo,0,100000))}}
 function unlocked(p,id){return Number.isInteger(id)&&id>=0&&id<15&&(id===0||!!p.best[id-1])}
@@ -55,5 +58,5 @@ function createStage(){let energy=[0,0,0],rings=[],particles=[],phase=0,seed=rng
  ctx.globalAlpha=1;ctx.fillStyle="#a8bedb";ctx.font="12px system-ui";ctx.textAlign="center";ctx.fillText(STAGES[stage]||STAGES[0],cx,18);ctx.restore();
  }};
 }
-return {LANES,GAMES,GENRES,ZONES,STAGES,THEMES,challenge,judge,cleanProgress,unlocked,record,badges,mission,bandBar,audible,createStage,PROGRESS_KEY};
+return {LANES,GAMES,GENRES,ZONES,STAGES,THEMES,challenge,judge,coaching,worldProgress,cleanProgress,unlocked,record,badges,mission,bandBar,audible,createStage,PROGRESS_KEY};
 });
