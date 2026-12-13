@@ -111,6 +111,19 @@
       ],
       "claimed_at": "2026-12-13T02:08:45Z",
       "expires_at": "2026-12-13T02:53:45Z"
+    },
+    {
+      "lease_id": "c89b5d9a-c621-4d5e-b28f-976685866ad3",
+      "owner": "chatgpt",
+      "tasks": [
+        163
+      ],
+      "resources": [
+        "file:tools/test-onset-calibration.cjs",
+        "file:docs/ONSET-CALIBRATION.md"
+      ],
+      "claimed_at": "2026-12-13T02:08:46.942Z",
+      "expires_at": "2026-12-13T02:53:46.942Z"
     }
   ],
   "completed": {
@@ -327,7 +340,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 149,
+  "revision": 150,
   "schema": 1,
-  "updated_at": "2026-12-13T02:08:45Z"
+  "updated_at": "2026-12-13T02:08:46.942Z"
 }
