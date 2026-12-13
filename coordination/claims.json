@@ -107,22 +107,6 @@
       ],
       "claimed_at": "2026-12-13T02:36:00Z",
       "expires_at": "2026-12-13T03:21:00Z"
-    },
-    {
-      "lease_id": "1ff8107d-786e-4a08-8bc8-94e2ae851fb3",
-      "owner": "chatgpt",
-      "tasks": [
-        86,
-        90,
-        91,
-        92
-      ],
-      "resources": [
-        "file:tools/test-musical-feature-acceptance.cjs",
-        "file:docs/MUSICAL-FEATURE-ACCEPTANCE.md"
-      ],
-      "claimed_at": "2026-12-13T02:37:10.197Z",
-      "expires_at": "2026-12-13T03:22:10.197Z"
     }
   ],
   "completed": {
@@ -186,6 +170,26 @@
       "at": "2026-12-12T11:15:55Z",
       "evidence": "9445bfc PR #1 node --test tests/audio-detector.test.cjs 15/15 simulated checks, physical acceptance pending",
       "owner": "chatgpt"
+    },
+    "86": {
+      "at": "2026-12-13T02:39:08.221Z",
+      "owner": "chatgpt",
+      "evidence": "37f14bd / 85f5c6b: actual published sequence 12 source, 42/42 tutor and 44/44 creator/Playground deterministic checks; prior physical sequence 7 and PR #11 browser evidence. Original feature scope met; later visual/physical gates separate. docs/MUSICAL-FEATURE-ACCEPTANCE.md"
+    },
+    "90": {
+      "at": "2026-12-13T02:39:08.221Z",
+      "owner": "chatgpt",
+      "evidence": "37f14bd / 85f5c6b: actual published sequence 12 source, 42/42 tutor and 44/44 creator/Playground deterministic checks; prior physical sequence 7 and PR #11 browser evidence. Original feature scope met; later visual/physical gates separate. docs/MUSICAL-FEATURE-ACCEPTANCE.md"
+    },
+    "91": {
+      "at": "2026-12-13T02:39:08.221Z",
+      "owner": "chatgpt",
+      "evidence": "37f14bd / 85f5c6b: actual published sequence 12 source, 42/42 tutor and 44/44 creator/Playground deterministic checks; prior physical sequence 7 and PR #11 browser evidence. Original feature scope met; later visual/physical gates separate. docs/MUSICAL-FEATURE-ACCEPTANCE.md"
+    },
+    "92": {
+      "at": "2026-12-13T02:39:08.221Z",
+      "owner": "chatgpt",
+      "evidence": "37f14bd / 85f5c6b: actual published sequence 12 source, 42/42 tutor and 44/44 creator/Playground deterministic checks; prior physical sequence 7 and PR #11 browser evidence. Original feature scope met; later visual/physical gates separate. docs/MUSICAL-FEATURE-ACCEPTANCE.md"
     },
     "94": {
       "at": "2026-12-07T12:10:32Z",
@@ -377,7 +381,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 171,
+  "revision": 172,
   "schema": 1,
-  "updated_at": "2026-12-13T02:37:10.197Z"
+  "updated_at": "2026-12-13T02:39:08.221Z"
 }
