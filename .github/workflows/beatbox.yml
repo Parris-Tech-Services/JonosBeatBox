@@ -41,6 +41,11 @@ jobs:
           node tests/app-behaviour.test.mjs
           node tools/test-playground.cjs
           node tests/flow.test.cjs
+          node tests/flow-rewards.test.cjs
+          node tests/flow-hud.test.cjs
+          node tests/flow-world-layers.test.cjs
+          node tests/world-navigation.test.cjs
+          node tests/flow-integrated.test.cjs
           node tools/test-musical-polish.cjs
           node tools/test-families.cjs
           node tools/test-update-ui-races.cjs
