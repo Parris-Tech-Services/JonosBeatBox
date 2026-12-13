@@ -1,6 +1,6 @@
 # BeatBox production artwork — 59-asset tracker
 
-Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **24/59 artwork designs prepared; 32 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
+Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **25/59 artwork designs prepared; 33 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
 
 1. [x] Welcome splash hero — artwork prepared, repository asset only
 2. [x] Home / Play-now hero — artwork prepared, repository asset only
@@ -26,7 +26,7 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 22. [x] Rock band artwork — artwork prepared, repository asset only
 23. [x] Funk band artwork — artwork prepared, repository asset only
 24. [x] Pop band artwork — artwork prepared, repository asset only
-25. [ ] Electronic band artwork
+25. [x] Electronic band artwork — artwork prepared, repository asset only
 26. [ ] March band artwork
 27. [ ] Pulse effect tile
 28. [ ] Rainbow effect tile
@@ -121,7 +121,9 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 
 | 24-pop-band.webp | 133760 | `dd0e00e9f6a20034f55d8410ee670ff43798d24b` |
 
-The thirty-two numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
+| 25-electronic-band.webp | 130836 | `b9bae324b24792a4d2b3ccbac70e4d8d7488e9a6` |
+
+The thirty-three numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
 
 ### Playable stage backgrounds
 
@@ -155,6 +157,8 @@ The thirty-two numbered Git blob SHAs returned by the repository API match the l
 
 24: Pop Band, 960×540 WebP; original cartoon pop concert ensemble with decorative title lettering. Mode-card artwork only; use accessible UI labels and do not infer supported instruments from the illustration. Runtime integration pending.
 
+25: Electronic Band, 960×540 WebP; original electronic music concert illustration with decorative title, electronic drums, pad controller, vocals and keytar. Mode-card artwork only; runtime integration pending.
+
 ### Integration candidate
 
-An isolated [production art integration tool and handoff](PRODUCTION-ART-INTEGRATION.md) has been prepared and source-transformation tested. The 24 designs remain asset-only in the shipped pages until the active application lease is handed over and browser/device acceptance completed.
+An isolated [production art integration tool and handoff](PRODUCTION-ART-INTEGRATION.md) has been prepared and source-transformation tested. The 25 designs remain asset-only in the shipped pages until the active application lease is handed over and browser/device acceptance completed.
