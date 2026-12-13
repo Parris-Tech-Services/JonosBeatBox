@@ -34,19 +34,6 @@
       ]
     },
     {
-      "claimed_at": "2026-12-13T04:59:15Z",
-      "expires_at": "2026-12-13T05:44:15Z",
-      "lease_id": "7777dd16-43a9-4b2f-a17a-f3db2bd2c7f2",
-      "owner": "deepseek",
-      "resources": [
-        "app:index"
-      ],
-      "tasks": [
-        130,
-        174
-      ]
-    },
-    {
       "claimed_at": "2026-12-13T04:59:18Z",
       "expires_at": "2026-12-13T05:44:18Z",
       "lease_id": "2c726681-16d5-4492-baa3-f84b47c261da",
@@ -141,6 +128,11 @@
       "evidence": "4cd956f docs/ARCHITECTURE.md exact readback blob cc1d3ab773d566f9d035ad15208b20fab70289e5; inspected three current HTML pages, installer and update docs, 26/26 relative links verified against full Git tree. cc43db8 marks backlog. Documentation acceptance only; no hardware claim.",
       "owner": "chatgpt"
     },
+    "130": {
+      "at": "2026-12-13T04:59:27Z",
+      "evidence": "index UI invitation/labels; v1.0.29 direct deploy; app 114/114",
+      "owner": "deepseek"
+    },
     "135": {
       "at": "2026-12-13T01:58:00Z",
       "evidence": "949d619/c96a4a7 parent and recovery guide; seven links verified, d284d6e backlog. Covers managed update rollback, private backup, microphone and safe escalation; no physical recovery claim.",
@@ -174,6 +166,11 @@
     "170": {
       "at": "2026-12-13T04:49:04Z",
       "evidence": "tools/rotate-admin-password.sh yescrypt verification self-tested on disposable account",
+      "owner": "deepseek"
+    },
+    "174": {
+      "at": "2026-12-13T04:59:27Z",
+      "evidence": "index UI invitation/labels; v1.0.29 direct deploy; app 114/114",
       "owner": "deepseek"
     },
     "178": {
@@ -477,7 +474,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 236,
+  "revision": 237,
   "schema": 1,
-  "updated_at": "2026-12-13T04:59:18Z"
+  "updated_at": "2026-12-13T04:59:27Z"
 }
