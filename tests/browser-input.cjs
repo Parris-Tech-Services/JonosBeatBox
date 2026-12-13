@@ -47,7 +47,10 @@ async function run(engine,options){
   })){
    await page.evaluate(name=>window.failure=name,name);
    await page.click('#mic');
-   await page.waitForFunction(text=>document.getElementById('status').textContent.includes(text),message);
+   await page.waitForFunction(text=>document.getElementById('status').textContent.includes(text),message).catch(async error=>{
+    console.error(engine.name(),name,await page.textContent('#status'),errors);
+    throw error;
+   });
    assert.ok(await page.isEnabled('#mic'));
    await page.click('#demo');
    assert.match(await page.textContent('#source'),/DEMO/);

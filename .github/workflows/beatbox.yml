@@ -49,6 +49,10 @@ jobs:
           echo "NODE_PATH=$RUNNER_TEMP/browsers/node_modules" >> "$GITHUB_ENV"
       - name: Chromium and Firefox
         run: |
+          sudo apt-get install -y pulseaudio
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=beatbox
+          pactl set-default-sink beatbox
           node tests/browser-privacy.cjs
           node tests/browser-access.cjs
           node tests/browser-input.cjs
