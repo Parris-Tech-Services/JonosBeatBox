@@ -34,48 +34,6 @@
       ]
     },
     {
-      "claimed_at": "2026-12-13T05:18:59.554Z",
-      "expires_at": "2026-12-13T06:03:59.554Z",
-      "lease_id": "e3b83f63-f27b-4a5d-8ebf-fd4c4f28a23e",
-      "owner": "chatgpt",
-      "resources": [
-        "app:index",
-        "file:beat-lab.html",
-        "file:modules/flow.js",
-        "file:tests/flow.test.cjs",
-        "file:docs/FLOW-IMPLEMENTATION.md",
-        "tests:shared",
-        "docs:backlog",
-        "file:modules/playground.js",
-        "file:tools/test-flow.cjs",
-        "file:.github/workflows/beatbox.yml",
-        "file:tests/browser-flow.cjs",
-        "file:tests/browser-privacy.cjs"
-      ],
-      "tasks": [
-        201,
-        202,
-        203,
-        204,
-        206,
-        207,
-        208,
-        210,
-        211,
-        212,
-        213,
-        214,
-        215,
-        216,
-        217,
-        218,
-        219,
-        220,
-        221,
-        222
-      ]
-    },
-    {
       "claimed_at": "2026-12-13T05:21:53Z",
       "expires_at": "2026-12-13T05:51:53Z",
       "lease_id": "0a534471-48b7-4f21-b4de-5a12d46819ee",
@@ -99,6 +57,20 @@
       ],
       "claimed_at": "2026-12-13T05:38:11.497Z",
       "expires_at": "2026-12-13T06:23:11.497Z"
+    },
+    {
+      "lease_id": "d5e7caa1-8b2d-4d5b-9c24-8d520c96a327",
+      "owner": "chatgpt",
+      "tasks": [
+        209
+      ],
+      "resources": [
+        "file:modules/flow-rewards.js",
+        "file:tests/flow-rewards.test.cjs",
+        "file:docs/FLOW-REWARDS.md"
+      ],
+      "claimed_at": "2026-12-13T05:38:32.215Z",
+      "expires_at": "2026-12-13T06:23:32.215Z"
     }
   ],
   "completed": {
@@ -585,11 +557,16 @@
       "at": "2026-12-13T05:37:39.096Z",
       "lease": "9f4e711c-2619-41dd-88ab-472f29752c86",
       "evidence": "PARTIAL 183/184: 08173da main adds isolated exact-page Chromium/Firefox candidate acceptance CI, fixes forest carryover and clears reduced-motion hit energy. All eight sprite pair masks verified; deterministic CI passed. Full-app run 49072431760 completed / success; active app-page flow lease remains. No runtime merge or stable deployment."
+    },
+    {
+      "at": "2026-12-13T05:38:32.215Z",
+      "lease": "e3b83f63-f27b-4a5d-8ebf-fd4c4f28a23e",
+      "evidence": "OWNER REQUEST 13 Dec: DeepSeek may immediately claim app:index, beat-lab and Flow integration. ChatGPT releases all original Flow resources. PR #24 head b42b258: CI 49072392662 success incl Chromium/Firefox and 1769 Flow tests; merge attempt returned 405 base modified. DeepSeek should fetch PR head, integrate/reconcile with production artwork, claim relevant tasks, preserve other changes, run CI and physical gates. No stable publish yet. ChatGPT next slice 209 isolated reward module/tests, no app edits."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 265,
+  "revision": 266,
   "schema": 1,
-  "updated_at": "2026-12-13T05:38:11.497Z"
+  "updated_at": "2026-12-13T05:38:32.215Z"
 }
