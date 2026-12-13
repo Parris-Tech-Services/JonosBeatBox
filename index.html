@@ -1034,7 +1034,7 @@ if(navigator.mediaDevices?.addEventListener)navigator.mediaDevices.addEventListe
 if(deskDialog)deskDialog.addEventListener("close",()=>{deskOpen=false});
 listInputs();
 
-document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+document.addEventListener("visibilitychange",()=>{if(document.hidden){flow.pause(performance.now());stop()}else{flow.resume(performance.now());flowUpdate()}});
 window.addEventListener("pagehide",()=>{cancelBootMic();request++;release();source="idle"});
 </script>
 <script>
