@@ -91,22 +91,6 @@
       "tasks": [
         156
       ]
-    },
-    {
-      "lease_id": "9c16ce82-9a95-4df5-9c20-711a2eb96587",
-      "owner": "chatgpt",
-      "tasks": [
-        183
-      ],
-      "resources": [
-        "file:drum-tutor.html",
-        "file:beat-lab.html",
-        "file:tools/integrate-generated-icons.cjs",
-        "file:docs/GENERATED-ICONS.md",
-        "docs:backlog"
-      ],
-      "claimed_at": "2026-12-13T02:36:00Z",
-      "expires_at": "2026-12-13T03:21:00Z"
     }
   ],
   "completed": {
@@ -377,11 +361,17 @@
       "owner": "chatgpt",
       "at": "2026-12-13T02:34:42.764Z",
       "evidence": "183 PARTIAL: 42ce490 / ea2533d / 51fa2d5: all nine generated original PNGs and nine optimized WebP assets on main, 18/18 Git blob hashes match local source; app artwork 196564 bytes. Integration and full-app visual acceptance remain; follow docs/GENERATED-ICONS.md. No stable/installer/HTML edits."
+    },
+    {
+      "lease": "9c16ce82-9a95-4df5-9c20-711a2eb96587",
+      "owner": "chatgpt",
+      "at": "2026-12-13T02:40:00Z",
+      "evidence": "183 PARTIAL: 5163b98/e336a9c integrate generated artwork into Studio and Playground; exact readbacks, 29 structural checks and zero static audit findings. Nine exact WebPs decoded in offline Chromium fixture, no external requests/errors. f750255 reusable transformer ready for index (16 structural checks), blocked by active task 156 app:index lease. 11bc05d/b667dbe evidence/backlog. Full application browser and physical release acceptance separate."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 172,
+  "revision": 173,
   "schema": 1,
-  "updated_at": "2026-12-13T02:39:08.221Z"
+  "updated_at": "2026-12-13T02:40:00Z"
 }
