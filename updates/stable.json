@@ -1,20 +1,20 @@
 {
-  "commit": "8c2a1ca2b90602ef742ca8de7add9a89238356da",
-  "evidence": "8c2a1ca: v1.0.24 cross-stick distance diagnostic; app 114/114",
+  "commit": "fa99a061a49ff0fdab4efb793ba6e4e73e022869",
+  "evidence": "fa99a06: v1.0.25 targeted cross-stick rule; app 114/114; physical verification pending",
   "files": {
     "beat-lab.html": {
-      "sha256": "820d16d7e8fc0e3c7264591eecfe120548e1c463d5d2aecb2482511c33f56b5c",
-      "size": 326145
+      "sha256": "2e745fe42fcdadfe1fcd1c95158467c2cf25499a2ca623d4e4c3b6adf2f8b814",
+      "size": 980011
     },
     "drum-tutor.html": {
       "sha256": "24fcf888c9e3f8ada7a88b7ec7ed2a53ccbf2427aebd8ec3eada70cfcea131d0",
       "size": 240749
     },
     "index.html": {
-      "sha256": "ede8a04aa9db291959ac5095deee7577822e00cee9ac86a434f9da4ca394385f",
-      "size": 344946
+      "sha256": "89e4ddf5ace2e3fb56ce93bd6bdd85eca0c1e457916a3ca50a6afd942e0f8fb7",
+      "size": 345416
     }
   },
   "schema": 1,
-  "sequence": 24
+  "sequence": 25
 }
