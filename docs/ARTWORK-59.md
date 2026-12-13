@@ -1,6 +1,6 @@
 # BeatBox production artwork — 59-asset tracker
 
-Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **6/59 artwork designs prepared; 9 optimized WebP files in this commit.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
+Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **7/59 artwork designs prepared; 11 optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
 
 1. [x] Welcome splash hero — artwork prepared, repository asset only
 2. [x] Home / Play-now hero — artwork prepared, repository asset only
@@ -8,7 +8,7 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 4. [x] Kick drum — artwork prepared, repository asset only
 5. [x] Snare drum — artwork prepared, repository asset only
 6. [x] High tom — artwork prepared, repository asset only
-7. [ ] Mid tom
+7. [x] Mid tom — artwork prepared, repository asset only
 8. [ ] Floor tom
 9. [ ] Hi-hat
 10. [ ] Crash cymbal
@@ -83,4 +83,7 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 | 06-high-tom-normal.webp | 19706 | `a69f2d962f4857b2d0ea00db38a3e658cc54cadb` |
 | 06-high-tom-hit.webp | 19790 | `585c9910d3d8441421003d8a495507ec9522a8e6` |
 
-The nine Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
+| 07-mid-tom-normal.webp | 18998 | `eaead0b4d578004bffb487d64b38f9f0bad061b6` |
+| 07-mid-tom-hit.webp | 19344 | `55b71b72ec79a9f74559bfd309315673ccf92a76` |
+
+The eleven Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
