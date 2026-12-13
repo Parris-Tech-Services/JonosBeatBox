@@ -29,4 +29,7 @@ async function run(U,I,base,client,check){
  fail=true;await els["version-refresh"].onclick();check("offline service does not claim success",()=>{ok(els["version-status"].textContent.includes("unavailable"));eq(els["version-apply"].disabled,true)});
 }
 let count=0;
-run(U,I,update(read("index.html"),read("modules/update-panel.js")),read("modules/version-picker.js"),(name,fn)=>{fn();count++;console.log("PASS "+name)}).then(()=>console.log(count+" checks passed"),e=>{console.error(e);process.exitCode=1});
+const actual=read("index.html"),client=read("modules/version-picker.js");
+assert.ok(actual.includes(client),"Main inline version client is stale or missing");assert.ok(actual.includes('id="version-select"'));
+const fixture="<!doctype html><html><head><style>body{margin:0}</style><style>button{font:inherit}</style></head><body><button id=\"app-version\"></button><canvas id=\"screen\"></canvas><button id=\"mic\"></button><details class=\"ux-settings\"><summary>Settings</summary></details><p class=\"help ux-foot\"></p><script>const sample = 1;</script></body></html>";
+run(U,I,update(fixture,read("modules/update-panel.js")),client,(name,fn)=>{fn();count++;console.log("PASS "+name)}).then(()=>console.log(count+" checks passed"),e=>{console.error(e);process.exitCode=1});
