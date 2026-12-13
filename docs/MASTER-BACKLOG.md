@@ -90,7 +90,7 @@ Updated 12 December 2026. Target delivery 22 December 2026. The Lenovo C260 runs
 37. [ ] Support the already-requested personalised wallpaper as a local PNG/JPEG without publishing private artwork.
 38. [ ] Generate lightweight wallpaper variants for the actual C260 resolution and fallback aspect ratios.
 39. [ ] Apply and verify Xfce wallpaper across monitors/workspaces, including first login.
-40. [x] Create a dedicated application icon in SVG and PNG sizes, not just a wallpaper thumbnail. — **done 2026-12-13 (chatgpt).** `0f1ae4d` / `389079c`: existing SVG plus 32/64/128px transparent PNGs, 4,136 bytes total, native PNG decode/dimensions/alpha and remote blob verification. [Icon assets and integration](ICON-ASSETS.md). Physical shortcut installation remains separate.
+40. [x] Create a dedicated application icon in SVG and PNG sizes, not just a wallpaper thumbnail. — **done 2026-12-13 (chatgpt).** `0f1ae4d` / `389079c`: existing SVG plus 32/64/128px transparent PNGs, 4,136 bytes total, native PNG decode/dimensions/alpha and remote blob verification. [Icon assets and integration](ICON-ASSETS.md). Physical integration completed 2026-12-13 (deepseek): 32/64/128px icons installed under `/usr/share/icons/hicolor`, `/usr/share/applications/jonos-beatbox.desktop` validated, and a trusted executable shortcut placed on Jono’s desktop.
 41. [ ] Create matching dark GTK/Xfce theme, window borders, accent colours and cursor settings where supported.
 42. [ ] Configure a clean, minimal panel with BeatBox, sound settings, power, clock and help shortcuts.
 43. [ ] Add a personalised welcome screen with a short first-use guide and configurable local greeting.
