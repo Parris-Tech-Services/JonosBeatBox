@@ -1,0 +1,31 @@
+name: Optional music app candidates
+on:
+  push:
+    paths:
+      - 'tools/external-app-*.py'
+      - 'tools/test-external-apps.py'
+      - 'modules/external-apps.js'
+      - '.github/workflows/external-apps.yml'
+  pull_request:
+    paths:
+      - 'tools/external-app-*.py'
+      - 'tools/test-external-apps.py'
+      - 'modules/external-apps.js'
+      - '.github/workflows/external-apps.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Python broker and staging tests
+        run: python3 tools/test-external-apps.py
+      - name: JavaScript catalogue and controller tests
+        run: node modules/external-apps.js --self-test
+      - name: Verify dry-run plans
+        run: |
+          python3 tools/external-app-install.py sticklab
+          python3 tools/external-app-install.py beatsense
