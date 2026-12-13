@@ -33,3 +33,18 @@ Microphone hardware: Internal Mic Boost 0 dB, Capture 18 (-3.75 dB).
 ## Test assets
 
 Synthetic patterns and a live drum recording were played from the Mac speakers at 60 and 85 percent system volume. No microphone audio was uploaded or retained.
+
+## Rhythm Arcade four-drum calibration — v1.0.11/v1.0.12
+
+Added a four-lane Kick/Tom/Snare/Hat kit and a Teach My Drums calibration. The learner hits each drum three times; the browser stores a 12-value mic fingerprint per drum and uses nearest-template matching.
+
+Verified with separate 60 Hz kick, 160 Hz tom, noise-snare and high-noise hat samples:
+
+| Calibration volume | Kick | Tom | Snare | Hat |
+|---|---|---|---|---|
+| 100 | Low/kick | Tom | Mid/snare | High/hat |
+| 60 (after teaching at 60) | Low/kick | Tom | Mid/snare | High/hat |
+
+Teaching at 100 and then playing at 60 misread the tom as snare, so the guide must be run at the normal playing level. A full-width **Teach my drums (T)** button and a T shortcut are deployed; the four pad buttons remain usable as fallbacks.
+
+Remaining: real acoustic kit rather than isolated samples, intermediate volumes, and a two-hour soak.
