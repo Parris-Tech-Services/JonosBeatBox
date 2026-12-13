@@ -111,7 +111,10 @@
         "file:tests/test-shell-syntax.sh",
         "app:index",
         "file:tests/free-play.cjs",
-        "file:tools/audit-runtime.cjs"
+        "file:tools/audit-runtime.cjs",
+        "file:tools/integrate-update-panel.cjs",
+        "file:tools/test-update-panel.cjs",
+        "file:tools/test-version-picker.cjs"
       ],
       "tasks": [
         172,
@@ -343,7 +346,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 137,
+  "revision": 138,
   "schema": 1,
-  "updated_at": "2026-12-13T01:53:00Z"
+  "updated_at": "2026-12-13T01:53:32.628Z"
 }
