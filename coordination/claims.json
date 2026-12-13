@@ -89,25 +89,6 @@
       ],
       "claimed_at": "2026-12-13T06:05:40.977Z",
       "expires_at": "2026-12-13T06:50:40.977Z"
-    },
-    {
-      "owner": "chatgpt",
-      "lease_id": "b94f7d2a-bde8-4acc-b39c-77f8c765552c",
-      "tasks": [
-        239,
-        240,
-        242
-      ],
-      "resources": [
-        "file:assets/production-art",
-        "file:tools/integrate-creature-expansion.cjs",
-        "file:tools/test-creature-expansion.cjs",
-        "file:tests/browser-creature-expansion.cjs",
-        "file:docs/CREATURE-EXPANSION.md",
-        "docs:backlog"
-      ],
-      "claimed_at": "2026-12-13T06:20:47.889Z",
-      "expires_at": "2026-12-13T07:05:47.889Z"
     }
   ],
   "completed": {
@@ -674,11 +655,16 @@
       "at": "2026-12-13T06:16:43.995Z",
       "lease": "8dc711ef-4fe7-4be4-9f25-1bc156fd23cf",
       "evidence": "PARTIAL 226/231–238/240–241/245: f9b7bb5 imports 34 additional pinned original PNGs; all 40 hashes verified on main, 15 evolution families plus standalone, 236 deterministic checks and source transformation CI 49075563603 passed. World filters, encyclopedia, mission alternative unlocks and existing Echo encounter transformer ready. Browser candidate run 49075738772 completed / success. Other app lease preserved; apply after coordination, then verify full gates and Lenovo. Stable seq 31 separate; no expanded deployment claimed."
+    },
+    {
+      "at": "2026-12-13T06:24:48.350Z",
+      "lease": "b94f7d2a-bde8-4acc-b39c-77f8c765552c",
+      "evidence": "PARTIAL 239/240/242: 4e824d1 dedicated Creature Quest arena WebP (132614 B, exact hash) and expanded transformer; CI 49076375712 success in Chromium and Firefox, actual canvas drawing scoped to Creature Quest, no bleed, return restores. Full 40-form candidate ready. Active Flow owner retains app pages; apply transformer after handover and complete release/Lenovo gate. No stable change by this session."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 294,
+  "revision": 295,
   "schema": 1,
-  "updated_at": "2026-12-13T06:20:47.889Z"
+  "updated_at": "2026-12-13T06:24:48.350Z"
 }
