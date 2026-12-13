@@ -30,7 +30,7 @@ async function run(engine){
    // Exercise the delayed startup callback deterministically after Stop.
    const timer=window.setTimeout;
    window.setTimeout=(fn,ms,...args)=>{
-    if(ms===900&&String(fn).includes('startMic')){window.startup=fn;return 0}
+    if((ms===80||ms===900)&&String(fn).includes('startMic')){window.startup=fn;return 0}
     return timer(fn,ms,...args);
    };
   });

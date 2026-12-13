@@ -208,7 +208,7 @@ function settings(){const o=Object.fromEntries(ids.map(id=>[id,$(id).value]));tr
 for(const id of ids)$(id).addEventListener("input",settings);settings();
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const bands=Array(32).fill(0), peaks=Array(32).fill(0);
 let audio=null,stream=null,analyser=null,frequency=null,wave=null,source="idle",request=0,lastHit=-1000,hitCount=0,pulse=0,level=0,baseline=.025,lastLevel=0,lastFrame=0,lastDemoBeat=-1,epoch=performance.now(),score=0,attempts=0,lastScored=-1,lastFlash=0,notice="",noticeUntil=0;
-let micDetector=null,linearBands=null,bandRanges=[],lastAudioHop=-1,micReady=false,micWasReady=false,micReadyAt=0,clipUntil=0,micError="";let clipState=false;let micChain=null,micTimer=null;
+let micDetector=null,linearBands=null,bandRanges=[],lastAudioHop=-1,micReady=false,micWasReady=false,micReadyAt=0,clipUntil=0,micError="";let clipState=false;let micChain=null,micTimer=null,pendingAudio=null,bootTimer=null,bootGeneration=0;
 function status(s){if($("status").textContent!==s)$("status").textContent=s}
 // Onset decision, extracted so it can be measured rather than assumed.
 // threshold: adaptive floor from the running baseline; the second test rejects
@@ -416,18 +416,20 @@ function fmtTime(ms){const t=Math.max(0,Math.floor(ms/1000));return Math.floor(t
 
 
 function reset(){hitCount=score=attempts=0;combo=0;parts.length=0;lastScored=-1;lastHit=-1000;epoch=performance.now();$("count").textContent="Hits: 0";$("rhythm").textContent=""}
-function release(){if(micTimer!==null){clearInterval(micTimer);micTimer=null}if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;analyser=null;micChain=null;frequency=wave=linearBands=null;bandRanges=[];micDetector=null;lastAudioHop=-1;micReady=micWasReady=false;clipUntil=0;if(audio)audio.close().catch(()=>{});audio=null}
-function stop(){request++;release();$("micState").textContent="";source="idle";$("mic").disabled=false;$("source").textContent="Mic off";status("Stopped. Microphone released.");}
-async function startMic(){
-  stop();const token=request;$("mic").disabled=true;$("source").textContent="Waiting for mic";$("micState").textContent="";status("Allow microphone access in your browser…");
+function release(){if(pendingAudio&&pendingAudio!==audio&&pendingAudio.state!=="closed")pendingAudio.close().catch(()=>{});pendingAudio=null;if(micTimer!==null){clearInterval(micTimer);micTimer=null}if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;analyser=null;micChain=null;frequency=wave=linearBands=null;bandRanges=[];micDetector=null;lastAudioHop=-1;micReady=micWasReady=false;clipUntil=0;if(audio)audio.close().catch(()=>{});audio=null}
+function cancelBootMic(){bootGeneration++;if(bootTimer!==null)clearTimeout(bootTimer);bootTimer=null}
+function stop(){cancelBootMic();stopCapture()}
+function stopCapture(){request++;release();$("micState").textContent="";source="idle";$("mic").disabled=false;$("source").textContent="Mic off";status("Stopped. Microphone released.");}
+async function startMic(automatic=false){
+  if(automatic!==true)cancelBootMic();stopCapture();const token=request;$("mic").disabled=true;$("source").textContent="Waiting for mic";$("micState").textContent="";status("Allow microphone access in your browser…");
   let candidate=null,ac=null;
   try{
     if(!navigator.mediaDevices?.getUserMedia)throw Error("Microphone needs a supported browser and a secure page (HTTPS or localhost).");
     const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error("Web Audio is not supported.");
-    ac=new AC();await ac.resume();
+    ac=new AC();pendingAudio=ac;await ac.resume();if(token!==request){if(ac.state!=="closed")await ac.close();return "cancelled"}
     const inputConstraint={echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1};if(selectedInput)inputConstraint.deviceId={exact:selectedInput};candidate=await navigator.mediaDevices.getUserMedia({audio:inputConstraint,video:false});listInputs();
-    if(token!==request){candidate.getTracks().forEach(t=>t.stop());await ac.close();return}
-    audio=ac;stream=candidate;analyser=audio.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.3;
+    if(token!==request){candidate.getTracks().forEach(t=>t.stop());if(ac.state!=="closed")await ac.close();return "cancelled"}
+    pendingAudio=null;audio=ac;stream=candidate;analyser=audio.createAnalyser();analyser.fftSize=2048;analyser.smoothingTimeConstant=.3;
     micChain=buildMicChain(audio,stream);
     applyDesk();
     frequency=new Float32Array(analyser.frequencyBinCount);wave=new Float32Array(analyser.fftSize);linearBands=new Float32Array(32);
@@ -437,12 +439,14 @@ async function startMic(){
     let previousSample=performance.now();micTimer=setInterval(()=>{const now=performance.now(),dt=clamp(now-previousSample,8,40);previousSample=now;sample(now,dt)},10);
     status("Stay quiet for 2 seconds while the room noise is measured…");
     for(const t of stream.getAudioTracks())t.onended=()=>{if(stream===candidate){stop();status("Microphone disconnected. Plug it back in and choose Play with mic, or try Demo.")}};
+    return "started";
   }catch(e){
+    if(pendingAudio===ac)pendingAudio=null;
     if(candidate)candidate.getTracks().forEach(t=>t.stop());
     if(ac&&ac.state!=="closed")ac.close().catch(()=>{});
     if(token===request){
       micError=e.message;
-      stop();
+      stopCapture();
       const reason={
         NotAllowedError:"Microphone blocked. Allow microphone access in your browser.",
         NotFoundError:"No microphone found. Plug in a microphone.",
@@ -450,7 +454,9 @@ async function startMic(){
         NotReadableError:"Microphone busy. Close other apps using it."
       }[e.name]||"Microphone unavailable. "+e.message;
       status(reason+" Choose Play with mic to retry, or try Demo.");
+      return automatic===true&&e.name==="NotReadableError"?"retry":"failed";
     }
+    return "cancelled";
   }finally{if(token===request)$("mic").disabled=false}
 }
 function demo(){stop();source="demo";lastDemoBeat=-1;epoch=performance.now();$("source").textContent="DEMO · mic off";status("Demo is simulated. No microphone is active.")}
@@ -560,7 +566,7 @@ if(__params.get("mode")){$("mode").value=__params.get("mode");settings()}
 if(__params.get("gain")){$("gain").value=__params.get("gain");settings()}
 if(__params.get("demo")==="1")setTimeout(function(){if(source==="idle")demo()},700);
 const autoStartMic=__params.get("automic")!=="0";
-if(autoStartMic){let bootTries=0;const bootMic=function(){if(source==="idle"&&!micError&&bootTries++<8){startMic();setTimeout(bootMic,2500)}};setTimeout(bootMic,80)}
+if(autoStartMic){const generation=bootGeneration;let bootTries=0;const bootMic=async function(){bootTimer=null;if(generation!==bootGeneration||document.hidden||source!=="idle"||bootTries>=3)return;bootTries++;const result=await startMic(true);if(result==="retry"&&generation===bootGeneration&&!document.hidden&&bootTries<3)bootTimer=setTimeout(bootMic,2500)};bootTimer=setTimeout(bootMic,80)}
 if(__params.get("frame")==="1")setTimeout(function(){for(let i=0;i<6;i++)render(performance.now()+i*60)},1000);
 try{window.__beatbox={version:APP_VERSION,bands:bands,hit:hit,zoneOf:zoneOf,zoneFromBands:zoneFromBands,autoStartMic:autoStartMic,parts:parts,get combo(){return combo},get bestCombo(){return bestCombo},get hitCount(){return hitCount},get lastZone(){return lastZone},get celebrate(){return celebrate},get goalDone(){return goalDone},get flashTotal(){return flashTotal},isOnset:isOnset,diagnostics:diagnostics,get blendStart(){return blendStart},get lastMode(){return lastMode},estimatedBpm:estimatedBpm,fmtTime:fmtTime,kitEnergy:kitEnergy,kitPulse:kitPulse,get micReady(){return micReady},get clipUntil(){return clipUntil},get micError(){return micError}};}catch(e){}
 
@@ -647,7 +653,8 @@ if(navigator.mediaDevices?.addEventListener)navigator.mediaDevices.addEventListe
 if(deskDialog)deskDialog.addEventListener("close",()=>{deskOpen=false});
 listInputs();
 
-window.addEventListener("pagehide",()=>{request++;release();source="idle"});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+window.addEventListener("pagehide",()=>{cancelBootMic();request++;release();source="idle"});
 </script>
 <script>
 (function(){

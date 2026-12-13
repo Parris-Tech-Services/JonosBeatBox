@@ -43,6 +43,7 @@ jobs:
           node tools/test-musical-polish.cjs
           node tools/test-families.cjs
           node tools/test-update-ui-races.cjs
+          node tools/test-mic-startup.cjs
           node tools/test-settings-contract.cjs
           node tools/test-effect-previews.cjs
       - name: Install browser dependencies outside the checkout
