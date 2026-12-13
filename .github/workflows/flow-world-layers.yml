@@ -7,6 +7,9 @@ on:
       - modules/flow-world-layers.js
       - tests/flow-world-layers.test.cjs
       - tests/browser-flow-world-layers.cjs
+      - modules/flow-hud.js
+      - tests/flow-hud.test.cjs
+      - tests/browser-flow-hud.cjs
       - assets/world-art/**
       - .github/workflows/flow-world-layers.yml
 permissions:
@@ -23,11 +26,15 @@ jobs:
         with:
           persist-credentials: false
       - name: Deterministic renderer checks
-        run: node tests/flow-world-layers.test.cjs
+        run: |
+          node tests/flow-world-layers.test.cjs
+          node tests/flow-hud.test.cjs
       - name: Install isolated browser tools
         run: |
           npm install --prefix "$RUNNER_TEMP/browsers" --ignore-scripts --no-audit --no-fund playwright@1.66.0
           "$RUNNER_TEMP/browsers/node_modules/.bin/playwright" install --with-deps chromium firefox
           echo "NODE_PATH=$RUNNER_TEMP/browsers/node_modules" >> "$GITHUB_ENV"
       - name: Offline browser pixel and motion fixture
-        run: node tests/browser-flow-world-layers.cjs
+        run: |
+          node tests/browser-flow-world-layers.cjs
+          node tests/browser-flow-hud.cjs
