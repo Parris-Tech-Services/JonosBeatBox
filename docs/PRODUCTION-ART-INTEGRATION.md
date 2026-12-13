@@ -1,0 +1,22 @@
+# Production art integration candidate
+
+**Partial, not applied to live application pages.** Tasks 183/184. The flow-development lease owns `app:index`, `file:beat-lab.html` and `file:modules/playground.js`; do not overwrite or release its claim. This independently claimed tool is the ready-to-apply implementation. The transform was executed in memory against exact main source commit `e4a651e02c97ec344808b9543282aba24e42212a` and the real GitHub WebP assets, with 34 canvas mock assertions and 18 structural checks. Page result: [{"page":"index.html","characters":1241054,"checks":9,"sourceBlob":"af6ea0056307c5cbdcad69a29654e27fe888d419"},{"page":"beat-lab.html","characters":1703051,"checks":9,"sourceBlob":"ca1b32727c8f9188b248532c3dd99a2bf0715d4c"}]. No browser app or physical test is claimed.
+
+## Implementation
+
+- Home invitation uses art 02 as a studio background and cropped art 01 as top banner, hiding the painted Play button; retains existing real transport and dismissal logic. No new modal or forced delay.
+- The complete master kit supplies all normal artwork (including all eight normal component regions), so only the eight hit overlays load. Exact 960×640 draw rectangles; no sprite repositioning or full-screen flashes. The five actual detection families map to kick, both rack toms, floor alone, snare and all three cymbals. Reduced motion renders no animated hit overlays; current text/pad feedback remains. Existing procedural rendering is fallback on load/decode failure. Fixed illustrated kit colours; existing procedural stage ambience/palette remains on non-forest Playground stages.
+- Rhythm Forest appended as stage 5, keeping five existing stage IDs; its free-play and mission entry selects it. Other worlds retain current behaviour until their art is ready. Existing game rules, mic pipeline, data storage, update routes, buttons and links unchanged by this tool. No remote media or server paths.
+- Images inlined into each appropriate HTML page, conservative 1.95M-character cap; actual byte cap must also be checked by release QA. No separate runtime file or installer dependency.
+
+## Apply once app leases are handed over
+
+Re-read AGENTS.md, current claims and latest main. App resource owner must integrate or hand over exact resources before touching pages. From reviewed checkout run:
+
+```sh
+node tools/test-production-art.cjs
+node tools/integrate-production-art.cjs index.html beat-lab.html
+node tools/test-production-art.cjs
+```
+
+Transformer fails closed if source anchors changed. Reconcile current inline/module drift and flow changes; do not overwrite generated pages from a stale snapshot. Run existing app and browser suites; inspect all routes, native 1600×900, compact, light/dark, reduced motion, real microphone/keyboard/pads, selected stage and update payload. Check CSP, image decode, offline requests, hit feedback, frame rate and actual device adoption. Only release owner publishes stable after acceptance. Current work is an isolated candidate, not a released app change.

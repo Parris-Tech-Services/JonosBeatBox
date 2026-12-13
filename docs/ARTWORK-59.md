@@ -103,3 +103,7 @@ The twenty Git blob SHAs returned by the repository API match the locally comput
 ### Playable stage backgrounds
 
 12: Rhythm Forest, 960×540 WebP; no baked-in instruments or controls. Local composite preview with the 960×640 master kit scaled to 540×360 and positioned at (210,93) on the 960×540 background was visually inspected. This placement is illustrative, not an implemented gameplay layout. Stage art is separate from the existing Adventure card illustrations. Runtime integration remains pending.
+
+### Integration candidate
+
+An isolated [production art integration tool and handoff](PRODUCTION-ART-INTEGRATION.md) has been prepared and source-transformation tested. The 12 designs remain asset-only in the shipped pages until the active application lease is handed over and browser/device acceptance completed.
