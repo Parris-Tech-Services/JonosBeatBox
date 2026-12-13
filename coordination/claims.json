@@ -91,21 +91,6 @@
       "tasks": [
         156
       ]
-    },
-    {
-      "lease_id": "73f980f9-56ec-428a-b1e9-ef539b7fc211",
-      "owner": "chatgpt",
-      "tasks": [
-        183,
-        120
-      ],
-      "resources": [
-        "file:tools/test-generated-icons-browser.py",
-        "file:docs/GENERATED-ICONS.md",
-        "docs:backlog"
-      ],
-      "claimed_at": "2026-12-13T02:47:00Z",
-      "expires_at": "2026-12-13T03:32:00Z"
     }
   ],
   "completed": {
@@ -387,11 +372,17 @@
       "lease": "f8b31f47-573c-4e0f-a57a-3c71ba40dd37",
       "at": "2026-12-13T02:49:53.711Z",
       "evidence": "User redirected to project comparison before band presentation candidate committed. No app changes from this batch; tasks 93,99,187 remain open. Existing arcade and creator implementation preserved. Resume with fresh claim."
+    },
+    {
+      "lease": "73f980f9-56ec-428a-b1e9-ef539b7fc211",
+      "owner": "chatgpt",
+      "at": "2026-12-13T02:51:00Z",
+      "evidence": "183/120 PARTIAL: 0d7d43c artwork screenshot/browser gate, native compile and 24/24 synthetic image-instance checks, exact tested blob verified. Full HTTP browser navigation blocked by administrator; actual app checkout unavailable; Firefox not installed. Stable sequence 14 v1.0.13 immutable source d710f1e includes Studio and Playground art; index still lacks icons and active task 156 claim prevents modification. Docs/backlog 38e459f/a3b5821/60ecb98. Physical adoption unverified."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 176,
+  "revision": 177,
   "schema": 1,
-  "updated_at": "2026-12-13T02:49:53.711Z"
+  "updated_at": "2026-12-13T02:51:00Z"
 }
