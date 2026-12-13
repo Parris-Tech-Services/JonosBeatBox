@@ -1,6 +1,6 @@
 # BeatBox production artwork — 59-asset tracker
 
-Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **7/59 artwork designs prepared; 11 optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
+Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **8/59 artwork designs prepared; 13 optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
 
 1. [x] Welcome splash hero — artwork prepared, repository asset only
 2. [x] Home / Play-now hero — artwork prepared, repository asset only
@@ -9,7 +9,7 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 5. [x] Snare drum — artwork prepared, repository asset only
 6. [x] High tom — artwork prepared, repository asset only
 7. [x] Mid tom — artwork prepared, repository asset only
-8. [ ] Floor tom
+8. [x] Floor tom — artwork prepared, repository asset only
 9. [ ] Hi-hat
 10. [ ] Crash cymbal
 11. [ ] Ride cymbal
@@ -86,4 +86,7 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 | 07-mid-tom-normal.webp | 18998 | `eaead0b4d578004bffb487d64b38f9f0bad061b6` |
 | 07-mid-tom-hit.webp | 19344 | `55b71b72ec79a9f74559bfd309315673ccf92a76` |
 
-The eleven Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
+| 08-floor-tom-normal.webp | 25974 | `4de1f809fdc60dce3ddc2ea542aac19533e0c8ab` |
+| 08-floor-tom-hit.webp | 26744 | `76434c55a1b63c1ed3e4607b143a4cc2810c82e1` |
+
+The thirteen Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
