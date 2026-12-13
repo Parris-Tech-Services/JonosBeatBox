@@ -1,20 +1,20 @@
 {
-  "commit": "6d1942a9cd12faae224345b2526b27469725c468",
-  "evidence": "6d1942a: v1.0.22 cross-stick low-mid rule; app 114/114; physical verification pending",
+  "commit": "652be750156e3fd9ba1f34e34d510d570236752d",
+  "evidence": "652be75: v1.0.23 restores stable nearest-template recognition; cross-stick remains known limitation; app 114/114",
   "files": {
     "beat-lab.html": {
-      "sha256": "32a6f46219cb5328bfabe5eec6e8409ff2a3397ac817bf0728bc7f7e744e051c",
-      "size": 326110
+      "sha256": "0da6ec36ee9f4bf47fbe58e7a04e497c69a24ef206362954e6fdcd484d8e2bf3",
+      "size": 325937
     },
     "drum-tutor.html": {
       "sha256": "24fcf888c9e3f8ada7a88b7ec7ed2a53ccbf2427aebd8ec3eada70cfcea131d0",
       "size": 240749
     },
     "index.html": {
-      "sha256": "90100ea45c49f7e04840c69dd12279ab3610c8d3118c62b99233081ee1fc6f2a",
+      "sha256": "c1fd3dee650034e4322750e5c804ca28d52c9d251be20a92a6d54b7a5b4b7150",
       "size": 344946
     }
   },
   "schema": 1,
-  "sequence": 22
+  "sequence": 23
 }
