@@ -48,3 +48,15 @@ Verified with separate 60 Hz kick, 160 Hz tom, noise-snare and high-noise hat sa
 Teaching at 100 and then playing at 60 misread the tom as snare, so the guide must be run at the normal playing level. A full-width **Teach my drums (T)** button and a T shortcut are deployed; the four pad buttons remain usable as fallbacks.
 
 Remaining: real acoustic kit rather than isolated samples, intermediate volumes, and a two-hour soak.
+
+## v1.0.17 Musicca sample matrix
+
+Five learned lanes: KICK, TOM (both rack toms), FLOOR, SNARE, HAT (closed and open). Each drum is taught at the normal playing level; the app stores three prototypes per hit and uses the nearest match.
+
+| Mac volume | Kick | Tom 1 | Tom 2 | Floor tom | Snare | Closed hat | Open hat |
+|---|---|---|---|---|---|---|---|
+| 100 | Kick | Tom | Tom | Floor | Snare | Hat | Hat |
+| 80 | Kick | Tom | Tom | Floor | Snare | Hat | Hat |
+| 40 | Kick | Tom | Tom | Floor | Snare | Hat | Hat |
+
+Samples were Musicca's own `bass`, `tom1`, `tom2`, `floor-tom`, `snare-drum`, `hihat` and `hihat-open` MP3s, played through the Mac speakers to the C260 microphone. Cross-stick currently resolves to HAT rather than SNARE and remains a known limitation.
