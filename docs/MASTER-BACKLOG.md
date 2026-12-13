@@ -332,6 +332,68 @@ instrument rather than a toy.
 
 200. [ ] [P0] **Owner visual acceptance and release.** Provide a concise screenshot contact sheet and per-principle checklist mapped to exact commit; obtain owner design acceptance before claiming whole-app redesign complete. Release owner runs existing regressions, verifies actual installed version/hashes and native display; keep previous stable available. No claim of beauty from passing syntax tests alone. (Design acceptance refinement of tasks 127,130,139–140,172–173; see [DESIGN-QUALITY.md](DESIGN-QUALITY.md).)
 
+
+## BeatBox Flow — evolving worlds, streaks and permanent progression (201–224)
+
+Owner-approved direction, 13 December 2026. The better the drummer plays, the more alive the selected world becomes. Begin with a beautiful quiet scene; build visual layers as a streak grows, then smoothly return to the same base scene when it ends. Retain XP, levels, cosmetics and personal bests. No lost progress, daily streak pressure, leaderboard, punishment, purchases, login or network dependency. Existing P0 priorities and gift-ready release gate are unchanged. All new tasks are P1; safety and acceptance tasks are mandatory gates for enabling Flow in stable. Reuse existing scoring, tempo, artwork and motion systems. Reference inspiration: Ragnarock's charged drum feedback, Rock Band 4 performance streaks, Taiko no Tatsujin's friendly gauge, Beat Saber's combo thresholds, Fortnite Festival performance effects and Synth Riders' reactive stages. Use original artwork/code, not copied assets.
+
+### Core mechanics
+
+201. [ ] [P1] **Shared Flow streak engine.** Implement a deterministic shared state machine for Free Play, Arcade/Adventure and compatible Tutor/Jam modes: current streak, best, tier, next threshold, transition and XP delta. Use monotonic clock and hit/miss/pause/reset events, not rendering frames. Acceptance: unit tests at every boundary, duplicate events, resets, clock anomalies and mode changes; one scoring pipeline. Depends on 88–89,117.
+
+202. [ ] [P1] **Tempo-aware Free Play streaks.** Replace fixed 900 ms gap with forgiving bounded inactivity window based on confident beat interval/subdivision estimates, with safe fallback. Distinguish activity streak from accuracy. Acceptance: synthetic 60/90/120/160 BPM, subdivisions, fills, short breaks and silence; no reward from elapsed time alone. Depends on 201,156–158.
+
+203. [ ] [P1] **Live accuracy-based guided streaks.** Reuse target matcher and calibrated audio clock; resolve every expected note once, count only accepted hits, reset when a genuine target expires. Preserve difficulty tolerances and lane semantics. Acceptance: perfect, early, late, wrong, extra, simultaneous, missing and rest fixtures agree with final score; count-in and demo audio earn nothing. Depends on 201,89,163–166,186.
+
+204. [ ] [P1] **Streak break and visual return.** On true miss, inactivity timeout or session end reset current streak to zero; ease layers back to original scene over proposed 600–1200 ms. New hits during decay rebuild without stale effects; pause freezes, new session clears ephemeral state only. Acceptance: fake-clock timeout without next hit; XP/best retained; no lingering particles/timers; reduced-motion immediate static return. Depends on 201–203.
+
+205. [ ] [P1] **Duplicate and false-hit protection.** Use a single accepted onset/input path, deduplicate event IDs without suppressing genuine rolls/simultaneous supported inputs. Exclude noise, speech, calibration and playback events; microphone classification remains approximate. Acceptance: silence/noise/music/roll fixtures, repeat-ID tests, separate extra/missed-hit reporting. Depends on 25–27,66–74,85,146–149,201–203.
+
+### XP and progression
+
+206. [ ] [P1] **Local XP ledger and compatibility.** Proposed initial 5 XP per accepted eligible hit, no deduction on misses, independent of tier. Versioned bounded local storage with validated safe integers and idempotent awards; preserve beatbox-best-v1, Playground progress and saved beats. Acceptance: duplicate, corrupt/blocked storage, reload, migration, export/restore and explicit reset tests; no audio recordings/uploads. Depends on 201,205,95,113.
+
+207. [ ] [P1] **Player levels and progress bars.** Document monotonic level curve with achievable early milestones, next-level XP target and separate session/lifetime XP. Acceptance: exact boundaries, multi-level awards, zero/max and reload tests; consistent levels across modes, no gameplay obstruction or daily requirements. Depends on 206.
+
+208. [ ] [P1] **Milestones and personal records.** One gentle celebration per crossing 5/10/20/35/50/100; display current/best streak and XP separately; preserve records on miss, avoid repeated popup spam and per-hit screen-reader announcements. Acceptance: boundary, repeated rounds, pause/count-in and best retention tests. Depends on 201,204,206–207,101.
+
+209. [ ] [P1] **Optional cosmetic rewards.** Local unlock rules for drum skins, palettes, effects, badges and special cosmetic environments; preview, requirement and equipped state. Core worlds, lessons and accessibility stay available without grinding. Acceptance: unlock boundaries, equip/unequip, persistence, corrupt fallback and reset scope; no paid/random rewards. Depends on 206–208,183,188.
+
+### Visual development
+
+210. [ ] [P1] **Seven-tier visual system.** Data-driven tiers Ready (0), Awakening (5), Groove (10), Flow (20), Supercharged (35), Legendary (50), Ultimate (100+), with cumulative bounded layers: gentle lights/movement, particles, environmental change, richer energy trails, world-specific spectacle and celebration. Thresholds are initial playtest values. Acceptance: all seven boundary snapshots, stable zero/reset, capped tier above 100; brightness/flash rate must not increase with tier. Depends on 201,204,193.
+
+211. [ ] [P1] **Rhythm Forest transformation.** Original fireflies, blooming plants, illuminated trees, gentle animal movement and flowing magic layered on base forest. Acceptance: seven distinct states plus reset, clear gameplay cues and static reduced-motion variants. Depends on 210,183.
+
+212. [ ] [P1] **Neon City transformation.** Illuminate buildings, holograms, street trails and skyline visualiser with bounded non-strobing highlights. Acceptance: seven states plus reset, clear foreground cues, no high-contrast flashes or obscuring sweeps. Depends on 210,183.
+
+213. [ ] [P1] **Space Dome transformation.** Add stars, orbiting planets, comets and gentle auroras over recognisable observatory base. Acceptance: seven states plus reset, bounded orbit/particle counts, static equivalents and no hidden-view animation. Depends on 210,183.
+
+214. [ ] [P1] **Volcano Stage transformation.** Reveal glowing rocks, flowing lava, embers and increasingly awakened volcano; warm local glows instead of explosive full-screen flashes. Acceptance: seven states plus reset, clear note cues, bounded effects and static equivalents. Depends on 210,183.
+
+215. [ ] [P1] **Galaxy Arena transformation.** Add constellations, cosmic rings, nebula layers and gentle galaxy motion; original cosmic celebration at 100 hits. Acceptance: seven states plus reset, static equivalents, no disorienting camera movement or obscured cues. Depends on 210,183.
+
+216. [ ] [P1] **Live streak and XP HUD.** Large current streak, tier label, next-tier bar, session XP and personal best; lifetime level/progress secondary. No colour-only cues. Acceptance: native, 1366×768, 1280×720, 390×844 and 200% zoom, keyboard access, no overlap/clipping, readable zero/max/pause and no announcement spam. Depends on 201,206–210,175,181,194–195.
+
+217. [ ] [P1] **Original layered artwork integration.** Reuse five approved illustrations and coordinate ARTWORK-59; create only missing transparent overlays/optimised local assets with consistent perspective and palette. Document provenance, licence, manifest and sizes; preserve offline inlining or release allowlist. Acceptance: all assets decode offline, no duplicate/placeholders, before/after contact sheets reviewed, no external runtime fetch. Depends on 183,188,211–215.
+
+218. [ ] [P1] **Beat-synchronised scene effects.** Tie local pulses, particles and trails to accepted hits and reliable tempo via existing Canvas2D loops; separate events from render frame rate, bounded pools/decay, no hidden rendering, extra audio capture or audio-thread visual work. Acceptance: timing/hidden/resume/rapid-hit fixtures, bounded allocations, no scoring/audio regression at maximum tier. Depends on 201–205,210–217,198.
+
+### Quality and release
+
+219. [ ] [P1] **Visual intensity and sensory safety (Flow release blocker).** Persist Gentle (proposed default), Dynamic, Spectacular and Flow-off. OS/local reduced motion overrides intensity with meaningful static equivalents. Enforce existing flash limiter, no full-screen flashes/strobes/camera shake; applicable WCAG 2.3.1 and contrast. Acceptance: worst-case rapid-hit flash analysis across all worlds/tiers/themes/settings, native browser screenshots, settings persistence. Depends on 154,193–194,210–218.
+
+220. [ ] [P1] **Fair rests, pause and recovery.** Intentional guided rests, count-in, pause, hidden tab and reconnection never create false misses or XP; stop/mode changes clear ephemeral state without losing achievements. Neutral encouragement, optional streak display. Acceptance: long-rest, visibility, pause/resume, permission denial, detector restart/retry fixtures, no stale events. Depends on 202–205,197,219.
+
+221. [ ] [P1] **Input and scoring regression suite.** Exercise microphone simulation, keyboard, touch/pad and supported MIDI/hardware via shared scorer; all five arcade games, 15 adventure missions, Free Play and applicable Jam/Tutor integrations. Acceptance: deterministic Chromium/Firefox tier progression, exact score/XP, break/rebuild, no duplicate rewards, silence, permissions, offline operation; existing suites green. Depends on 201–220,119–122.
+
+222. [ ] [P1] **Persistence, migration and privacy suite.** Test reload, offline restart, upgrades and retained-version rollback, denied/corrupt storage, export/import and explicit progress reset. Acceptance: versioned save fixtures and actual browser tests prove XP/best/cosmetics survive streak reset; reset removes only documented scope, unrelated data and beats retained, zero unexpected network requests. Depends on 206–209,219,113,127.
+
+223. [ ] [P1] **Lenovo C260 physical and performance acceptance.** Compare same stable baseline/candidate at native display using identical inputs, each world at maximum tier and 60-minute soak. Record median/p95 frame intervals, CPU, RAM/swap, misses/extras and latency; target ≥25 fps where baseline permits, no >10% regression without explicit review. Confirm real-kit play and comfortable visuals; use physical owner/lease, adapt visual budget without slowing scoring. Depends on 198,218–222.
+
+224. [ ] [P1] **Flow visual acceptance and stable delivery.** Capture before/after, all 35 world-tier states plus reset, reduced-motion and intensity variants in Chromium/Firefox; manually review clarity, art, safety and owner approval. Record exact commit, tests, assets and device evidence. Release owner publishes immutable allowlisted offline package through existing gate, verifies installed Lenovo version and rollback. No enabling Flow in stable before 219–223 pass. Depends on 201–223,199–200,172–173.
+
+
 ## Release gate
 
 A gift-ready release requires all P0 tasks and the core P1 real-device acceptance checks, not every optional feature. The whole-app design quality gate (tasks 174–200) requires actual before/after visual evidence and owner design acceptance; passing code tests alone is not visual acceptance. Record exceptions, actual results and unresolved issues. Do not delay the working gift for P2 additions. Keep a stable working release before adding experimental features.
