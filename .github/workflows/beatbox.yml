@@ -68,6 +68,7 @@ jobs:
           node tests/browser-input.cjs
           node tests/browser-mic-state.cjs
           node tests/browser-flow.cjs
+          node tests/browser-flow-integrated.cjs
       - name: P0 visual and motion acceptance
         run: node tests/browser-p0.cjs
       - name: Check the stable payload when publishing
