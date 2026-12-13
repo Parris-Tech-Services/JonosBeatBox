@@ -91,19 +91,6 @@
       "tasks": [
         156
       ]
-    },
-    {
-      "lease_id": "4cf7bf3b-0e82-42ef-9ac0-8aee08bf42c7",
-      "owner": "chatgpt",
-      "tasks": [
-        117
-      ],
-      "resources": [
-        "file:tools/test-core-unit.cjs",
-        "file:docs/CORE-UNIT-TESTS.md"
-      ],
-      "claimed_at": "2026-12-13T02:16:51.773Z",
-      "expires_at": "2026-12-13T03:01:51.773Z"
     }
   ],
   "completed": {
@@ -181,6 +168,11 @@
     "116": {
       "at": "2026-12-13T02:12:00Z",
       "evidence": "d5aa72d / 50867a4: 13/13 native Python tests on reconstructed complete embedded launcher, real loopback HTTP and simulated browser subprocess, exact test blob 08fe37ec300c4031f61fe0082e65445b2150f60e verified; 477d044 backlog. Physical and actual Firefox acceptance separate.",
+      "owner": "chatgpt"
+    },
+    "117": {
+      "at": "2026-12-13T02:18:51.761Z",
+      "evidence": "a32981f / 9ba0263: 93/93 actual source unit checks passed in deterministic JS runtime, exact harness blob 399763e verified. Audio maths, hit detection, tempo and actual creator settings restore validation; native Node checkout invocation pending, physical/browser acceptance separate. See docs/CORE-UNIT-TESTS.md.",
       "owner": "chatgpt"
     },
     "118": {
@@ -341,7 +333,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 161,
+  "revision": 162,
   "schema": 1,
-  "updated_at": "2026-12-13T02:16:00Z"
+  "updated_at": "2026-12-13T02:18:51.761Z"
 }
