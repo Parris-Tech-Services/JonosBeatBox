@@ -97,6 +97,20 @@
         180,
         194
       ]
+    },
+    {
+      "lease_id": "dc6fd143-0eb4-4c9c-90c5-c38af84968e2",
+      "owner": "chatgpt",
+      "tasks": [
+        116
+      ],
+      "resources": [
+        "file:tools/test-local-server.py",
+        "file:docs/SERVER-ACCEPTANCE.md",
+        "docs:backlog"
+      ],
+      "claimed_at": "2026-12-13T02:08:45Z",
+      "expires_at": "2026-12-13T02:53:45Z"
     }
   ],
   "completed": {
@@ -106,24 +120,69 @@
       "owner": "deepseek",
       "verification": "contributor-reported"
     },
-    "101": {
-      "at": "2026-12-07T12:10:32Z",
-      "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
-      "owner": "deepseek"
+    "4": {
+      "at": "2026-12-07T11:38:05Z",
+      "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate.",
+      "owner": "chatgpt"
     },
     "11": {
       "at": "2026-12-07T11:50:45Z",
       "evidence": "12a82e1: compatibility gate; ae235b0: 12/12 unprivileged Debian fixture tests passed; 6841527 and bbd71b0 integrate checks before sudo; 967f4af: pinned bootstrap; df09597: backlog. Exact local test and preflight blobs verified; five payload SHAs verified. Physical Mint acceptance remains separate.",
       "owner": "chatgpt"
     },
-    "118": {
-      "at": "2026-12-12T11:15:42Z",
-      "evidence": "ddebf05 codex/beatbox-audio node tests/app-behaviour.test.mjs 83/83 incl 42 mocked frames",
-      "owner": "chatgpt"
-    },
     "12": {
       "at": "2026-12-07T12:01:19.700Z",
       "evidence": "169055b: expanded dry-run plan; 2645b68: test fixture; 4ac0a96: refreshed bootstrap; d1c0e9c: README. 13/13 Linux pre-privilege fixture cases passed (mock compatibility gate and mutation-boundary trap); pushed test blob and tested installer prefix verified; all five pinned payloads verified. Real Mint acceptance separate. MASTER-BACKLOG checkbox not edited because DeepSeek holds docs:backlog; registry is authoritative, reconcile checkbox when free.",
+      "owner": "chatgpt"
+    },
+    "18": {
+      "at": "2026-12-07T11:52:01Z",
+      "evidence": "commit af1710d ticks both tasks in docs/MASTER-BACKLOG.md with evidence. Task 18 implemented in fd42bcb: make-offline-bundle.sh + install-offline.sh + docs/RECOVERY.md, tests/test-offline-bundle.sh 18/18 (incl. tamper refusal and no-disk-tools checks). Task 34 implemented in a7bfc96: update-offline.sh + docs/UPDATES.md + tests/test-update-offline.sh 18/18 (backup/rollback cycle, dry-run safety, tamper refusal); that suite also found and fixed --verify-only always exiting 1. Caveat recorded in the backlog: neither has run on the C260 yet, and the physical recovery stick is a manual handover step.",
+      "owner": "deepseek"
+    },
+    "19": {
+      "at": "2026-12-07T11:57:07Z",
+      "evidence": "commit 08752d5. Real-Linux evidence in docs/LINUX-PREFLIGHT-REPORT.md: colima VM Ubuntu 24.04.4 kernel 6.8 x86_64 ext4, bash 5.2.21, python 3.12.3. bash -n 18/18; verify-linux.sh 5/5 PASS as non-root; test suites 16/16, 18/18, 18/18, 26/26; preflight-linux.sh PASS with Mint 22.3 identity; setup-linux.sh --dry-run exit 0 with /opt/jonos-beatbox, /home/jono, /var/lib/jonos-beatbox all absent. Fail-closed messages verified for non-Mint, overlayfs, missing tool, root, and missing sudo group. Stubs disclosed in the report.",
+      "owner": "deepseek"
+    },
+    "20": {
+      "at": "2026-12-07T11:34:02Z",
+      "evidence": "commit 77e1b56 (docs/ACCEPTANCE-REPORT.md + task 20 ticked in MASTER-BACKLOG.md); 12 sections, 41 explicit PASS/FAIL rows, redaction checklist; every row names its evidence command. Doc-only task: no runtime test applicable. Preflight still green on this machine: bash verify-linux.sh -> 5x PASS.",
+      "owner": "deepseek"
+    },
+    "34": {
+      "at": "2026-12-07T11:52:01Z",
+      "evidence": "commit af1710d ticks both tasks in docs/MASTER-BACKLOG.md with evidence. Task 18 implemented in fd42bcb: make-offline-bundle.sh + install-offline.sh + docs/RECOVERY.md, tests/test-offline-bundle.sh 18/18 (incl. tamper refusal and no-disk-tools checks). Task 34 implemented in a7bfc96: update-offline.sh + docs/UPDATES.md + tests/test-update-offline.sh 18/18 (backup/rollback cycle, dry-run safety, tamper refusal); that suite also found and fixed --verify-only always exiting 1. Caveat recorded in the backlog: neither has run on the C260 yet, and the physical recovery stick is a manual handover step.",
+      "owner": "deepseek"
+    },
+    "49": {
+      "at": "2026-12-12T13:20:51Z",
+      "evidence": "Commit da1ee1e pushed on codex/version-label; PR #3. Task 49 About dialog/version candidate: node --test tests/app-behaviour.test.mjs 114/114; headless Chrome opened/closed dialog and verified matching version/offline/local-audio text; no browser errors. Physical deployment remains with DeepSeek.",
+      "owner": "chatgpt"
+    },
+    "77": {
+      "at": "2026-12-07T12:10:32Z",
+      "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
+      "owner": "deepseek"
+    },
+    "84": {
+      "at": "2026-12-12T11:15:55Z",
+      "evidence": "9445bfc PR #1 node --test tests/audio-detector.test.cjs 15/15 simulated checks, physical acceptance pending",
+      "owner": "chatgpt"
+    },
+    "94": {
+      "at": "2026-12-07T12:10:32Z",
+      "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
+      "owner": "deepseek"
+    },
+    "101": {
+      "at": "2026-12-07T12:10:32Z",
+      "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
+      "owner": "deepseek"
+    },
+    "118": {
+      "at": "2026-12-12T11:15:42Z",
+      "evidence": "ddebf05 codex/beatbox-audio node tests/app-behaviour.test.mjs 83/83 incl 42 mocked frames",
       "owner": "chatgpt"
     },
     "128": {
@@ -149,51 +208,6 @@
     "162": {
       "at": "2026-12-07T12:14:07Z",
       "evidence": "commit just pushed. Task 162: diagnostics() exposes sampleRate/fftSize/smoothing/hopMs/mode/bpm/dpr/reducedMotion/analysis method, drawn on screen with the 'd' key; exposed to tests. Evidence: tests/app-behaviour.test.mjs 41/41 including the click-track measurement (11.6 ms: 8/8, worst 10.4 ms; 40 ms: 8/8, worst 20.0 ms; silence: 0 false onsets), verify-linux.sh passes. Task 163 deliberately not claimed (synthetic decision-stage test only, not the full capture path).",
-      "owner": "deepseek"
-    },
-    "18": {
-      "at": "2026-12-07T11:52:01Z",
-      "evidence": "commit af1710d ticks both tasks in docs/MASTER-BACKLOG.md with evidence. Task 18 implemented in fd42bcb: make-offline-bundle.sh + install-offline.sh + docs/RECOVERY.md, tests/test-offline-bundle.sh 18/18 (incl. tamper refusal and no-disk-tools checks). Task 34 implemented in a7bfc96: update-offline.sh + docs/UPDATES.md + tests/test-update-offline.sh 18/18 (backup/rollback cycle, dry-run safety, tamper refusal); that suite also found and fixed --verify-only always exiting 1. Caveat recorded in the backlog: neither has run on the C260 yet, and the physical recovery stick is a manual handover step.",
-      "owner": "deepseek"
-    },
-    "19": {
-      "at": "2026-12-07T11:57:07Z",
-      "evidence": "commit 08752d5. Real-Linux evidence in docs/LINUX-PREFLIGHT-REPORT.md: colima VM Ubuntu 24.04.4 kernel 6.8 x86_64 ext4, bash 5.2.21, python 3.12.3. bash -n 18/18; verify-linux.sh 5/5 PASS as non-root; test suites 16/16, 18/18, 18/18, 26/26; preflight-linux.sh PASS with Mint 22.3 identity; setup-linux.sh --dry-run exit 0 with /opt/jonos-beatbox, /home/jono, /var/lib/jonos-beatbox all absent. Fail-closed messages verified for non-Mint, overlayfs, missing tool, root, and missing sudo group. Stubs disclosed in the report.",
-      "owner": "deepseek"
-    },
-    "20": {
-      "at": "2026-12-07T11:34:02Z",
-      "evidence": "commit 77e1b56 (docs/ACCEPTANCE-REPORT.md + task 20 ticked in MASTER-BACKLOG.md); 12 sections, 41 explicit PASS/FAIL rows, redaction checklist; every row names its evidence command. Doc-only task: no runtime test applicable. Preflight still green on this machine: bash verify-linux.sh -> 5x PASS.",
-      "owner": "deepseek"
-    },
-    "34": {
-      "at": "2026-12-07T11:52:01Z",
-      "evidence": "commit af1710d ticks both tasks in docs/MASTER-BACKLOG.md with evidence. Task 18 implemented in fd42bcb: make-offline-bundle.sh + install-offline.sh + docs/RECOVERY.md, tests/test-offline-bundle.sh 18/18 (incl. tamper refusal and no-disk-tools checks). Task 34 implemented in a7bfc96: update-offline.sh + docs/UPDATES.md + tests/test-update-offline.sh 18/18 (backup/rollback cycle, dry-run safety, tamper refusal); that suite also found and fixed --verify-only always exiting 1. Caveat recorded in the backlog: neither has run on the C260 yet, and the physical recovery stick is a manual handover step.",
-      "owner": "deepseek"
-    },
-    "4": {
-      "at": "2026-12-07T11:38:05Z",
-      "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate.",
-      "owner": "chatgpt"
-    },
-    "49": {
-      "at": "2026-12-12T13:20:51Z",
-      "evidence": "Commit da1ee1e pushed on codex/version-label; PR #3. Task 49 About dialog/version candidate: node --test tests/app-behaviour.test.mjs 114/114; headless Chrome opened/closed dialog and verified matching version/offline/local-audio text; no browser errors. Physical deployment remains with DeepSeek.",
-      "owner": "chatgpt"
-    },
-    "77": {
-      "at": "2026-12-07T12:10:32Z",
-      "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
-      "owner": "deepseek"
-    },
-    "84": {
-      "at": "2026-12-12T11:15:55Z",
-      "evidence": "9445bfc PR #1 node --test tests/audio-detector.test.cjs 15/15 simulated checks, physical acceptance pending",
-      "owner": "chatgpt"
-    },
-    "94": {
-      "at": "2026-12-07T12:10:32Z",
-      "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
       "owner": "deepseek"
     }
   },
@@ -285,7 +299,7 @@
     },
     {
       "at": "2026-12-13T01:41:46.607Z",
-      "evidence": "Owner requested design audit and canonical todo list. DESIGN-QUALITY.md 17c1ed0 and MASTER-BACKLOG.md 154a7fe committed and exact readback verified; tasks 174\u2013200 added open (18 P0, 9 P1), no existing completion claims changed. Design implementation and owner visual acceptance pending. Codex software design and DeepSeek device/release roles preserved.",
+      "evidence": "Owner requested design audit and canonical todo list. DESIGN-QUALITY.md 17c1ed0 and MASTER-BACKLOG.md 154a7fe committed and exact readback verified; tasks 174–200 added open (18 P0, 9 P1), no existing completion claims changed. Design implementation and owner visual acceptance pending. Codex software design and DeepSeek device/release roles preserved.",
       "lease": "af672f31-2e95-433b-9ddf-03c8b18b718e"
     },
     {
@@ -313,7 +327,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 148,
+  "revision": 149,
   "schema": 1,
-  "updated_at": "2026-12-13T02:04:58Z"
+  "updated_at": "2026-12-13T02:08:45Z"
 }
