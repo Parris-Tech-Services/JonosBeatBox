@@ -279,7 +279,7 @@ function fmtTime(ms){const t=Math.max(0,Math.floor(ms/1000));return Math.floor(t
 
 
 function reset(){hitCount=score=attempts=0;combo=0;parts.length=0;lastScored=-1;lastHit=-1000;epoch=performance.now();$("count").textContent="Hits: 0";$("rhythm").textContent=""}
-function release(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;analyser=null;micChain=null;frequency=wave=linearBands=null;bandRanges=[];micDetector=null;lastAudioHop=-1;micReady=micWasReady=false;clipUntil=0;if(audio)audio.close().catch(()=>{});audio=null}
+function release(){if(micTimer!==null){clearInterval(micTimer);micTimer=null}if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;analyser=null;micChain=null;frequency=wave=linearBands=null;bandRanges=[];micDetector=null;lastAudioHop=-1;micReady=micWasReady=false;clipUntil=0;if(audio)audio.close().catch(()=>{});audio=null}
 function stop(){request++;release();source="idle";$("mic").disabled=false;$("source").textContent="Ready";status("Stopped. Microphone released.");}
 async function startMic(){
   stop();const token=request;$("mic").disabled=true;$("micState").textContent="";status("Allow microphone access in your browser…");
@@ -297,6 +297,7 @@ async function startMic(){
     bandRanges=makeBandRanges(analyser,audio.sampleRate);micDetector=createBeatDetector({method:"rms"});
     lastAudioHop=-1;micReady=micWasReady=false;clipUntil=0;clipState=false;micError="";bands.fill(0);peaks.fill(0);level=0;pulse=0;
     source="mic";$("source").textContent="CALIBRATING · quiet please";
+    let previousSample=performance.now();micTimer=setInterval(()=>{const now=performance.now(),dt=clamp(now-previousSample,8,40);previousSample=now;sample(now,dt)},10);
     status("Stay quiet for 2 seconds while the room noise is measured…");
     for(const t of stream.getAudioTracks())t.onended=()=>{if(stream===candidate){stop();status("Microphone disconnected. Restart or use Demo.")}};
   }catch(e){
@@ -319,7 +320,7 @@ function colour(i,amount=1,alpha=1){const b=Number($("brightness").value)/100;le
 function sample(now,dt){const gain=Number($("gain").value);let raw=0;
 if(source==="mic"&&analyser&&micDetector){
   const audioNow=audio.currentTime*1000;
-  if(audioNow-lastAudioHop>=18){
+  if(audioNow-lastAudioHop>=10){
     lastAudioHop=audioNow;
     analyser.getFloatFrequencyData(frequency);
     analyser.getFloatTimeDomainData(wave);
@@ -352,7 +353,7 @@ if(source==="mic"&&analyser&&micDetector){
 else{for(let i=0;i<32;i++)bands[i]*=.9;raw=pulse*.22}
 level=Math.max(level*Math.pow(.88,dt/16.67),clamp(raw*gain*2));pulse*=Math.pow(.90,dt/16.67);for(let i=0;i<32;i++)peaks[i]=Math.max(bands[i],peaks[i]-.012*dt/16.67)}
 function circle(x,y,r,c,width=3){ctx.strokeStyle=c;ctx.lineWidth=width;ctx.beginPath();ctx.arc(x,y,Math.max(1,r),0,Math.PI*2);ctx.stroke()}
-function render(now){requestAnimationFrame(render);const modeNow=$("mode").value;if(modeNow!==lastMode){if(lastMode&&canvas.width&&blendCtx){blendCanvas.width=canvas.width;blendCanvas.height=canvas.height;blendCtx.setTransform(1,0,0,1,0,0);blendCtx.drawImage(canvas,0,0)}lastMode=modeNow;blendStart=now}if(now-lastFrame<(lite?40:32))return;const dt=clamp(now-lastFrame,16,100);lastFrame=now;if(!W||!H)return;sample(now,dt);ctx.fillStyle="#101a2c";ctx.fillRect(0,0,W,H);const m=$("mode").value,cx=W/2,cy=H/2,rad=Math.min(W,H)*.38;
+function render(now){requestAnimationFrame(render);const modeNow=$("mode").value;if(modeNow!==lastMode){if(lastMode&&canvas.width&&blendCtx){blendCanvas.width=canvas.width;blendCanvas.height=canvas.height;blendCtx.setTransform(1,0,0,1,0,0);blendCtx.drawImage(canvas,0,0)}lastMode=modeNow;blendStart=now}if(now-lastFrame<(lite?40:32))return;const dt=clamp(now-lastFrame,16,100);lastFrame=now;if(!W||!H)return;if(source!=="mic")sample(now,dt);ctx.fillStyle="#101a2c";ctx.fillRect(0,0,W,H);const m=$("mode").value,cx=W/2,cy=H/2,rad=Math.min(W,H)*.38;
 if(m==="spectrum"||m==="rainbow"){const gap=4,w=(W-48)/32;for(let i=0;i<32;i++){const v=Math.max(bands[i],pulse*.45*Math.abs(Math.sin(i*1.2)));const h=Math.max(3,v*(H-70));ctx.fillStyle=colour(m==="rainbow"?(i/32+now/8000)%1:i/32,.65+v*.35);{const x=24+i*w,y=H-26-h,bw=Math.max(1,w-gap);if(ctx.roundRect){ctx.beginPath();ctx.roundRect(x,y,bw,h,Math.min(6,bw/2,h/2));ctx.fill()}else ctx.fillRect(x,y,bw,h)}if(m==="spectrum"){ctx.fillStyle="#b6d6f0";ctx.fillRect(24+i*w,H-26-peaks[i]*(H-70),Math.max(1,w-gap),2)}}}
 else if(m==="matrix"||m==="custom"){const n=m==="matrix"?8:Number($("pixels").value),size=Math.min((W-44)/n,(H-54)/n),x0=cx-size*n/2,y0=cy-size*n/2,pattern=$("pattern").value;for(let y=0;y<n;y++)for(let x=0;x<n;x++){let v;if(m==="matrix")v=Math.max(bands[Math.floor(x*32/n)],pulse*.5)>(n-1-y)/n;else{const d=Math.hypot(x-(n-1)/2,y-(n-1)/2)/(n*.72);v=pattern==="rings"?Math.abs(d-(1-pulse))<.16&&pulse>.08:pattern==="checker"?(x+y+Math.floor(now/350))%2===0&&level>.035:pattern==="columns"?bands[Math.floor(x*32/n)]>(n-1-y)/n:(x+y)%n<Math.ceil(pulse*n)}ctx.fillStyle=v?colour((x+y)/(2*n),.85):"#1a2439";ctx.fillRect(x0+x*size+2,y0+y*size+2,Math.max(1,size-4),Math.max(1,size-4))}}
 else if(m==="wave"){ctx.beginPath();for(let x=0;x<W;x+=3){const v=source==="mic"&&wave?wave[Math.floor(x/W*wave.length)]:Math.sin(x*.045+now*.012)*Math.max(level,pulse*.25)*.5;const y=cy+clamp(v*Number($("gain").value),-1,1)*H*.36;x===0?ctx.moveTo(x,y):ctx.lineTo(x,y)}ctx.strokeStyle=colour(.2);ctx.lineWidth=3;ctx.stroke()}
