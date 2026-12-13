@@ -1,20 +1,20 @@
 {
-  "commit": "9aef7416e3a78fa0a4b1e09f3389badb2e97d3cc",
-  "evidence": "9aef741: Flow pauses while the page is hidden and resumes on return; full BeatBox CI 49081674498 green including Chromium/Firefox, P0 and stable payload",
+  "commit": "d60bf24f78c855b7016e46dac9518d31dc61d855",
+  "evidence": "d60bf24: one-click Flow mode, non-persisting preference load, reset key deleted; full BeatBox CI 49082999197 green including Chromium/Firefox, P0 and stable payload",
   "files": {
     "beat-lab.html": {
-      "sha256": "caf3e185c452a6c9bb996444cee3e0674bd1a33f2520cfd6f4f1b0e19f714f72",
-      "size": 1169282
+      "sha256": "5bd1e269d9b895d05589eee36e84c754f47199b1e0dd43a5d04528bade40e0c6",
+      "size": 1169307
     },
     "drum-tutor.html": {
       "sha256": "db0d43b8c6e8943dbf4c122dd15f630048832c4a4f10c848a74ea39d419d4162",
       "size": 282751
     },
     "index.html": {
-      "sha256": "4e6817685945d6a737371ddcad4b21edcb61783375c9ec31d50d295077e885e9",
-      "size": 1868715
+      "sha256": "649ef7a5f74c2a36488b1bbe5654395130504143888c5361400f2a08cc5901ab",
+      "size": 1869308
     }
   },
   "schema": 1,
-  "sequence": 35
+  "sequence": 36
 }
