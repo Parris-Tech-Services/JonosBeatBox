@@ -31,10 +31,26 @@ function compare(kit,detectors){
  });
  return {rows,summary,gate:summary.every(r=>r.isolatedMatched===r.isolatedExpected&&r.isolatedWithin12===r.isolatedExpected&&r.quietExtras===0)};
 }
+
+function compareExperimental(kit,baseline,candidate){
+ const cases=kit.drumCases();
+ cases.push({name:"holdout-eighths-145",duration:6500,noise:.017,events:Array.from({length:18},(_,i)=>({ms:2053+i*30000/145,drum:["hat","kick","snare","high-tom"][i%4],velocity:.28+(i%4)*.12}))},{name:"holdout-noisy-room",duration:9000,noise:.045,events:[]},{name:"holdout-fast-roll",duration:6500,noise:.009,events:Array.from({length:24},(_,i)=>({ms:2043+i*125,drum:"snare",velocity:.48}))});
+ const rows=[];
+ for(const c of cases){
+  const pcm=kit.renderKit(c),expected=[...new Set(c.events.map(e=>e.ms))].sort((a,b)=>a-b),states=[["existing",baseline],["experimental",candidate]].map(([name,create])=>({name,detect:create({method:"rms"}),hits:[]}));
+  for(let end=1024;end<=pcm.length;end+=480){const ms=end/48,f=kit.spectrum(pcm,end);for(const x of states)if(x.detect(ms,f.rms,f.peak,f.bands,2).hit)x.hits.push(ms)}
+  for(const x of states){const remaining=x.hits.slice(),errors=[];for(const ms of expected){let best=-1;for(let i=0;i<remaining.length;i++)if(Math.abs(remaining[i]-ms)<=100&&(best<0||Math.abs(remaining[i]-ms)<Math.abs(remaining[best]-ms)))best=i;if(best>=0)errors.push(remaining.splice(best,1)[0]-ms)}rows.push({profile:x.name,case:c.name,expected:expected.length,matched:errors.length,extras:remaining.length,within12:errors.filter(x=>Math.abs(x)<=12).length})}
+ }
+ const summary=["existing","experimental"].map(profile=>{const r=rows.filter(x=>x.profile===profile),sum=k=>r.reduce((a,x)=>a+x[k],0);return {profile,expected:sum("expected"),matched:sum("matched"),extras:sum("extras"),within12:sum("within12")}});
+ return {rows,summary,gate:summary[1].matched===summary[1].expected&&summary[1].within12===summary[1].expected&&summary[1].extras===0};
+}
+
 if(require.main===module){
  const fs=require("node:fs"),path=require("node:path"),root=path.join(__dirname,"..");
  const result=compare(require("./drum-kit-emulator.cjs"),{module:require("../audio-detector.js"),index:extract(fs.readFileSync(path.join(root,"index.html"),"utf8")),lab:extract(fs.readFileSync(path.join(root,"beat-lab.html"),"utf8"))});
- console.log(JSON.stringify(result,null,2));
+ const experimental=compareExperimental(require("./drum-kit-emulator.cjs"),require("../audio-detector.js"),require("../modules/onset-experimental.js"));
+ console.log(JSON.stringify({current:result,experimental},null,2));
+ if(process.argv.includes("--candidate-strict")&&!experimental.gate)process.exitCode=1;
  if(process.argv.includes("--strict")&&!result.gate)process.exitCode=1;
 }
-module.exports={extract,compare};
+module.exports={extract,compare,compareExperimental};
