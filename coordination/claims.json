@@ -44,18 +44,6 @@
       "tasks": [
         188
       ]
-    },
-    {
-      "claimed_at": "2026-12-13T05:06:53Z",
-      "expires_at": "2026-12-13T05:36:53Z",
-      "lease_id": "1495dbdc-31b0-4121-8c4e-5e07a1c6e0db",
-      "owner": "deepseek",
-      "resources": [
-        "file:splash.py"
-      ],
-      "tasks": [
-        195
-      ]
     }
   ],
   "completed": {
@@ -209,6 +197,11 @@
       "at": "2026-12-13T04:30:22.983Z",
       "evidence": "77fff23/0e1bcf5: five grouped Settings, actual custom visibility fix, direct About dialog, separate color labels, no visible duplicate reset, exact inline updater clients and privacy guard. 45/45 current source contract checks, prior contributor keyboard and privacy browser evidence PRs15\u201320. Current full-browser visual and installed service gates separate.",
       "owner": "chatgpt"
+    },
+    "195": {
+      "at": "2026-12-13T05:07:01Z",
+      "evidence": "splash title polling installed and cold-boot verified",
+      "owner": "deepseek"
     },
     "196": {
       "at": "2026-12-13T04:58:28.951Z",
@@ -501,7 +494,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 244,
+  "revision": 245,
   "schema": 1,
-  "updated_at": "2026-12-13T05:06:53Z"
+  "updated_at": "2026-12-13T05:07:01Z"
 }
