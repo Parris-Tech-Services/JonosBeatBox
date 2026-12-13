@@ -57,22 +57,6 @@
       "tasks": [
         203
       ]
-    },
-    {
-      "lease_id": "df6ab8fe-b445-48ca-aa2c-b95157d09d8a",
-      "owner": "chatgpt",
-      "tasks": [
-        259,
-        261,
-        262
-      ],
-      "resources": [
-        "file:modules/external-apps.js",
-        "file:docs/EXTERNAL-APPS.md",
-        "docs:backlog"
-      ],
-      "claimed_at": "2026-12-13T07:10:51.472Z",
-      "expires_at": "2026-12-13T07:55:51.472Z"
     }
   ],
   "completed": {
@@ -690,11 +674,17 @@
       "evidence": "4364db0: added optional open-source music workstation tasks 246–265 to canonical MASTER-BACKLOG.md; verified all 20 new rows and 265 unique numbered IDs on main. Research/installation, launcher, audio handover, physical and release acceptance remain open. No app, installer, OS or stable changes. DeepSeek owns reviewed hardware installation; software agents claim independent launcher resources as available.",
       "lease": "2d7c1a56-17d4-4c19-b18b-32687130a0e3",
       "owner": "chatgpt"
+    },
+    {
+      "at": "2026-12-13T07:14:23.239Z",
+      "lease": "df6ab8fe-b445-48ca-aa2c-b95157d09d8a",
+      "owner": "chatgpt",
+      "evidence": "PARTIAL 259/261/262: 14085c0 standalone catalogue/session controller, exact blob verified, 47 deterministic source and mock DOM checks passed in connector runtime; b7e5707 contract and e683ae9 backlog. Actual host/broker, parent authentication, native UI and physical process/audio acceptance remain. No app HTML, installer or stable changes."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 312,
+  "revision": 313,
   "schema": 1,
-  "updated_at": "2026-12-13T07:10:51.472Z"
+  "updated_at": "2026-12-13T07:14:23.239Z"
 }
