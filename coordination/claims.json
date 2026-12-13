@@ -44,35 +44,6 @@
       "tasks": [
         147
       ]
-    },
-    {
-      "owner": "chatgpt",
-      "lease_id": "f0871364-8ec8-416f-a41a-03fe3f8def3a",
-      "tasks": [
-        229,
-        230,
-        232,
-        239,
-        242,
-        243
-      ],
-      "resources": [
-        "app:index",
-        "file:beat-lab.html",
-        "file:modules/creature-live.js",
-        "file:tools/test-creature-live.cjs",
-        "file:tests/browser-creature-live.cjs",
-        "file:.github/workflows/creature-live.yml",
-        "file:docs/CREATURE-QUEST.md",
-        "docs:backlog",
-        "file:tests/browser-privacy.cjs",
-        "file:tools/test-musical-polish.cjs",
-        "tests:shared",
-        "file:tests/browser-p0.cjs",
-        "file:tools/test-settings-contract.cjs"
-      ],
-      "claimed_at": "2026-12-13T05:53:03.320Z",
-      "expires_at": "2026-12-13T06:38:03.320Z"
     }
   ],
   "completed": {
@@ -624,11 +595,16 @@
       "at": "2026-12-13T06:00:05.537Z",
       "lease": "a69b9744-3294-4d7a-8cb4-87ed943a67bd",
       "evidence": "User-reported world identity defect, tasks 186/188 partial. Transformer ed4fbfa/c84a84f, tests f3d0b45, docs 3143d61 on main. 92 actual stable-sequence-30 source simulated app checks (14 new); current main compile/idempotency verified incl Creature Quest. Apply node tools/integrate-world-navigation.cjs beat-lab.html under existing app lease, run tests/world-navigation.test.cjs and native integrated browser/release acceptance. Current app lease preserved. No installed or stable change."
+    },
+    {
+      "at": "2026-12-13T06:02:24.398Z",
+      "lease": "f0871364-8ec8-416f-a41a-03fe3f8def3a",
+      "evidence": "Native Creature Quest integrated 6eaaaac, browser CI 49074407348 passed 28/28 Chromium + 28/28 Firefox; 33 native and 25 standalone logic checks. Existing full regression privacy fixture fixed d7e4b60; final run 49074514590 pending at handoff. Shared Flow, evolution, stage companion and navigation implemented, synthetic mic boundary verified, real kit and Lenovo stable release pending. DeepSeek owns physical/release; claim app resources and verify full gates. No stable manifest change."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 285,
+  "revision": 286,
   "schema": 1,
-  "updated_at": "2026-12-13T06:01:12.826Z"
+  "updated_at": "2026-12-13T06:02:24.398Z"
 }
