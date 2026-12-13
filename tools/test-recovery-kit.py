@@ -49,6 +49,9 @@ class RecoveryTest(unittest.TestCase):
     def test_noncommit_rejected(self):
         tree=self.git("rev-parse","HEAD^{tree}").decode().strip()
         with self.assertRaises(ValueError):r.snapshot(self.repo,tree)
+    def test_missing_installer_payload(self):
+        self.git("rm","audio-setup.sh");self.git("commit","-qm","missing payload")
+        with self.assertRaises(ValueError):r.snapshot(self.repo,self.git("rev-parse","HEAD").decode().strip())
     def test_mode_tamper(self):
         def change(m,d):
             if m.name=="bundle/index.html":m.mode=0o755
