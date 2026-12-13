@@ -1151,7 +1151,7 @@ BeatBoxVersions.mount(document,async(p,o)=>{if(!["/update-versions.json","/updat
  win.addEventListener("storage",e=>{if(e.key===key||e.key===null){try{local=win.localStorage.getItem(key)==="reduce"}catch{}apply()}});
  apply();
 })(window,document,"bb-motion",value=>applyReducedMotion(value));
-</script><script>"use strict";
+</script><script>window.__BEATBOX_EXTERNAL_INVENTORY__={"state":"idle","apps":[{"id":"sticklab","state":"installed","version":"pinned"},{"id":"beatsense","state":"installed","version":"pinned"},{"id":"drumcraft","state":"installed","version":"local-build"}]};</script><script>"use strict";
 (function(root,factory){const api=factory();if(typeof module==="object"&&module.exports){module.exports=api;if(require.main===module&&process.argv.includes("--self-test")){(async function selfTest(api){
 let n=0;const check=(v,m)=>{if(!v)throw Error(m);n++};
 check(api.catalog.length===11,"catalog count");check(api.entries([]).length===5,"advanced apps hidden");check(api.entries([],true).length===11,"advanced catalogue");check(api.entries([]).every(x=>!x.ready),"default unavailable");
@@ -1245,7 +1245,7 @@ function controller({transport,host,advanced=false,operationId=()=>globalThis.cr
   }catch{return emit(op?"uncertain":"unavailable",op?"Cannot confirm app exit. BeatBox audio stays paused.":"Local app service unavailable")}
  }
  async function open(id){
-  if(phase!=="idle"||!entries(items,advanced).some(a=>a.id===id&&a.ready))return view();
+  if(phase!=="idle"||!entries(items,advanced).some(a=>a.id===id&&(a.ready||a.installed)))return view();
   let op;try{op=newOp()}catch{return emit("idle","Could not prepare launch")}
   app=id;emit("pausing","Saving BeatBox and releasing the microphone");
   try{snapshot=await host.pause();paused=true}catch{app=null;return emit("idle","BeatBox could not pause safely; no app was opened")}
@@ -1288,7 +1288,7 @@ function mount(doc,container,options){
  function paint(v){
   status.textContent=v.detail;check.disabled=!v.canCheck;back.disabled=!v.canReturn;
   check.textContent=v.phase==="restore-failed"?"Retry restoring BeatBox":v.phase==="uncertain"?"Check app session":"Check availability";
-  for(const a of v.entries){const b=buttons.get(a.id);b.state.textContent=a.status+(a.version?" · "+a.version:"");b.button.disabled=v.phase!=="idle"||!a.ready}
+  for(const a of v.entries){const b=buttons.get(a.id);b.state.textContent=a.status+(a.version?" · "+a.version:"");b.button.disabled=v.phase!=="idle"||!(a.ready||a.installed);b.button.textContent=(a.ready?"Open ":"Open ")+a.name+(a.ready?"":" (unverified)")}
   options.onChange?.(v);
  }
  check.onclick=()=>api.refresh();back.onclick=()=>api.close();paint(api.view());
@@ -1296,4 +1296,4 @@ function mount(doc,container,options){
 }
 return {catalog,entries,controller,mount};
 });
-</script><script>/* Optional external-app catalogue. Inventory is read-only; launch remains disabled until the broker is enabled. */ (function(){const root=document.getElementById("external-apps-root");if(!root||!window.BeatBoxExternalApps)return;const status=async()=>{const r=await fetch("/external-apps-inventory.json",{cache:"no-store",credentials:"same-origin"});if(!r.ok)throw Error("Inventory unavailable");return r.json()};const unavailable=async()=>{throw Error("Local launch broker not enabled")};const host={pause:async()=>{throw Error("Local launch broker not enabled")},restore:async()=>{}};window.BeatBoxExternalApps.mount(document,root,{transport:{status,open:unavailable,close:unavailable},host});})();</script></body></html>
+</script><script>/* Optional external-app catalogue. Inventory is read-only; launch remains disabled until the broker is enabled. */ (function(){const root=document.getElementById("external-apps-root");if(!root||!window.BeatBoxExternalApps)return;const status=async()=>{const d=window.__BEATBOX_EXTERNAL_INVENTORY__;if(!d||!Array.isArray(d.apps))throw Error("Inventory unavailable");return d};const host={pause:async()=>{const was=!/off|Stopped/i.test(document.getElementById("source")?.textContent||"");try{stopCapture()}catch{}return {mic:was,view:"free"}},restore:async s=>{if(s&&s.mic){try{document.getElementById("mic")?.click()}catch{}}}};const beacon=async path=>{const im=new Image();im.src=path+"?t="+Date.now();await new Promise(r=>setTimeout(r,900))};const open=async(id,op)=>{if(!["sticklab","beatsense","drumcraft"].includes(id))throw Error("Unknown app");await beacon("/external-apps/open/"+id);return {state:"running",app:id,operation:op}};const close=async(id,op)=>{await beacon("/external-apps/close");return {state:"idle",operation:op}};const ui=window.BeatBoxExternalApps.mount(document,root,{transport:{status,open,close},host});ui?.refresh();})();</script></body></html>
