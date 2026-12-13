@@ -46,19 +46,6 @@
       ]
     },
     {
-      "owner": "chatgpt",
-      "lease_id": "d4b5c3c6-b21a-4bb1-bbf7-c49854b91c39",
-      "tasks": [
-        183,
-        184
-      ],
-      "resources": [
-        "file:docs/PRODUCTION-ART-INTEGRATION.md"
-      ],
-      "claimed_at": "2026-12-13T05:38:11.497Z",
-      "expires_at": "2026-12-13T06:23:11.497Z"
-    },
-    {
       "lease_id": "d5e7caa1-8b2d-4d5b-9c24-8d520c96a327",
       "owner": "chatgpt",
       "tasks": [
@@ -562,11 +549,16 @@
       "at": "2026-12-13T05:38:32.215Z",
       "lease": "e3b83f63-f27b-4a5d-8ebf-fd4c4f28a23e",
       "evidence": "OWNER REQUEST 13 Dec: DeepSeek may immediately claim app:index, beat-lab and Flow integration. ChatGPT releases all original Flow resources. PR #24 head b42b258: CI 49072392662 success incl Chromium/Firefox and 1769 Flow tests; merge attempt returned 405 base modified. DeepSeek should fetch PR head, integrate/reconcile with production artwork, claim relevant tasks, preserve other changes, run CI and physical gates. No stable publish yet. ChatGPT next slice 209 isolated reward module/tests, no app edits."
+    },
+    {
+      "at": "2026-12-13T05:38:42.874Z",
+      "lease": "d4b5c3c6-b21a-4bb1-bbf7-c49854b91c39",
+      "evidence": "Owner requests DeepSeek integrate artwork 1–12; explicit handoff instructions in docs/PRODUCTION-ART-INTEGRATION.md. Full-app candidate CI success 49072431760. Artwork resources released; Flow application-page lease unchanged. DeepSeek may claim after coordination. No device deployment claimed."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 266,
+  "revision": 267,
   "schema": 1,
-  "updated_at": "2026-12-13T05:38:32.215Z"
+  "updated_at": "2026-12-13T05:38:42.874Z"
 }
