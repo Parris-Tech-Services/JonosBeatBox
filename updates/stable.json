@@ -1,20 +1,20 @@
 {
-  "commit": "0936745ffe82e9b0779894512e9c23b5ea002845",
-  "evidence": "0936745: v1.0.18 cross-stick lane mapped to snare; app 114/114; physical cross-stick adoption pending",
+  "commit": "a02306876dd1ba21e2071a0324bba8fd892db2d1",
+  "evidence": "a023068: v1.0.20 cross-stick distance bias; app 114/114; physical verification pending",
   "files": {
     "beat-lab.html": {
-      "sha256": "0da6ec36ee9f4bf47fbe58e7a04e497c69a24ef206362954e6fdcd484d8e2bf3",
-      "size": 325937
+      "sha256": "dfc5483280e318760beca2175956feebbe73409708207f2826fbb5ea9b33f472",
+      "size": 326018
     },
     "drum-tutor.html": {
       "sha256": "24fcf888c9e3f8ada7a88b7ec7ed2a53ccbf2427aebd8ec3eada70cfcea131d0",
       "size": 240749
     },
     "index.html": {
-      "sha256": "20ada6541cbe8dec690fed31c6aa04429c468182963b73de68f90518faef956d",
+      "sha256": "4c409854045048196dd6cabb83feb2b0f4f32c37c7c6a1bc1d1dac9ea51f68ea",
       "size": 344946
     }
   },
   "schema": 1,
-  "sequence": 19
+  "sequence": 20
 }
