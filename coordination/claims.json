@@ -66,36 +66,6 @@
         64,
         65
       ]
-    },
-    {
-      "claimed_at": "2026-12-13T04:40:00Z",
-      "expires_at": "2026-12-13T05:25:00Z",
-      "lease_id": "876552e3-2ec9-47e4-bf3d-4ae6abf94f8d",
-      "owner": "chatgpt",
-      "resources": [
-        "app:index",
-        "file:modules/update-panel.js",
-        "file:modules/version-picker.js",
-        "file:tools/test-update-ui-races.cjs",
-        "file:docs/P0-ACCEPTANCE.md",
-        "docs:backlog",
-        "tests:shared",
-        "file:tools/test-playground.cjs",
-        "file:tests/browser-privacy.cjs",
-        "file:.github/workflows/beatbox.yml",
-        "file:tests/browser-p0.cjs",
-        "file:tests/browser-input.cjs",
-        "file:tests/browser-mic-state.cjs",
-        "file:tools/test-mic-startup.cjs",
-        "file:beat-lab.html"
-      ],
-      "tasks": [
-        192,
-        193,
-        199,
-        195,
-        196
-      ]
     }
   ],
   "completed": {
@@ -299,6 +269,11 @@
       "at": "2026-12-13T04:30:22.983Z",
       "evidence": "77fff23/0e1bcf5: five grouped Settings, actual custom visibility fix, direct About dialog, separate color labels, no visible duplicate reset, exact inline updater clients and privacy guard. 45/45 current source contract checks, prior contributor keyboard and privacy browser evidence PRs15–20. Current full-browser visual and installed service gates separate.",
       "owner": "chatgpt"
+    },
+    "196": {
+      "owner": "chatgpt",
+      "at": "2026-12-13T04:58:28.951Z",
+      "evidence": "3f2899e/49068847944: Stop cancels auto retry; 11 startup tests; actual Chromium and Firefox input, permission/failure recovery, reconnect and delayed startup cancellation passed. Chromium synthetic permission-to-first-new-kick 7074ms, Firefox fake-tone listening 1533ms. Physical kit separate."
     }
   },
   "handovers": [
@@ -501,11 +476,17 @@
       "at": "2026-12-13T04:54:22.075Z",
       "lease": "a640e7c3-92d6-4b0b-aee3-7d56f1049b1f",
       "evidence": "PARTIAL task 183: 3b9b299 main; mid-tom normal/hit exact Git blob matches, 960x640 aligned alpha overlays, tracker 7/59. Runtime and physical acceptance pending."
+    },
+    {
+      "lease": "876552e3-2ec9-47e4-bf3d-4ae6abf94f8d",
+      "owner": "chatgpt",
+      "at": "2026-12-13T04:58:28.951Z",
+      "evidence": "196 COMPLETE software; 192 partial 6e4d7a8 11/11 update UI race checks; 193 actual Chromium/Firefox motion/keyboard/live status passed, flash review pending; 195/199 visual matrix run 49068847944 measured 70 Chromium records, 6 compact layout failures fixed in 242ad0c, recheck run 49069139291 not yet complete. Native hardware/owner/actual zoom/visual review pending. Docs 57ec32b/facb2af; stable reserved release not modified."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 231,
+  "revision": 232,
   "schema": 1,
-  "updated_at": "2026-12-13T04:55:57.195Z"
+  "updated_at": "2026-12-13T04:58:28.951Z"
 }
