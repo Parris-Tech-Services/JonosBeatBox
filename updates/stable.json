@@ -1,20 +1,20 @@
 {
-  "commit": "afcf2d1b9e923ffe91d686456c3a1dbb5d8621bc",
-  "evidence": "afcf2d1: v1.0.10 Playground mic sensitivity 4; app 114/114",
+  "commit": "e84ac03475bd5c7075869c2bba201f819c2e700d",
+  "evidence": "e84ac03: v1.0.11 four-lane Teach Kit calibration, auto mic, input gain, visible per-drum feedback; app 114/114",
   "files": {
     "beat-lab.html": {
-      "sha256": "3edf32a882b50f997f6b272644c00f991993de3543397ec8e54e3be01ca8be73",
-      "size": 74293
+      "sha256": "5b41b4f2c5ead1c01e89435d0f42e821c0fcbc79850a25210a518748a8e0eb23",
+      "size": 77900
     },
     "drum-tutor.html": {
       "sha256": "6ff05760a9e52d5ac05895f936cde4880c599a5b6d9fd54e64e0dc278f045ae2",
       "size": 38520
     },
     "index.html": {
-      "sha256": "3371a967153f2259e858c4e2520565c1e8bd18d98cc28675b6a97ef85bc29c89",
+      "sha256": "58fa9a1127d1c4453b77086d84005aa634f8527a16ef3216db227f39e1d05179",
       "size": 74331
     }
   },
   "schema": 1,
-  "sequence": 11
+  "sequence": 12
 }
