@@ -74,3 +74,16 @@ Source inspection:
 - History is stored in `localStorage` (`beatsense.history`).
 - The service-worker fetch path is same-origin only, and registration is limited to HTTPS; the local HTTP server therefore runs without a service worker.
 - The app remains **not Ready**: physical microphone tempo accuracy, quiet/noisy input, tempo changes and offline reload need acceptance.
+
+### DrumCraft local build and privacy audit
+
+DrumCraft was built locally from the pinned source with `npm ci --ignore-scripts` and `vite build`; the production bundle is three files (HTML, CSS, JS) under a local `/drumcraft/` base. It was served from a loopback static server and opened in a separate Firefox profile on the C260. The full tuner UI and lug diagram rendered with no internet access.
+
+Source/build audit:
+
+- `getUserMedia({audio:true})` for pitch detection.
+- No `MediaRecorder`, upload or remote API call.
+- No runtime external assets; the Vite bundle is self-contained.
+- The upstream MIT licence is present.
+
+DrumCraft remains **not Ready** until physical pitch accuracy, microphone privacy behaviour, install inventory and launch/return are accepted. Its local test server/window were closed; the BeatBox kiosk remained running.
