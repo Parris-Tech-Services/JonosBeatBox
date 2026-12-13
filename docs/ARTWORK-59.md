@@ -1,6 +1,6 @@
 # BeatBox production artwork — 59-asset tracker
 
-Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **26/59 artwork designs prepared; 34 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
+Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **27/59 artwork designs prepared; 35 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
 
 1. [x] Welcome splash hero — artwork prepared, repository asset only
 2. [x] Home / Play-now hero — artwork prepared, repository asset only
@@ -28,7 +28,7 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 24. [x] Pop band artwork — artwork prepared, repository asset only
 25. [x] Electronic band artwork — artwork prepared, repository asset only
 26. [x] March band artwork — artwork prepared, repository asset only
-27. [ ] Pulse effect tile
+27. [x] Pulse effect tile — artwork prepared, repository asset only
 28. [ ] Rainbow effect tile
 29. [ ] Fire effect tile
 30. [ ] Ice effect tile
@@ -125,7 +125,9 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 
 | 26-march-band.webp | 144322 | `b2b77b2ba1501c48ed80dbaf662f453055ac8f77` |
 
-The thirty-four numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
+| 27-pulse-effect.webp | 46052 | `cc579423fb74b027eeaef9e3cd5f6fca68c0559e` |
+
+The thirty-five numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
 
 ### Playable stage backgrounds
 
@@ -163,6 +165,10 @@ The thirty-four numbered Git blob SHAs returned by the repository API match the 
 
 26: March Band, 960×540 WebP; original cartoon marching ensemble and parade illustration with decorative title lettering. Mode-card artwork only; runtime integration remains pending.
 
+### Effect preview artwork
+
+27: Pulse, 960×540 WebP; static decorative preview with concentric rings and a musical waveform. Does not implement an animated effect or imply an available effect ID; reconcile with existing runtime effects before integration.
+
 ### Integration candidate
 
-An isolated [production art integration tool and handoff](PRODUCTION-ART-INTEGRATION.md) has been prepared and source-transformation tested. The 26 designs remain asset-only in the shipped pages until the active application lease is handed over and browser/device acceptance completed.
+An isolated [production art integration tool and handoff](PRODUCTION-ART-INTEGRATION.md) has been prepared and source-transformation tested. The 27 designs remain asset-only in the shipped pages until the active application lease is handed over and browser/device acceptance completed.
