@@ -107,6 +107,22 @@
       ],
       "claimed_at": "2026-12-13T02:36:00Z",
       "expires_at": "2026-12-13T03:21:00Z"
+    },
+    {
+      "lease_id": "1ff8107d-786e-4a08-8bc8-94e2ae851fb3",
+      "owner": "chatgpt",
+      "tasks": [
+        86,
+        90,
+        91,
+        92
+      ],
+      "resources": [
+        "file:tools/test-musical-feature-acceptance.cjs",
+        "file:docs/MUSICAL-FEATURE-ACCEPTANCE.md"
+      ],
+      "claimed_at": "2026-12-13T02:37:10.197Z",
+      "expires_at": "2026-12-13T03:22:10.197Z"
     }
   ],
   "completed": {
@@ -361,7 +377,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 170,
+  "revision": 171,
   "schema": 1,
-  "updated_at": "2026-12-13T02:36:00Z"
+  "updated_at": "2026-12-13T02:37:10.197Z"
 }
