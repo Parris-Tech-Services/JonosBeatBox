@@ -4,3 +4,7 @@
 - **Memory pressure:** `earlyoom` is installed, enabled and active. It avoids `init`, `systemd`, Xorg, `sshd`, Xfce session/panel and D-Bus, so under severe memory pressure Firefox is the likely victim and the supervisor can restart it.
 - **Splash:** the GTK splash waits for the kiosk window title (45s cap), so it covers the slow HDD/browser start without hanging indefinitely.
 - **Audio idle suspend:** the first WirePlumber `session.suspend-timeout-seconds = 0` attempt made the PipeWire session unresponsive and was removed; policy remains open.
+
+## Microphone idle suspend
+
+The capture source is explicitly kept out of idle suspend by a user systemd timer (`beatbox-keep-mic-awake.timer`) that runs `pactl suspend-source alsa_input.pci-0000_00_1b.0.analog-stereo 0` every 20 seconds. This avoids the earlier WirePlumber configuration that made the PipeWire session unresponsive. Verified source state `RUNNING` after enabling.
