@@ -1,6 +1,6 @@
 # BeatBox production artwork — 59-asset tracker
 
-Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **19/59 artwork designs prepared; 27 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
+Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **20/59 artwork designs prepared; 28 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
 
 1. [x] Welcome splash hero — artwork prepared, repository asset only
 2. [x] Home / Play-now hero — artwork prepared, repository asset only
@@ -21,7 +21,7 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 17. [x] Echo Me artwork — artwork prepared, repository asset only
 18. [x] Lane Match artwork — artwork prepared, repository asset only
 19. [x] Beat Memory artwork — artwork prepared, repository asset only
-20. [ ] Quick Reflex artwork
+20. [x] Quick Reflex artwork — artwork prepared, repository asset only
 21. [ ] Boss Groove artwork
 22. [ ] Rock band artwork
 23. [ ] Funk band artwork
@@ -111,7 +111,9 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 
 | 19-beat-memory.webp | 78638 | `de10d4a4aabd15745654cd7f0d48760f14a38160` |
 
-The twenty-seven numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
+| 20-quick-reflex.webp | 94010 | `74c5aeccc2253aed09a3bcfc2d6031180ba2badb` |
+
+The twenty-eight numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
 
 ### Playable stage backgrounds
 
@@ -133,6 +135,8 @@ The twenty-seven numbered Git blob SHAs returned by the repository API match the
 
 19: Beat Memory, 960×540 WebP; text-free decorative arcade illustration of colour-coded drums and a repeating recall sequence. Runtime integration pending.
 
+20: Quick Reflex, 960×540 WebP; decorative arcade mode illustration with a stopwatch, illuminated drum targets, title and illustrative stars. Do not use the painted stars as live scores or accessible controls; runtime integration pending.
+
 ### Integration candidate
 
-An isolated [production art integration tool and handoff](PRODUCTION-ART-INTEGRATION.md) has been prepared and source-transformation tested. The 16 designs remain asset-only in the shipped pages until the active application lease is handed over and browser/device acceptance completed.
+An isolated [production art integration tool and handoff](PRODUCTION-ART-INTEGRATION.md) has been prepared and source-transformation tested. The 20 designs remain asset-only in the shipped pages until the active application lease is handed over and browser/device acceptance completed.
