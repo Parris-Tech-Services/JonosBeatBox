@@ -487,7 +487,7 @@ function create(storage){
  function reset(at){if(pausedAt!==null)resume(at);if(!breakAt(at))return false;sessionXp=0;return true}
  function pause(at){if(pausedAt!==null||!advance(at))return false;pausedAt=at;return true}
  function resume(at){if(pausedAt===null||!valid(at)||at<pausedAt)return false;const elapsed=at-pausedAt;if(Number.isFinite(deadline))deadline+=elapsed;since+=elapsed;if(Number.isFinite(hitAt))hitAt+=elapsed;pausedAt=null;lastTime=at;return true}
- function prefs(value,world,at){if(!INTENSITIES.includes(value)||!Number.isInteger(world)||world<0||world>=WORLDS.length||!valid(at))return false;if(pausedAt!==null)resume(at);if(value==="off"||saved.intensity==="off"||world!==saved.world)breakAt(at);saved={...saved,intensity:value,world};prefsDirty=true;flush(at,true);return true}
+ function prefs(value,world,at,persist=true){if(!INTENSITIES.includes(value)||!Number.isInteger(world)||world<0||world>=WORLDS.length||!valid(at))return false;if(pausedAt!==null)resume(at);if(value==="off"||saved.intensity==="off"||world!==saved.world)breakAt(at);saved={...saved,intensity:value,world};if(persist){prefsDirty=true;flush(at,true)}return true}
  function snapshot(at=lastTime,reduced=false){
   const t=pausedAt??Math.max(lastTime,Number.isFinite(at)?at:lastTime),k=tier(streak),next=TIERS[k+1]??null,xp=Math.min(MAX,Math.max(restoreFloor?.xp??0,saved.xp)+pending);
   return {streak,best:Math.max(record,saved.best),tier:k,label:LABELS[k],next,progress:next===null?1:(streak-TIERS[k])/(next-TIERS[k]),xp,sessionXp,level:level(xp),world:saved.world,intensity:saved.intensity,energy:saved.intensity==="off"?0:energy(t,reduced),pulse:reduced?0:clamp(1-(t-hitAt)/700,0,1),milestone,paused:pausedAt!==null,rewards:Rewards.clean(saved.rewards,{xp,best:Math.max(record,saved.best)})};
@@ -670,7 +670,7 @@ function flowRewardControls(){
 
 function flowPrefs(){flow.prefs($("flow-intensity").value,+$("flow-world").value,performance.now());try{localStorage.setItem("beatbox-free-flow-v1",$("flow-intensity").value)}catch{}parts.length=0;zoneFlash=0;blendStart=0;flowUpdate();flowToggleUI()}
 let freeFlow="off";try{freeFlow=localStorage.getItem("beatbox-free-flow-v1")||"off"}catch{}
-if(["off","gentle","dynamic","spectacular"].includes(freeFlow))flow.prefs(freeFlow,0,performance.now());
+if(["off","gentle","dynamic","spectacular"].includes(freeFlow))flow.prefs(freeFlow,0,performance.now(),false);
 function flowToggleUI(){const b=$("flow-toggle");if(!b)return;const on=flow.snapshot().intensity!=="off";b.textContent=on?"Flow on ✦":"✦ Flow mode";if(typeof b.setAttribute==="function")b.setAttribute("aria-pressed",String(on))}
 $("flow-toggle").onclick=()=>{const on=flow.snapshot().intensity!=="off";$("flow-intensity").value=on?"off":"dynamic";flowPrefs();flowToggleUI()};
 flowToggleUI();
