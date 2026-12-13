@@ -30,3 +30,7 @@ The 140 ms refractory collapsed a 160 BPM sixteenth-note roll to roughly every o
 ## Onset calibration after the roll fix
 
 `node tools/test-onset-calibration.cjs` passed its full gate after the 90 ms change: the primary profile matched **145/145** expected onsets with **0 extras** and 113 within 12 ms; the experimental profile also matched 145/145 with 0 extras. This is emulator evidence, not real-kit recognition.
+
+## Hidden-page Flow pause (220)
+
+Free Play now calls `flow.pause()` before releasing the microphone when the page becomes hidden, and `flow.resume()` on return. Hiding or switching tabs therefore cannot manufacture a timeout or discard a legitimate streak. Full BeatBox CI **49081674498** passed; stable sequence **35** was published from `9aef741` (release `bc517fa`) and deployed to the Lenovo.
