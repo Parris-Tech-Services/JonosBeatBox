@@ -26,18 +26,74 @@ body{background:var(--page);color:var(--ink)}header{padding:12px 24px;border-col
 .desk-btns{display:flex;gap:3px}.desk-btns button{flex:1;padding:3px 2px;font:800 9px ui-monospace,monospace;border-radius:3px;background:#1a3044;border:1px solid #34536c;color:#a9c9db}.desk-btns button.on{background:#8b1e3f;border-color:#fb7185;color:#ffe4e6}.desk-btns button.solo.on{background:#8a6d1b;border-color:#facc15;color:#fff7cc}
 .desk-note{font:9px ui-monospace,monospace;color:#6f93a8;line-height:1.35;margin-top:4px}.desk-foot{display:flex;justify-content:space-between;align-items:center;padding:8px 20px;border-top:1px solid #2c465d;color:#6f93a8;font:11px ui-monospace,monospace;background:#08111c}.desk-foot button{background:#17324a;border-color:#3a6a88;color:#dff6ff;padding:6px 10px}
 @media(max-width:900px){.desk-dialog{height:calc(100vh - 8px)}.desk-body{padding:8px}.desk-strips{min-width:1050px}.desk-strip{min-width:170px}}
-header h1 a{color:inherit;text-decoration:none}</style></head><body>
-<header><div><h1><a href="index.html">JONO'S BEATBOX</a></h1><small>Music arcade · your kit, your pace <button type="button" class="version-badge" id="app-version" aria-label="About Jono's BeatBox">v1.0.6</button></small></div><nav class="ux-nav" aria-label="Studio"><a class="active" href="index.html" aria-current="page">Free Play</a><a href="drum-tutor.html">Drum Studio</a><a href="beat-lab.html">Beat Lab</a><button type="button" id="ux-theme" aria-pressed="false">Light mode</button></nav><div class="controls"><button id="mic" class="primary">Start microphone</button><button id="recal" title="Measure the quiet room again">Recalibrate</button><button id="demo">Demo</button><button id="stop">Stop</button><button id="full">Full screen</button><button id="hide">Hide controls</button></div></header>
+header h1 a{color:inherit;text-decoration:none}</style><style>
+#invitation{position:absolute;inset:24% 0 6%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;color:#f1f5ff;pointer-events:none;background:radial-gradient(ellipse closest-side,#36275b80,transparent)}
+#invitation[hidden],.hide #invitation{display:none}
+#invitation svg{width:min(70%,340px);height:46%}
+#invitation strong{font-size:clamp(22px,3vw,36px);letter-spacing:-.04em}
+#invitation span{color:#c7d7ee;font-size:16px}
+.effects .ux-modes{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}
+.ux-modes h3{grid-column:1/-1;margin:6px 0;font-size:16px}
+body>header{justify-content:space-between}
+body:not(.hide) main{display:grid;grid-template-columns:clamp(224px,22vw,310px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:12px 20px;padding:16px 24px}
+.activities{grid-row:1/5;display:grid;gap:8px;grid-template-rows:repeat(6,1fr)}
+.activities a{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--ink);background:linear-gradient(115deg,var(--chip),var(--panel));padding:12px 16px;border:1px solid var(--line);border-radius:16px;font-size:18px;font-weight:750}
+.activities small{display:block;color:var(--sub);font-size:14px;font-weight:500;margin-top:3px}
+.activities svg{width:32px;flex:none;fill:none;stroke:var(--violet);stroke-width:1.7;stroke-linejoin:round;stroke-linecap:round}
+.activities a:nth-child(odd) svg{stroke:var(--mint)}
+.activities a:first-child,.activities a:hover{border-color:var(--mint);background:var(--chip)}
+.transport,.effects{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}
+.transport strong{font-size:26px;letter-spacing:-.04em}
+.transport button,.effects select,body>header button#ux-theme{min-height:46px;font-size:16px}
+.transport #mic{background:#63ead1;color:#082337;border:0;padding-inline:24px;font-weight:800}
+.transport #stop{border:2px solid var(--violet)}
+main>.stage{min-height:320px;border:2px solid var(--line);box-shadow:0 6px 24px #05081924}
+.effects label,.effects summary,.ux-settings summary{font-size:16px;cursor:pointer}
+.effects details[open]{width:100%}
+.effects summary,.ux-settings summary{padding:12px}
+main>.ux-settings{padding:0 12px}
+main>.help{grid-column:1/-1;font-size:14px}
+.hide .activities,.hide .transport,.hide .effects,.ux-modes button[hidden]{display:none}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+@media(max-width:960px){
+ body:not(.hide) main{display:flex;padding:12px;gap:12px}
+ .activities{order:3;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto}
+ .activities a{font-size:16px;gap:8px;padding:10px;overflow-wrap:anywhere}
+ .activities svg{width:24px}
+ .transport strong{font-size:21px}
+ .transport .controls{flex-wrap:wrap}
+ .transport #mic{padding-inline:12px}
+ main>.stage{min-height:270px}
+ main .controls label{flex-wrap:wrap;max-width:100%}
+}
+</style></head><body>
+<header><div><h1><a href="index.html">JONO'S BEATBOX</a></h1><small>Music arcade · your kit, your pace <button type="button" class="version-badge" id="app-version" aria-label="About Jono's BeatBox">v1.0.6</button></small></div><nav class="ux-nav" aria-label="Studio"><button type="button" id="ux-theme" aria-pressed="false">Light mode</button></nav></header>
 <dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title"><h2 id="about-title">About Jono's BeatBox</h2><p>Version <span class="about-version" id="about-version">1.0.6</span></p><p><strong>Offline ready.</strong> BeatBox runs on this computer without an internet connection. Microphone audio is processed locally and is not recorded or uploaded.</p><p>Made for Jono · Parris Tech Services project contributors</p><div class="about-close"><button type="button" id="close-about">Done</button></div></dialog>
 <dialog class="desk-dialog" id="sound-desk" aria-labelledby="desk-title">
 <header class="desk-head"><div><small>JONO'S BEATBOX · LIVE INPUT / VISUAL BUS</small><h2 id="desk-title">SOUND ENGINEER</h2></div><div class="desk-head-right"><label>INPUT <select id="desk-input" aria-label="Microphone input"><option value="">System default</option></select></label><span id="desk-rate">48 kHz · LOCAL DSP</span><button type="button" id="desk-close">Close console</button></div></header>
 <div class="desk-body"><div class="desk-strips" id="desk-strips"></div></div>
 <footer class="desk-foot"><span>Virtual desk modelled on a live digital console: input gain, HPF, 4-band EQ, dynamics, gate, pan, channel faders, mute/solo, master. Audio never leaves this machine.</span><button type="button" id="desk-reset">Reset console</button></footer>
 </dialog>
-<main><div class="ux-intro"><div><small>FREE PLAY / VISUAL STAGE</small><br><strong>Make some noise.</strong></div><div class="ux-palette" aria-label="Colour presets"><button type="button" data-ux-palette="ocean">Ocean</button><button type="button" data-ux-palette="fire">Sunset</button><button type="button" data-ux-palette="aurora">Aurora</button><button type="button" data-ux-palette="rainbow">Rainbow</button></div></div><div id="ux-modes" class="ux-modes" aria-label="Choose visual effect"></div><section class="stage" aria-label="Music visualiser"><canvas id="screen" aria-label="Animated music visualisation"></canvas><div class="overlay"><span id="source">Ready</span><span id="count">Hits: 0</span><span id="micState"></span><span id="rhythm"></span></div></section>
-<div class="controls ux-panel"><label>Effect <select id="mode"><option value="spectrum">Spectrum</option><option value="matrix">LED matrix</option><option value="pulse">Bass pulse</option><option value="wave">Waveform</option><option value="rainbow">Rainbow</option><option value="custom">Custom pattern</option><option value="rhythm">Rhythm challenge</option><option value="galaxy">Galaxy pulse</option><option value="tunnel">Neon tunnel</option><option value="starburst">Starburst</option><option value="stage">Virtual drum stage</option><option value="drum-id">Neon Drum ID · estimate</option></select></label><label>Sensitivity <input id="gain" type="range" min="0.5" max="4" step="0.1" value="1"><output id="gainValue"></output></label><label>Brightness <input id="brightness" type="range" min="10" max="100" value="65"><output id="brightnessValue"></output></label><button id="ux-tap-proxy" type="button">Tap / hit</button><button id="ux-reset-proxy" type="button">Reset score</button></div><details class="ux-settings"><summary>Sound &amp; visual settings</summary><div class="controls"><label>Mode set <select id="modeSet"><option value="all">All worlds</option><option value="classic">Original BeatBox</option></select></label><label>Colour <select id="palette"><option value="rainbow">Rainbow</option><option value="ocean">Ocean</option><option value="fire">Fire</option><option value="custom">My colours</option></select></label><label>Colours <input type="color" id="colorA" value="#10c9ff"><input type="color" id="colorB" value="#f065d5"></label><label>Tempo <input id="tempo" type="range" min="50" max="160" value="90"><output id="tempoValue"></output></label><button id="tap">Tap / hit</button><button id="reset">Reset score</button><button type="button" id="open-desk">Open sound desk</button></div>
+<main><nav class="activities" aria-label="Activities">
+<a href="#mic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9Q12 3 21 9V17Q12 23 3 17ZM3 9Q12 15 21 9M7 11L5 4M14 11L20 3"/></svg><span>Free Play<small>Play your drums</small></span></a>
+<a href="drum-tutor.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5Q8 3 12 6Q16 3 20 5V19Q16 17 12 20Q8 17 4 19ZM12 6V20"/></svg><span>Drum Studio<small>Learn a beat</small></span></a>
+<a href="beat-lab.html?activity=arcade"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7H18Q21 7 22 18Q21 22 16 16H8Q3 22 2 18Q3 7 6 7ZM6 12H10M8 10V14M15 12H16M18 10H19"/></svg><span>Rhythm Arcade<small>Listen and copy</small></span></a>
+<a href="beat-lab.html?activity=jam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 17V6L20 3V15M8 17a3 3 0 1 1-3-3H8M20 15a3 3 0 1 1-3-3H20"/></svg><span>Jam Along<small>Join the band</small></span></a>
+<a href="beat-lab.html?activity=adventure"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20L9 7L16 20ZM13 14L17 9L23 20H16M9 7V2L15 4L9 6"/></svg><span>Adventure<small>Explore worlds</small></span></a>
+<a href="beat-lab.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4H10V11H3ZM14 4H21V11H14ZM3 15H10V22H3ZM14 15H21V22H14Z"/></svg><span>Beat Creator<small>Make a groove</small></span></a>
+</nav>
+<div class="transport"><strong>Free Play</strong><div class="controls"><button id="mic" class="primary">▶ Play with mic</button><button id="demo">Demo</button><button id="stop">Stop</button><button id="ux-tap-proxy" type="button">Tap a beat</button></div></div><section class="stage" aria-label="Music visualiser"><canvas id="screen" aria-label="Animated music visualisation"></canvas><div id="invitation"><svg viewBox="0 0 320 110" aria-hidden="true">
+<g stroke="#b6a0ff" stroke-width="3" fill="none" stroke-linecap="round">
+<path d="M49 29v64m-15 6 15-14 15 14m207-78v72m-15 6 15-14 15 14M107 78l-9 20m115-20 9 20"/>
+<ellipse cx="49" cy="27" rx="37" ry="6" transform="rotate(10 49 27)"/><ellipse cx="271" cy="21" rx="38" ry="6" transform="rotate(-10 271 21)"/>
+<path d="M76 52h47v28H76zM197 52h47v28h-47zM111 20h42v24h-42zM167 20h42v24h-42z" fill="#352963"/>
+<circle cx="160" cy="71" r="36" fill="#102740" stroke="#63ead1"/><circle cx="160" cy="71" r="28" stroke="#63ead1"/>
+<path d="M145 71h6l5-11 7 22 5-11h7" stroke="#63ead1"/></g></svg>
+<strong>Ready to rock?</strong><span>Tap a beat or press Space to try it.</span></div><div class="overlay"><span id="source">Ready</span><span id="count">Hits: 0</span><span id="micState"></span><span id="rhythm"></span></div></section>
+<div class="effects"><label>Effect <select id="mode"><option value="spectrum">Spectrum</option><option value="matrix">LED matrix</option><option value="pulse">Bass pulse</option><option value="wave">Waveform</option><option value="rainbow">Rainbow</option><option value="custom">Custom pattern</option><option value="rhythm">Rhythm challenge</option><option value="galaxy">Galaxy pulse</option><option value="tunnel">Neon tunnel</option><option value="starburst">Starburst</option><option value="stage">Virtual drum stage</option><option value="drum-id">Neon Drum ID · estimate</option></select></label><details><summary>Browse effects</summary><div id="ux-modes" class="ux-modes" aria-label="Choose visual effect"></div></details></div>
+<details class="ux-settings"><summary>Settings &amp; help</summary><div class="controls ux-panel"><label>Sensitivity <input id="gain" type="range" min="0.5" max="4" step="0.1" value="1"><output id="gainValue"></output></label><label>Brightness <input id="brightness" type="range" min="10" max="100" value="65"><output id="brightnessValue"></output></label><button id="ux-reset-proxy" type="button">Reset score</button></div><div class="controls"><button id="recal" title="Measure the quiet room again">Recalibrate</button><button id="full">Full screen</button><button id="hide">Hide controls</button></div><div class="ux-palette" aria-label="Colour presets"><button type="button" data-ux-palette="ocean">Ocean</button><button type="button" data-ux-palette="fire">Sunset</button><button type="button" data-ux-palette="aurora">Aurora</button><button type="button" data-ux-palette="rainbow">Rainbow</button></div><div class="controls"><label>Mode set <select id="modeSet"><option value="all">All worlds</option><option value="classic">Original BeatBox</option></select></label><label>Colour <select id="palette"><option value="rainbow">Rainbow</option><option value="ocean">Ocean</option><option value="fire">Fire</option><option value="custom">My colours</option></select></label><label>Colours <input type="color" id="colorA" value="#10c9ff"><input type="color" id="colorB" value="#f065d5"></label><label>Tempo <input id="tempo" type="range" min="50" max="160" value="90"><output id="tempoValue"></output></label><button id="tap">Tap / hit</button><button id="reset">Reset score</button><button type="button" id="open-desk">Open sound desk</button></div>
 <div class="controls" id="patternRow" hidden><label>Pattern <select id="pattern"><option value="rings">Expanding rings</option><option value="checker">Checkerboard</option><option value="columns">Columns</option><option value="diagonal">Diagonal</option></select></label><label>Pixels <input id="pixels" type="range" min="4" max="16" value="8"><output id="pixelsValue"></output></label></div>
-</details><p class="help ux-foot" id="status" role="status">Choose Start microphone or try Demo. Sound stays on this device.</p><p class="help">Space: simulate hit · F: full screen · H: hide controls · 1–7: effects. Rhythm mode: match the visual beat; it is a practice game, not precise musical assessment. No audio is recorded.</p></main><button id="show">Show controls (H)</button>
+</details><p class="help ux-foot" id="status" role="status">Play with mic to use your drums, or tap a beat without a mic. Sound stays on this device.</p><p class="help">Space: simulate hit · F: full screen · H: hide controls · 1–7: effects. Rhythm mode: match the visual beat; it is a practice game, not precise musical assessment. No audio is recorded.</p></main><button id="show">Show controls (H)</button>
 <script>
 "use strict";
 const lite=new URLSearchParams(location.search).get("lite")==="1";
@@ -408,11 +464,22 @@ window.addEventListener("pagehide",()=>{request++;release();source="idle"});
 <script>
 (function(){
  const el=id=>document.getElementById(id),mode=el('mode'),theme=el('ux-theme');
+ const invitation=el('invitation');
+ const dismiss=()=>{invitation.hidden=true};
+ for(const id of ['mic','demo','tap','mode'])el(id).addEventListener(id==='mode'?'input':'click',dismiss);
+ document.addEventListener('keydown',e=>{if(e.code==='Space'||/^[1-7]$/.test(e.key))dismiss()});
+ if(mode.value!=='spectrum')dismiss();
  const descriptions=['Colour bars','Pixel lights','Bass rings','Sound waves','Colour flow','Make a pattern','Follow the beat','Radial galaxy','Warp tunnel','Star burst','Virtual kit'];
  const buttons=Array.from(mode.options,(o,i)=>{const b=document.createElement('button');b.type='button';b.textContent=o.textContent;const sub=document.createElement('span');sub.textContent=descriptions[i]||'Visual effect';b.append(sub);b.dataset.value=o.value;b.onclick=()=>{mode.value=o.value;mode.dispatchEvent(new Event('input',{bubbles:true}));sync()};el('ux-modes').append(b);return b});
+ const groups=[['Sound and colour',[0,1,2,3,4,5]],['Play and practise',[6,10,11]],['Space',[7,8,9]]];
+ const headings=groups.map(([name,indices])=>{
+   const heading=document.createElement('h3');heading.textContent=name;
+   el('ux-modes').append(heading,...indices.map(i=>buttons[i]));
+   return heading;
+ });
  const classicModes=["spectrum","matrix","pulse","wave","rainbow","custom","rhythm"];
  const modeSet=el("modeSet");
- function applySet(){const classic=modeSet&&modeSet.value==="classic";buttons.forEach(b=>{b.hidden=classic&&!classicModes.includes(b.dataset.value)});if(classic&&!classicModes.includes(mode.value)){mode.value="spectrum";mode.dispatchEvent(new Event("input",{bubbles:true}))}}
+ function applySet(){const classic=modeSet&&modeSet.value==="classic";headings[2].hidden=classic;buttons.forEach(b=>{b.hidden=classic&&!classicModes.includes(b.dataset.value)});if(classic&&!classicModes.includes(mode.value)){mode.value="spectrum";mode.dispatchEvent(new Event("input",{bubbles:true}))}}
  function sync(){buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.value===mode.value)))}
  if(modeSet){let ms="all";try{ms=localStorage.getItem("beatbox-mode-set-v1")||"all"}catch{}modeSet.value=ms;modeSet.onchange=()=>{try{localStorage.setItem("beatbox-mode-set-v1",modeSet.value)}catch{}applySet()};applySet()}
  function setTheme(t){document.documentElement.dataset.theme=t;theme.textContent=t==='light'?'Dark mode':'Light mode';theme.setAttribute('aria-pressed',String(t==='light'));try{localStorage.setItem('beatbox-theme-v1',t)}catch{}}
