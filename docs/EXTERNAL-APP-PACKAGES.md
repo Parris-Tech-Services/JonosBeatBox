@@ -44,3 +44,9 @@ node modules/external-apps.js --self-test
 The isolated [CI run 49081591706](https://github.com/Parris-Tech-Services/JonosBeatBox/actions/runs/49081591706) passed the Python fixtures and JS catalogue suite. Initial fixture expected 10 rather than 11 BeatSense files (licence counted separately); corrected. Two StickLab pin transcription errors were also corrected against immutable upstream trees. Final download verification is tracked by [CI 49081674357](https://github.com/Parris-Tech-Services/JonosBeatBox/actions/runs/49081674357); consult the actual outcome. Fixtures include real loopback HTTP with fake processes; no claim of real process or browser microphone acceptance.
 
 Next: test actual local web apps in isolated native Firefox/Chromium, review licence/security, implement reviewed wrappers and Settings transport/host integration under claims, then DeepSeek verifies C260 before installation/readiness. No automatic publication of this candidate.
+
+## Offline staging on the C260, 13 December 2026
+
+StickLab, BeatSense and DrumCraft source trees were staged under `/home/jono/external-apps-stage/` with the pinned downloader; every blob hash verified. They are not installed and not exposed by the Settings catalogue.
+
+StickLab was served from a loopback-only Python static server and opened in a separate Firefox profile on the C260. The full Today screen, workout options, navigation and local artwork rendered with no internet dependency. No external requests were made; the only non-local URL in the tree is an upstream project link in README/attribution, not a runtime fetch. Trainer microphone testing is still outstanding, and the full licence text is not present at the pinned upstream revision, so StickLab remains **not Ready**.
