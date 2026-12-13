@@ -41,7 +41,7 @@ function transform(html){
  rep('el("pg-start").onclick=()=>{selectedMission=null;startArcade()};','el("pg-start").onclick=()=>{selectedMission=worldVisit?.mission??null;startArcade()};el("pg-world-back").onclick=()=>show("adventure");');
  rep('if(lastRound?.mission!=null){show("adventure");return}','if(worldVisit||lastRound?.mission!=null){show("adventure");return}');
  rep('const reduced=el("pg-reduce").checked,fs=flow.tick(flowNow(),reduced);flowUpdate(fs);stage.draw(context,canvas.width,canvas.height,+el("pg-theme").value,+el("pg-stage").value,reduced,fs.intensity==="off"?null:(ctx,w,h)=>Flow.drawScene(ctx,w,h,fs,flowNow(),reduced,flowArt(fs.world)));','const reduced=el("pg-reduce").checked,fs=flow.tick(flowNow(),reduced);flowUpdate(fs);const scene=worldVisit?{...fs,world:worldVisit.world,...(fs.intensity==="off"?{intensity:"gentle",energy:0,tier:0,pulse:0}:{})}:fs;stage.draw(context,canvas.width,canvas.height,+el("pg-theme").value,+el("pg-stage").value,reduced,scene.intensity==="off"?null:(ctx,w,h)=>Flow.drawScene(ctx,w,h,scene,flowNow(),reduced||fs.intensity==="off",flowArt(scene.world)));');
- rep('wait:!!active?.wait}),stage};','wait:!!active?.wait,world:worldVisit?.world??null,mission:worldVisit?.mission??null}),stage};');
+ rep('wait:!!active?.wait})','wait:!!active?.wait,world:worldVisit?.world??null,mission:worldVisit?.mission??null})');
  return s;
 }
 if(require.main===module){const fs=require("node:fs"),file=process.argv[2]||"beat-lab.html";const old=fs.readFileSync(file,"utf8"),next=transform(old);if(next!==old)fs.writeFileSync(file,next);console.log(next===old?"World navigation already integrated":"World navigation integrated into "+file)}
