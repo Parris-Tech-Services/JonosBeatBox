@@ -1,0 +1,28 @@
+name: Production artwork candidate acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/integrate-production-art.cjs'
+      - 'tools/browser-production-art.cjs'
+      - '.github/workflows/production-art.yml'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Deterministic source and renderer checks
+        run: node tools/test-production-art.cjs
+      - name: Install isolated browsers
+        run: |
+          npm install --prefix "$RUNNER_TEMP/art-browsers" --ignore-scripts --no-audit --no-fund playwright@1.66.0
+          "$RUNNER_TEMP/art-browsers/node_modules/.bin/playwright" install --with-deps chromium firefox
+          echo "NODE_PATH=$RUNNER_TEMP/art-browsers/node_modules" >> "$GITHUB_ENV"
+      - name: Exercise real transformed pages without changing checkout
+        run: node tools/browser-production-art.cjs

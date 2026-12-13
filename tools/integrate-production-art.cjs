@@ -51,13 +51,13 @@ function integrate(page,source,data){
   once('STAGES=["Studio","Concert","Space Stage","Cyber Tunnel","Galaxy Arena"]','STAGES=["Studio","Concert","Space Stage","Cyber Tunnel","Galaxy Arena","Rhythm Forest"]');
   once('function createStage(){let energy=[0,0,0,0,0],','function createStage(){let artEnergy=[0,0,0,0,0],energy=[0,0,0,0,0],');
   once('if(i<0)return;energy[i]=1;','if(i<0)return;artEnergy[i]=1;energy[i]=1;');
-  once('energy=energy.map(e=>e*Math.exp(-dt/900));','energy=energy.map(e=>e*Math.exp(-dt/900));artEnergy=artEnergy.map(e=>e*Math.exp(-dt/450));');
+  once('energy=energy.map(e=>e*Math.exp(-dt/900));','energy=energy.map(e=>e*Math.exp(-dt/900));artEnergy=reduced?[0,0,0,0,0]:artEnergy.map(e=>e*Math.exp(-dt/450));');
   const early='draw(ctx,w,h,theme=0,stage=1,reduced=false){if(!(w>0&&h>0))return;';
   once(early,early+'if(stage===5&&globalThis.BeatBoxProductionArt?.draw(ctx,w,h,artEnergy,{forest:true,reduced})){return;}');
   const hardware='// Hardware silhouettes, stands, drum shells and illuminated skins.';
   once(hardware,'if(stage!==5&&globalThis.BeatBoxProductionArt?.draw(ctx,w,h,artEnergy,{keepBackdrop:true,reduced})){ctx.globalAlpha=1;ctx.fillStyle="#eaf6ff";ctx.font="12px system-ui";ctx.textAlign="center";ctx.fillText(STAGES[stage]||STAGES[0],w/2,18);ctx.restore();return;}\n '+hardware);
   once('el("pg-stage").value=String(z)','el("pg-stage").value=String(z===0?5:z)');
-  once('show("arcade");selectedMission=id;el("pg-game").value=m.game;','show("arcade");selectedMission=id;if(z===0)el("pg-stage").value="5";el("pg-game").value=m.game;');
+  once('show("arcade");selectedMission=id;el("pg-game").value=m.game;','show("arcade");selectedMission=id;el("pg-stage").value=String(z===0?5:z);el("pg-game").value=m.game;');
  }else throw Error("Unrecognised page "+page);
  const first=source.indexOf("<script>");if(first<0)throw Error("Missing script");
  source=source.slice(0,first)+runtime+source.slice(first);

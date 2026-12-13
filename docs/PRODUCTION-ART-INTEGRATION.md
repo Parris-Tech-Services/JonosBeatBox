@@ -24,3 +24,7 @@ Transformer fails closed if source anchors changed. Reconcile current inline/mod
 ## Offline Chromium renderer fixture
 
 Chromium 144.0.7559.96, headless, offline, CSP restricted to inline script and data images. Local copies of the production WebPs and the renderer implementation were used in a standalone canvas fixture (not the full application). All 10 images decoded at their expected dimensions. All five family strikes changed pixels relative to idle (25,522 / 15,267 / 10,019 / 6,143 / 14,588). Reduced-motion output was pixel-identical to idle. Compact 390×300 canvas rendered successfully. Zero page errors and zero HTTP(S) requests. This is renderer evidence only; source integration and actual app/Lenovo acceptance are still outstanding.
+
+## Full application acceptance candidate
+
+Added `tools/browser-production-art.cjs` and a separately scoped GitHub Actions workflow. It serves the actual transformed application pages in memory in Chromium and Firefox, at desktop and compact viewports. It checks actual renderer use, each drum family, stage and mission routing, reduced motion, preserved routes, byte limits and unexpected requests. No app file is modified. It also corrects a stage-selection carryover bug when switching from Forest to other missions and clears hit energy under reduced motion. CI results are required; adding a test is not evidence that it passed. Screenshots and reports are written to the runner's temporary directory. Physical mic and Lenovo acceptance remain separate.
