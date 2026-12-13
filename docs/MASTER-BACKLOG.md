@@ -274,6 +274,8 @@ instrument rather than a toy.
 
 172. [ ] [P1] **Add a Play Store-style Settings update panel.** Report locally verified installed release, last check, checking, update available/downloading, latest installed, offline/error and rollback states. Manual check triggers only the existing restricted app updater; safe user-controlled reload, no external browser requests. Verify on Lenovo.
 
+173. [ ] [P1] **Add safe version selection in Settings.** List retained verified app releases, allow an explicit confirmed switch, hold a selected older release until automatic updates are resumed, preserve preferences and the anti-downgrade floor, revalidate hashes, and show actual installed state. No arbitrary Git URLs, root commands or OS downgrade. Verify on C260.
+
 ## Release gate
 
 A gift-ready release requires all P0 tasks and the core P1 real-device acceptance checks, not every optional feature. Record exceptions, actual results and unresolved issues. Do not delay the working gift for P2 additions. Keep a stable working release before adding experimental features.
