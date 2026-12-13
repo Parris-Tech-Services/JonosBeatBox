@@ -222,7 +222,7 @@ function makeBandRanges(analyser, sampleRate) {
 const reduceMotion=(()=>{try{return !!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)}catch(e){return false}})();
 let combo=0,bestCombo=0,bestHits=0,lastZone="",zoneFlash=0,celebrate=0,celebrateText="",celebrateDur=1500;
 let sessionStart=0,goalHits=100,goalDone=false;
-const tempoGaps=[],kitPulse={kick:0,snare:0,hats:0};let lastZoneAt=0;
+const tempoGaps=[],kitPulse={tom:0,floor:0,kick:0,snare:0,hats:0};let lastZoneAt=0;
 // WCAG 2.3.1 asks for no more than three flashes per second. A loud drum kit
 // plus a full-screen flash is the highest photosensitivity risk in this app,
 // so flashes are budgeted rather than assumed harmless.
@@ -232,12 +232,50 @@ function diagnostics(){return {sampleRate:audio?audio.sampleRate:0,fftSize:analy
 const blendCanvas=document.createElement("canvas"),blendCtx=blendCanvas.getContext("2d");
 function allowFlash(now){while(flashTimes.length&&now-flashTimes[0]>1000)flashTimes.shift();if(flashTimes.length>=3)return false;flashTimes.push(now);flashTotal++;return true}
 const parts=[];
-const ZONES={kick:{c:"#ff5d6c",n:"Kick"},snare:{c:"#ffd166",n:"Snare"},hats:{c:"#5de2ff",n:"Hats"}};
+const ZONES={tom:{c:"#ac96ff",n:"Rack tom"},floor:{c:"#62edaa",n:"Floor tom"},kick:{c:"#ff5d6c",n:"Kick"},snare:{c:"#ffd166",n:"Snare"},hats:{c:"#5de2ff",n:"Hi-hat / cymbal"}};
 function loadBest(){try{const b=JSON.parse(localStorage.getItem("beatbox-best-v1")||"{}");bestCombo=Number(b.combo)||0;bestHits=Number(b.hits)||0}catch(e){}}
 function saveBest(){try{localStorage.setItem("beatbox-best-v1",JSON.stringify({combo:bestCombo,hits:bestHits}))}catch(e){}}
 loadBest();
 // Approximate, from three broad band groups -- labelled as such in the UI.
 function zoneOf(){let lo=0,mid=0,hi=0;for(let i=0;i<32;i++){const v=bands[i]||0;if(i<6)lo+=v;else if(i<18)mid+=v;else hi+=v}const m=Math.max(lo,mid,hi);if(m<.06)return "";return m===lo?"kick":m===mid?"snare":"hats"}
+// Estimate a family from a short attack. Brightness is relative to total
+// energy, so changing input gain alone cannot change the label.
+function drumFamily(x,sr){
+  let power=0,difference=0,peak=0;
+  for(let i=0;i<x.length;i++){
+    power+=x[i]*x[i];
+    if(i)difference+=(x[i]-x[i-1])**2;
+    peak=Math.max(peak,Math.abs(x[i]));
+  }
+  if(!power)return null;
+  const brightness=difference/power;
+  if(brightness>2.3)return "high";
+  if(brightness>.16)return "mid";
+  // Compare the resonant body with the initial attack. A kick often
+  // sweeps down through the range occupied by the floor tom.
+  let start=0;
+  while(start<x.length&&Math.abs(x[start])<peak*.2)start++;
+  function pitch(frame){
+    let best=0,hz=0;
+    for(let f=45;f<=345;f+=5){
+      const energy=goertzel(frame,sr,f);
+      if(energy>best){best=energy;hz=f}
+    }
+    return hz;
+  }
+  const body=x.subarray(start);
+  const hz=pitch(body);
+  if(hz<85)return "low";
+  if(hz>=145)return "tom";
+  const split=Math.floor(body.length/2);
+  return pitch(body.subarray(0,split))-pitch(body.subarray(split))>18?"low":"floor";
+}
+const KIT_KEY="beatbox-drum-kit-v1",KIT_LANES=["low","tom","floor","mid","high"],KIT_LABELS={low:"KICK",tom:"TOM",floor:"FLOOR TOM",mid:"SNARE",high:"HAT"};
+let kitTemplates=null;
+try{kitTemplates=JSON.parse(localStorage.getItem(KIT_KEY)||"null")}catch{}
+function goertzel(x,sr,f){const k=2*Math.cos(2*Math.PI*f/sr);let s1=0,s2=0;for(const v of x){const s0=v+k*s1-s2;s2=s1;s1=s0}return Math.max(0,s1*s1+s2*s2-k*s1*s2)}
+function drumFeatures(wave,sr,zcr){const fs=[60,90,120,160,220,300,600,1200,2500,5000,8000];const s0=Math.sqrt(wave.reduce((a,v)=>a+v*v,0)/wave.length)||1;const x=wave.map(v=>v/s0*.1);const raw=fs.map(f=>Math.log10(1+goertzel(x,sr,f)));raw.push(Math.log10(1+zcr));const mean=raw.reduce((a,b)=>a+b,0)/raw.length;const v=raw.map(x=>x-mean);const n=Math.hypot(...v)||1;return v.map(x=>x/n)}
+function kitMatch(f){if(!kitTemplates)return null;let best=null,bd=1e9;for(const lane of KIT_LANES){const t=kitTemplates[lane];if(!t)continue;const list=Array.isArray(t[0])?t:[t];for(const proto of list){if(!Array.isArray(proto)||proto.length!==f.length||!proto.every(Number.isFinite))continue;const d=Math.hypot(...f.map((v,i)=>v-proto[i]));if(d<bd){bd=d;best=lane}}}return bd<1.35?best:null}
 function zoneFromBands(values){let lo=0,mid=0,hi=0;for(let i=0;i<32;i++){const v=values[i]||0;if(i<6)lo+=v;else if(i<18)mid+=v;else hi+=v}const m=Math.max(lo,mid,hi);if(m<.08)return zoneOf();return m===lo?"kick":m===mid?"snare":"hats"}
 function spawnBurst(zone,strength){if(reduceMotion||!W||!H)return;const n=Math.round(6+strength*14),c=(ZONES[zone]||{}).c||"#9fd6ff",cx=W/2,cy=H*.72;for(let i=0;i<n;i++){const a=Math.random()*Math.PI*2,s=1.2+Math.random()*3.4*(.5+strength);parts.push({x:cx+(Math.random()-.5)*W*.34,y:cy,vx:Math.cos(a)*s*2.1,vy:Math.sin(a)*s*2.1-2.2,c:c,r:1.4+Math.random()*3,life:480+Math.random()*380})}if(parts.length>360)parts.splice(0,parts.length-360)}
 
@@ -273,6 +311,8 @@ function drawStage(now){
   for(const side of [-1,1]){const tr=kickR*.38;ctx.fillStyle=colour(.7,.4);ctx.strokeStyle=colour(.7,.85);ctx.beginPath();ctx.ellipse(cx+side*kickR*.72,floor-kickR*1.15,tr,tr*.55,0,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.strokeStyle=colour(.75,.6);ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(cx+side*kickR*.72,floor-kickR*1.15);ctx.lineTo(cx+side*kickR*1.3,floor-kickR*.1);ctx.stroke();}
   for(const side of [-1,1]){ctx.strokeStyle=colour(.3,.75);ctx.lineWidth=3;ctx.beginPath();ctx.ellipse(cx+side*kickR*1.55,floor-kickR*1.85,kickR*.46,kickR*.12,side*.2,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.moveTo(cx+side*kickR*1.55,floor-kickR*1.85);ctx.lineTo(cx+side*kickR*1.55,floor-kickR*.25);ctx.stroke();}
   const glow=(name,x,y,r)=>{const p=kitPulse[name]||0;if(p>.015&&!reduceMotion){ctx.save();ctx.globalCompositeOperation="lighter";ctx.strokeStyle=ZONES[name].c;ctx.shadowColor=ZONES[name].c;ctx.shadowBlur=18+42*p;ctx.globalAlpha=.35+.65*p;ctx.lineWidth=3+8*p;ctx.beginPath();ctx.arc(x,y,r*(1.18+p*.42),0,Math.PI*2);ctx.stroke();ctx.restore();kitPulse[name]*=Math.pow(.90,16/16.67)}};
+  glow("tom",cx-kickR*.72,floor-kickR*1.15,kickR*.38);
+  glow("floor",cx+kickR*.72,floor-kickR*1.15,kickR*.38);
   glow("kick",cx,floor-kickR*.55,kickR);glow("snare",cx-kickR*1.15,floor-kickR*.5,snareR);glow("hats",cx+kickR*1.55,floor-kickR*1.85,kickR*.46);
   ctx.fillStyle="rgba(220,235,255,.85)";ctx.font="12px system-ui";ctx.textAlign="center";ctx.fillText("KICK",cx,floor+kickR*.55);ctx.fillText("SNARE",cx-kickR*1.15,floor-snareR*.1);ctx.fillText("HATS / CYMBAL",cx+kickR*1.55,floor-kickR*1.55);
   if($("mode").value==="drum-id"){ctx.font="800 13px system-ui";ctx.fillStyle="#eaf4ff";ctx.shadowColor=lastZone?ZONES[lastZone].c:"#63ead1";ctx.shadowBlur=lastZone&&now-lastZoneAt<1200?24:0;const name=lastZone?"LIKELY "+ZONES[lastZone].n.toUpperCase()+" · ESTIMATE":"DRUM ID · ESTIMATE — PLAY A HIT";ctx.fillText(name,cx,H*.14);ctx.shadowBlur=0}
@@ -293,18 +333,18 @@ function kitEnergy(){let lo=0,mid=0,hi=0;for(let i=0;i<32;i++){const v=bands[i]|
 function drawKit(dt){
   if(!W||!H||reduceMotion)return;
   const e=kitEnergy(),base=Math.min(W,H)*.05,gap=base*2.6,cx=W/2,y=base*2.9;
-  [["kick",0],["snare",1],["hats",2]].forEach(function(pair,k){
+  [["kick",0],["tom",3],["floor",3],["snare",1],["hats",2]].forEach(function(pair,k){
     const name=pair[0],idx=pair[1];
     kitPulse[name]*=Math.pow(.92,dt/16.67);
-    const v=Math.max(clamp(e[idx]*2.2),kitPulse[name]),x=cx+(k-1)*gap,r=base*(.75+.5*v);
+    const v=Math.max(clamp((e[idx]||0)*2.2),kitPulse[name]),x=cx+(k-2)*gap,r=base*(.75+.5*v);
     ctx.globalAlpha=.22+.78*v;ctx.fillStyle=ZONES[name].c;ctx.beginPath();
-    if(name==="kick")ctx.arc(x,y,r,0,Math.PI*2);
+    if(name==="kick"||idx===3)ctx.arc(x,y,r,0,Math.PI*2);
     else if(name==="snare")ctx.rect(x-r*.85,y-r*.85,r*1.7,r*1.7);
     else{ctx.moveTo(x,y-r);ctx.lineTo(x+r,y+r*.8);ctx.lineTo(x-r,y+r*.8);ctx.closePath()}
     ctx.fill();ctx.globalAlpha=1;
   });
   ctx.fillStyle="rgba(170,190,225,.55)";ctx.textAlign="center";ctx.font=Math.max(10,Math.round(base*.42))+"px system-ui";
-  ctx.fillText("approx. drum detection",cx,y+base*2.9);
+  ctx.fillText(lastZone?"Likely "+ZONES[lastZone].n:"approx. drum detection",cx,y+base*2.9);
 }
 function estimatedBpm(){if(tempoGaps.length<3)return 0;const bpm=tempoGaps.map(function(g){let b=60000/g;while(b>180)b/=2;while(b<60)b*=2;return b}).sort(function(x,y){return x-y}),m=bpm[Math.floor(bpm.length/2)];if(!m)return 0;return Math.round(clamp(m,40,180))}
 function fmtTime(ms){const t=Math.max(0,Math.floor(ms/1000));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")}
@@ -352,7 +392,7 @@ function colour(i,amount=1,alpha=1){const b=Number($("brightness").value)/100;le
 function sample(now,dt){const gain=Number($("gain").value);let raw=0;
 if(source==="mic"&&analyser&&micDetector){
   const audioNow=audio.currentTime*1000;
-  if(audioNow-lastAudioHop>=10){
+  if(audioNow>lastAudioHop){
     lastAudioHop=audioNow;
     analyser.getFloatFrequencyData(frequency);
     analyser.getFloatTimeDomainData(wave);
@@ -375,7 +415,19 @@ if(source==="mic"&&analyser&&micDetector){
       if(!micWasReady){micWasReady=true;micReadyAt=now;status("Listening. Tap a drum or clap — recalibrate if the room changes.");$("source").textContent="LIVE MICROPHONE"}
       if(now<clipUntil){clipState=true;$("micState").textContent="CLIPPING — too loud";status("Clipping: lower the microphone boost or move back.")}
       else{if(clipState){clipState=false;status("Listening. Tap a drum or clap — recalibrate if the room changes.")}$("micState").textContent=""}
-      if(result.hit)hit(now,false,zoneFromBands(result.bands));
+      if(result.hit){
+        const token=request,fallback=zoneFromBands(result.bands);
+        setTimeout(()=>{
+          if(token!==request||!analyser)return;
+          analyser.getFloatTimeDomainData(wave);
+          let crossings=0;
+          for(let i=1;i<wave.length;i++)if((wave[i]<0)!==(wave[i-1]<0))crossings++;
+          const sr=audio.sampleRate;
+          const taught=kitTemplates&&kitMatch(drumFeatures(wave,sr,crossings*sr/(2*wave.length)));
+          const lane=taught||drumFamily(wave,sr);
+          hit(now,false,({low:"kick",mid:"snare",high:"hats",tom:"tom",floor:"floor"})[lane]||fallback);
+        },24);
+      }
       for(let i=0;i<32;i++)bands[i]=Math.max(result.bands[i],bands[i]*.86);
       const __m=deskMasterGain();for(let i=0;i<32;i++){const __b=i<6?deskBusGain("kick"):i<18?deskBusGain("snare"):deskBusGain("hats");bands[i]=clamp(bands[i]*__m*__b)}
       raw=clamp(rms*6,0,1)*__m;
