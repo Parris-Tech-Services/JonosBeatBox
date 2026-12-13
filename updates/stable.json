@@ -1,20 +1,20 @@
 {
-  "commit": "2f3ddc472c7764ad3211d225b0bbbdbb14cfb84f",
-  "evidence": "2f3ddc4: v1.0.28 removes likely prefix from drum labels; app 114/114",
+  "commit": "e12de3bf6959f4a04b9d9b8033d4da6752eb54cb",
+  "evidence": "e12de3b: v1.0.29 splash timeout, invitation dismissal, no Likely labels; app 114/114",
   "files": {
     "beat-lab.html": {
-      "sha256": "0a13488ec33d71daa10fa5aa4736d942b15a12185398a8e7303a92d263359ab8",
-      "size": 981968
+      "sha256": "fbb6fefa8dc1e058b56604e05f87f65fc5a82164ae9cc407e7833b2e84623771",
+      "size": 982470
     },
     "drum-tutor.html": {
       "sha256": "f42f221cb2642345008ffebe0731ba1e267b3915fd659ac9fa5ab76373611669",
       "size": 243565
     },
     "index.html": {
-      "sha256": "c3a4a809d88bf250b0770e83941ad9e16957d85ed8be399c5f37272e8b7d8143",
-      "size": 355953
+      "sha256": "17f344812df1e088607609f8ffbc00f12aaf75480e81f434c71fa038a1e56134",
+      "size": 357033
     }
   },
   "schema": 1,
-  "sequence": 28
+  "sequence": 29
 }
