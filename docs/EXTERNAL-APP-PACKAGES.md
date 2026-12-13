@@ -62,3 +62,15 @@ Source inspection at the pinned revision found:
 The app therefore requests live microphone input but does not record or transmit it. This is source evidence, not a physical microphone/timing acceptance. The separate Firefox test window loaded the complete Today screen from a loopback static server with no internet dependency.
 
 StickLab remains **not Ready** until the full licence text is resolved and trainer microphone timing is tested on the C260. Its test window and local static server were closed; the BeatBox kiosk remained running.
+
+### BeatSense offline/privacy audit
+
+BeatSense was served from a loopback static server and opened in a separate Firefox profile on the C260. The BPM dial, rhythm meter, tempo graph and controls rendered with no network access.
+
+Source inspection:
+
+- `getUserMedia` is used for live tempo input.
+- No `MediaRecorder` and no audio upload.
+- History is stored in `localStorage` (`beatsense.history`).
+- The service-worker fetch path is same-origin only, and registration is limited to HTTPS; the local HTTP server therefore runs without a service worker.
+- The app remains **not Ready**: physical microphone tempo accuracy, quiet/noisy input, tempo changes and offline reload need acceptance.
