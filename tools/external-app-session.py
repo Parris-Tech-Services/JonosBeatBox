@@ -7,6 +7,7 @@ import http.server
 import json
 import mimetypes
 import os
+import pathlib
 from pathlib import Path
 import re
 import secrets
@@ -75,7 +76,7 @@ def profile_for(app,home=None):
 def local_html(data,origin,token):
     # Add a fixed return control; do not modify the upstream source on disk.
     text=data.decode("utf-8")
-    script="""<script>(()=>{const b=document.createElement('button');b.type='button';b.textContent='← Return to BeatBox';b.id='bb-external-return';b.style.cssText='position:fixed;top:8px;right:8px;z-index:2147483647;padding:12px;background:#18233a;color:#fff;border:1px solid #aabbd0;border-radius:8px;font:600 15px system-ui';document.body.append(b);b.onclick=async()=>{b.disabled=true;try{const r=await fetch('/__return',{method:'POST',headers:{'X-BeatBox-Return':TOKEN}});if(!r.ok)throw Error();}catch{b.disabled=false;b.textContent='Retry return to BeatBox'}};document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(a){try{const u=new URL(a.href,location.href);if(u.origin!==location.origin){e.preventDefault();e.stopImmediatePropagation()}}catch{e.preventDefault()}}},true);})();</script>""".replace("TOKEN",json.dumps(token))
+    script="""<script>(()=>{const b=document.createElement('button');b.type='button';b.textContent='← Return to BeatBox';b.id='bb-external-return';b.style.cssText='position:fixed;top:8px;right:8px;z-index:2147483647;padding:12px;background:#18233a;color:#fff;border:1px solid #aabbd0;border-radius:8px;font:600 15px system-ui';document.body.append(b);b.onclick=async()=>{b.disabled=true;try{const r=await fetch('/__return',{method:'POST',headers:{'X-BeatBox-Return':TOKEN}});if(!r.ok)throw Error();}catch{b.disabled=false;b.textContent='Retry return to BeatBox'}};document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();b.click()}},true);document.addEventListener('click',e=>{const a=e.target.closest?.('a[href]');if(a){try{const u=new URL(a.href,location.href);if(u.origin!==location.origin){e.preventDefault();e.stopImmediatePropagation()}}catch{e.preventDefault()}}},true);})();</script>""".replace("TOKEN",json.dumps(token))
     if "</body>" not in text.lower():raise ValueError("No closing body tag")
     i=text.lower().rindex("</body>")
     return (text[:i]+script+text[i:]).encode()
@@ -138,6 +139,8 @@ def run(app):
         # Do not signal unrelated processes. A surviving descendant in the
         # broker's group keeps its session uncertain; require device review.
         if proc and proc.poll() is None:proc.terminate()
+        try:pathlib.Path("/tmp/jonos-external-session.pid").unlink(missing_ok=True)
+        except OSError:pass
 
 def make_kiosk_handler(base,broker_module,marker):
     """Wrap the reviewed installed launcher handler, not the legacy installer.
