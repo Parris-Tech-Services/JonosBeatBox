@@ -2,8 +2,11 @@
 "use strict";
 // Static release guard, not a substitute for a browser network trace.
 const fs=require("node:fs"),path=require("node:path");
-const assets=["index.html","drum-tutor.html","beat-lab.html","modules/music-core.js","modules/visual-worlds.js","audio-detector.js"];
+const assets=["index.html","drum-tutor.html","beat-lab.html","modules/music-core.js","modules/visual-worlds.js","modules/playground.js","modules/update-panel.js","modules/version-picker.js","audio-detector.js"];
+const reviewedLocalAdapters=["BeatBoxUpdate.mount(document,async(path,options)=>{if(![\"/update-status.json\",\"/update-check\"].includes(path))throw Error(\"Unexpected update route\");const r=await fetch(path,{...options,credentials:\"same-origin\",redirect:\"error\",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error(\"Update service unavailable\");return r.json()});","BeatBoxVersions.mount(document,async(p,o)=>{if(![\"/update-versions.json\",\"/update-version\"].includes(p))throw Error(\"Invalid route\");const r=await fetch(p,{...o,cache:\"no-store\",credentials:\"same-origin\",redirect:\"error\",signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error(\"Version service unavailable\");return r.json()});"];
 function audit(name,source){
+ // Exact reviewed same-origin adapters only; any altered or additional fetch remains flagged.
+ if(name==="index.html")for(const adapter of reviewedLocalAdapters)if(source.split(adapter).length===2)source=source.replace(adapter,adapter.replace(/[^\n]/g," "));
  const rules=[
  ["remote resource",/<(?:script|link|img|iframe|audio|video|source|object|embed)\b[^>]*(?:src|href|data)\s*=\s*["'](?:https?:)?\/\//gi],
  ["CSS remote import or URL",/(?:@import\s*["'](?:https?:)?\/\/|url\(\s*["']?(?:https?:)?\/\/)/gi],
