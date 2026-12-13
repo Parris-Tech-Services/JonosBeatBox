@@ -106,23 +106,6 @@
       ],
       "claimed_at": "2026-12-13T02:47:00Z",
       "expires_at": "2026-12-13T03:32:00Z"
-    },
-    {
-      "lease_id": "f8b31f47-573c-4e0f-a57a-3c71ba40dd37",
-      "owner": "chatgpt",
-      "tasks": [
-        93,
-        99,
-        187
-      ],
-      "resources": [
-        "file:beat-lab.html",
-        "file:modules/playground.js",
-        "file:tools/test-playground.cjs",
-        "file:docs/BAND-ARCADE-ACCEPTANCE.md"
-      ],
-      "claimed_at": "2026-12-13T02:47:49.918Z",
-      "expires_at": "2026-12-13T03:32:49.918Z"
     }
   ],
   "completed": {
@@ -399,11 +382,16 @@
       "owner": "chatgpt",
       "at": "2026-12-13T02:40:00Z",
       "evidence": "183 PARTIAL: 5163b98/e336a9c integrate generated artwork into Studio and Playground; exact readbacks, 29 structural checks and zero static audit findings. Nine exact WebPs decoded in offline Chromium fixture, no external requests/errors. f750255 reusable transformer ready for index (16 structural checks), blocked by active task 156 app:index lease. 11bc05d/b667dbe evidence/backlog. Full application browser and physical release acceptance separate."
+    },
+    {
+      "lease": "f8b31f47-573c-4e0f-a57a-3c71ba40dd37",
+      "at": "2026-12-13T02:49:53.711Z",
+      "evidence": "User redirected to project comparison before band presentation candidate committed. No app changes from this batch; tasks 93,99,187 remain open. Existing arcade and creator implementation preserved. Resume with fresh claim."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 175,
+  "revision": 176,
   "schema": 1,
-  "updated_at": "2026-12-13T02:47:49.918Z"
+  "updated_at": "2026-12-13T02:49:53.711Z"
 }
