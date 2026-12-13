@@ -18,9 +18,9 @@ MAX_FILE = 32 * 1024 * 1024
 MAX_TOTAL = 128 * 1024 * 1024
 MAX_ARCHIVE = MAX_TOTAL + 8 * 1024 * 1024
 MAX_MEMBERS = 4096
-ALLOWED_ROOT = {"AGENTS.md","README.md","Launch-BeatBox.cmd","index.html","drum-tutor.html","beat-lab.html","audio-detector.js","go.sh","install.sh","install-offline.sh","setup-linux.sh","preflight-linux.sh","diagnose-linux.sh","uninstall-linux.sh","update-offline.sh","verify-linux.sh"}
+ALLOWED_ROOT = {"AGENTS.md","README.md","Launch-BeatBox.cmd","index.html","drum-tutor.html","beat-lab.html","audio-detector.js","audio-setup.sh","beatbox-x-bg.sh","splash.py","go.sh","install.sh","install-offline.sh","setup-linux.sh","preflight-linux.sh","diagnose-linux.sh","uninstall-linux.sh","update-offline.sh","verify-linux.sh"}
 ALLOWED_DIR = {"assets","docs","modules","plymouth","tools","tests","updates"}
-REQUIRED = {"index.html","drum-tutor.html","beat-lab.html","setup-linux.sh","install-offline.sh","docs/RECOVERY.md"}
+REQUIRED = {"index.html","drum-tutor.html","beat-lab.html","setup-linux.sh","install-offline.sh","preflight-linux.sh","verify-linux.sh","audio-setup.sh","beatbox-x-bg.sh","splash.py","assets/Jonos-BeatBox-Wallpaper.png","docs/RECOVERY.md"}
 META = {"SHA256SUMS","RECOVERY-MANIFEST.json"}
 
 def git(root,*args):

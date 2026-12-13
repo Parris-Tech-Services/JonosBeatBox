@@ -1,0 +1,14 @@
+# Pull-request consolidation — 13 December 2026
+
+Owner requested tested features on main rather than left in branches. Reconciled current main, preserving concurrent work and the separate stable/device release gate.
+
+- PR #9: merged bfa6ef5, exact browser smoke test source verified.
+- PR #10: merged 03a5a36, exact new Free Play welcome screen verified; contributor Chrome/Firefox, four viewport checks and 114 app checks reported.
+- PR #11: merged 7463b68, exact Wait for me / scoring candidate verified; contributor Chrome/Firefox and all 30 controlled-time exercise checks reported. 05c6389 preserves consistent Playground navigation wording.
+- PR #7: substantive changes directly reconciled into main, feb5fa5 update and version panels preserving new Free Play and sound desk, 54faa8c/2a2e2c1 launcher tools, current audit and marker fix already present. d07a032/0bae2df/68dc9d6 update generator and tests for integrated page. 36 simulated/structural checks and 37 static audit fixtures passed; all inline scripts compile, module bytes match, no duplicate IDs. Closed as superseded, not a Git merge. Actual device update service/path units/permissions/desktop fallback and real combined browser verification remain release-owner checks.
+- PR #2: closed as superseded by current three-page architecture. Historical iframe prototype conflicts with current CSP; original branch preserved. Shared themes, tutor, beat creator and mic functionality already present on main. No feature removed.
+- Recovered independent shell syntax test from codex/shell-check: c26d794, exact source verified; not run across full repository in this session.
+- Other branch comparison: codex/beatbox-audio, codex/browser-quality and deepseek/sound-desk are ancestors of main at inspection. codex/deploy-remix is old single-page staging updater superseded by verified three-asset updater. codex/release-1.0.2 and codex/version-label contain old version/mic changes already superseded or incorporated in current versions/tests. Do not merge historical snapshots or downgrade. No branches deleted.
+- Stable sequence 8 (v1.0.7, 469c66a) published concurrently by release owner; inspected its exact index and confirmed both update/selection controls present. Physical adoption and service functionality not independently confirmed here. No stable manifest or physical changes made by this consolidation agent.
+
+Keep development main integrated promptly once tests and coordination permit. Release only through designated verified stable channel. New PRs may arise from ongoing concurrent development; do not falsely claim the queue is permanently empty.
