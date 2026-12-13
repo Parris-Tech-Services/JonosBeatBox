@@ -1,20 +1,20 @@
 {
-  "commit": "316bf4c9e8481d941ba7527a7ec5477a03c95afe",
-  "evidence": "316bf4c: v1.0.27 Free Play mic starts at 80ms with retries; app 114/114",
+  "commit": "2f3ddc472c7764ad3211d225b0bbbdbb14cfb84f",
+  "evidence": "2f3ddc4: v1.0.28 removes likely prefix from drum labels; app 114/114",
   "files": {
     "beat-lab.html": {
-      "sha256": "1eab2dbf30d264adfd2f2e6cc44e559f4872bf41f5537708344c83ab3fe36e5b",
-      "size": 981990
+      "sha256": "0a13488ec33d71daa10fa5aa4736d942b15a12185398a8e7303a92d263359ab8",
+      "size": 981968
     },
     "drum-tutor.html": {
       "sha256": "f42f221cb2642345008ffebe0731ba1e267b3915fd659ac9fa5ab76373611669",
       "size": 243565
     },
     "index.html": {
-      "sha256": "e6d867e75733a772faa5d5df7c48c218b3b3fabb09cc96fbdbe7af470e5b9d74",
+      "sha256": "c3a4a809d88bf250b0770e83941ad9e16957d85ed8be399c5f37272e8b7d8143",
       "size": 355953
     }
   },
   "schema": 1,
-  "sequence": 27
+  "sequence": 28
 }
