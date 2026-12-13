@@ -163,6 +163,9 @@ def make_kiosk_handler(base,broker_module,marker):
         def _legacy_route(self):
             route=unquote(urlsplit(self.path).path)
             return route.startswith("/external-apps/") or route.startswith("/external-app/")
+        def do_POST(self):
+            if self._legacy_route() and self.path not in broker_module.ROUTES:self.send_error(405);return
+            return super().do_POST()
         def do_HEAD(self):
             if self._legacy_route():self.send_error(405);return
             return super().do_HEAD()
@@ -224,6 +227,9 @@ def prepare_launcher(source):
     _secure_handler = _external.wrap_installed_handler(Handler)
     handler = functools.partial(_secure_handler, directory=str(ROOT))"""
     candidate=source.replace(anchor,new).replace("connect-src 'none'","connect-src 'self'")
+    shutdown="        server.shutdown()\n        server.server_close()"
+    if candidate.count(shutdown)!=1:raise ValueError("Unexpected launcher shutdown; inspect manually")
+    candidate=candidate.replace(shutdown,shutdown+"\n        _secure_handler.external_broker.shutdown()")
     compile(candidate,"secure-launcher-candidate.py","exec")
     return candidate
 
@@ -234,7 +240,7 @@ def self_test():
     from unittest.mock import patch
     class SessionTests(unittest.TestCase):
         def test_prepare_launcher(self):
-            src="import functools, pathlib\ndef main():\n    handler = functools.partial(Handler, directory=str(ROOT))\n"
+            src="import functools, pathlib\ndef main():\n    handler = functools.partial(Handler, directory=str(ROOT))\n    try:pass\n    finally:\n        server.shutdown()\n        server.server_close()\n"
             out=prepare_launcher(src)
             self.assertIn("wrap_installed_handler(Handler)",out)
             self.assertRaises(ValueError,prepare_launcher,out)
