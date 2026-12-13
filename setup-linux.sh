@@ -70,6 +70,8 @@ sudo install -m 0644 "$SOURCE_DIR/beat-lab.html" "$ROOT/beat-lab.html"
 sudo install -m 0755 "$SOURCE_DIR/splash.py" "$ROOT/splash.py"
 sudo install -m 0755 "$SOURCE_DIR/audio-setup.sh" "$ROOT/audio-setup.sh"
 sudo install -m 0755 "$SOURCE_DIR/beatbox-x-bg.sh" /usr/local/sbin/beatbox-x-bg
+sudo install -d -m 0755 "$ROOT/assets"
+sudo cp -a "$SOURCE_DIR/assets/production-art" "$ROOT/assets/"
 tmp="$(mktemp -d)"
 trap 'rm -rf -- "$tmp"' EXIT
 cat > "$tmp/launch.py" <<'PY'
@@ -85,12 +87,12 @@ ROOT = pathlib.Path("/opt/jonos-beatbox")
 PORT = 8765
 class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
-        if self.path.split("?", 1)[0] not in ("/", "/index.html", "/drum-tutor.html", "/beat-lab.html"):
+        if not (self.path.split("?", 1)[0] in ("/", "/index.html", "/drum-tutor.html", "/beat-lab.html") or self.path.split("?", 1)[0].startswith("/assets/production-art/")):
             self.send_error(404)
             return
         super().do_GET()
     def do_HEAD(self):
-        if self.path.split("?", 1)[0] not in ("/", "/index.html", "/drum-tutor.html", "/beat-lab.html"):
+        if not (self.path.split("?", 1)[0] in ("/", "/index.html", "/drum-tutor.html", "/beat-lab.html") or self.path.split("?", 1)[0].startswith("/assets/production-art/")):
             self.send_error(404)
             return
         super().do_HEAD()
