@@ -67,8 +67,8 @@ main>.help{grid-column:1/-1;font-size:14px}
  main .controls label{flex-wrap:wrap;max-width:100%}
 }
 .update-panel{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.update-panel h3{margin:0 0 8px;color:var(--ink)}.update-panel p{margin:6px 0;color:var(--sub)}.update-panel .update-meta{font-size:12px}.update-panel .update-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}</style></head><body>
-<header><div><h1><a href="index.html">JONO'S BEATBOX</a></h1><small>Music arcade · your kit, your pace <button type="button" class="version-badge" id="app-version" aria-label="About Jono's BeatBox">v1.0.16</button></small></div><nav class="ux-nav" aria-label="Studio"><button type="button" id="ux-theme" aria-pressed="false">Light mode</button></nav></header>
-<dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title"><h2 id="about-title">About Jono's BeatBox</h2><p>Version <span class="about-version" id="about-version">1.0.16</span></p><p><strong>Offline ready.</strong> BeatBox runs on this computer without an internet connection. Microphone audio is processed locally and is not recorded or uploaded.</p><p>Made for Jono · Parris Tech Services project contributors</p><div class="about-close"><button type="button" id="close-about">Done</button></div></dialog>
+<header><div><h1><a href="index.html">JONO'S BEATBOX</a></h1><small>Music arcade · your kit, your pace <button type="button" class="version-badge" id="app-version" aria-label="About Jono's BeatBox">v1.0.17</button></small></div><nav class="ux-nav" aria-label="Studio"><button type="button" id="ux-theme" aria-pressed="false">Light mode</button></nav></header>
+<dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title"><h2 id="about-title">About Jono's BeatBox</h2><p>Version <span class="about-version" id="about-version">1.0.17</span></p><p><strong>Offline ready.</strong> BeatBox runs on this computer without an internet connection. Microphone audio is processed locally and is not recorded or uploaded.</p><p>Made for Jono · Parris Tech Services project contributors</p><div class="about-close"><button type="button" id="close-about">Done</button></div></dialog>
 <dialog class="desk-dialog" id="sound-desk" aria-labelledby="desk-title">
 <header class="desk-head"><div><small>JONO'S BEATBOX · LIVE INPUT / VISUAL BUS</small><h2 id="desk-title">SOUND ENGINEER</h2></div><div class="desk-head-right"><label>INPUT <select id="desk-input" aria-label="Microphone input"><option value="">System default</option></select></label><span id="desk-rate">48 kHz · LOCAL DSP</span><button type="button" id="desk-close">Close console</button></div></header>
 <div class="desk-body"><div class="desk-strips" id="desk-strips"></div></div>
@@ -99,7 +99,7 @@ main>.help{grid-column:1/-1;font-size:14px}
 const lite=new URLSearchParams(location.search).get("lite")==="1";
 const $=id=>document.getElementById(id), canvas=$("screen"), ctx=canvas.getContext("2d");
 // Bump this before each release; stable releases remove the -preview suffix.
-const APP_VERSION="1.0.16";
+const APP_VERSION="1.0.17";
 const versionBadge=$("app-version");
 const aboutDialog=$("about-dialog");
 if(versionBadge){const preview=APP_VERSION.endsWith("-preview");versionBadge.textContent=APP_VERSION==="unknown"?"Version unknown":"v"+APP_VERSION.replace(/-preview$/,"")+(preview?" · PREVIEW":"");versionBadge.title="About Jono's BeatBox";versionBadge.ariaLabel="About Jono's BeatBox, version "+APP_VERSION;$ ("about-version").textContent=APP_VERSION}
@@ -112,7 +112,7 @@ function settings(){const o=Object.fromEntries(ids.map(id=>[id,$(id).value]));tr
 for(const id of ids)$(id).addEventListener("input",settings);settings();
 const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));const bands=Array(32).fill(0), peaks=Array(32).fill(0);
 let audio=null,stream=null,analyser=null,frequency=null,wave=null,source="idle",request=0,lastHit=-1000,hitCount=0,pulse=0,level=0,baseline=.025,lastLevel=0,lastFrame=0,lastDemoBeat=-1,epoch=performance.now(),score=0,attempts=0,lastScored=-1,lastFlash=0,notice="",noticeUntil=0;
-let micDetector=null,linearBands=null,bandRanges=[],lastAudioHop=-1,micReady=false,micWasReady=false,micReadyAt=0,clipUntil=0,micError="";let clipState=false;let micChain=null;
+let micDetector=null,linearBands=null,bandRanges=[],lastAudioHop=-1,micReady=false,micWasReady=false,micReadyAt=0,clipUntil=0,micError="";let clipState=false;let micChain=null,micTimer=null;
 function status(s){$("status").textContent=s}
 // Onset decision, extracted so it can be measured rather than assumed.
 // threshold: adaptive floor from the running baseline; the second test rejects
@@ -196,7 +196,7 @@ const tempoGaps=[],kitPulse={kick:0,snare:0,hats:0};let lastZoneAt=0;
 // so flashes are budgeted rather than assumed harmless.
 const flashTimes=[];let flashTotal=0,lastMode="",blendStart=0,showDiag=false;
 // Everything needed to reproduce a measurement taken on the C260 (task 162).
-function diagnostics(){return {sampleRate:audio?audio.sampleRate:0,fftSize:analyser?analyser.fftSize:0,smoothing:analyser?analyser.smoothingTimeConstant:0,hopMs:lite?40:32,mode:$("mode").value,bpm:estimatedBpm(),dpr:devicePixelRatio||1,reducedMotion:reduceMotion,analysis:"detector-per-audio-hop",detector:"rms",ready:micReady,clipping:performance.now()<clipUntil,error:micError}}
+function diagnostics(){return {sampleRate:audio?audio.sampleRate:0,fftSize:analyser?analyser.fftSize:0,smoothing:analyser?analyser.smoothingTimeConstant:0,hopMs:10,mode:$("mode").value,bpm:estimatedBpm(),dpr:devicePixelRatio||1,reducedMotion:reduceMotion,analysis:"10ms mic timer, independent of rendering",detector:"rms",ready:micReady,clipping:performance.now()<clipUntil,error:micError}}
 const blendCanvas=document.createElement("canvas"),blendCtx=blendCanvas.getContext("2d");
 function allowFlash(now){while(flashTimes.length&&now-flashTimes[0]>1000)flashTimes.shift();if(flashTimes.length>=3)return false;flashTimes.push(now);flashTotal++;return true}
 const parts=[];
