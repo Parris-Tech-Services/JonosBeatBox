@@ -32,19 +32,6 @@
         64,
         65
       ]
-    },
-    {
-      "claimed_at": "2026-12-13T05:10:02Z",
-      "expires_at": "2026-12-13T05:40:02Z",
-      "lease_id": "edbb466b-eaaf-4643-a348-2b37d0a4162d",
-      "owner": "deepseek",
-      "resources": [
-        "file:tools/beatbox-supervisor.sh"
-      ],
-      "tasks": [
-        23,
-        151
-      ]
     }
   ],
   "completed": {
@@ -139,6 +126,11 @@
       "evidence": "949d619/c96a4a7 parent and recovery guide; seven links verified, d284d6e backlog. Covers managed update rollback, private backup, microphone and safe escalation; no physical recovery claim.",
       "owner": "chatgpt"
     },
+    "151": {
+      "at": "2026-12-13T05:10:19Z",
+      "evidence": "supervisor and earlyoom installed; docs/SYSTEM-RESILIENCE.md",
+      "owner": "deepseek"
+    },
     "154": {
       "at": "2026-12-07T12:12:33Z",
       "evidence": "commit pushed this round. Task 154: allowFlash() rolling 1 s window, max 3 flashes; edge flash + combo milestones spend it, text celebrations do not, reduced motion spends none, particles continue. Task 160: mode change snapshots the previous frame and cross-fades out over 420 ms. Evidence: node tests/app-behaviour.test.mjs -> 38/38 (flash cap, particles survive budget exhaustion, reduced-motion spends zero, blend starts/activates/completes); bash verify-linux.sh passes. Both ticked in docs/MASTER-BACKLOG.md with the same evidence.",
@@ -212,6 +204,11 @@
     "20": {
       "at": "2026-12-07T11:34:02Z",
       "evidence": "commit 77e1b56 (docs/ACCEPTANCE-REPORT.md + task 20 ticked in MASTER-BACKLOG.md); 12 sections, 41 explicit PASS/FAIL rows, redaction checklist; every row names its evidence command. Doc-only task: no runtime test applicable. Preflight still green on this machine: bash verify-linux.sh -> 5x PASS.",
+      "owner": "deepseek"
+    },
+    "23": {
+      "at": "2026-12-13T05:10:19Z",
+      "evidence": "supervisor and earlyoom installed; docs/SYSTEM-RESILIENCE.md",
       "owner": "deepseek"
     },
     "34": {
@@ -500,7 +497,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 249,
+  "revision": 250,
   "schema": 1,
-  "updated_at": "2026-12-13T05:10:02Z"
+  "updated_at": "2026-12-13T05:10:19Z"
 }
