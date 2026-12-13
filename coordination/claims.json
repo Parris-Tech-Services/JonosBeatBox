@@ -95,19 +95,6 @@
         195,
         196
       ]
-    },
-    {
-      "claimed_at": "2026-12-13T04:53:11.284Z",
-      "expires_at": "2026-12-13T05:38:11.284Z",
-      "lease_id": "a640e7c3-92d6-4b0b-aee3-7d56f1049b1f",
-      "owner": "chatgpt",
-      "resources": [
-        "file:assets/production-art",
-        "file:docs/ARTWORK-59.md"
-      ],
-      "tasks": [
-        183
-      ]
     }
   ],
   "completed": {
@@ -508,11 +495,16 @@
       "at": "2026-12-13T04:50:14Z",
       "evidence": "expired DeepSeek stable-channel lease; resuming release duty",
       "lease": "3c97cbde-4c97-4958-bd89-f0589b3b0fec"
+    },
+    {
+      "at": "2026-12-13T04:54:22.075Z",
+      "lease": "a640e7c3-92d6-4b0b-aee3-7d56f1049b1f",
+      "evidence": "PARTIAL task 183: 3b9b299 main; mid-tom normal/hit exact Git blob matches, 960x640 aligned alpha overlays, tracker 7/59. Runtime and physical acceptance pending."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 229,
+  "revision": 230,
   "schema": 1,
-  "updated_at": "2026-12-13T04:53:11.284Z"
+  "updated_at": "2026-12-13T04:54:22.075Z"
 }
