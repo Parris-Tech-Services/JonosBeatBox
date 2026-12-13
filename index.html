@@ -472,12 +472,12 @@ function create(storage){
  function flush(t=lastTime,force=false){
   if(!pending&&!prefsDirty&&!rewardsDirty&&!restoreFloor&&record<=saved.best)return true;
   if(!force&&t-lastFlush<1000)return true;
-  try{if(!storage?.setItem)return false;const latest=load(storage),next=clean({version:1,xp:Math.max(restoreFloor?.xp??0,Math.min(MAX,latest.xp+pending)),best:Math.max(latest.best,record,restoreFloor?.best??0),intensity:prefsDirty?saved.intensity:latest.intensity,world:prefsDirty?saved.world:latest.world,rewards:rewardsDirty?saved.rewards:latest.rewards});storage.setItem(KEY,JSON.stringify(next));saved=next;pending=0;prefsDirty=rewardsDirty=false;restoreFloor=null;lastFlush=t;return true}catch{return false}
+  try{if(!storage?.setItem)return false;const latest=load(storage),next=clean({version:1,xp:Math.min(MAX,Math.max(restoreFloor?.xp??0,latest.xp)+pending),best:Math.max(latest.best,record,restoreFloor?.best??0),intensity:prefsDirty?saved.intensity:latest.intensity,world:prefsDirty?saved.world:latest.world,rewards:rewardsDirty?saved.rewards:latest.rewards});storage.setItem(KEY,JSON.stringify(next));saved=next;pending=0;prefsDirty=rewardsDirty=false;restoreFloor=null;lastFlush=t;return true}catch{return false}
  }
  function hit({at,id,bpm=0,guided=false,eligible=true}={}){
   if(!eligible||saved.intensity==="off"||!Number.isSafeInteger(id)||id<=lastId||!advance(at))return false;
   lastId=id;const before=tier(streak);streak=Math.min(MAX,streak+1);record=Math.max(record,streak);
-  const add=Math.min(5,MAX-saved.xp-pending);pending+=add;sessionXp=Math.min(MAX,sessionXp+add);hitAt=at;
+  const add=Math.min(5,MAX-Math.max(saved.xp,restoreFloor?.xp??0)-pending);pending+=add;sessionXp=Math.min(MAX,sessionXp+add);hitAt=at;
   const k=tier(streak);if(k>before)milestone++;target(k,at);deadline=guided?Infinity:at+timeout(bpm);flush(at);return true
  }
  function breakAt(at){if(!advance(at))return false;streak=0;deadline=Infinity;target(0,at);return true}
@@ -486,13 +486,13 @@ function create(storage){
  function resume(at){if(pausedAt===null||!valid(at)||at<pausedAt)return false;const elapsed=at-pausedAt;if(Number.isFinite(deadline))deadline+=elapsed;since+=elapsed;if(Number.isFinite(hitAt))hitAt+=elapsed;pausedAt=null;lastTime=at;return true}
  function prefs(value,world,at){if(!INTENSITIES.includes(value)||!Number.isInteger(world)||world<0||world>=WORLDS.length||!valid(at))return false;if(pausedAt!==null)resume(at);if(value==="off"||saved.intensity==="off"||world!==saved.world)breakAt(at);saved={...saved,intensity:value,world};prefsDirty=true;flush(at,true);return true}
  function snapshot(at=lastTime,reduced=false){
-  const t=pausedAt??Math.max(lastTime,Number.isFinite(at)?at:lastTime),k=tier(streak),next=TIERS[k+1]??null,xp=Math.max(restoreFloor?.xp??0,Math.min(MAX,saved.xp+pending));
+  const t=pausedAt??Math.max(lastTime,Number.isFinite(at)?at:lastTime),k=tier(streak),next=TIERS[k+1]??null,xp=Math.min(MAX,Math.max(restoreFloor?.xp??0,saved.xp)+pending);
   return {streak,best:Math.max(record,saved.best),tier:k,label:LABELS[k],next,progress:next===null?1:(streak-TIERS[k])/(next-TIERS[k]),xp,sessionXp,level:level(xp),world:saved.world,intensity:saved.intensity,energy:saved.intensity==="off"?0:energy(t,reduced),pulse:reduced?0:clamp(1-(t-hitAt)/700,0,1),milestone,paused:pausedAt!==null,rewards:Rewards.clean(saved.rewards,{xp,best:Math.max(record,saved.best)})};
  }
  function equip(slot,id,at=lastTime){const p=snapshot(at),r=Rewards.equip(saved.rewards,p,slot,id);if(!r.ok)return false;saved={...saved,rewards:r.state};rewardsDirty=true;flush(at,true);return true}
  function resetRewards(at=lastTime){saved={...saved,rewards:Rewards.reset(saved.rewards,snapshot(at))};rewardsDirty=true;return flush(at,true)}
  function exportProgress(){const p=snapshot();return JSON.stringify({type:"beatbox-flow-backup",version:1,progress:clean({...saved,xp:p.xp,best:p.best})},null,2)}
- function importProgress(raw,at=lastTime){try{if(typeof raw!=="string"||raw.length>16000)return false;const b=JSON.parse(raw),v=b.progress;if(b.type!=="beatbox-flow-backup"||b.version!==1||v?.version!==1||!Number.isSafeInteger(v.xp)||v.xp<0||v.xp>MAX||!Number.isSafeInteger(v.best)||v.best<0||v.best>MAX)return false;const p=snapshot(at);restoreFloor={xp:Math.max(p.xp,v.xp),best:Math.max(p.best,v.best)};record=restoreFloor.best;saved={...saved,rewards:Rewards.clean(v.rewards,restoreFloor)};rewardsDirty=true;flush(at,true);return true}catch{return false}}
+ function importProgress(raw,at=lastTime){try{if(typeof raw!=="string"||raw.length>16000)return false;const b=JSON.parse(raw),v=b.progress;if(b.type!=="beatbox-flow-backup"||b.version!==1||v?.version!==1||!Number.isSafeInteger(v.xp)||v.xp<0||v.xp>MAX||!Number.isSafeInteger(v.best)||v.best<0||v.best>MAX)return false;const p=snapshot(at);restoreFloor={xp:Math.max(saved.xp,restoreFloor?.xp??0,v.xp-pending),best:Math.max(p.best,v.best)};record=restoreFloor.best;saved={...saved,rewards:Rewards.clean(v.rewards,{xp:Math.min(MAX,restoreFloor.xp+pending),best:restoreFloor.best})};rewardsDirty=true;flush(at,true);return true}catch{return false}}
  function discard(){saved=clean(null);pending=record=sessionXp=streak=milestone=from=to=0;deadline=Infinity;pausedAt=null;prefsDirty=rewardsDirty=false;restoreFloor=null;hitAt=-Infinity;since=lastTime}
  return {hit,breakAt,reset,pause,resume,prefs,flush,discard,equip,resetRewards,exportProgress,importProgress,tick(at,reduced){advance(at);flush(at);return snapshot(at,reduced)},snapshot};
 }
@@ -508,6 +508,24 @@ function createGuided(pattern,bpm,windowMs,strict,judge){
 }
 // Original procedural accents. No independent animation loop, no high-contrast
 // full-screen pulses. The existing illustrated background remains unchanged.
+function drawRewardDecor(ctx,w,h,s,reduced){
+ const e=s.rewards?.equipped;if(!e)return;
+ const find=id=>Rewards.CATALOG.find(i=>i.id===id);
+ const env=find(e.environment),palette=find(e.palette),effect=find(e.effect),u=Math.min(w,h);
+ ctx.save();try{
+ // Optional appearance is static and local, never a full-screen tint.
+ if(env&&env.id!=="original"){ctx.globalAlpha=.20;ctx.fillStyle=env.preview[0];for(const x of [0,w-u*.035])ctx.fillRect(x,0,u*.035,h);ctx.strokeStyle=env.preview[1];ctx.lineWidth=2;ctx.strokeRect(3,3,w-6,h-6)}
+ if(palette&&palette.id!=="aurora"){ctx.globalAlpha=.24;for(let i=0;i<3;i++){ctx.fillStyle=palette.preview[i];ctx.fillRect(8+i*10,8,7,3);ctx.fillRect(w-15-i*10,8,7,3)}}
+ if(effect&&effect.id!=="soft-glow"&&s.energy>0){
+  ctx.globalAlpha=.19*Math.min(1,s.energy/2);ctx.strokeStyle=effect.preview[0];ctx.fillStyle=effect.preview[1];ctx.lineWidth=Math.max(1,u*.002);
+  for(let i=0;i<6;i++){const x=(i%2?.93:.07)*w,y=(.20+Math.floor(i/2)*.19)*h,r=u*.010;ctx.beginPath();
+   if(effect.id==="petal-trail"){ctx.ellipse(x,y,r,r*.45,.6,0,Math.PI*2);ctx.fill()}
+   else if(effect.id==="constellation"){ctx.moveTo(x-r,y);ctx.lineTo(x+r,y);ctx.moveTo(x,y-r);ctx.lineTo(x,y+r);ctx.stroke()}
+   else{ctx.moveTo(x-r*2,y+r);ctx.lineTo(x,y);ctx.stroke();ctx.beginPath();ctx.arc(x,y,r*.45,0,Math.PI*2);ctx.fill()}
+  }
+ }
+ }finally{ctx.restore()}
+}
 function drawScene(ctx,w,h,s,now,reduced=false,art=null){
  if(!ctx||!Number.isFinite(w)||!Number.isFinite(h)||w<=0||h<=0||!s||s.intensity==="off")return;
  const world=clamp(s.world,0,4),energy=clamp(s.energy,0,6),intensity={gentle:.55,dynamic:.8,spectacular:1}[s.intensity]||0;
@@ -515,6 +533,7 @@ function drawScene(ctx,w,h,s,now,reduced=false,art=null){
  ctx.save();ctx.globalAlpha=1;ctx.fillStyle="#101a2b";ctx.fillRect(0,0,w,h);
  if(art?.complete&&art.naturalWidth>0&&art.naturalHeight>0){const scale=Math.max(w/art.naturalWidth,h/art.naturalHeight),iw=art.naturalWidth*scale,ih=art.naturalHeight*scale;ctx.drawImage(art,(w-iw)/2,(h-ih)/2,iw,ih);ctx.fillStyle="rgba(8,15,30,.26)";ctx.fillRect(0,0,w,h)}
  else{ctx.fillStyle=["#17382d","#182d46","#1a294a","#402b32","#292445"][world];ctx.fillRect(0,0,w,h);for(let i=0;i<7;i++){ctx.fillStyle=i%2?"#1c2d42":"#23384b";ctx.beginPath();ctx.moveTo(i*w/6-w*.12,h*.82);ctx.lineTo(i*w/6,h*(.28+(i%3)*.12));ctx.lineTo(i*w/6+w*.18,h*.82);ctx.closePath();ctx.fill()}}
+ drawRewardDecor(ctx,w,h,s,reduced);
  if(world!==0){ctx.restore();WorldLayers.draw(ctx,w,h,{...s,energy,tier:Number.isFinite(s.tier)?s.tier:energy},now,reduced);return}
  const time=reduced?0:now*.00035,unit=Math.min(w,h),phase=reduced?0:time;
  // Each tier adds a fixed additional layer; fades use continuous alpha.
@@ -634,7 +653,7 @@ function flowRewardUI(s){
 function flowUpdate(s=flow.snapshot()){
  const hud=$("flow-hud"),m=flowMilestones.update(s,performance.now());hud.hidden=!m.visible;$("mode").disabled=!hud.hidden;flowRewardUI(s);if(hud.hidden)return;
  const txt=(id,value)=>{const e=$(id);if(e&&e.textContent!==value)e.textContent=value};
- txt("flow-tier",m.streak+" · "+m.label);txt("flow-xp",m.sessionXp+" session XP");$("flow-progress").value=m.tierPercent;txt("flow-summary",m.tierText+" · Best "+m.best+" · "+m.xp+" lifetime XP");txt("flow-level","Level "+m.level);$("flow-level-meter").value=m.levelPercent;txt("flow-level-target",m.levelText);txt("flow-notice",m.notice);
+ txt("flow-tier",m.streak+" · "+m.label);txt("flow-xp",m.sessionXp+" session XP");$("flow-progress").value=m.tierPercent;txt("flow-summary",m.tierText+" · Best "+m.best+" · "+m.xp+" lifetime XP"+(s.rewards.equipped.badge?" · "+(Flow.Rewards.CATALOG.find(i=>i.id===s.rewards.equipped.badge)?.label||""):""));txt("flow-level","Level "+m.level);$("flow-level-meter").value=m.levelPercent;txt("flow-level-target",m.levelText);txt("flow-notice",m.notice);
 }
 function flowRewardControls(){
  for(const slot of Flow.Rewards.SLOTS){
