@@ -40,6 +40,7 @@ jobs:
           node tools/audit-runtime.cjs
           node tests/app-behaviour.test.mjs
           node tools/test-playground.cjs
+          node tests/flow.test.cjs
           node tools/test-musical-polish.cjs
           node tools/test-families.cjs
           node tools/test-update-ui-races.cjs
@@ -61,6 +62,7 @@ jobs:
           node tests/browser-access.cjs
           node tests/browser-input.cjs
           node tests/browser-mic-state.cjs
+          node tests/browser-flow.cjs
       - name: P0 visual and motion acceptance
         run: node tests/browser-p0.cjs
       - name: Check the stable payload when publishing
