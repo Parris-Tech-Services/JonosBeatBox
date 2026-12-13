@@ -44,56 +44,6 @@
       "tasks": [
         147
       ]
-    },
-    {
-      "lease_id": "30fa836b-5c78-4c48-a291-cc5eceb80af8",
-      "owner": "chatgpt",
-      "tasks": [
-        186,
-        188,
-        203,
-        204,
-        206,
-        207,
-        208,
-        209,
-        212,
-        213,
-        214,
-        215,
-        216,
-        218,
-        219,
-        220,
-        221,
-        222
-      ],
-      "resources": [
-        "app:index",
-        "file:beat-lab.html",
-        "file:modules/flow.js",
-        "file:modules/flow-rewards.js",
-        "file:modules/flow-hud.js",
-        "file:tests/flow.test.cjs",
-        "file:tests/browser-flow.cjs",
-        "file:tests/app-behaviour.test.mjs",
-        "tests:shared",
-        "file:tools/test-playground.cjs",
-        "file:tools/test-musical-polish.cjs",
-        "file:tools/test-mic-startup.cjs",
-        "file:.github/workflows/beatbox.yml",
-        "file:docs/FLOW-FINAL-INTEGRATION.md",
-        "file:tests/flow-integrated.test.cjs",
-        "file:tests/browser-flow-integrated.cjs",
-        "file:drum-tutor.html",
-        "file:tests/flow-tutor.test.cjs",
-        "file:tests/browser-flow-tutor.cjs",
-        "file:tests/browser-flow-safety.cjs",
-        "file:docs/FLOW-C260-ACCEPTANCE.md",
-        "docs:backlog"
-      ],
-      "claimed_at": "2026-12-13T06:05:40.977Z",
-      "expires_at": "2026-12-13T06:50:40.977Z"
     }
   ],
   "completed": {
@@ -665,11 +615,16 @@
       "at": "2026-12-13T06:24:48.350Z",
       "lease": "b94f7d2a-bde8-4acc-b39c-77f8c765552c",
       "evidence": "PARTIAL 239/240/242: 4e824d1 dedicated Creature Quest arena WebP (132614 B, exact hash) and expanded transformer; CI 49076375712 success in Chromium and Firefox, actual canvas drawing scoped to Creature Quest, no bleed, return restores. Full 40-form candidate ready. Active Flow owner retains app pages; apply transformer after handover and complete release/Lenovo gate. No stable change by this session."
+    },
+    {
+      "at": "2026-12-13T06:34:15.446Z",
+      "lease": "30fa836b-5c78-4c48-a291-cc5eceb80af8",
+      "evidence": "Flow integration PR #25 MERGED 742d987042ea06f9cb0733c2461816a134e2b188; exact candidate 339782e CI 49077013962 all steps success, main readback matched 3 app pages, engine, safety test and C260 checklist. All five worlds, 21 cosmetics, HUD, backup, Tutor, embedded kit integrated. See docs/FLOW-FINAL-INTEGRATION.md and docs/FLOW-C260-ACCEPTANCE.md. Remaining real-kit, full flash/zoom review, 60-minute C260 and rollback/owner stable gates; sequence 31 predates candidate. No stable or physical changes. App resources released for next owner."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 297,
+  "revision": 298,
   "schema": 1,
-  "updated_at": "2026-12-13T06:31:04.119Z"
+  "updated_at": "2026-12-13T06:34:15.446Z"
 }
