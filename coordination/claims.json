@@ -1,20 +1,6 @@
 {
   "claims": [
     {
-      "claimed_at": "2026-12-12T12:40:06Z",
-      "expires_at": "2026-12-12T14:40:06Z",
-      "lease_id": "7d4a2f27-a8bd-4366-a834-7a671d30d9ec",
-      "owner": "deepseek",
-      "resources": [
-        "file:plymouth/jonos-beatbox"
-      ],
-      "tasks": [
-        45,
-        46,
-        48
-      ]
-    },
-    {
       "claimed_at": "2026-12-12T12:56:51Z",
       "expires_at": "2026-12-12T14:26:51Z",
       "lease_id": "69db906a-1348-49dc-b64f-3b42f5ce2467",
@@ -466,7 +452,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 233,
+  "revision": 234,
   "schema": 1,
-  "updated_at": "2026-12-13T04:59:09Z"
+  "updated_at": "2026-12-13T04:59:12Z"
 }
