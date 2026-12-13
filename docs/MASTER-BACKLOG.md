@@ -191,7 +191,7 @@ Updated 12 December 2026. Target delivery 22 December 2026. The Lenovo C260 runs
 123. [ ] Test offline install bundle, offline launch, reboot, power loss and recovery.
 124. [ ] Test installer in supported Mint Xfce VM with no admin permissions granted to Jono; test optional autologin separately.
 125. [ ] Use existing available runners or inexpensive local tests; avoid unnecessary paid CI compute or large retained artifacts.
-126. [ ] Add GitHub CI for static checks and browser tests, document runner prerequisites and distinguish skipped from passed.
+126. [x] Add GitHub CI for static checks and browser tests, document runner prerequisites and distinguish skipped from passed. — [Runner guide](CI.md). PR 22 merged e24c2e2. [Hosted run](https://github.com/Parris-Tech-Services/JonosBeatBox/actions/runs/49065961358) passed static checks and both engines. Stable manifest unchanged, so hosted payload check skipped. Local tests/stable-browser.cjs rejected sequence 26 in both engines and passed the preview of 7642b18.
 127. [ ] Add version tags, changelog, reproducible release packaging and artifact checksums.
 128. [x] Document architecture, config locations, startup flow and how to contribute custom effects. — **done 2026-12-13 (chatgpt).** [ARCHITECTURE.md](ARCHITECTURE.md), commit `4cd956f`: inspected actual three-page source and installer, mapped local storage/configuration, startup, update boundaries, and safe effect contribution/test workflow. Exact source readback and 26/26 repository links verified; documentation only, not installed-device acceptance.
 129. [ ] Run a security/dependency/licence review before each release and keep release assets public-safe.

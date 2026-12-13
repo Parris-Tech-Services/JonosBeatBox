@@ -25,6 +25,8 @@ node tests/browser-mic-state.cjs
 
 A missing browser or failing assertion fails the job. Steps skipped after an error have no result. An unchanged manifest skips the stable check and the job summary says so. A successful checkout test alone gives no assurance about the installed version.
 
+On a headless Ubuntu runner without working audio output, install PulseAudio and start a null sink before the browser tests. The workflow runs `pulseaudio --start --exit-idle-time=-1`, `pactl load-module module-null-sink sink_name=beatbox` and `pactl set-default-sink beatbox` on an ephemeral runner. A desktop with working audio needs no change.
+
 ## Before publishing
 
 Run `node tests/stable-browser.cjs /path/to/preview.json` against the preview from tools/publish-update.py. Without a path this reads updates/stable.json. It checks the exact three filenames, sizes and SHA-256 digests against the named Git commit and runs privacy and microphone tests on those bytes in a temporary directory. The release owner still verifies hardware, packaging and adoption. A failed check after a direct push cannot undo publication.
