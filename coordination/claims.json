@@ -95,18 +95,6 @@
         195,
         196
       ]
-    },
-    {
-      "claimed_at": "2026-12-13T04:50:16Z",
-      "expires_at": "2026-12-13T05:20:16Z",
-      "lease_id": "ae4d727b-1567-4559-b95e-f0454d099fd5",
-      "owner": "deepseek",
-      "resources": [
-        "file:updates/stable.json"
-      ],
-      "tasks": [
-        127
-      ]
     }
   ],
   "completed": {
@@ -180,6 +168,11 @@
       "at": "2026-12-13T04:21:47Z",
       "evidence": "Task 126 PR22 e24c2e2 and docs PR23 a5801a9. Hosted runs 49065961358 and 49066089041 passed static and browser suites. Unchanged stable skipped on CI. Local payload test failed sequence 26 as expected and passed preview 7642b18.",
       "owner": "chatgpt"
+    },
+    "127": {
+      "at": "2026-12-13T04:50:31Z",
+      "evidence": "stable sequence 28 published, commit 89f0a63",
+      "owner": "deepseek"
     },
     "128": {
       "at": "2026-12-13T01:52:00Z",
@@ -506,7 +499,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 227,
+  "revision": 228,
   "schema": 1,
-  "updated_at": "2026-12-13T04:50:16Z"
+  "updated_at": "2026-12-13T04:50:31Z"
 }
