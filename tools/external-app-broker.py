@@ -103,6 +103,8 @@ class Broker:
         finally:
             os.close(fd)
     def _observe(self):
+        if self.proc is None and (self.marker.exists() or self.marker.is_symlink()):
+            self.blocked=True
         if self.proc is not None and not self.proc.alive():
             try:
                 self.marker.unlink()
@@ -132,7 +134,7 @@ class Broker:
         op=body["operation"]
         if not (action=="status" and op is None) and (not isinstance(op,str) or not OP.fullmatch(op)):
             raise ValueError("Invalid operation")
-        if action!="status" and body["id"] not in IDS:
+        if action!="status" and (not isinstance(body["id"],str) or body["id"] not in IDS):
             raise ValueError("Invalid app")
         with self.lock:
             self._observe()
@@ -161,7 +163,7 @@ class Broker:
             return self._state(op)
 
 def authorised(peer,headers,token):
-    if peer!="127.0.0.1" or not isinstance(token,str) or len(token)<32:
+    if peer!="127.0.0.1" or not isinstance(token,str) or not token.isascii() or len(token)<32:
         return False
     def one(name):
         values=headers.get_all(name,[])
