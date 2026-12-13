@@ -86,7 +86,9 @@
       "tasks": [
         192,
         193,
-        199
+        199,
+        195,
+        196
       ],
       "resources": [
         "app:index",
@@ -99,7 +101,8 @@
         "file:tools/test-playground.cjs",
         "file:tests/browser-privacy.cjs",
         "file:.github/workflows/beatbox.yml",
-        "file:tests/browser-p0.cjs"
+        "file:tests/browser-p0.cjs",
+        "file:tests/browser-input.cjs"
       ],
       "claimed_at": "2026-12-13T04:40:00Z",
       "expires_at": "2026-12-13T05:25:00Z"
@@ -487,7 +490,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 219,
+  "revision": 220,
   "schema": 1,
-  "updated_at": "2026-12-13T04:43:00Z"
+  "updated_at": "2026-12-13T04:45:00Z"
 }
