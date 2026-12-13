@@ -17,9 +17,15 @@ def policy(root):
     try:
         p = json.loads((root / POLICY).read_text())
         n = p.get("pinned")
-        return n if type(n) is int and 0 < n <= 2**53-1 else None
-    except (OSError, ValueError, TypeError, AttributeError):
+        if n is None:
+            return None
+        if type(n) is not int or not 0 < n <= 2**53-1:
+            raise ValueError("Invalid pinned sequence")
+        return n
+    except FileNotFoundError:
         return None
+    except (OSError, ValueError, TypeError, AttributeError) as e:
+        raise ValueError("Invalid version policy; automatic update paused") from e
 
 def retained(updater, root):
     """Only previously installed, fully verified stable assets are selectable."""
@@ -30,13 +36,16 @@ def retained(updater, root):
         if dest.is_symlink() or not dest.is_dir() or not re.fullmatch(r"[1-9][0-9]{0,15}-[0-9a-f]{40}", dest.name):
             continue
         try:
-            manifest = updater.validate(json.loads((dest / "release.json").read_text()))
+            mf = dest / "release.json"
+            if mf.is_symlink() or not mf.is_file() or mf.stat().st_size > 65536:
+                continue
+            manifest = updater.validate(json.loads(mf.read_text()))
             seq = manifest["sequence"]
             if seq > floor or dest.name != f'{seq}-{manifest["commit"]}':
                 continue
             for name, meta in manifest["files"].items():
                 f = dest / name
-                if f.is_symlink() or not f.is_file():
+                if f.is_symlink() or not f.is_file() or f.stat().st_size != meta["size"]:
                     raise ValueError("Unsafe asset")
                 updater.verify(f.read_bytes(), meta)
             if seq in found:
