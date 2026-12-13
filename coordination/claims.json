@@ -69,6 +69,21 @@
       ],
       "claimed_at": "2026-12-13T05:53:03.320Z",
       "expires_at": "2026-12-13T06:38:03.320Z"
+    },
+    {
+      "lease_id": "a69b9744-3294-4d7a-8cb4-87ed943a67bd",
+      "owner": "chatgpt",
+      "tasks": [
+        186,
+        188
+      ],
+      "resources": [
+        "file:tools/integrate-world-navigation.cjs",
+        "file:tests/world-navigation.test.cjs",
+        "file:docs/WORLD-NAVIGATION.md"
+      ],
+      "claimed_at": "2026-12-13T05:56:53.928Z",
+      "expires_at": "2026-12-13T06:41:53.928Z"
     }
   ],
   "completed": {
@@ -619,7 +634,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 281,
+  "revision": 282,
   "schema": 1,
-  "updated_at": "2026-12-13T05:53:03.320Z"
+  "updated_at": "2026-12-13T05:56:53.928Z"
 }
