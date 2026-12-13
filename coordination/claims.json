@@ -79,6 +79,22 @@
         64,
         65
       ]
+    },
+    {
+      "claimed_at": "2026-12-13T04:10:57Z",
+      "expires_at": "2026-12-13T04:55:57Z",
+      "lease_id": "45d2aab4-e662-4e0b-a296-4a7e4bfeee42",
+      "owner": "chatgpt",
+      "resources": [
+        "app:index",
+        "docs:backlog",
+        "file:beat-lab.html",
+        "file:drum-tutor.html",
+        "tests:shared"
+      ],
+      "tasks": [
+        109
+      ]
     }
   ],
   "completed": {
@@ -426,7 +442,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 205,
+  "revision": 206,
   "schema": 1,
-  "updated_at": "2026-12-13T04:10:36Z"
+  "updated_at": "2026-12-13T04:10:57Z"
 }
