@@ -67,8 +67,8 @@ main>.help{grid-column:1/-1;font-size:14px}
  main .controls label{flex-wrap:wrap;max-width:100%}
 }
 .update-panel{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}.update-panel h3{margin:0 0 8px;color:var(--ink)}.update-panel p{margin:6px 0;color:var(--sub)}.update-panel .update-meta{font-size:12px}.update-panel .update-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}</style></head><body>
-<header><div><h1><a href="index.html">JONO'S BEATBOX</a></h1><small>Music arcade · your kit, your pace <button type="button" class="version-badge" id="app-version" aria-label="About Jono's BeatBox">v1.0.6</button></small></div><nav class="ux-nav" aria-label="Studio"><button type="button" id="ux-theme" aria-pressed="false">Light mode</button></nav></header>
-<dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title"><h2 id="about-title">About Jono's BeatBox</h2><p>Version <span class="about-version" id="about-version">1.0.6</span></p><p><strong>Offline ready.</strong> BeatBox runs on this computer without an internet connection. Microphone audio is processed locally and is not recorded or uploaded.</p><p>Made for Jono · Parris Tech Services project contributors</p><div class="about-close"><button type="button" id="close-about">Done</button></div></dialog>
+<header><div><h1><a href="index.html">JONO'S BEATBOX</a></h1><small>Music arcade · your kit, your pace <button type="button" class="version-badge" id="app-version" aria-label="About Jono's BeatBox">v1.0.7</button></small></div><nav class="ux-nav" aria-label="Studio"><button type="button" id="ux-theme" aria-pressed="false">Light mode</button></nav></header>
+<dialog class="about-dialog" id="about-dialog" aria-labelledby="about-title"><h2 id="about-title">About Jono's BeatBox</h2><p>Version <span class="about-version" id="about-version">1.0.7</span></p><p><strong>Offline ready.</strong> BeatBox runs on this computer without an internet connection. Microphone audio is processed locally and is not recorded or uploaded.</p><p>Made for Jono · Parris Tech Services project contributors</p><div class="about-close"><button type="button" id="close-about">Done</button></div></dialog>
 <dialog class="desk-dialog" id="sound-desk" aria-labelledby="desk-title">
 <header class="desk-head"><div><small>JONO'S BEATBOX · LIVE INPUT / VISUAL BUS</small><h2 id="desk-title">SOUND ENGINEER</h2></div><div class="desk-head-right"><label>INPUT <select id="desk-input" aria-label="Microphone input"><option value="">System default</option></select></label><span id="desk-rate">48 kHz · LOCAL DSP</span><button type="button" id="desk-close">Close console</button></div></header>
 <div class="desk-body"><div class="desk-strips" id="desk-strips"></div></div>
@@ -99,7 +99,7 @@ main>.help{grid-column:1/-1;font-size:14px}
 const lite=new URLSearchParams(location.search).get("lite")==="1";
 const $=id=>document.getElementById(id), canvas=$("screen"), ctx=canvas.getContext("2d");
 // Bump this before each release; stable releases remove the -preview suffix.
-const APP_VERSION="1.0.6";
+const APP_VERSION="1.0.7";
 const versionBadge=$("app-version");
 const aboutDialog=$("about-dialog");
 if(versionBadge){const preview=APP_VERSION.endsWith("-preview");versionBadge.textContent=APP_VERSION==="unknown"?"Version unknown":"v"+APP_VERSION.replace(/-preview$/,"")+(preview?" · PREVIEW":"");versionBadge.title="About Jono's BeatBox";versionBadge.ariaLabel="About Jono's BeatBox, version "+APP_VERSION;$ ("about-version").textContent=APP_VERSION}
