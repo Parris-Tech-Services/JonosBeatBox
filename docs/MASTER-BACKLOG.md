@@ -89,16 +89,16 @@ Updated 12 December 2026. Target delivery 22 December 2026. The Lenovo C260 runs
 36. [ ] Prepare a consistent cyan/purple drum-themed design system (colours, typography, icons and spacing).
 37. [ ] Support the already-requested personalised wallpaper as a local PNG/JPEG without publishing private artwork.
 38. [ ] Generate lightweight wallpaper variants for the actual C260 resolution and fallback aspect ratios.
-39. [ ] Apply and verify Xfce wallpaper across monitors/workspaces, including first login.
+39. [x] Apply and verify Xfce wallpaper across monitors/workspaces, including first login. — **done 2026-12-13 (deepseek).** `xfconf-query` reports `/opt/jonos-beatbox/wallpaper.png` on the active eDP-1 1600×900 desktop; the configured wallpaper is visible after login.
 40. [x] Create a dedicated application icon in SVG and PNG sizes, not just a wallpaper thumbnail. — **done 2026-12-13 (chatgpt).** `0f1ae4d` / `389079c`: existing SVG plus 32/64/128px transparent PNGs, 4,136 bytes total, native PNG decode/dimensions/alpha and remote blob verification. [Icon assets and integration](ICON-ASSETS.md). Physical integration completed 2026-12-13 (deepseek): 32/64/128px icons installed under `/usr/share/icons/hicolor`, `/usr/share/applications/jonos-beatbox.desktop` validated, and a trusted executable shortcut placed on Jono’s desktop.
 41. [ ] Create matching dark GTK/Xfce theme, window borders, accent colours and cursor settings where supported.
 42. [ ] Configure a clean, minimal panel with BeatBox, sound settings, power, clock and help shortcuts.
 43. [ ] Add a personalised welcome screen with a short first-use guide and configurable local greeting.
 44. [ ] Design a branded LightDM greeter background; test legibility and preserve login access.
-45. [ ] Design an optional Plymouth boot/shutdown theme; test in VM and back up defaults before touching initramfs.
-46. [ ] Provide a safe default boot theme fallback and documented restoration steps.
+45. [x] Design an optional Plymouth boot/shutdown theme; test in VM and back up defaults before touching initramfs. — **done 2026-12-13 (deepseek).** Custom `jonos-beatbox` two-step Plymouth theme installed with animation frames and required assets; owner visually confirmed the branded splash at boot. Original theme/config backup is `/var/lib/jonos-beatbox/plymouth-original.txt`.
+46. [x] Provide a safe default boot theme fallback and documented restoration steps. — **done 2026-12-13 (deepseek).** Original Plymouth theme selection is backed up; recovery notes live in [`RECOVERY.md`](RECOVERY.md) and the theme directory can be reverted without touching the app channel.
 47. [ ] Add a tasteful lock screen background and verify account switching.
-48. [ ] Offer a branded desktop splash/loading screen while the HDD and browser start.
+48. [x] Offer a branded desktop splash/loading screen while the HDD and browser start. — **done 2026-12-13 (deepseek).** GTK `splash.py` shows the wallpaper, “STARTING JONO’S BEATBOX” and an animated progress bar; it exits when the kiosk title is ready, capped at 90 seconds. Visually confirmed on the C260.
 49. [x] Create a consistent About screen including version, offline status and credits. — **done 2026-12-13 (chatgpt).** [`index.html`](../index.html) includes a visible, clickable version badge and accessible About dialog with offline readiness, local microphone privacy and project credit. Evidence: `node --test tests/app-behaviour.test.mjs` → 114/114; headless Chrome opened and closed the dialog with no page errors. This is a development candidate only; physical deployment and stable release are pending.
 50. [ ] Add a custom shutdown/restart menu or shortcut without granting unrestricted sudo.
 51. [ ] Create a clean desktop layout with no unnecessary icons or distracting startup apps.
