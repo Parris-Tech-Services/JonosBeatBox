@@ -57,16 +57,6 @@
       "tasks": [
         203
       ]
-    },
-    {
-      "lease_id": "2d7c1a56-17d4-4c19-b18b-32687130a0e3",
-      "owner": "chatgpt",
-      "tasks": [],
-      "resources": [
-        "docs:backlog"
-      ],
-      "claimed_at": "2026-12-13T06:53:08.197Z",
-      "expires_at": "2026-12-13T07:38:08.197Z"
     }
   ],
   "completed": {
@@ -673,11 +663,17 @@
       "at": "2026-12-13T06:37:21.436Z",
       "evidence": "Partial 183: e1da0d2 adds numbered artwork 14 Space Dome, 960×540 WebP, 140688 bytes, exact local/Git blob SHA verified on main; 14/59 checked, 22 numbered WebPs. No runtime/release changes. Next 15 Volcano Stage.",
       "lease": "a14fece0-bb29-4bb5-b967-630a69f65810"
+    },
+    {
+      "at": "2026-12-13T06:54:30.116Z",
+      "lease": "2d7c1a56-17d4-4c19-b18b-32687130a0e3",
+      "owner": "chatgpt",
+      "evidence": "4364db0: added optional open-source music workstation tasks 246–265 to canonical MASTER-BACKLOG.md; verified all 20 new rows and 265 unique numbered IDs on main. Research/installation, launcher, audio handover, physical and release acceptance remain open. No app, installer, OS or stable changes. DeepSeek owns reviewed hardware installation; software agents claim independent launcher resources as available."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 308,
+  "revision": 309,
   "schema": 1,
-  "updated_at": "2026-12-13T06:53:08.197Z"
+  "updated_at": "2026-12-13T06:54:30.116Z"
 }
