@@ -1,6 +1,6 @@
 # BeatBox production artwork — 59-asset tracker
 
-Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **30/59 artwork designs prepared; 38 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
+Owner-requested sequence, 13 December 2026. This is an asset-production sublist of master task 183 (not a substitute for visual, gameplay or physical acceptance). **31/59 artwork designs prepared; 39 numbered optimized WebP files in the production-art directory.** None of these new assets are yet integrated into the runtime. Existing Adventure card illustrations are separate.
 
 1. [x] Welcome splash hero — artwork prepared, repository asset only
 2. [x] Home / Play-now hero — artwork prepared, repository asset only
@@ -32,7 +32,7 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 28. [x] Rainbow effect tile — artwork prepared, repository asset only
 29. [x] Fire effect tile — artwork prepared, repository asset only
 30. [x] Ice effect tile — artwork prepared, repository asset only
-31. [ ] Neon effect tile
+31. [x] Neon effect tile — artwork prepared, repository asset only
 32. [ ] Strobe effect tile
 33. [ ] Galaxy effect tile
 34. [ ] Bubbles effect tile
@@ -133,7 +133,9 @@ Owner-requested sequence, 13 December 2026. This is an asset-production sublist 
 
 | 30-ice-effect.webp | 107924 | `f5d2d8122339592a8fd3cde17cdb0f22c783714b` |
 
-The thirty-eight numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
+| 31-neon-effect.webp | 69884 | `453ea6b9b8e967c1b2e11221ddf3506f246375ef` |
+
+The thirty-nine numbered Git blob SHAs returned by the repository API match the locally computed hashes exactly. These are optimized production copies. No stable release, installer, or gameplay changed.
 
 ### Playable stage backgrounds
 
@@ -181,6 +183,8 @@ The thirty-eight numbered Git blob SHAs returned by the repository API match the
 
 30: Ice Effect, 960×540 WebP; static crystalline musical-note tile with frozen rings and snowflakes. Decorative preview only; runtime integration pending.
 
+31: Neon Effect, 960×540 WebP; static magenta and cyan musical-note preview with neon rings, waveforms and equalizers. No animation or flashing baked in; runtime integration pending.
+
 ### Integration candidate
 
-An isolated [production art integration tool and handoff](PRODUCTION-ART-INTEGRATION.md) has been prepared and source-transformation tested. The 30 designs remain asset-only in the shipped pages until the active application lease is handed over and browser/device acceptance completed.
+An isolated [production art integration tool and handoff](PRODUCTION-ART-INTEGRATION.md) has been prepared and source-transformation tested. The 31 designs remain asset-only in the shipped pages until the active application lease is handed over and browser/device acceptance completed.
