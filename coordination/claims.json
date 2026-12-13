@@ -72,21 +72,6 @@
       ],
       "claimed_at": "2026-12-13T05:53:03.320Z",
       "expires_at": "2026-12-13T06:38:03.320Z"
-    },
-    {
-      "lease_id": "a69b9744-3294-4d7a-8cb4-87ed943a67bd",
-      "owner": "chatgpt",
-      "tasks": [
-        186,
-        188
-      ],
-      "resources": [
-        "file:tools/integrate-world-navigation.cjs",
-        "file:tests/world-navigation.test.cjs",
-        "file:docs/WORLD-NAVIGATION.md"
-      ],
-      "claimed_at": "2026-12-13T05:56:53.928Z",
-      "expires_at": "2026-12-13T06:41:53.928Z"
     }
   ],
   "completed": {
@@ -633,11 +618,16 @@
       "at": "2026-12-13T05:51:57.382Z",
       "lease": "c806cf57-a1ba-407e-97dd-25aa94b727b8",
       "evidence": "Tasks 207/208/216 partial: HUD 248c270, 573 deterministic checks 24c08e4, native HUD tests 064fdb0, CI 49073583726 success in both engines, docs d5d76cc. Ready to integrate; leave open until actual app and physical acceptance. No live page or engine changes."
+    },
+    {
+      "at": "2026-12-13T06:00:05.537Z",
+      "lease": "a69b9744-3294-4d7a-8cb4-87ed943a67bd",
+      "evidence": "User-reported world identity defect, tasks 186/188 partial. Transformer ed4fbfa/c84a84f, tests f3d0b45, docs 3143d61 on main. 92 actual stable-sequence-30 source simulated app checks (14 new); current main compile/idempotency verified incl Creature Quest. Apply node tools/integrate-world-navigation.cjs beat-lab.html under existing app lease, run tests/world-navigation.test.cjs and native integrated browser/release acceptance. Current app lease preserved. No installed or stable change."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 283,
+  "revision": 284,
   "schema": 1,
-  "updated_at": "2026-12-13T05:58:41.662Z"
+  "updated_at": "2026-12-13T06:00:05.537Z"
 }
