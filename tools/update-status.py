@@ -48,7 +48,7 @@ def public_status(root=ROOT, request=REQUEST):
                 started = 0
             if type(latest) is not int or latest < 0:
                 latest = None
-            if state not in ("checking", "available", "ready", "current", "rollback", "error", "inactive"):
+            if state not in ("checking", "available", "ready", "current", "rollback", "error", "inactive", "pinned"):
                 state = "unknown"
             if state in ("checking", "available") and time.time() - started > 210:
                 state = "error"
@@ -134,7 +134,7 @@ class UpdateRoutes:
             return
         self.update_json({"state": "queued"}, 202)
 
-def run_check(updater, root=ROOT, download=None):
+def run_check(updater, root=ROOT, download=None, versions=None, version_request=None):
     """Called by the existing oneshot service, under its unprivileged account."""
     latest = None
     started = time.time()
@@ -145,6 +145,15 @@ def run_check(updater, root=ROOT, download=None):
         fcntl.flock(lock, fcntl.LOCK_EX)
         before = active(root)
         save("checking")
+        if versions is not None:
+            try:
+                versions.consume_locked(updater, root, version_request or versions.REQUEST)
+                if versions.policy(root) is not None:
+                    save("pinned", time.time())
+                    return "Selected version retained; automatic updates paused"
+            except (OSError, ValueError, KeyError, TypeError):
+                save("error", time.time())
+                raise
         def observed(url, limit):
             nonlocal latest
             data = (download or updater.fetch)(url, limit)
@@ -175,7 +184,13 @@ def main():
     spec = importlib.util.spec_from_file_location("beatbox_existing_updater", pathlib.Path(__file__).with_name("auto-update.py"))
     updater = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(updater)
-    print(run_check(updater))
+    version_file = pathlib.Path(__file__).with_name("version-switch.py")
+    versions = None
+    if version_file.is_file():
+        vs = importlib.util.spec_from_file_location("beatbox_versions", version_file)
+        versions = importlib.util.module_from_spec(vs)
+        vs.loader.exec_module(versions)
+    print(run_check(updater, versions=versions))
 
 if __name__ == "__main__":
     main()
