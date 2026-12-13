@@ -67,5 +67,11 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/music-browsers" --ignore-scripts --no-audit --no-fund playwright@1.66.0
           "$RUNNER_TEMP/music-browsers/node_modules/.bin/playwright" install --with-deps chromium firefox
           echo "NODE_PATH=$RUNNER_TEMP/music-browsers/node_modules" >> "$GITHUB_ENV"
+      - name: Start isolated audio sink for native Firefox Web Audio
+        run: |
+          sudo apt-get install -y pulseaudio
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=beatbox
+          pactl set-default-sink beatbox
       - name: Native microphone lifecycle and offline browser acceptance
         run: node tools/external-app-browser.cjs "$MUSIC_STAGE"
