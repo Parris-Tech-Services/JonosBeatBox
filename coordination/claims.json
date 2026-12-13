@@ -81,25 +81,6 @@
       ]
     },
     {
-      "claimed_at": "2026-12-13T03:58:00Z",
-      "expires_at": "2026-12-13T04:43:00Z",
-      "lease_id": "f5a7d824-3eb4-42cb-90a1-55351ba16820",
-      "owner": "chatgpt",
-      "resources": [
-        "file:beat-lab.html",
-        "file:tools/integrate-world-art.cjs",
-        "file:docs/WORLD-ART.md",
-        "file:assets/world-art/rhythm-forest.webp",
-        "file:assets/world-art/neon-city.webp",
-        "file:assets/world-art/space-dome.webp",
-        "file:assets/world-art/volcano-stage.webp",
-        "file:assets/world-art/galaxy-arena.webp"
-      ],
-      "tasks": [
-        188
-      ]
-    },
-    {
       "claimed_at": "2026-12-13T04:03:01Z",
       "expires_at": "2026-12-13T04:48:01Z",
       "lease_id": "5cc18413-a756-43f6-8c0f-e52c26b30ccc",
@@ -122,79 +103,19 @@
       "owner": "deepseek",
       "verification": "contributor-reported"
     },
-    "101": {
-      "at": "2026-12-07T12:10:32Z",
-      "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
-      "owner": "deepseek"
+    "4": {
+      "at": "2026-12-07T11:38:05Z",
+      "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate.",
+      "owner": "chatgpt"
     },
     "11": {
       "at": "2026-12-07T11:50:45Z",
       "evidence": "12a82e1: compatibility gate; ae235b0: 12/12 unprivileged Debian fixture tests passed; 6841527 and bbd71b0 integrate checks before sudo; 967f4af: pinned bootstrap; df09597: backlog. Exact local test and preflight blobs verified; five payload SHAs verified. Physical Mint acceptance remains separate.",
       "owner": "chatgpt"
     },
-    "116": {
-      "at": "2026-12-13T02:12:00Z",
-      "evidence": "d5aa72d / 50867a4: 13/13 native Python tests on reconstructed complete embedded launcher, real loopback HTTP and simulated browser subprocess, exact test blob 08fe37ec300c4031f61fe0082e65445b2150f60e verified; 477d044 backlog. Physical and actual Firefox acceptance separate.",
-      "owner": "chatgpt"
-    },
-    "117": {
-      "at": "2026-12-13T02:18:51.761Z",
-      "evidence": "a32981f / 9ba0263: 93/93 actual source unit checks passed in deterministic JS runtime, exact harness blob 399763e verified. Audio maths, hit detection, tempo and actual creator settings restore validation; native Node checkout invocation pending, physical/browser acceptance separate. See docs/CORE-UNIT-TESTS.md.",
-      "owner": "chatgpt"
-    },
-    "118": {
-      "at": "2026-12-12T11:15:42Z",
-      "evidence": "ddebf05 codex/beatbox-audio node tests/app-behaviour.test.mjs 83/83 incl 42 mocked frames",
-      "owner": "chatgpt"
-    },
-    "119": {
-      "at": "2026-12-13T03:59:28Z",
-      "evidence": "119 merged 6f6d5ca9 PR15. node tests/browser-input.cjs passed Chromium and Firefox headless, controls, storage reload, fullscreen, nonzero native fake mic and stop. Chromium WAV kick detected. Firefox fake tone. No physical test.",
-      "owner": "chatgpt"
-    },
     "12": {
       "at": "2026-12-07T12:01:19.700Z",
       "evidence": "169055b: expanded dry-run plan; 2645b68: test fixture; 4ac0a96: refreshed bootstrap; d1c0e9c: README. 13/13 Linux pre-privilege fixture cases passed (mock compatibility gate and mutation-boundary trap); pushed test blob and tested installer prefix verified; all five pinned payloads verified. Real Mint acceptance separate. MASTER-BACKLOG checkbox not edited because DeepSeek holds docs:backlog; registry is authoritative, reconcile checkbox when free.",
-      "owner": "chatgpt"
-    },
-    "122": {
-      "at": "2026-12-13T04:02:40Z",
-      "evidence": "39d4702 PR16. tests/browser-input.cjs passed simulated mic failures and reconnect in Chromium and Firefox. tests/browser-crash.cjs passed occupied port, process loss and test-driven recovery. App 114/114, launcher 13/13. Physical testing separate.",
-      "owner": "chatgpt"
-    },
-    "128": {
-      "at": "2026-12-13T01:52:00Z",
-      "evidence": "4cd956f docs/ARCHITECTURE.md exact readback blob cc1d3ab773d566f9d035ad15208b20fab70289e5; inspected three current HTML pages, installer and update docs, 26/26 relative links verified against full Git tree. cc43db8 marks backlog. Documentation acceptance only; no hardware claim.",
-      "owner": "chatgpt"
-    },
-    "135": {
-      "at": "2026-12-13T01:58:00Z",
-      "evidence": "949d619/c96a4a7 parent and recovery guide; seven links verified, d284d6e backlog. Covers managed update rollback, private backup, microphone and safe escalation; no physical recovery claim.",
-      "owner": "chatgpt"
-    },
-    "154": {
-      "at": "2026-12-07T12:12:33Z",
-      "evidence": "commit pushed this round. Task 154: allowFlash() rolling 1 s window, max 3 flashes; edge flash + combo milestones spend it, text celebrations do not, reduced motion spends none, particles continue. Task 160: mode change snapshots the previous frame and cross-fades out over 420 ms. Evidence: node tests/app-behaviour.test.mjs -> 38/38 (flash cap, particles survive budget exhaustion, reduced-motion spends zero, blend starts/activates/completes); bash verify-linux.sh passes. Both ticked in docs/MASTER-BACKLOG.md with the same evidence.",
-      "owner": "deepseek"
-    },
-    "156": {
-      "at": "2026-12-13T03:15:22Z",
-      "evidence": "3601362: independent 10ms mic timer, render loop no longer gates audio sampling, release clears timer; 6e0ac44 stable seq18. Verification: tests/app-behaviour.test.mjs 114/114; test-onset-calibration.cjs PASS (full output gate true; existing suite compared synthetic profiles); inline index script node --check and audio-detector.js node --check passed; diff check clean. Research synthesis identifies segment/classify, temporal+spectral descriptors, supervised models/user adaptation; Free Play full-kit classifier still outstanding. Stable is published; Lenovo adoption is not independently verified.",
-      "owner": "chatgpt"
-    },
-    "160": {
-      "at": "2026-12-07T12:12:33Z",
-      "evidence": "commit pushed this round. Task 154: allowFlash() rolling 1 s window, max 3 flashes; edge flash + combo milestones spend it, text celebrations do not, reduced motion spends none, particles continue. Task 160: mode change snapshots the previous frame and cross-fades out over 420 ms. Evidence: node tests/app-behaviour.test.mjs -> 38/38 (flash cap, particles survive budget exhaustion, reduced-motion spends zero, blend starts/activates/completes); bash verify-linux.sh passes. Both ticked in docs/MASTER-BACKLOG.md with the same evidence.",
-      "owner": "deepseek"
-    },
-    "162": {
-      "at": "2026-12-07T12:14:07Z",
-      "evidence": "commit just pushed. Task 162: diagnostics() exposes sampleRate/fftSize/smoothing/hopMs/mode/bpm/dpr/reducedMotion/analysis method, drawn on screen with the 'd' key; exposed to tests. Evidence: tests/app-behaviour.test.mjs 41/41 including the click-track measurement (11.6 ms: 8/8, worst 10.4 ms; 40 ms: 8/8, worst 20.0 ms; silence: 0 false onsets), verify-linux.sh passes. Task 163 deliberately not claimed (synthetic decision-stage test only, not the full capture path).",
-      "owner": "deepseek"
-    },
-    "164": {
-      "at": "2026-12-13T03:20:00Z",
-      "evidence": "476b831 main, exact tested Tutor and Playground blobs 40c7f827/96ea1f81; Web Audio clock Tutor transport, 120ms lookahead, metronome count-in and stale/duplicate cue handling. 12/12 timing and 339/339 actual-source deterministic musical regressions passed; static audit clean. Physical latency/CPU and browser acceptance tracked separately by 198/199.",
       "owner": "chatgpt"
     },
     "18": {
@@ -216,11 +137,6 @@
       "at": "2026-12-07T11:52:01Z",
       "evidence": "commit af1710d ticks both tasks in docs/MASTER-BACKLOG.md with evidence. Task 18 implemented in fd42bcb: make-offline-bundle.sh + install-offline.sh + docs/RECOVERY.md, tests/test-offline-bundle.sh 18/18 (incl. tamper refusal and no-disk-tools checks). Task 34 implemented in a7bfc96: update-offline.sh + docs/UPDATES.md + tests/test-update-offline.sh 18/18 (backup/rollback cycle, dry-run safety, tamper refusal); that suite also found and fixed --verify-only always exiting 1. Caveat recorded in the backlog: neither has run on the C260 yet, and the physical recovery stick is a manual handover step.",
       "owner": "deepseek"
-    },
-    "4": {
-      "at": "2026-12-07T11:38:05Z",
-      "evidence": "0174c4c: diagnostic v2; bf9a007: fixture tests; 286b429: bootstrap pin; 0f2eda7: backlog. Linux container live inventory and 9/9 fixture checks passed; exact test and diagnostic blob hashes match. Four pinned payloads verified. Physical C260 acceptance remains separate.",
-      "owner": "chatgpt"
     },
     "40": {
       "at": "2026-12-13T02:16:00Z",
@@ -266,6 +182,71 @@
       "at": "2026-12-07T12:10:32Z",
       "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
       "owner": "deepseek"
+    },
+    "101": {
+      "at": "2026-12-07T12:10:32Z",
+      "evidence": "commit fe90777. Task 77: drawKit() kick/snare/hats shapes driven by broad band groups, captioned 'approx. drum detection', silence-safe, reduced-motion-safe. Task 94: hit totals + session duration m:ss + tempo estimated from the player's own hits (median of last 8 gaps, 60-2000 ms window), estimates prefixed '~'. Task 101: 100-hit goal celebration (2.6 s) plus combo milestones, no failure state, no leaderboard, no network; bests stored in beatbox-best-v1. Evidence: node tests/app-behaviour.test.mjs -> 32/32 (classification, silence, particles, reduced-motion suppression, celebration, goal, tempo at 120 and 60 BPM, session clock, persistence across relaunch); bash verify-linux.sh passes. docs/FUN-AND-UX.md records sources and states this is a simulated playtest, not a child playtest. Tasks 76 and 95 deliberately left open (76 shipped particles of six requested effects; 95 shipped bests but not history/charts).",
+      "owner": "deepseek"
+    },
+    "116": {
+      "at": "2026-12-13T02:12:00Z",
+      "evidence": "d5aa72d / 50867a4: 13/13 native Python tests on reconstructed complete embedded launcher, real loopback HTTP and simulated browser subprocess, exact test blob 08fe37ec300c4031f61fe0082e65445b2150f60e verified; 477d044 backlog. Physical and actual Firefox acceptance separate.",
+      "owner": "chatgpt"
+    },
+    "117": {
+      "at": "2026-12-13T02:18:51.761Z",
+      "evidence": "a32981f / 9ba0263: 93/93 actual source unit checks passed in deterministic JS runtime, exact harness blob 399763e verified. Audio maths, hit detection, tempo and actual creator settings restore validation; native Node checkout invocation pending, physical/browser acceptance separate. See docs/CORE-UNIT-TESTS.md.",
+      "owner": "chatgpt"
+    },
+    "118": {
+      "at": "2026-12-12T11:15:42Z",
+      "evidence": "ddebf05 codex/beatbox-audio node tests/app-behaviour.test.mjs 83/83 incl 42 mocked frames",
+      "owner": "chatgpt"
+    },
+    "119": {
+      "at": "2026-12-13T03:59:28Z",
+      "evidence": "119 merged 6f6d5ca9 PR15. node tests/browser-input.cjs passed Chromium and Firefox headless, controls, storage reload, fullscreen, nonzero native fake mic and stop. Chromium WAV kick detected. Firefox fake tone. No physical test.",
+      "owner": "chatgpt"
+    },
+    "122": {
+      "at": "2026-12-13T04:02:40Z",
+      "evidence": "39d4702 PR16. tests/browser-input.cjs passed simulated mic failures and reconnect in Chromium and Firefox. tests/browser-crash.cjs passed occupied port, process loss and test-driven recovery. App 114/114, launcher 13/13. Physical testing separate.",
+      "owner": "chatgpt"
+    },
+    "128": {
+      "at": "2026-12-13T01:52:00Z",
+      "evidence": "4cd956f docs/ARCHITECTURE.md exact readback blob cc1d3ab773d566f9d035ad15208b20fab70289e5; inspected three current HTML pages, installer and update docs, 26/26 relative links verified against full Git tree. cc43db8 marks backlog. Documentation acceptance only; no hardware claim.",
+      "owner": "chatgpt"
+    },
+    "135": {
+      "at": "2026-12-13T01:58:00Z",
+      "evidence": "949d619/c96a4a7 parent and recovery guide; seven links verified, d284d6e backlog. Covers managed update rollback, private backup, microphone and safe escalation; no physical recovery claim.",
+      "owner": "chatgpt"
+    },
+    "154": {
+      "at": "2026-12-07T12:12:33Z",
+      "evidence": "commit pushed this round. Task 154: allowFlash() rolling 1 s window, max 3 flashes; edge flash + combo milestones spend it, text celebrations do not, reduced motion spends none, particles continue. Task 160: mode change snapshots the previous frame and cross-fades out over 420 ms. Evidence: node tests/app-behaviour.test.mjs -> 38/38 (flash cap, particles survive budget exhaustion, reduced-motion spends zero, blend starts/activates/completes); bash verify-linux.sh passes. Both ticked in docs/MASTER-BACKLOG.md with the same evidence.",
+      "owner": "deepseek"
+    },
+    "156": {
+      "at": "2026-12-13T03:15:22Z",
+      "evidence": "3601362: independent 10ms mic timer, render loop no longer gates audio sampling, release clears timer; 6e0ac44 stable seq18. Verification: tests/app-behaviour.test.mjs 114/114; test-onset-calibration.cjs PASS (full output gate true; existing suite compared synthetic profiles); inline index script node --check and audio-detector.js node --check passed; diff check clean. Research synthesis identifies segment/classify, temporal+spectral descriptors, supervised models/user adaptation; Free Play full-kit classifier still outstanding. Stable is published; Lenovo adoption is not independently verified.",
+      "owner": "chatgpt"
+    },
+    "160": {
+      "at": "2026-12-07T12:12:33Z",
+      "evidence": "commit pushed this round. Task 154: allowFlash() rolling 1 s window, max 3 flashes; edge flash + combo milestones spend it, text celebrations do not, reduced motion spends none, particles continue. Task 160: mode change snapshots the previous frame and cross-fades out over 420 ms. Evidence: node tests/app-behaviour.test.mjs -> 38/38 (flash cap, particles survive budget exhaustion, reduced-motion spends zero, blend starts/activates/completes); bash verify-linux.sh passes. Both ticked in docs/MASTER-BACKLOG.md with the same evidence.",
+      "owner": "deepseek"
+    },
+    "162": {
+      "at": "2026-12-07T12:14:07Z",
+      "evidence": "commit just pushed. Task 162: diagnostics() exposes sampleRate/fftSize/smoothing/hopMs/mode/bpm/dpr/reducedMotion/analysis method, drawn on screen with the 'd' key; exposed to tests. Evidence: tests/app-behaviour.test.mjs 41/41 including the click-track measurement (11.6 ms: 8/8, worst 10.4 ms; 40 ms: 8/8, worst 20.0 ms; silence: 0 false onsets), verify-linux.sh passes. Task 163 deliberately not claimed (synthetic decision-stage test only, not the full capture path).",
+      "owner": "deepseek"
+    },
+    "164": {
+      "at": "2026-12-13T03:20:00Z",
+      "evidence": "476b831 main, exact tested Tutor and Playground blobs 40c7f827/96ea1f81; Web Audio clock Tutor transport, 120ms lookahead, metronome count-in and stale/duplicate cue handling. 12/12 timing and 339/339 actual-source deterministic musical regressions passed; static audit clean. Physical latency/CPU and browser acceptance tracked separately by 198/199.",
+      "owner": "chatgpt"
     }
   },
   "handovers": [
@@ -356,7 +337,7 @@
     },
     {
       "at": "2026-12-13T01:41:46.607Z",
-      "evidence": "Owner requested design audit and canonical todo list. DESIGN-QUALITY.md 17c1ed0 and MASTER-BACKLOG.md 154a7fe committed and exact readback verified; tasks 174\u2013200 added open (18 P0, 9 P1), no existing completion claims changed. Design implementation and owner visual acceptance pending. Codex software design and DeepSeek device/release roles preserved.",
+      "evidence": "Owner requested design audit and canonical todo list. DESIGN-QUALITY.md 17c1ed0 and MASTER-BACKLOG.md 154a7fe committed and exact readback verified; tasks 174–200 added open (18 P0, 9 P1), no existing completion claims changed. Design implementation and owner visual acceptance pending. Codex software design and DeepSeek device/release roles preserved.",
       "lease": "af672f31-2e95-433b-9ddf-03c8b18b718e"
     },
     {
@@ -388,7 +369,7 @@
     },
     {
       "at": "2026-12-13T02:16:36.493Z",
-      "evidence": "Task 163 PARTIAL: current modeled capture profiles show timing misses. Test-only retrigger detector aa8edcf; 145/145 within \u00b112ms vs 113/145 existing at 10ms RMS sensitivity2; both 240/240 isolated phase/sample-rate strikes, max 11.7ms, no extras. Runner 0e45aad and docs a2b6529 exact readback verified, JS runtime tests. Real capture, unseen acoustic conditions and hardware acceptance pending. Production app and stable unchanged.",
+      "evidence": "Task 163 PARTIAL: current modeled capture profiles show timing misses. Test-only retrigger detector aa8edcf; 145/145 within ±12ms vs 113/145 existing at 10ms RMS sensitivity2; both 240/240 isolated phase/sample-rate strikes, max 11.7ms, no extras. Runner 0e45aad and docs a2b6529 exact readback verified, JS runtime tests. Real capture, unseen acoustic conditions and hardware acceptance pending. Production app and stable unchanged.",
       "lease": "c89b5d9a-c621-4d5e-b28f-976685866ad3",
       "owner": "chatgpt"
     },
@@ -436,11 +417,16 @@
       "evidence": "164 COMPLETE software; 476b831/81c1db9 integrated shared accessibility CSS across all pages, artwork and grouped home settings. Other P0 design/physical tasks remain partial; 4613eba/21e4523 evidence/backlog. Full browser and device acceptance pending; release owner to publish after verification. No hardware/stable reservation touched.",
       "lease": "1d86aec2-3d39-4a3e-a137-719252159992",
       "owner": "chatgpt"
+    },
+    {
+      "at": "2026-12-13T04:03:30Z",
+      "lease": "f5a7d824-3eb4-42cb-90a1-55351ba16820",
+      "evidence": "PARTIAL task 188: PR #17 merged 98be8fd; exact five WebP sources verified on main, total 489614 bytes. Main beat-lab blob 1677095 matches tested candidate; all existing scripts unchanged and both scripts plus embedding tool parse. Native browser visual and physical acceptance pending; DeepSeek owns stable release. See docs/WORLD-ART.md."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 197,
+  "revision": 198,
   "schema": 1,
-  "updated_at": "2026-12-13T04:03:01Z"
+  "updated_at": "2026-12-13T04:03:30Z"
 }
