@@ -86,22 +86,6 @@
       "tasks": [
         147
       ]
-    },
-    {
-      "claimed_at": "2026-12-13T05:24:51.174Z",
-      "expires_at": "2026-12-13T06:09:51.174Z",
-      "lease_id": "c4295c47-b2f7-4e9d-8aac-bf9f931f7d6f",
-      "owner": "chatgpt",
-      "resources": [
-        "file:tools/integrate-production-art.cjs",
-        "file:tools/test-production-art.cjs",
-        "file:docs/PRODUCTION-ART-INTEGRATION.md",
-        "file:docs/ARTWORK-59.md"
-      ],
-      "tasks": [
-        183,
-        184
-      ]
     }
   ],
   "completed": {
@@ -578,11 +562,16 @@
       "at": "2026-12-13T05:20:46.058Z",
       "evidence": "PARTIAL task 183: a55df2c main; Rhythm Forest playable background 960x540 WebP, 141280 bytes, exact local Git blob SHA match, separate drum kit composite preview visually inspected. Tracker 12/59. Runtime integration and physical acceptance pending.",
       "lease": "bb1292c1-4549-4dd6-8e3c-7efdbb1cb012"
+    },
+    {
+      "at": "2026-12-13T05:32:43.385Z",
+      "lease": "c4295c47-b2f7-4e9d-8aac-bf9f931f7d6f",
+      "evidence": "PARTIAL 183/184: 71210b4 integration tool, tests and handoff committed to main; 34 renderer mock +18 exact-source structural checks passed, standalone offline Chromium fixture decodes 10/10 and responds to all five families, reduced motion pixel-identical to idle, no external requests/page errors. Active flow lease e3b83f63 owns both app pages and shared module; no runtime edits, stable publication or device adoption. Apply reviewed transformer after coordination; browser and Lenovo gates outstanding."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 261,
+  "revision": 262,
   "schema": 1,
-  "updated_at": "2026-12-13T05:30:55.503Z"
+  "updated_at": "2026-12-13T05:32:43.385Z"
 }
