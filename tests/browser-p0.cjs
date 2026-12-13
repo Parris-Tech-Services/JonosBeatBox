@@ -34,11 +34,12 @@ async function run(engine){
     const report=await page.evaluate(sel=>{
      const target=document.querySelector(sel),r=target?.getBoundingClientRect(),s=target?getComputedStyle(target):null;
      const overflow=document.documentElement.scrollWidth-innerWidth;
+     const overflowNodes=overflow>2?Array.from(document.querySelectorAll('body *')).filter(e=>{const r=e.getBoundingClientRect();return r.width>0&&r.height>0&&r.right>innerWidth+2&&!e.closest('.scroll')}).map(e=>({tag:e.tagName,id:e.id||null,className:typeof e.className==='string'?e.className.slice(0,100):'',right:Math.round(e.getBoundingClientRect().right)})).slice(0,12):[];
      const main=getComputedStyle(document.body);
-     return {overflow,primary:target?{width:Math.round(r.width),height:Math.round(r.height),top:Math.round(r.top),bottom:Math.round(r.bottom),font:s.fontSize,color:s.color,background:s.backgroundColor}:null,bodyFont:main.fontFamily,bodySize:main.fontSize};
+     return {overflow,overflowNodes,primary:target?{width:Math.round(r.width),height:Math.round(r.height),top:Math.round(r.top),bottom:Math.round(r.bottom),font:s.fontSize,color:s.color,background:s.backgroundColor}:null,bodyFont:main.fontFamily,bodySize:main.fontSize};
     },primary);
     records.push({label,theme,width,height,...report});
-    if(report.overflow>2)defects.push({label,theme,width,height,issue:'document horizontal overflow',pixels:report.overflow});
+    if(report.overflow>2)defects.push({label,theme,width,height,issue:'document horizontal overflow',pixels:report.overflow,nodes:report.overflowNodes});
     if(!report.primary||report.primary.width===0||report.primary.height===0)defects.push({label,theme,width,height,issue:'primary action hidden'});
     if(report.primary&&report.primary.height<40)defects.push({label,theme,width,height,issue:'primary target <40px',heightPx:report.primary.height});
    }
@@ -82,4 +83,4 @@ async function run(engine){
   assert.deepEqual(defects,[]);
  }finally{await browser.close()}
 }
-(async()=>{fs.mkdirSync(out,{recursive:true});for(const engine of [chromium,firefox])await run(engine)})().catch(e=>{console.error(e);process.exitCode=1});
+(async()=>{fs.mkdirSync(out,{recursive:true});for(const result of await Promise.allSettled([run(chromium),run(firefox)]))if(result.status==='rejected'){console.error(result.reason);process.exitCode=1}})().catch(e=>{console.error(e);process.exitCode=1});
