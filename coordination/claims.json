@@ -102,7 +102,9 @@
       "resources": [
         "file:beat-lab.html",
         "file:tests/arcade-journey.cjs",
-        "tests:shared"
+        "tests:shared",
+        "file:modules/playground.js",
+        "file:tools/test-playground.cjs"
       ],
       "claimed_at": "2026-12-13T02:22:14.762Z",
       "expires_at": "2026-12-13T02:52:14.762Z"
@@ -348,7 +350,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 165,
+  "revision": 166,
   "schema": 1,
-  "updated_at": "2026-12-13T02:22:14.762Z"
+  "updated_at": "2026-12-13T02:23:17.575Z"
 }
