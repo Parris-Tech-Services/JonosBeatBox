@@ -24,7 +24,7 @@ async function run(engine,options){
    devices.getUserMedia=async constraints=>{
     if(window.failure)throw new DOMException('Simulated failure',window.failure);
     const stream=await get(constraints);
-    window.track=stream.getAudioTracks()[0];
+    window.track=stream.getAudioTracks()[0];window.permissionAt=performance.now();
     return stream;
    };
   });
@@ -56,11 +56,14 @@ async function run(engine,options){
    assert.match(await page.textContent('#source'),/DEMO/);
    await page.click('#stop');
   }
-  await page.evaluate(()=>window.failure=null);
+  await page.evaluate(()=>{window.failure=null;window.beforeMicHits=window.__beatbox.hitCount});
   await page.click('#mic');
   await page.waitForFunction(()=>window.track?.readyState==='live'&&window.__beatbox.micReady);
   // Firefox's native fake input is a continuous tone. Chromium plays a WAV.
-  if(engine===chromium)await page.waitForFunction(()=>window.__beatbox.hitCount>0);
+  const readyMs=await page.evaluate(()=>performance.now()-window.permissionAt);
+  assert.ok(readyMs<=10000,'Mic listening readiness exceeded ten seconds: '+readyMs);
+  if(engine===chromium){await page.waitForFunction(()=>window.__beatbox.hitCount>window.beforeMicHits);const hitMs=await page.evaluate(()=>performance.now()-window.permissionAt);assert.ok(hitMs<=10000,'First detected kick exceeded ten seconds: '+hitMs);console.log(engine.name(),'permission-to-first-detected-kick-ms',Math.round(hitMs));}
+  else console.log(engine.name(),'permission-to-listening-ms',Math.round(readyMs),'continuous fake tone, not a drum recognition test');
   await page.waitForFunction(()=>window.signal===true);
   await page.evaluate(()=>{
    window.oldTrack=window.track;
