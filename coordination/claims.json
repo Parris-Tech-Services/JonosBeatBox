@@ -79,20 +79,6 @@
         64,
         65
       ]
-    },
-    {
-      "claimed_at": "2026-12-13T04:08:52Z",
-      "expires_at": "2026-12-13T04:53:52Z",
-      "lease_id": "41a7766f-af7c-4995-949b-ca33452ec6e5",
-      "owner": "chatgpt",
-      "resources": [
-        "app:index",
-        "docs:backlog",
-        "tests:shared"
-      ],
-      "tasks": [
-        113
-      ]
     }
   ],
   "completed": {
@@ -115,6 +101,11 @@
     "11": {
       "at": "2026-12-07T11:50:45Z",
       "evidence": "12a82e1: compatibility gate; ae235b0: 12/12 unprivileged Debian fixture tests passed; 6841527 and bbd71b0 integrate checks before sudo; 967f4af: pinned bootstrap; df09597: backlog. Exact local test and preflight blobs verified; five payload SHAs verified. Physical Mint acceptance remains separate.",
+      "owner": "chatgpt"
+    },
+    "113": {
+      "at": "2026-12-13T04:10:36Z",
+      "evidence": "PR20 c558ebc. Chromium and Firefox tests/browser-privacy.cjs and browser-access passed. All 11 app keys removed with confirmation in temporary profiles, unrelated data retained, cancel, blocked storage and retry verified. 114 app checks passed.",
       "owner": "chatgpt"
     },
     "116": {
@@ -435,7 +426,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 204,
+  "revision": 205,
   "schema": 1,
-  "updated_at": "2026-12-13T04:08:52Z"
+  "updated_at": "2026-12-13T04:10:36Z"
 }
