@@ -20,3 +20,7 @@ node tools/test-production-art.cjs
 ```
 
 Transformer fails closed if source anchors changed. Reconcile current inline/module drift and flow changes; do not overwrite generated pages from a stale snapshot. Run existing app and browser suites; inspect all routes, native 1600×900, compact, light/dark, reduced motion, real microphone/keyboard/pads, selected stage and update payload. Check CSP, image decode, offline requests, hit feedback, frame rate and actual device adoption. Only release owner publishes stable after acceptance. Current work is an isolated candidate, not a released app change.
+
+## Offline Chromium renderer fixture
+
+Chromium 144.0.7559.96, headless, offline, CSP restricted to inline script and data images. Local copies of the production WebPs and the renderer implementation were used in a standalone canvas fixture (not the full application). All 10 images decoded at their expected dimensions. All five family strikes changed pixels relative to idle (25,522 / 15,267 / 10,019 / 6,143 / 14,588). Reduced-motion output was pixel-identical to idle. Compact 390×300 canvas rendered successfully. Zero page errors and zero HTTP(S) requests. This is renderer evidence only; source integration and actual app/Lenovo acceptance are still outstanding.
