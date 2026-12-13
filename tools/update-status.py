@@ -85,7 +85,7 @@ def request_check(path=REQUEST, now=None):
                 raise ValueError("Request marker changed")
             os.write(out, b"1")
             os.ftruncate(out, 1)
-            os.utime(out, (now, now))
+            # A write updates mtime without requiring ownership of the root-owned marker.
         finally:
             os.close(out)
         return True
