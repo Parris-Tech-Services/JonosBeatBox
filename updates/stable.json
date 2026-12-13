@@ -1,20 +1,20 @@
 {
-  "commit": "4fe7a968a85880654217bfe6886862737c42b9f5",
-  "evidence": "4fe7a96: v1.0.5 home logo links, sound desk, 30 lessons; app 114/114",
+  "commit": "0457aef8ee3d90fe43ce7935f1384b8ad086cdab",
+  "evidence": "0457aef: v1.0.6 compact Playground layout, home links, sound desk, 30 lessons; app 114/114",
   "files": {
     "beat-lab.html": {
-      "sha256": "ca3123caadc33713368146377283bec4a9659f8bdf86df765e87ff90d5ea1b0f",
-      "size": 57630
+      "sha256": "779d6c99e9006493c850b0b0c9b38ec0d013fc84f0e1403f5854ca6fff536c35",
+      "size": 58347
     },
     "drum-tutor.html": {
       "sha256": "df7f3dad0d822d75360ac3ab9192cce5721817f64ee27180b74d605bf3ce22ae",
       "size": 35871
     },
     "index.html": {
-      "sha256": "127359546e7507be3490c79e313a7ead4d12f83a2472bad7d001f0ee86af5c81",
+      "sha256": "3a4df4bcf10be1e899f5f8b754cabf3b4a1dece09a8681f91e8f96a238e1ebfc",
       "size": 58273
     }
   },
   "schema": 1,
-  "sequence": 6
+  "sequence": 7
 }
