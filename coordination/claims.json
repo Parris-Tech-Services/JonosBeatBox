@@ -79,43 +79,6 @@
         64,
         65
       ]
-    },
-    {
-      "claimed_at": "2026-12-13T04:13:00Z",
-      "expires_at": "2026-12-13T04:58:00Z",
-      "lease_id": "9bc16a54-3470-48bf-b069-85cf2c2d1870",
-      "owner": "chatgpt",
-      "resources": [
-        "file:tools/seed-kiosk-profile.py",
-        "file:tools/test-seed-kiosk-profile.py",
-        "file:docs/KIOSK-PROFILE.md"
-      ],
-      "tasks": [
-        150
-      ]
-    },
-    {
-      "claimed_at": "2026-12-13T04:16:00Z",
-      "expires_at": "2026-12-13T05:01:00Z",
-      "lease_id": "83054063-3770-4d7a-870c-ef4e8d5c6541",
-      "owner": "chatgpt",
-      "resources": [
-        "app:index",
-        "file:drum-tutor.html",
-        "file:beat-lab.html",
-        "file:tools/integrate-shared-motion.cjs",
-        "file:docs/SHARED-MOTION.md",
-        "file:tools/test-shared-motion-browser.py",
-        "docs:backlog",
-        "file:docs/P0-ACCEPTANCE.md",
-        "file:tools/test-settings-contract.cjs",
-        "file:tools/test-effect-previews.cjs"
-      ],
-      "tasks": [
-        193,
-        190,
-        178
-      ]
     }
   ],
   "completed": {
@@ -294,6 +257,16 @@
       "at": "2026-12-13T03:20:00Z",
       "evidence": "476b831 main, exact tested Tutor and Playground blobs 40c7f827/96ea1f81; Web Audio clock Tutor transport, 120ms lookahead, metronome count-in and stale/duplicate cue handling. 12/12 timing and 339/339 actual-source deterministic musical regressions passed; static audit clean. Physical latency/CPU and browser acceptance tracked separately by 198/199.",
       "owner": "chatgpt"
+    },
+    "178": {
+      "owner": "chatgpt",
+      "at": "2026-12-13T04:30:22.983Z",
+      "evidence": "9e4830a/325516b: actual source all 12 local effect previews; 32/32 tests incl original choices, categories, selection/input and classic/all filter. PR10 historical Chromium/Firefox four viewports and 12 effect/six route acceptance. Current visual/native gates 174/176/195/199/200 separate."
+    },
+    "190": {
+      "owner": "chatgpt",
+      "at": "2026-12-13T04:30:22.983Z",
+      "evidence": "77fff23/0e1bcf5: five grouped Settings, actual custom visibility fix, direct About dialog, separate color labels, no visible duplicate reset, exact inline updater clients and privacy guard. 45/45 current source contract checks, prior contributor keyboard and privacy browser evidence PRs15–20. Current full-browser visual and installed service gates separate."
     }
   },
   "handovers": [
@@ -469,11 +442,23 @@
       "at": "2026-12-13T04:03:30Z",
       "evidence": "PARTIAL task 188: PR #17 merged 98be8fd; exact five WebP sources verified on main, total 489614 bytes. Main beat-lab blob 1677095 matches tested candidate; all existing scripts unchanged and both scripts plus embedding tool parse. Native browser visual and physical acceptance pending; DeepSeek owns stable release. See docs/WORLD-ART.md.",
       "lease": "f5a7d824-3eb4-42cb-90a1-55351ba16820"
+    },
+    {
+      "lease": "83054063-3770-4d7a-870c-ef4e8d5c6541",
+      "owner": "chatgpt",
+      "at": "2026-12-13T04:30:22.983Z",
+      "evidence": "178/190 software complete; 193 partial: 2d833d3 shared motion integrated; 11 preference fixtures, 339 musical checks, native Chromium synthetic media-query fixture, actual full-app/flash review pending. Final index 73e6d20, static audit clean. 09e8572 backlog; e490b9b P0 evidence. No stable or physical changes."
+    },
+    {
+      "lease": "9bc16a54-3470-48bf-b069-85cf2c2d1870",
+      "owner": "chatgpt",
+      "at": "2026-12-13T04:30:22.983Z",
+      "evidence": "150 partial: 60af11e/6488437/e a6e92e safe profile startup seeder and 8/8 native tests; actual Firefox startup/update prompts, integration and device permission verification pending. See docs/KIOSK-PROFILE.md."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 214,
+  "revision": 215,
   "schema": 1,
-  "updated_at": "2026-12-13T04:27:34.070Z"
+  "updated_at": "2026-12-13T04:30:22.983Z"
 }
