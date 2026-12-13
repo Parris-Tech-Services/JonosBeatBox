@@ -102,7 +102,8 @@
       "resources": [
         "file:modules/tempo-estimator.js",
         "file:tools/test-tempo-estimator.cjs",
-        "file:docs/TEMPO-ACCURACY.md"
+        "file:docs/TEMPO-ACCURACY.md",
+        "file:tools/integrate-tempo-estimator.cjs"
       ],
       "tasks": [
         158
@@ -340,7 +341,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 155,
+  "revision": 156,
   "schema": 1,
-  "updated_at": "2026-12-13T02:12:36.131Z"
+  "updated_at": "2026-12-13T02:12:57.952Z"
 }
