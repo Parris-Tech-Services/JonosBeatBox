@@ -1,20 +1,20 @@
 {
-  "commit": "652be750156e3fd9ba1f34e34d510d570236752d",
-  "evidence": "652be75: v1.0.23 restores stable nearest-template recognition; cross-stick remains known limitation; app 114/114",
+  "commit": "8c2a1ca2b90602ef742ca8de7add9a89238356da",
+  "evidence": "8c2a1ca: v1.0.24 cross-stick distance diagnostic; app 114/114",
   "files": {
     "beat-lab.html": {
-      "sha256": "0da6ec36ee9f4bf47fbe58e7a04e497c69a24ef206362954e6fdcd484d8e2bf3",
-      "size": 325937
+      "sha256": "820d16d7e8fc0e3c7264591eecfe120548e1c463d5d2aecb2482511c33f56b5c",
+      "size": 326145
     },
     "drum-tutor.html": {
       "sha256": "24fcf888c9e3f8ada7a88b7ec7ed2a53ccbf2427aebd8ec3eada70cfcea131d0",
       "size": 240749
     },
     "index.html": {
-      "sha256": "c1fd3dee650034e4322750e5c804ca28d52c9d251be20a92a6d54b7a5b4b7150",
+      "sha256": "ede8a04aa9db291959ac5095deee7577822e00cee9ac86a434f9da4ca394385f",
       "size": 344946
     }
   },
   "schema": 1,
-  "sequence": 23
+  "sequence": 24
 }
