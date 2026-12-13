@@ -203,8 +203,8 @@ Updated 12 December 2026. Target delivery 22 December 2026. The Lenovo C260 runs
 132. [ ] Plan stable placement near drums with ventilation, cable strain relief and no trip hazards.
 133. [ ] Make a removable BeatBox badge or case label; avoid covering vents or permanent modifications.
 134. [ ] Prepare a printed personalised gift card and quick-start guide with no private content committed.
-135. [ ] Prepare a simple parent/admin maintenance guide covering updates, backup, recovery and microphone troubleshooting.
-136. [ ] Create a portable offline backup with installer, release checksums, presets and instructions.
+135. [x] Prepare a simple parent/admin maintenance guide covering updates, backup, recovery and microphone troubleshooting. — **done 2026-12-13 (chatgpt).** [RECOVERY.md](RECOVERY.md) and [PARENT-QUICK-START.md](PARENT-QUICK-START.md), commits `949d619` / `c96a4a7`; safe rollback, verify-before-extraction, private profile backup and microphone guidance; repository links verified. Physical recovery remains separately gated.
+136. [ ] Create a portable offline backup with installer, release checksums, presets and instructions. — **partial:** `2a155bc` / `eeea788` deterministic recovery builder with required installer payloads, external checksum/commit verification, 16/16 native tests, exact tested Git blobs verified. See [RECOVERY.md](RECOVERY.md). Real canonical release archive, private local presets/profile and verified separate copy still required.
 137. [ ] Record actual spend and reuse existing parts where possible; no purchases without approval.
 138. [ ] Do a final supervised play test with real percussion and tune input placement/gain at handover.
 139. [ ] Prepare a Christmas-ready demo preset and attractive first-launch experience.
