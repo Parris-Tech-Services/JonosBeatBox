@@ -78,6 +78,19 @@
         258,
         260
       ]
+    },
+    {
+      "claimed_at": "2026-12-13T07:24:12Z",
+      "expires_at": "2026-12-13T07:54:12Z",
+      "lease_id": "4ddd8d6d-8aac-4865-96b3-38b626cd5ed2",
+      "owner": "deepseek",
+      "resources": [
+        "file:tests/flow-safety.test.cjs",
+        "tests:shared"
+      ],
+      "tasks": [
+        220
+      ]
     }
   ],
   "completed": {
@@ -710,7 +723,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 318,
+  "revision": 319,
   "schema": 1,
-  "updated_at": "2026-12-13T07:24:09Z"
+  "updated_at": "2026-12-13T07:24:12Z"
 }
