@@ -4,7 +4,6 @@ set -euo pipefail
 HERE=$(cd -- "$(dirname -- "$0")" && pwd)
 ROOT=/opt/jonos-beatbox
 STABLE=5bd1e269d9b895d05589eee36e84c754f47199b1e0dd43a5d04528bade40e0c6
-CANDIDATE=4b0a4d8acce5e6d17fe32a558413acd1186e5442f3fbe675950999106ed8b28e
 INSTALLER=adf0d0276f8cc1410a515dd08f507de2dbc9914da3486ca9b54cf34d1fd49b9a
 ZIP=0e3674369f7443fc0f9b9e9c8d7efaf8fa017615e7b19717a5bafa25e6696b3b
 die(){ echo "STOP: $*" >&2; exit 1; }
@@ -44,7 +43,20 @@ for args,label in [(("pactl","list","short","sources"),"Audio sources"),(("pactl
         q=subprocess.run(args,capture_output=True,text=True,timeout=5)
         print(label+":",len(q.stdout.splitlines()) if q.returncode==0 else "unavailable in this session")
     except (OSError,subprocess.TimeoutExpired): print(label+": unavailable")
-print("SMART:", "smartctl available; use Mint Disks on the identified internal drive" if shutil.which("smartctl") else "smartctl unavailable; use Mint Disks")
+# SMART is a read-only query, not a surface test. Never prompt or install packages.
+smart=shutil.which("smartctl")
+if smart:
+    try:
+        disks=json.loads(run("lsblk","-b","-J","-d","-o","NAME,TYPE,TRAN,RM"))["blockdevices"]
+        for d in disks:
+            name=str(d.get("name",""))
+            if d.get("type")!="disk" or d.get("rm") not in (False,0,"0") or d.get("tran") not in ("sata","ata","nvme") or not re.fullmatch(r"(sd[a-z]+|nvme[0-9]+n[0-9]+)",name): continue
+            cmd=[smart,"-H","/dev/"+name]
+            q=subprocess.run(cmd if os.geteuid()==0 else ["sudo","-n",*cmd],capture_output=True,text=True,timeout=10)
+            match=re.search(r"SMART (?:overall-health self-assessment test result|Health Status):\s*(PASSED|OK|FAILED|BAD)",q.stdout,re.I)
+            print("Internal disk SMART:",match.group(1) if match else "unavailable (permissions or device support)")
+    except (OSError,subprocess.TimeoutExpired,ValueError,KeyError,TypeError): print("SMART unavailable; use Mint Disks")
+else: print("SMART utility unavailable; use Mint Disks on the confirmed internal drive")
 print("Low-spec baseline: existing lite startup and Jono-only reduced-motion preference.")
 print("Physical microphone, speaker, disk-health and performance checks are not proven by this report.")
 print("No serials, IPs or recordings collected. No uploads.")
@@ -85,16 +97,18 @@ p.mkdir(parents=True,exist_ok=True,mode=0o700)
 f=p/"user.js"
 if f.is_symlink() or (f.exists() and not f.is_file()): raise SystemExit("Unexpected profile preference path")
 old=f.read_text() if f.exists() else ""
-if "ui.prefersReducedMotion" in old:
+prefs=p/"prefs.js"
+if "ui.prefersReducedMotion" in old or (prefs.is_file() and "ui.prefersReducedMotion" in prefs.read_text(errors="replace")):
     print("Existing reduced-motion setting preserved.")
 else:
-    with f.open("a") as out: out.write('\n// BeatBox ASUS low-spec default; remove this line to restore normal motion.\nuser_pref("ui.prefersReducedMotion", 1);\n')
+    with f.open("a") as out: out.write('\n// BeatBox ASUS low-spec default; to undo: remove this line and reset ui.prefersReducedMotion in about:config.\nuser_pref("ui.prefersReducedMotion", 1);\n')
     os.chmod(f,0o600)
     print("Low-spec preference set in Jono Firefox profile only.")
 PY
 }
+main(){
 case "${1:-check}" in
- check) media; report; echo "USB ready; no installation performed.";;
+ check) media; bash "$HERE/bb.sh" prepare; report; echo "USB ready; no installation performed.";;
  report) report;;
  install)
    target; media
@@ -110,3 +124,5 @@ case "${1:-check}" in
  verify) target; verify; report;;
  *) die "Usage: bash asus.sh [check|report|install|verify]";;
 esac
+}
+if [[ ${BASH_SOURCE[0]} == "$0" ]]; then main "$@"; fi
