@@ -35,18 +35,6 @@
       "tasks": [
         265
       ]
-    },
-    {
-      "claimed_at": "2026-12-23T08:14:45.609Z",
-      "expires_at": "2026-12-23T08:59:45.609Z",
-      "lease_id": "3d193280-a3eb-4fa0-8b84-3bbc747f5cac",
-      "owner": "chatgpt",
-      "resources": [
-        "file:tools/prepare-asus-usb.sh"
-      ],
-      "tasks": [
-        144
-      ]
     }
   ],
   "completed": {
@@ -733,11 +721,17 @@
       "owner": "chatgpt",
       "at": "2026-12-23T08:08:24.876Z",
       "evidence": "PARTIAL task 144: user requested ASUS X556U Windows-preserving dual-boot installer. Candidate branch chatgpt/asus-iso-20261223, commits 1a39db4 and f8a257b, stable sequence 36 d60bf24 pinned. Run 51282560207: dependencies and bash syntax passed; build step in progress, artifact list empty, live job logs BlobNotFound. Local container lacks xorriso/QEMU and network DNS for Mint mirror. Official Mint mirror and signing fingerprint cross-checked. No ISO download, VM boot, physical install, merge or stable promotion verified. Resume run and inspect artifact, boot verification, Windows preservation; no physical disk writes. Task 144 remains open."
+    },
+    {
+      "lease": "3d193280-a3eb-4fa0-8b84-3bbc747f5cac",
+      "owner": "chatgpt",
+      "at": "2026-12-23T08:15:34.078Z",
+      "evidence": "PARTIAL 144: ThinkPad Linux Mint local preparation helper tools/prepare-asus-usb.sh committed f41f4df07d11b027eb09f4bad0ada1687be1c821 on chatgpt/asus-iso-20261223. Native bash syntax and root refusal pass; exact local git blob f28ec9ffb646ed5f898620c2fecd04e9ea33f756 matches remote. Mint SHA256 matched kernel.org official mirror checksum. Helper caches resumable stock ISO, checks pinned builder and output, no USB writes. Cloud run 51282560207 still in step 5, no artifacts; job logs BlobNotFound. Local container cannot resolve GitHub or Mint mirror and lacks xorriso/QEMU. Actual build, boot verification, integration and physical write still not verified. User can run helper locally; do not mark complete."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 350,
+  "revision": 351,
   "schema": 1,
-  "updated_at": "2026-12-23T08:14:45.609Z"
+  "updated_at": "2026-12-23T08:15:34.078Z"
 }
