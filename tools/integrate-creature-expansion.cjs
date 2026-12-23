@@ -31,7 +31,7 @@ function integrateArena(source,arena){
  const code=marker+"\nconst cqArenaImage=typeof Image==='function'?new Image():null;if(cqArenaImage)cqArenaImage.src='data:image/webp;base64,"+arena+"';\nfunction cqArenaBackdrop(ctx,w,h,fallback){if(view!=='creatures'||!cqArenaImage?.complete||cqArenaImage.naturalWidth!==960||cqArenaImage.naturalHeight!==540){if(typeof fallback==='function')fallback(ctx,w,h);return false}ctx.save();try{ctx.globalAlpha=1;ctx.globalCompositeOperation='source-over';const scale=Math.min(w/960,h/540),dw=960*scale,dh=540*scale;ctx.fillStyle='#10152e';ctx.fillRect(0,0,w,h);ctx.drawImage(cqArenaImage,(w-dw)/2,(h-dh)/2,dw,dh);return true}finally{ctx.restore()}}\n";
  source=source.replace(anchor,()=>code+anchor);
  // Preserve the existing stage renderer and Flow callback for all other activities.
- const draw=/stage\.draw\(context,canvas\.width,canvas\.height,\+el\("pg-theme"\)\.value,\+el\("pg-stage"\)\.value,reduced,([^\n]*?)\);cqDraw\(\);/g;
+ const draw=/stage\.draw\(context,canvas\.width,canvas\.height,(?:\(\{copper:1,jade:2,"starlight-kit":4\}\)\[fs\.rewards\?\.equipped\?\.skin\]\?\?)?\+el\("pg-theme"\)\.value,\+el\("pg-stage"\)\.value,reduced,([^\n]*?)\);cqDraw\(\);/g;
  const matches=[...source.matchAll(draw)];if(matches.length!==1)throw Error("Stage background callback changed; reconcile with app owner");
  const old=matches[0][0],fallback=matches[0][1];
  source=source.replace(old,()=>old.replace(fallback,"(ctx,w,h)=>cqArenaBackdrop(ctx,w,h,"+fallback+")"));

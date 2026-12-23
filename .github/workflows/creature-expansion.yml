@@ -2,7 +2,10 @@ name: Creature collection expansion checks
 on:
   push:
     branches: [main]
-    paths: ['modules/creature-expansion.js','tools/integrate-creature-expansion.cjs','tools/test-creature-expansion.cjs','tests/browser-creature-expansion.cjs','.github/workflows/creature-expansion.yml']
+    paths: ['beat-lab.html','modules/creature-expansion.js','tools/integrate-creature-expansion.cjs','tools/test-creature-expansion.cjs','tests/browser-creature-expansion.cjs','.github/workflows/creature-expansion.yml']
+  pull_request:
+    branches: [main]
+    paths: ['beat-lab.html','modules/creature-expansion.js','tools/integrate-creature-expansion.cjs','tests/browser-creature-expansion.cjs','.github/workflows/creature-expansion.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,3 +23,10 @@ jobs:
           "$RUNNER_TEMP/expansion-browsers/node_modules/.bin/playwright" install --with-deps chromium firefox
           echo "NODE_PATH=$RUNNER_TEMP/expansion-browsers/node_modules" >> "$GITHUB_ENV"
       - run: node tests/browser-creature-expansion.cjs
+      - name: Exercise native input with established audio fixture
+        run: |
+          sudo apt-get install -y pulseaudio
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=beatbox
+          pactl set-default-sink beatbox
+          node tests/browser-creature-live.cjs
