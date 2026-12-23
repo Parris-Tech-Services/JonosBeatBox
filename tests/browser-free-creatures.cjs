@@ -23,9 +23,11 @@ async function run(engine){
  const before=await xp();
  await page.click("#demo");await page.waitForTimeout(1300);ck(await xp()===before,"simulated demo earns no XP");
  await page.click("#stop");
+ // A final simulated hit may have been within the shared 45 ms debounce window.
+ await page.waitForTimeout(150);
  await page.evaluate(async()=>{for(let i=0;i<8;i++){window.__beatbox.hit(performance.now(),true);await new Promise(r=>setTimeout(r,90))}});
+ ck(await xp()===before+40,"single XP path: "+await xp());
  await page.waitForFunction(()=>window.__beatboxFreeCreatures.state().count>=2);
- ck(await xp()===before+40,"single XP path");
  await page.selectOption("#free-creature-select","lambert");
  ck((await state()).selected==="lambert","equip discovered companion");
  await page.reload();await page.waitForFunction(()=>window.__beatboxFreeCreatures.state().sprite);
