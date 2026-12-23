@@ -35,27 +35,6 @@
       "tasks": [
         265
       ]
-    },
-    {
-      "lease_id": "4805ab60-7b7f-4b46-8305-761027ef7e3c",
-      "owner": "chatgpt",
-      "tasks": [
-        15,
-        127,
-        173,
-        192
-      ],
-      "resources": [
-        "file:updates/stable.json",
-        "file:updates/README.md",
-        "file:tools/portable-beatbox-demo.py",
-        "file:tools/test-portable-beatbox-demo.py",
-        "file:.github/workflows/secure-release-candidate.yml",
-        "file:docs/UPDATE-37-HANDOFF.md",
-        "file:.github/workflows/dec24-improvements.yml"
-      ],
-      "claimed_at": "2026-12-23T22:56:14.131Z",
-      "expires_at": "2026-12-23T23:41:14.134Z"
     }
   ],
   "completed": {
@@ -771,11 +750,17 @@
       "owner": "chatgpt",
       "at": "2026-12-23T22:53:47.421Z",
       "evidence": "Partial physical tasks 67/241/65/136/198: main 4507c1b2 sensitivity shortcuts, 0.1–4 and profile, e7b16c4d companion patterns, 446ec67d wild friendship, 49c019d3 test update; exact readback f6f5718. Native acceptance 51456674765 and full checks 51456674725 success. PR30 merged 8481fbf; portable demo and staged maintenance code b9891440 final CI 51457488838 all steps success including six native Python tests and Chromium/Firefox. Roadmap and handoff docs main, canonical backlog linked. Milestone 1 software verified, real acoustic/boot/panel/Windows/power policy/device adoption and secure launcher review pending; stable seq36 unchanged, no local machine changes. Release claim without marking physical tasks complete."
+    },
+    {
+      "lease": "4805ab60-7b7f-4b46-8305-761027ef7e3c",
+      "owner": "chatgpt",
+      "at": "2026-12-23T23:00:22.937Z",
+      "evidence": "Owner-directed stable sequence 37 publication ffb13392 verified, immutable source b9891440, candidate CI 51458331130 success. Portable launcher fixed local update/version routes d9c54708 and native HTTP tests dc3c2769, CI 51458543524 success; docs f04b01d0. Actual devices inaccessible: install/update portable launcher once, existing managed appliances can check 37, legacy ASUS server separate maintenance to preserve shutdown and current config. No claim physical adoption or completed rollback/device tasks. Release software lease."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 359,
+  "revision": 360,
   "schema": 1,
-  "updated_at": "2026-12-23T22:56:14.131Z"
+  "updated_at": "2026-12-23T23:00:22.937Z"
 }
