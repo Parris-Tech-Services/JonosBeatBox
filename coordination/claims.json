@@ -35,6 +35,27 @@
       "tasks": [
         265
       ]
+    },
+    {
+      "lease_id": "4805ab60-7b7f-4b46-8305-761027ef7e3c",
+      "owner": "chatgpt",
+      "tasks": [
+        15,
+        127,
+        173,
+        192
+      ],
+      "resources": [
+        "file:updates/stable.json",
+        "file:updates/README.md",
+        "file:tools/portable-beatbox-demo.py",
+        "file:tools/test-portable-beatbox-demo.py",
+        "file:.github/workflows/secure-release-candidate.yml",
+        "file:docs/UPDATE-37-HANDOFF.md",
+        "file:.github/workflows/dec24-improvements.yml"
+      ],
+      "claimed_at": "2026-12-23T22:56:14.131Z",
+      "expires_at": "2026-12-23T23:41:14.134Z"
     }
   ],
   "completed": {
@@ -754,7 +775,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 358,
+  "revision": 359,
   "schema": 1,
-  "updated_at": "2026-12-23T22:53:47.421Z"
+  "updated_at": "2026-12-23T22:56:14.131Z"
 }
