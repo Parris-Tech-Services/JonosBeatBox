@@ -1,20 +1,20 @@
 {
-  "commit": "d60bf24f78c855b7016e46dac9518d31dc61d855",
-  "evidence": "d60bf24: one-click Flow mode, non-persisting preference load, reset key deleted; full BeatBox CI 49082999197 green including Chromium/Firefox, P0 and stable payload",
+  "commit": "b9891440241f5977bc33e599bf6ef3286cda7fb1",
+  "evidence": "Owner-requested stable application release 37; full regression 51456674725; sensitivity and Creature Quest browser acceptance 51457488838; exact immutable payload and hash verification 51458331130. Physical adoption and separate ASUS/portable launcher maintenance remain unverified.",
   "files": {
     "beat-lab.html": {
-      "sha256": "5bd1e269d9b895d05589eee36e84c754f47199b1e0dd43a5d04528bade40e0c6",
-      "size": 1169307
+      "sha256": "9397a4ae84d1da7c3f409a06072a21c54695d537ac2a3713580bbe409a559f70",
+      "size": 1836677
     },
     "drum-tutor.html": {
       "sha256": "db0d43b8c6e8943dbf4c122dd15f630048832c4a4f10c848a74ea39d419d4162",
       "size": 282751
     },
     "index.html": {
-      "sha256": "649ef7a5f74c2a36488b1bbe5654395130504143888c5361400f2a08cc5901ab",
-      "size": 1869308
+      "sha256": "626c7a35fca095dafc3bd9ba8d0a7df53e9efc94ab49fb7d99ed1b0203b28727",
+      "size": 1891487
     }
   },
   "schema": 1,
-  "sequence": 36
+  "sequence": 37
 }
