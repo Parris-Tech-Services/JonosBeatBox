@@ -35,6 +35,33 @@
       "tasks": [
         265
       ]
+    },
+    {
+      "claimed_at": "2026-12-23T11:25:43.458Z",
+      "expires_at": "2026-12-23T12:10:43.458Z",
+      "lease_id": "7c28011d-4724-4c3f-a753-59742a7c3e61",
+      "owner": "chatgpt",
+      "resources": [
+        "file:beat-lab.html",
+        "file:tools/integrate-creature-expansion.cjs",
+        "file:.github/workflows/creature-expansion.yml"
+      ],
+      "tasks": [
+        227,
+        231,
+        232,
+        233,
+        234,
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        243
+      ]
     }
   ],
   "completed": {
@@ -736,7 +763,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 352,
+  "revision": 353,
   "schema": 1,
-  "updated_at": "2026-12-23T08:45:44.279Z"
+  "updated_at": "2026-12-23T11:25:43.458Z"
 }
