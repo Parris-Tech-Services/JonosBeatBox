@@ -16,3 +16,14 @@ Independent original game, using attributed Tuxemon assets, not Pokémon brandin
 Design references: Taiko no Tatsujin: Rhythmic Adventure Pack (rhythm RPG encounters); Patapon (rhythmic commands); Rhythm Doctor (accessible one-input patterns); Rock Band practice (slower sections). Inspiration only; no third-party game code, sound or copyrighted character art copied. Proposed timings and difficulty need validation.
 
 Release gate for every milestone: deterministic tests, real Chromium/Firefox, reduced motion, no network or recording, shared progression/privacy, real kit and low-spec C260 acceptance, release-owner stable publication and actual adoption. A main commit is not a device update.
+
+## Milestone 1 implementation — 24 December 2026
+
+Main commits 4507c1b2 (sensitivity), e7b16c4d (companion rhythms), 446ec67d (wild encounters), 49c019d3 (tests). Select a habitat, choose Meet a wild creature, follow its eight-slot pattern; a clean round befriends that starter and saves the friendship. Learned rhythms are retained locally. Errors and rests grant no XP; accepted intended hits use existing Flow only. Existing evolution XP rules remain. All 16 family/standalone motifs are distinct. [Native acceptance](https://github.com/Parris-Tech-Services/JonosBeatBox/actions/runs/51456674765) and [full regression](https://github.com/Parris-Tech-Services/JonosBeatBox/actions/runs/51456674725) passed. Software milestone 1 implemented; real acoustic testing, low-spec hardware acceptance, stable publication and installed adoption still pending. Next milestone: 2 adaptive difficulty.
+
+## Verified design references
+
+- [Bandai Namco — Taiko no Tatsujin: Rhythmic Adventure Pack](https://www.bandainamcoent.com/games/taiko-no-tatsujin-rhythmic-adventure-pack): rhythm battles and recruitable creatures.
+- [Bandai Namco — Patapon 1+2 Replay](https://en.bandainamcoent.eu/patapon/patapon-12-replay): four rhythmic commands, classes, adjustable difficulty and timing.
+- [7th Beat Games — Rhythm Doctor](https://7thbe.at/): individual rhythmic patterns and simple input.
+- [Harmonix — Rock Band 4 practice mode](https://www.harmonixmusic.com/blog/practice-makes-perfect-practice-mode-comes-to-rock-band-4): selected sections and adjustable speed.
