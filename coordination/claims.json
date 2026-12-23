@@ -35,35 +35,6 @@
       "tasks": [
         265
       ]
-    },
-    {
-      "lease_id": "63ed8a08-f9c5-40b7-9822-9e0069c4271a",
-      "owner": "chatgpt",
-      "tasks": [
-        67,
-        241,
-        65,
-        136,
-        198
-      ],
-      "resources": [
-        "app:index",
-        "file:beat-lab.html",
-        "docs:backlog",
-        "file:docs/CREATURE-ADVENTURE-ROADMAP.md",
-        "file:docs/ASUS-THINKPAD-HANDOFF.md",
-        "file:tools/test-dec24-improvements.cjs",
-        "file:.github/workflows/dec24-improvements.yml",
-        "file:tools/apply-dec24-improvements.cjs",
-        "file:tools/asus-usb-install.sh",
-        "file:tests/test-asus-usb-install.sh",
-        "file:.github/workflows/asus-usb-install.yml",
-        "file:tools/portable-beatbox-demo.py",
-        "file:tools/test-portable-beatbox-demo.py",
-        "file:tools/asus-maintenance-candidate.py"
-      ],
-      "claimed_at": "2026-12-23T22:37:08.406Z",
-      "expires_at": "2026-12-23T23:22:08.409Z"
     }
   ],
   "completed": {
@@ -773,11 +744,17 @@
       "owner": "chatgpt",
       "at": "2026-12-23T22:43:14.521Z",
       "evidence": "Prior commissioning session ended; owner now explicitly requests main integration. PR30 head 34434e6f completed ASUS checks 51324979009 and full checks 51324979012 successfully. Reclaim only software resources; actual machine verification separate."
+    },
+    {
+      "lease": "63ed8a08-f9c5-40b7-9822-9e0069c4271a",
+      "owner": "chatgpt",
+      "at": "2026-12-23T22:53:47.421Z",
+      "evidence": "Partial physical tasks 67/241/65/136/198: main 4507c1b2 sensitivity shortcuts, 0.1–4 and profile, e7b16c4d companion patterns, 446ec67d wild friendship, 49c019d3 test update; exact readback f6f5718. Native acceptance 51456674765 and full checks 51456674725 success. PR30 merged 8481fbf; portable demo and staged maintenance code b9891440 final CI 51457488838 all steps success including six native Python tests and Chromium/Firefox. Roadmap and handoff docs main, canonical backlog linked. Milestone 1 software verified, real acoustic/boot/panel/Windows/power policy/device adoption and secure launcher review pending; stable seq36 unchanged, no local machine changes. Release claim without marking physical tasks complete."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 357,
+  "revision": 358,
   "schema": 1,
-  "updated_at": "2026-12-23T22:43:14.521Z"
+  "updated_at": "2026-12-23T22:53:47.421Z"
 }
