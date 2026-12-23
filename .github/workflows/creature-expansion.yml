@@ -1,8 +1,11 @@
 name: Creature collection expansion checks
 on:
   push:
+    branches: [main, chatgpt/creature-expansion-20261223]
+    paths: ['beat-lab.html','modules/creature-expansion.js','tools/integrate-creature-expansion.cjs','tools/test-creature-expansion.cjs','tests/browser-creature-expansion.cjs','.github/workflows/creature-expansion.yml']
+  pull_request:
     branches: [main]
-    paths: ['modules/creature-expansion.js','tools/integrate-creature-expansion.cjs','tools/test-creature-expansion.cjs','tests/browser-creature-expansion.cjs','.github/workflows/creature-expansion.yml']
+    paths: ['beat-lab.html','modules/creature-expansion.js','tools/integrate-creature-expansion.cjs','tests/browser-creature-expansion.cjs','.github/workflows/creature-expansion.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,6 +17,21 @@ jobs:
         with:
           persist-credentials: false
       - run: node tools/test-creature-expansion.cjs
+      - name: Generate integrated candidate
+        if: github.ref == 'refs/heads/chatgpt/creature-expansion-20261223'
+        run: |
+          node tools/integrate-creature-expansion.cjs --apply
+          node tools/test-creature-expansion.cjs
+          sha256sum beat-lab.html > creature-candidate.sha256
+      - name: Preserve generated candidate for review
+        if: github.ref == 'refs/heads/chatgpt/creature-expansion-20261223'
+        uses: actions/upload-artifact@v4
+        with:
+          name: creature-40-integrated-candidate
+          path: |
+            beat-lab.html
+            creature-candidate.sha256
+          retention-days: 7
       - name: Install browsers in isolated directory
         run: |
           npm install --prefix "$RUNNER_TEMP/expansion-browsers" --ignore-scripts --no-audit --no-fund playwright@1.66.0
