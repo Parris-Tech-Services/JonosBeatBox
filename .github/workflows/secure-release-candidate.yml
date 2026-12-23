@@ -20,9 +20,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir "$RUNNER_TEMP/secure-release"
-          python3 tools/publish-update.py --commit b9891440241f5977bc33e599bf6ef3286cda7fb1 --sequence 37 --evidence "Sensitivity and Creature Quest milestone 1; full regression 51456674725, native acceptance 51457488838; device adoption separate." > "$RUNNER_TEMP/secure-release/release.json"
+          python3 tools/publish-update.py --commit 6d0d2a675861249d5a21f0036c5acf1d5fcf994e --sequence 38 --evidence "Free Play Creature Quest companion mode, shared collection and XP, 40 pixel-exact cropped sprites; device adoption separate." > "$RUNNER_TEMP/secure-release/release.json"
           for file in index.html beat-lab.html drum-tutor.html; do
-            git show "b9891440241f5977bc33e599bf6ef3286cda7fb1:$file" > "$RUNNER_TEMP/secure-release/$file"
+            git show "6d0d2a675861249d5a21f0036c5acf1d5fcf994e:$file" > "$RUNNER_TEMP/secure-release/$file"
           done
           cat "$RUNNER_TEMP/secure-release/release.json"
           git diff --exit-code -- updates/stable.json
@@ -40,7 +40,7 @@ jobs:
       - name: Retain candidate (does not publish stable or deploy)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: beatbox-release-37-candidate
+          name: beatbox-release-38-candidate
           path: ${{ runner.temp }}/secure-release
           retention-days: 30
           if-no-files-found: error
