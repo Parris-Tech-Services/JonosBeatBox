@@ -52,7 +52,8 @@
         "file:updates/stable.json",
         "file:docs/CREATURE-ADVENTURE-ROADMAP.md",
         "docs:backlog",
-        "file:tools/test-creature-live.cjs"
+        "file:tools/test-creature-live.cjs",
+        "file:tools/test-effect-previews.cjs"
       ],
       "claimed_at": "2026-12-23T23:08:30.003Z",
       "expires_at": "2026-12-23T23:53:30.006Z"
@@ -781,7 +782,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 362,
+  "revision": 363,
   "schema": 1,
-  "updated_at": "2026-12-23T23:13:03.471Z"
+  "updated_at": "2026-12-23T23:14:40.934Z"
 }
