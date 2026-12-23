@@ -32,7 +32,7 @@ async function run(engine){
  ck((await state()).selected==="lambert","persistent companion");
  ck(await page.locator("#mode").inputValue()==="creatures","persistent effect");
  ck(await xp()===before+40,"XP persisted");
- await page.locator('a[href="beat-lab.html?activity=creatures"]').last().click();
+ await page.locator('#free-creature-panel a').click();
  await page.waitForFunction(()=>window.__beatboxPlayground?.state().view==="creatures");
  ck(await page.evaluate(()=>window.__beatboxPlayground.creature().selected==="lambert"),"shared companion with adventure");
  await page.evaluate(()=>{const k="beatbox-creature-quest-v1",s=JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify({...s,selected:"nut",befriended:["nut"],learned:["nut"]}))});
