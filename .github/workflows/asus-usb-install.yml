@@ -1,0 +1,30 @@
+name: ASUS USB commissioning checks
+on:
+  push:
+    branches: [chatgpt/asus-commissioning-20261223, main]
+    paths: ['tools/asus-usb-install.sh','tests/test-asus-usb-install.sh','.github/workflows/asus-usb-install.yml']
+  pull_request:
+    branches: [main]
+    paths: ['tools/asus-usb-install.sh','tests/test-asus-usb-install.sh','.github/workflows/asus-usb-install.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - run: bash tests/test-asus-usb-install.sh
+      - name: Package exact tested helper
+        run: |
+          mkdir -p "$RUNNER_TEMP/usb"
+          cp tools/asus-usb-install.sh "$RUNNER_TEMP/usb/asus.sh"
+          cd "$RUNNER_TEMP/usb"
+          sha256sum asus.sh > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: asus-usb-commissioning-helper
+          path: ${{ runner.temp }}/usb/
+          retention-days: 7
