@@ -1,0 +1,30 @@
+name: ASUS BeatBox installer ISO candidate
+on:
+  push:
+    branches: [chatgpt/asus-iso-20261223]
+    paths:
+      - tools/build-asus-iso.sh
+      - .github/workflows/asus-iso.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install -y xorriso gnupg
+      - name: Check shell syntax
+        run: bash -n tools/build-asus-iso.sh
+      - name: Build and inspect signed-Mint-based candidate
+        run: bash tools/build-asus-iso.sh "${RUNNER_TEMP}/beatbox-iso"
+      - name: Upload candidate and checksum
+        uses: actions/upload-artifact@v4
+        with:
+          name: JonosBeatBox-ASUS-X556U-Mint22.3-s36-CANDIDATE
+          path: ${{ runner.temp }}/beatbox-iso/
+          compression-level: 0
+          retention-days: 2
+          if-no-files-found: error
