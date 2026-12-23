@@ -1,0 +1,18 @@
+# Creature Quest adventure roadmap — 24 December 2026
+
+Independent original game, using attributed Tuxemon assets, not Pokémon branding. Current main includes 40 forms, 15 families, five habitats, dedicated arena, shared Flow XP, eight-beat practice and arcade modes; stable sequence 36 is behind main. See CREATURE-EXPANSION.md and MASTER-BACKLOG.md. This priority overlay maps to existing tasks, without claiming completion.
+
+1. **Creature-specific rhythm encounters (241, 229, 231).** Give each family a distinct beat/rest motif, use one accepted input path, guided timing, positive retry, no XP for rests or count-in. Start with companion patterns inside Creature Quest; then wild encounters, deterministic discovery/friendship, and saved completion without double-awarding XP. Test rests, early/late/extra input, duplicate hits, cancellation, reload, keyboard/pads and acoustic input.
+2. **Adaptive difficulty (89, 203).** Optional beginner/intermediate/advanced tempo, pattern length and timing windows; adapt slowly, allow fixed difficulty; separate hardware errors from ability.
+3. **Musical bosses (241, 95).** Reuse Boss Groove, multipart call-and-response with safe retry and no lost progress.
+4. **Creature musical abilities (231, 241).** Steady beat, syncopation, fills, quiet dynamics and memory; avoid requiring unverified drum-family recognition.
+5. **Evolution ceremonies (231, 239).** Skill milestones, accessible static alternative, older forms selectable, no extra XP writes.
+6. **Rhythm world exploration (234–238).** Connect five habitats and existing adventure missions; visible route and discovery requirements.
+7. **Focused practice (89, 247).** Repeat short sections at slower tempos; original rudiments, rest patterns, count-in and timing feedback.
+8. **Companion care (239).** Optional musical interaction and positive feedback; no neglect, time pressure or punishment.
+9. **Cooperative play (241).** Local alternating call-and-response; shared goals, no online identity, no required second device.
+10. **More creatures (226, 245).** Audit remaining 114 candidate forms individually, credit exact sources/licences, preserve performance and coherent family chains.
+
+Design references: Taiko no Tatsujin: Rhythmic Adventure Pack (rhythm RPG encounters); Patapon (rhythmic commands); Rhythm Doctor (accessible one-input patterns); Rock Band practice (slower sections). Inspiration only; no third-party game code, sound or copyrighted character art copied. Proposed timings and difficulty need validation.
+
+Release gate for every milestone: deterministic tests, real Chromium/Firefox, reduced motion, no network or recording, shared progression/privacy, real kit and low-spec C260 acceptance, release-owner stable publication and actual adoption. A main commit is not a device update.
