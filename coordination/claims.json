@@ -35,6 +35,19 @@
       "tasks": [
         265
       ]
+    },
+    {
+      "claimed_at": "2026-12-23T08:03:47.242Z",
+      "expires_at": "2026-12-23T08:48:47.242Z",
+      "lease_id": "54fa217d-9940-47cb-8b3b-197e7bd36086",
+      "owner": "chatgpt",
+      "resources": [
+        "file:tools/build-asus-iso.sh",
+        "file:.github/workflows/asus-iso.yml"
+      ],
+      "tasks": [
+        144
+      ]
     }
   ],
   "completed": {
@@ -719,7 +732,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 347,
+  "revision": 348,
   "schema": 1,
-  "updated_at": "2026-12-13T08:48:05.614Z"
+  "updated_at": "2026-12-23T08:03:47.242Z"
 }
