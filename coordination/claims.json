@@ -35,33 +35,6 @@
       "tasks": [
         265
       ]
-    },
-    {
-      "claimed_at": "2026-12-23T11:25:43.458Z",
-      "expires_at": "2026-12-23T12:10:43.458Z",
-      "lease_id": "7c28011d-4724-4c3f-a753-59742a7c3e61",
-      "owner": "chatgpt",
-      "resources": [
-        "file:beat-lab.html",
-        "file:tools/integrate-creature-expansion.cjs",
-        "file:.github/workflows/creature-expansion.yml"
-      ],
-      "tasks": [
-        227,
-        231,
-        232,
-        233,
-        234,
-        235,
-        236,
-        237,
-        238,
-        239,
-        240,
-        241,
-        242,
-        243
-      ]
     }
   ],
   "completed": {
@@ -759,11 +732,17 @@
       "owner": "chatgpt",
       "at": "2026-12-23T08:45:44.279Z",
       "evidence": "Task 144 candidate build verified: GitHub run 51282560207 completed successfully; job 158413545135 logs show signed Mint ISO SHA256 45a835b5dddaf40e84d776549e0b19b3fbd49673b6cc6434ebddbfcd217df776, all 3 stable app hashes OK, static installer checks PASS, BIOS and UEFI El Torito entries present, extracted BeatBox payload checksum OK. Artifact 17642564858 (3053784288 bytes; archive SHA256 24c7984413635dae18c56f83b6ca79b789b0747e41a83bcd51ba62aceb8fa371) expires 2026-12-25T08:38:12Z. Candidate uses stock Mint installer then offline /beatbox/INSTALL-AFTER-MINT.sh; no VM or physical boot, downloaded-byte verification, Windows preservation or stable promotion verified. Task remains open."
+    },
+    {
+      "lease": "7c28011d-4724-4c3f-a753-59742a7c3e61",
+      "owner": "chatgpt",
+      "at": "2026-12-23T11:34:57.353Z",
+      "evidence": "Creature Quest expansion integrated and merged PR #29 0bcd8f60a1726cf6548eef3e7ab48e727145b7f4. Main beat-lab.html exact Git blob 67a85082f8b19cedf9aaf64beea93f9d3de280df; SHA256 4b0a4d8acce5e6d17fe32a558413acd1186e5442f3fbe675950999106ed8b28e. Candidate run 51320827685: 236 roster checks, all 40 asset hashes, syntax/idempotency, 92 native expansion checks; corrected PulseAudio fixture in PR run 51321770848 passed 92 expansion and 56 native fake mic/accepted hit checks. Full regression run 51321353152 all job steps successful on identical app payload (duplicate run 51321770895 pending at merge; PR mergeability clean). Stable sequence 36 unchanged; no device or acoustic testing or promotion. Remaining licence/full roster 226/245, physical acceptance 229/244 and remaining lesson rules/release acceptance. Existing main integration verified; release owner to review/publish stable."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 353,
+  "revision": 354,
   "schema": 1,
-  "updated_at": "2026-12-23T11:25:43.458Z"
+  "updated_at": "2026-12-23T11:34:57.353Z"
 }
