@@ -28,7 +28,7 @@ document.addEventListener("keydown",e=>{
  return s;
 }
 function patchQuest(s){
- if(s.includes("Creature companion rhythms v1"))return s;
+ if(s.includes("Creature companion rhythms v1"))return patchWild(s);
  const R=(a,b)=>s=replaceOne(s,a,b);
  R('<button id="cq-cancel" type="button" disabled>Stop practice</button>','<button id="cq-companion-rhythm" type="button">Play companion rhythm</button><button id="cq-cancel" type="button" disabled>Stop practice</button>');
  R('<p id="cq-status" role="status">Choose a companion and start a rhythm.</p>','<p id="cq-status" role="status">Choose a companion and start a rhythm.</p><p id="cq-rhythm-help" class="pg-note">Learn a companion’s musical pattern: hit the numbered beat, rest on the dash.</p>');
@@ -48,7 +48,28 @@ let cqSave=CQ.load(flowStorage),cqRound=null,cqPainted="",cqLastResult="";`);
  R('el("cq-start").onclick=cqStart;','el("cq-start").onclick=()=>cqStart(false);el("cq-companion-rhythm").onclick=()=>cqStart(true);');
  R('el("cq-codex").textContent=info.name+" · "+info.element+" · "+info.habitat+" · form "+info.stage+". "+info.description;','el("cq-codex").textContent=info.name+" · "+info.element+" · "+info.habitat+" · form "+info.stage+". "+info.description+(cqSave.learned?.includes(info.id)?" · Rhythm learned!":"");');
  // Keep cached collection repaint in sync with learned flags by cqPaint(true) at completion.
+ return patchWild(s);
+}
+function patchWild(s){
+ if(s.includes("Creature wild encounters v1"))return s;
+ const R=(a,b)=>{if(!s.includes(a)||s.indexOf(a)!==s.lastIndexOf(a))throw Error("Anchor: "+a.slice(0,80));s=s.replace(a,b)};
+ R('<button id="cq-companion-rhythm" type="button">Play companion rhythm</button>','<button id="cq-companion-rhythm" type="button">Play companion rhythm</button><button id="cq-wild" type="button">Meet a wild creature</button>');
+ R('Learn a companion’s musical pattern: hit the numbered beat, rest on the dash.','Learn a companion’s musical pattern or befriend a wild starter in the selected habitat. Hit numbers, rest on dashes; a clean round earns friendship.');
+ R('...(Array.isArray(r.learned)?{learned:[...new Set(r.learned.filter(id=>ids.has(id)))].slice(0,catalog.length)}:{})','...(Array.isArray(r.learned)?{learned:[...new Set(r.learned.filter(id=>ids.has(id)))].slice(0,catalog.length)}:{}),...(Array.isArray(r.befriended)?{befriended:[...new Set(r.befriended.filter(id=>ids.get(id)?.stage===1))].slice(0,catalog.length)}:{})');
+ R('function available(state,flowXp,id){return CEX.unlocked(ids.get(id),progress(state,flowXp),cqMissions())}','function available(state,flowXp,id){return (ids.get(id)?.stage===1&&Array.isArray(state?.befriended)&&state.befriended.includes(id))||CEX.unlocked(ids.get(id),progress(state,flowXp),cqMissions())}');
+ R('if(i<0){const rest=round.targets.findIndex((t,j)=>round.pattern[j]===0&&!round.restHits[j]&&Math.abs(t-now)<=round.window);if(rest>=0){round.restHits[rest]=true;round.extra++;round.last=now}return -1}','if(i<0){if(now>=round.targets[0]-round.window){round.extra++;round.last=now}return -1}');
+ R('function cqPattern(family){return Array.from(cqMotifs[family]||"10101010",Number)}','function cqPattern(family){return Array.from(cqMotifs[family]||"10101010",Number)}\n/* Creature wild encounters v1 */\nfunction cqWildCandidate(){const filter=el("cq-filter").value||"all";return CQ.catalog.find(c=>c.stage===1&&CEX.visible(c,filter)&&!CQ.available(cqSave,cqXP(),c.id))||null}');
+ R('signature=[selected,total,cqSave.showOnStage,el("cq-filter").value,cqMissions().join(",")].join(":");','signature=[selected,total,cqSave.showOnStage,el("cq-filter").value,cqMissions().join(","),cqSave.befriended?.join(","),cqSave.learned?.join(",")].join(":");');
+ R('c.id===selected?"Companion":CEX.requirement(c,total,cqMissions())','c.id===selected?"Companion":cqSave.befriended?.includes(c.id)?"Befriended":CEX.requirement(c,total,cqMissions())');
+ R('el("cq-companion-rhythm").disabled=false;el("cq-cancel").disabled=true;','el("cq-companion-rhythm").disabled=false;el("cq-wild").disabled=false;el("cq-cancel").disabled=true;');
+ R('function cqStart(encounter=false){if(view!=="creatures"||cal||cqRound)return;if(flow.snapshot().intensity==="off")flowPrefs("gentle",flow.snapshot().world);flowBreak();const c=CQ.catalog.find(c=>c.id===CQ.selected(cqSave,cqXP()));','function cqStart(encounter=false,wild=null){if(view!=="creatures"||cal||cqRound)return;if(wild&&wild!==cqWildCandidate())return;if(flow.snapshot().intensity==="off")flowPrefs("gentle",flow.snapshot().world);flowBreak();const c=wild||CQ.catalog.find(c=>c.id===CQ.selected(cqSave,cqXP()));');
+ R('cqRound.companion=encounter?c.id:null;','cqRound.companion=encounter?c.id:null;cqRound.wild=wild?.id||null;');
+ R('el("cq-companion-rhythm").disabled=true;el("cq-cancel").disabled=false;el("cq-status").textContent=encounter?c.name+"’s rhythm','el("cq-companion-rhythm").disabled=true;el("cq-wild").disabled=true;el("cq-cancel").disabled=false;el("cq-status").textContent=encounter?(wild?"Wild ":"")+c.name+"’s rhythm');
+ R('cqSave={...cqSave,learned:[...new Set([...(cqSave.learned||[]),q.companion])]};cqStore()','cqSave={...cqSave,learned:[...new Set([...(cqSave.learned||[]),q.companion])],...(q.wild?{befriended:[...new Set([...(cqSave.befriended||[]),q.wild])]}:{})};cqStore()');
+ R('q.extra?" · "+q.extra+" extra on rests. Try again!":score===total?" · Rhythm learned!"','q.extra?" · "+q.extra+" extra hits. Try again!":score===total?(q.wild?" · Befriended "+CQ.catalog.find(c=>c.id===q.wild).name+"!":" · Rhythm learned!")');
+ R('const id=CQ.selected(cqSave,cqXP()),name=CQ.catalog.find(c=>c.id===id).name;const text="Companion: "+name;','const wild=view==="creatures"?cqRound?.wild:null,id=wild||CQ.selected(cqSave,cqXP()),name=CQ.catalog.find(c=>c.id===id).name;const text=(wild?"Wild encounter: ":"Companion: ")+name;');
+ R('el("cq-companion-rhythm").onclick=()=>cqStart(true);','el("cq-companion-rhythm").onclick=()=>cqStart(true);el("cq-wild").onclick=()=>{const c=cqWildCandidate();if(c)cqStart(true,c);else el("cq-status").textContent="All starters in this habitat are discovered! Try another habitat or a companion rhythm."};');
  return s;
 }
-module.exports={patchIndex,patchQuest};
+module.exports={patchIndex,patchQuest,patchWild};
 if(require.main===module){const fs=require("node:fs"),vm=require("node:vm");for(const [p,patch] of [["index.html",patchIndex],["beat-lab.html",patchQuest]]){const s=fs.readFileSync(p,"utf8"),out=patch(s);for(const m of out.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);if(process.argv.includes("--apply"))fs.writeFileSync(p,out);else if(s!==out)throw Error(p+" not integrated");}console.log("Sensitivity and companion rhythm integration validated");}
