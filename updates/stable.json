@@ -1,6 +1,6 @@
 {
-  "commit": "b9891440241f5977bc33e599bf6ef3286cda7fb1",
-  "evidence": "Owner-requested stable application release 37; full regression 51456674725; sensitivity and Creature Quest browser acceptance 51457488838; exact immutable payload and hash verification 51458331130. Physical adoption and separate ASUS/portable launcher maintenance remain unverified.",
+  "commit": "6d0d2a675861249d5a21f0036c5acf1d5fcf994e",
+  "evidence": "Owner-requested Free Play Creature Quest; full regression 51461496334; native Free Play acceptance 51461655909 (40 pixel-exact sprites, 20 checks per browser); immutable candidate 51461704411. Physical adoption separate.",
   "files": {
     "beat-lab.html": {
       "sha256": "9397a4ae84d1da7c3f409a06072a21c54695d537ac2a3713580bbe409a559f70",
@@ -11,10 +11,10 @@
       "size": 282751
     },
     "index.html": {
-      "sha256": "626c7a35fca095dafc3bd9ba8d0a7df53e9efc94ab49fb7d99ed1b0203b28727",
-      "size": 1891487
+      "sha256": "07cf17d42cdb5a391bc7d278626c68e42f555849d9d0a9b91de6b40687d10f7c",
+      "size": 1979041
     }
   },
   "schema": 1,
-  "sequence": 37
+  "sequence": 38
 }
