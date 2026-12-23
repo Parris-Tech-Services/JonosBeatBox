@@ -35,19 +35,6 @@
       "tasks": [
         265
       ]
-    },
-    {
-      "claimed_at": "2026-12-23T08:03:47.242Z",
-      "expires_at": "2026-12-23T08:48:47.242Z",
-      "lease_id": "54fa217d-9940-47cb-8b3b-197e7bd36086",
-      "owner": "chatgpt",
-      "resources": [
-        "file:tools/build-asus-iso.sh",
-        "file:.github/workflows/asus-iso.yml"
-      ],
-      "tasks": [
-        144
-      ]
     }
   ],
   "completed": {
@@ -728,11 +715,17 @@
       "owner": "chatgpt",
       "at": "2026-12-13T08:48:05.614Z",
       "evidence": "PARTIAL 259/260/261/262: merged PR28 8dc6529 removes legacy unauthenticated image-beacon controls, installs fixed token broker via setup, protects managed releases, confirmed audio handover; core PR CI 49088356914 pass, merged optional CI 49088614891 pass (17 Python,47 JS,4 session/HTTP,8 browser combinations), creature CI 49088614871 pass. Exact merged core run 49088614848 cancelled. Immutable candidate sequence37 CI 49088725177 pass, artifact16665950402 verified all 3 hashes and ZIP digest. Stable unchanged 36; physical lease held separately; device launcher maintenance/physical acceptance/publication pending. StickLab README MIT but full notice absent. Docs 497e078, backlog bab9575. No machine changes."
+    },
+    {
+      "lease": "54fa217d-9940-47cb-8b3b-197e7bd36086",
+      "owner": "chatgpt",
+      "at": "2026-12-23T08:08:24.876Z",
+      "evidence": "PARTIAL task 144: user requested ASUS X556U Windows-preserving dual-boot installer. Candidate branch chatgpt/asus-iso-20261223, commits 1a39db4 and f8a257b, stable sequence 36 d60bf24 pinned. Run 51282560207: dependencies and bash syntax passed; build step in progress, artifact list empty, live job logs BlobNotFound. Local container lacks xorriso/QEMU and network DNS for Mint mirror. Official Mint mirror and signing fingerprint cross-checked. No ISO download, VM boot, physical install, merge or stable promotion verified. Resume run and inspect artifact, boot verification, Windows preservation; no physical disk writes. Task 144 remains open."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 348,
+  "revision": 349,
   "schema": 1,
-  "updated_at": "2026-12-23T08:03:47.242Z"
+  "updated_at": "2026-12-23T08:08:24.876Z"
 }
