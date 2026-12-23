@@ -23,4 +23,10 @@ jobs:
           "$RUNNER_TEMP/expansion-browsers/node_modules/.bin/playwright" install --with-deps chromium firefox
           echo "NODE_PATH=$RUNNER_TEMP/expansion-browsers/node_modules" >> "$GITHUB_ENV"
       - run: node tests/browser-creature-expansion.cjs
-      - run: node tests/browser-creature-live.cjs
+      - name: Exercise native input with established audio fixture
+        run: |
+          sudo apt-get install -y pulseaudio
+          pulseaudio --start --exit-idle-time=-1
+          pactl load-module module-null-sink sink_name=beatbox
+          pactl set-default-sink beatbox
+          node tests/browser-creature-live.cjs
