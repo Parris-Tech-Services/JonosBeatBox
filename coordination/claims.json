@@ -35,6 +35,18 @@
       "tasks": [
         265
       ]
+    },
+    {
+      "claimed_at": "2026-12-23T08:14:45.609Z",
+      "expires_at": "2026-12-23T08:59:45.609Z",
+      "lease_id": "3d193280-a3eb-4fa0-8b84-3bbc747f5cac",
+      "owner": "chatgpt",
+      "resources": [
+        "file:tools/prepare-asus-usb.sh"
+      ],
+      "tasks": [
+        144
+      ]
     }
   ],
   "completed": {
@@ -725,7 +737,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 349,
+  "revision": 350,
   "schema": 1,
-  "updated_at": "2026-12-23T08:08:24.876Z"
+  "updated_at": "2026-12-23T08:14:45.609Z"
 }
