@@ -35,6 +35,26 @@
       "tasks": [
         265
       ]
+    },
+    {
+      "lease_id": "b1af2d58-3e95-458d-ac26-643a1ab62426",
+      "owner": "chatgpt",
+      "tasks": [
+        239,
+        127
+      ],
+      "resources": [
+        "app:index",
+        "file:tools/integrate-free-creatures.cjs",
+        "file:tests/browser-free-creatures.cjs",
+        "file:.github/workflows/free-creatures.yml",
+        "file:.github/workflows/secure-release-candidate.yml",
+        "file:updates/stable.json",
+        "file:docs/CREATURE-ADVENTURE-ROADMAP.md",
+        "docs:backlog"
+      ],
+      "claimed_at": "2026-12-23T23:08:30.003Z",
+      "expires_at": "2026-12-23T23:53:30.006Z"
     }
   ],
   "completed": {
@@ -760,7 +780,7 @@
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 360,
+  "revision": 361,
   "schema": 1,
-  "updated_at": "2026-12-23T23:00:22.937Z"
+  "updated_at": "2026-12-23T23:08:30.003Z"
 }
