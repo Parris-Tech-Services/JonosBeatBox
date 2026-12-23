@@ -38,3 +38,40 @@ jobs:
           "$RUNNER_TEMP/expansion-browsers/node_modules/.bin/playwright" install --with-deps chromium firefox
           echo "NODE_PATH=$RUNNER_TEMP/expansion-browsers/node_modules" >> "$GITHUB_ENV"
       - run: node tests/browser-creature-expansion.cjs
+
+  commit-tested-candidate:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/chatgpt/creature-expansion-20261223'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+      - name: Verify earlier exact candidate run
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/51320827685 --jq .conclusion)" = success
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/51320827685 --jq .head_sha)" = 5d449f54ec31623008106739eb9cb987ae2e3e29
+      - uses: actions/download-artifact@v4
+        with:
+          name: creature-40-integrated-candidate
+          run-id: 51320827685
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/verified-creature
+      - name: Commit exact tested page to candidate branch only
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/verified-creature"
+          printf '%s  beat-lab.html\n' 4b0a4d8acce5e6d17fe32a558413acd1186e5442f3fbe675950999106ed8b28e | sha256sum -c -
+          cd "$GITHUB_WORKSPACE"
+          git fetch origin main:refs/remotes/origin/main
+          git show origin/main:coordination/claims.json | python3 -c 'import sys,json,datetime; now=datetime.datetime.now(datetime.timezone.utc); claims=json.load(sys.stdin)["claims"]; assert any(c["lease_id"]=="7c28011d-4724-4c3f-a753-59742a7c3e61" and c["owner"]=="chatgpt" and datetime.datetime.fromisoformat(c["expires_at"].replace("Z","+00:00"))>now for c in claims), "lease no longer valid"'
+          cp "$RUNNER_TEMP/verified-creature/beat-lab.html" beat-lab.html
+          node tools/test-creature-expansion.cjs
+          git diff --quiet -- beat-lab.html && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- beat-lab.html
+          git commit -m 'Integrate verified 40-creature roster and dedicated arena'
+          git push origin HEAD:refs/heads/chatgpt/creature-expansion-20261223
