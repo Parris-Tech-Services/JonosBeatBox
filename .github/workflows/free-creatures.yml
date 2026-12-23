@@ -1,0 +1,61 @@
+name: Free Play creature acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/free-creatures.yml'
+      - 'index.html'
+      - 'tools/integrate-free-creatures.cjs'
+      - 'tests/browser-free-creatures.cjs'
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Compact exact front sprites
+        run: |
+          sudo apt-get install -y python3-pil
+          /usr/bin/python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          import base64,io,json,re
+          out={}
+          for p in sorted(Path('assets/tuxemon').glob('*-sheet.png')):
+              im=Image.open(p).convert('RGBA')
+              assert im.size==(128,88)
+              crop=im.crop((0,0,64,64))
+              b=io.BytesIO()
+              crop.save(b,format='PNG',optimize=True)
+              assert Image.open(io.BytesIO(b.getvalue())).convert('RGBA').tobytes()==crop.tobytes()
+              out[p.stem.removesuffix('-sheet')]=base64.b64encode(b.getvalue()).decode()
+          assert len(out)==40
+          print('FREE_SPRITES_BEGIN')
+          for key,value in out.items(): print('FREE_SPRITE '+key+' '+value)
+          print('FREE_SPRITES_END')
+          p=Path('index.html').read_text()
+          match=re.search(r'const freeCreatureSprites=(\{[^\n]*\});',p)
+          if match:
+              actual=json.loads(match[1])
+              assert actual.keys()==out.keys()
+              for key,value in actual.items():
+                  a=Image.open(io.BytesIO(base64.b64decode(value))).convert('RGBA')
+                  b=Image.open(io.BytesIO(base64.b64decode(out[key]))).convert('RGBA')
+                  assert a.size==(64,64) and a.tobytes()==b.tobytes()
+              print('All 40 embedded front sprites pixel-exact')
+          PY
+      - name: Check integration if present
+        run: |
+          if [ -f tools/integrate-free-creatures.cjs ]; then node tools/integrate-free-creatures.cjs --check; fi
+      - name: Native browser acceptance
+        run: |
+          if [ -f tests/browser-free-creatures.cjs ]; then
+            npm install --prefix "$RUNNER_TEMP/free-creatures" --ignore-scripts --no-audit --no-fund playwright@1.66.0
+            "$RUNNER_TEMP/free-creatures/node_modules/.bin/playwright" install --with-deps chromium firefox
+            NODE_PATH="$RUNNER_TEMP/free-creatures/node_modules" node tests/browser-free-creatures.cjs
+          fi
