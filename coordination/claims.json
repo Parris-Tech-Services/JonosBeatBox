@@ -727,11 +727,16 @@
       "owner": "chatgpt",
       "at": "2026-12-23T08:15:34.078Z",
       "evidence": "PARTIAL 144: ThinkPad Linux Mint local preparation helper tools/prepare-asus-usb.sh committed f41f4df07d11b027eb09f4bad0ada1687be1c821 on chatgpt/asus-iso-20261223. Native bash syntax and root refusal pass; exact local git blob f28ec9ffb646ed5f898620c2fecd04e9ea33f756 matches remote. Mint SHA256 matched kernel.org official mirror checksum. Helper caches resumable stock ISO, checks pinned builder and output, no USB writes. Cloud run 51282560207 still in step 5, no artifacts; job logs BlobNotFound. Local container cannot resolve GitHub or Mint mirror and lacks xorriso/QEMU. Actual build, boot verification, integration and physical write still not verified. User can run helper locally; do not mark complete."
+    },
+    {
+      "owner": "chatgpt",
+      "at": "2026-12-23T08:45:44.279Z",
+      "evidence": "Task 144 candidate build verified: GitHub run 51282560207 completed successfully; job 158413545135 logs show signed Mint ISO SHA256 45a835b5dddaf40e84d776549e0b19b3fbd49673b6cc6434ebddbfcd217df776, all 3 stable app hashes OK, static installer checks PASS, BIOS and UEFI El Torito entries present, extracted BeatBox payload checksum OK. Artifact 17642564858 (3053784288 bytes; archive SHA256 24c7984413635dae18c56f83b6ca79b789b0747e41a83bcd51ba62aceb8fa371) expires 2026-12-25T08:38:12Z. Candidate uses stock Mint installer then offline /beatbox/INSTALL-AFTER-MINT.sh; no VM or physical boot, downloaded-byte verification, Windows preservation or stable promotion verified. Task remains open."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 351,
+  "revision": 352,
   "schema": 1,
-  "updated_at": "2026-12-23T08:15:34.078Z"
+  "updated_at": "2026-12-23T08:45:44.279Z"
 }
