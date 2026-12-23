@@ -35,28 +35,6 @@
       "tasks": [
         265
       ]
-    },
-    {
-      "lease_id": "b1af2d58-3e95-458d-ac26-643a1ab62426",
-      "owner": "chatgpt",
-      "tasks": [
-        239,
-        127
-      ],
-      "resources": [
-        "app:index",
-        "file:tools/integrate-free-creatures.cjs",
-        "file:tests/browser-free-creatures.cjs",
-        "file:.github/workflows/free-creatures.yml",
-        "file:.github/workflows/secure-release-candidate.yml",
-        "file:updates/stable.json",
-        "file:docs/CREATURE-ADVENTURE-ROADMAP.md",
-        "docs:backlog",
-        "file:tools/test-creature-live.cjs",
-        "file:tools/test-effect-previews.cjs"
-      ],
-      "claimed_at": "2026-12-23T23:08:30.003Z",
-      "expires_at": "2026-12-23T23:53:30.006Z"
     }
   ],
   "completed": {
@@ -778,11 +756,17 @@
       "owner": "chatgpt",
       "at": "2026-12-23T23:00:22.937Z",
       "evidence": "Owner-directed stable sequence 37 publication ffb13392 verified, immutable source b9891440, candidate CI 51458331130 success. Portable launcher fixed local update/version routes d9c54708 and native HTTP tests dc3c2769, CI 51458543524 success; docs f04b01d0. Actual devices inaccessible: install/update portable launcher once, existing managed appliances can check 37, legacy ASUS server separate maintenance to preserve shutdown and current config. No claim physical adoption or completed rollback/device tasks. Release software lease."
+    },
+    {
+      "lease": "b1af2d58-3e95-458d-ac26-643a1ab62426",
+      "owner": "chatgpt",
+      "at": "2026-12-23T23:18:53.103Z",
+      "evidence": "Free Play Creature Quest effect implemented and main integrated, exact sprite crops, shared progression, 20+20 native checks 51461655909, full regression 51461496334, immutable payload 51461704411 green. Stable seq38 published cf985f94 and manifest verified. Physical adoption/acoustic review unverified; no machine changes. Tasks239/127 software evidence recorded, remaining physical gates open."
     }
   ],
   "note": "Initial registry. Backlog is historical context; no completion imported without evidence review. Task 1 is marked done in backlog by another contributor.",
   "reservations": [],
-  "revision": 363,
+  "revision": 364,
   "schema": 1,
-  "updated_at": "2026-12-23T23:14:40.934Z"
+  "updated_at": "2026-12-23T23:18:53.103Z"
 }
