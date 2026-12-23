@@ -1,0 +1,28 @@
+name: Sensitivity and creature rhythm acceptance
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'beat-lab.html'
+      - 'tools/test-dec24-improvements.cjs'
+      - 'tools/apply-dec24-improvements.cjs'
+      - '.github/workflows/dec24-improvements.yml'
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - run: node tools/test-dec24-improvements.cjs
+      - name: Install isolated browsers
+        run: |
+          npm install --prefix "$RUNNER_TEMP/beatbox-browsers" --ignore-scripts --no-audit --no-fund playwright@1.66.0
+          "$RUNNER_TEMP/beatbox-browsers/node_modules/.bin/playwright" install --with-deps chromium firefox
+          echo "NODE_PATH=$RUNNER_TEMP/beatbox-browsers/node_modules" >> "$GITHUB_ENV"
+      - run: node tools/test-dec24-improvements.cjs --browser
