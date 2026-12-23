@@ -8,6 +8,7 @@ import argparse
 import configparser
 import hashlib
 import json
+import os
 from pathlib import Path
 import shutil
 
@@ -47,7 +48,7 @@ def authorised(peer, headers, token):
     return (peer == "127.0.0.1" and one("Host") == HOST
             and one("Origin") == ORIGIN and isinstance(value, str)
             and value.isascii() and hmac.compare_digest(value, token)
-            and one("Content-Length") in (None, "0")
+            and headers.get_all("Content-Length", []) in ([], ["0"])
             and not headers.get_all("Transfer-Encoding") and not headers.get_all("Expect"))
 
 def poweroff():
@@ -72,6 +73,9 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             self.send_error(403)
             return
         p = unquote(urlsplit(self.path).path)
+        if chr(0) in p:
+            self.send_error(400)
+            return
         root = Path(self.directory).resolve()
         target = (root / p.lstrip("/")).resolve()
         if p in ("/", "/index.html"):
@@ -234,6 +238,8 @@ def main():
     p.add_argument("--source", type=Path, default=Path(__file__).resolve().parents[1])
     p.add_argument("--output", type=Path, required=True)
     a = p.parse_args()
+    if os.geteuid() == 0:
+        p.error("Stage as the normal user, not root")
     hashes = stage(a.source.resolve(), a.output)
     print(f"Staged {len(hashes)} reviewed-candidate files. No system files touched.")
 if __name__ == "__main__":
