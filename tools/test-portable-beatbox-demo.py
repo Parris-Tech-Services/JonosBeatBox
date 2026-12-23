@@ -3,6 +3,8 @@
 import functools
 import hashlib
 import http.client
+import json
+import time
 import http.server
 import importlib.util
 from pathlib import Path
@@ -128,6 +130,59 @@ class TestMaintenance(unittest.TestCase):
             self.assertFalse(servermod.poweroff())
             run.assert_called_once()
             self.assertEqual(run.call_args.args[0][-1],"CanPowerOff")
+
+
+    def test_update_service_verified_payload_and_rollback(self):
+        base = self.root / "demo"
+        # Valid app pages required by the shared verifier.
+        for name in demo.PAGES:
+            (self.source / name).write_text("<!doctype html><html><body>baseline</body></html>")
+        demo.install(self.source, base, desktop=False)
+        payload = {name: ("<!doctype html><html><body>new " + name + "</body></html>").encode() for name in demo.PAGES}
+        def manifest(seq):
+            return {"schema":1,"sequence":seq,"commit":str(seq)*40,"evidence":"fixture",
+                    "files":{n:{"size":len(v),"sha256":hashlib.sha256(v).hexdigest()} for n,v in payload.items()}}
+        m=manifest(1)
+        calls=[]
+        def download(url,limit):
+            calls.append(url)
+            if url.endswith("main/updates/stable.json"):return json.dumps(m).encode()
+            if url.endswith("/"+m["commit"]+"/"+url.rsplit("/",1)[-1]):
+                return payload[url.rsplit("/",1)[-1]]
+            raise ValueError("unexpected URL")
+        service=demo.Updates(base, download)
+        class LocalHandler(demo.Handler):
+            updates=service
+        port=self.server(LocalHandler,base/"site")
+        host={"Host":"127.0.0.1:8766"}
+        good={**host,"Origin":"http://127.0.0.1:8766","X-BeatBox-Update":"1"}
+        self.assertEqual(self.request(port,"POST","/update-check",host)[0],403)
+        self.assertEqual(self.request(port,"POST","/update-check",{**good,"Origin":"http://other.example"})[0],403)
+        self.assertEqual(calls,[])
+        self.assertEqual(self.request(port,"POST","/update-check",good)[0],202)
+        for _ in range(200):
+            if not service.busy:break
+            time.sleep(.01)
+        self.assertEqual(service.status()["installed"],1)
+        self.assertEqual(service.status()["state"],"ready")
+        self.assertEqual(self.request(port,"GET","/",host)[1],payload["index.html"])
+        self.assertEqual(json.loads(self.request(port,"GET","/update-versions.json",host)[1])["releases"][0]["sequence"],1)
+        # A bad update must leave the currently verified pages active.
+        m=manifest(2)
+        m["files"]["index.html"]["sha256"]="0"*64
+        self.assertEqual(self.request(port,"POST","/update-check",good)[0],202)
+        for _ in range(200):
+            if not service.busy:break
+            time.sleep(.01)
+        self.assertEqual(service.status()["state"],"error")
+        self.assertEqual(service.status()["installed"],1)
+        self.assertEqual(self.request(port,"GET","/index.html",host)[1],payload["index.html"])
+        v={**host,"Origin":good["Origin"],"X-BeatBox-Version":"select:1:"+"a"*24}
+        self.assertEqual(self.request(port,"POST","/update-version",v)[0],202)
+        self.assertEqual(service.catalog()["pinned"],1)
+        self.assertEqual(service.catalog()["result"]["state"],"done")
+        self.assertEqual(self.request(port,"POST","/shutdown",good)[0],403)
+        self.assertEqual(self.request(port,"GET","/managed/current/release.json",host)[0],404)
 
 if __name__ == "__main__":
     unittest.main()
