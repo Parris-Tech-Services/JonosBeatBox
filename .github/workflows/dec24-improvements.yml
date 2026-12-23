@@ -8,6 +8,9 @@ on:
       - 'beat-lab.html'
       - 'tools/test-dec24-improvements.cjs'
       - 'tools/apply-dec24-improvements.cjs'
+      - 'tools/portable-beatbox-demo.py'
+      - 'tools/asus-maintenance-candidate.py'
+      - 'tools/test-portable-beatbox-demo.py'
       - '.github/workflows/dec24-improvements.yml'
 permissions:
   contents: read
@@ -20,6 +23,7 @@ jobs:
         with:
           persist-credentials: false
       - run: node tools/test-dec24-improvements.cjs
+      - run: python3 tools/test-portable-beatbox-demo.py
       - name: Install isolated browsers
         run: |
           npm install --prefix "$RUNNER_TEMP/beatbox-browsers" --ignore-scripts --no-audit --no-fund playwright@1.66.0
