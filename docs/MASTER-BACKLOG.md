@@ -506,3 +506,8 @@ A gift-ready release requires all P0 tasks and the core P1 real-device acceptanc
 - [Browser application](../index.html)
 - [Original build plan](BUILD-PLAN.md)
 - [Hardware research](HARDWARE-RESEARCH.md)
+
+
+## 24 December — Creature Adventure and laptop commissioning overlay
+
+See [numbered Creature Adventure roadmap, priorities 1–10](CREATURE-ADVENTURE-ROADMAP.md) and [ASUS/ThinkPad handoff](ASUS-THINKPAD-HANDOFF.md). Task 67 partial: user-selectable Noise rejection / Responsive profiles, 0.1–4 gain, keyboard shortcuts and persistence (4507c1b2), deterministic and native browser tests green; acoustic trials still needed. Task 241 partial: milestone 1 software (e7b16c4d, 446ec67d) now includes 16 distinct original rhythm motifs, companion learning and saved deterministic wild starter friendship, existing shared Flow scoring with no duplicate award. Browser tests 51456674765 and full suite 51456674725 green; tasks 229/244 physical and stable gate remain open. Tasks 65/136/198 partial: PR 30 merged 8481fbf after successful ASUS and full tests, staged hardware maintenance and portable demo preserved. Windows boot, panel/brightness cold boot, secure staged service, physical adoption and release-owner review still outstanding. No historical completion statuses changed.
