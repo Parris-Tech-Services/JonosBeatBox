@@ -18,6 +18,7 @@ function integrate(s,catalog,sprites,modelSource,runtime){
  R("['Play and practise',[6,10,11]]","['Play and practise',[6,10,11,12]]");
  R('const classicModes=["spectrum","matrix","pulse","wave","rainbow","custom","rhythm"];','const classicModes=["spectrum","matrix","pulse","wave","rainbow","custom","rhythm","creatures"];');
  R('#bb-kit-art[hidden]{display:none}','#bb-kit-art[hidden],#free-creature-panel[hidden]{display:none!important}');
+ R('#bb-kit-art[hidden],#free-creature-panel[hidden]{display:none!important}', '#bb-kit-art[hidden],#free-creature-panel[hidden]{display:none!important}\n.ux-modes button[data-value="creatures"]::before{background-image:radial-gradient(circle at 50% 45%,#91dfac 0 8px,transparent 9px),radial-gradient(circle at 32% 25%,#d0b4ff 0 5px,transparent 6px),radial-gradient(circle at 68% 25%,#d0b4ff 0 5px,transparent 6px)}');
  // The quick button dispatches normal input, and existing Browse effect sync handles it.
  return s;
 }
